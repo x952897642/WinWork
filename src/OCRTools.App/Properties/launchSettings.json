@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "OCRTools.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "OCRTools.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

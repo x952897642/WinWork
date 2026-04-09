@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:OCRTools_App.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Spacing="16" Padding="24">
+            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="设置" />
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="外观" />
+                    <ComboBox
+                        x:Name="ThemeComboBox"
+                        Header="主题"
+                        SelectionChanged="ThemeComboBox_SelectionChanged">
+                        <ComboBoxItem Tag="System">跟随系统</ComboBoxItem>
+                        <ComboBoxItem Tag="Light">明亮</ComboBoxItem>
+                        <ComboBoxItem Tag="Dark">暗黑</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
+                    <ComboBox
+                        x:Name="LanguageComboBox"
+                        Header="界面语言"
+                        SelectionChanged="LanguageComboBox_SelectionChanged">
+                        <ComboBoxItem Tag="">跟随系统</ComboBoxItem>
+                        <ComboBoxItem Tag="zh-CN">中文（简体）</ComboBoxItem>
+                        <ComboBoxItem Tag="en-US">English (US)</ComboBoxItem>
+                    </ComboBox>
+                    <InfoBar
+                        x:Name="LanguageRestartInfoBar"
+                        IsOpen="False"
+                        IsClosable="True"
+                        Severity="Informational"
+                        Title="提示"
+                        Message="切换语言通常需要重启应用后才能完全生效。" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

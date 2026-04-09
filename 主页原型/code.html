@@ -1,0 +1,338 @@
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-tint": "#0060ab",
+                "error": "#ba1a1a",
+                "surface-container-low": "#f3f3f3",
+                "secondary": "#52606c",
+                "on-tertiary-fixed": "#311300",
+                "surface-container-highest": "#e2e2e2",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-container": "#ffffff",
+                "on-secondary": "#ffffff",
+                "secondary-fixed-dim": "#bac8d6",
+                "on-secondary-fixed": "#0f1d27",
+                "surface": "#f9f9f9",
+                "on-secondary-container": "#566470",
+                "tertiary-container": "#bc5b00",
+                "inverse-surface": "#2f3131",
+                "primary-fixed-dim": "#a3c9ff",
+                "tertiary-fixed": "#ffdbc8",
+                "surface-container-high": "#e8e8e8",
+                "secondary-container": "#d3e1ef",
+                "outline-variant": "#c0c7d4",
+                "primary-fixed": "#d3e3ff",
+                "on-primary-fixed-variant": "#004883",
+                "background": "#f9f9f9",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#3b4854",
+                "secondary-fixed": "#d6e4f2",
+                "on-surface-variant": "#404752",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#ffb689",
+                "on-primary": "#ffffff",
+                "inverse-on-surface": "#f1f1f1",
+                "on-surface": "#1a1c1c",
+                "on-background": "#1a1c1c",
+                "surface-bright": "#f9f9f9",
+                "primary": "#005faa",
+                "on-primary-fixed": "#001c39",
+                "primary-container": "#0078d4",
+                "outline": "#717783",
+                "on-primary-container": "#ffffff",
+                "surface-container": "#eeeeee",
+                "tertiary": "#974700",
+                "surface-variant": "#e2e2e2",
+                "surface-dim": "#dadada",
+                "inverse-primary": "#a3c9ff",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#743500"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "fontFamily": {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #f9f9f9;
+    font-family: 'Segoe UI Variable', 'Inter', sans-serif;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+</style>
+</head><body class="bg-surface text-on-surface overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl h-screen w-64 border-r border-transparent font-['Segoe_UI_Variable'] antialiased">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+</div>
+<div>
+<h1 class="text-lg font-semibold text-slate-900 dark:text-slate-100 leading-tight">Luminous OCR</h1>
+<p class="text-[10px] text-on-surface-variant opacity-70 tracking-widest uppercase">Precision Engine</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+<span class="text-sm">Capture</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_mode">auto_mode</span>
+<span class="text-sm">Batch</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span class="text-sm">History</span>
+</a>
+<!-- ACTIVE TAB: Settings -->
+<a class="flex items-center gap-3 px-4 py-2 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium border-l-4 border-blue-600 transition-all duration-200 ease-in-out hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="info">info</span>
+<div class="flex flex-col">
+<span class="text-sm">About</span>
+<span class="text-[10px] opacity-60">v1.0.0</span>
+</div>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4">
+<div class="mb-4 px-4 py-3 rounded-xl bg-primary-container/10 border border-primary/10">
+<p class="text-xs font-semibold text-primary mb-1">Coming Soon</p>
+<p class="text-[11px] text-on-surface-variant">Cloud Sync &amp; API Webhooks for Enterprise integration.</p>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary to-primary-container text-on-primary text-sm font-medium shadow-sm active:scale-95 transition-all">
+        Upgrade to Pro
+      </button>
+<div class="mt-4 pt-4 border-t border-surface-container-high">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+<span class="text-sm">Local Preferences</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-6 ml-64 h-16 w-[calc(100%-16rem)] bg-white/50 dark:bg-slate-950/50 backdrop-blur-md shadow-sm dark:shadow-none font-['Segoe_UI_Variable'] font-medium fixed top-0 right-0 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">Luminous Precision</h2>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">v1.0.0 | Offline Engine Ready</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-2 text-[11px] text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-sm text-green-600" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+        100% Offline - Data Secure
+      </div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-blue-500 transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
+<button class="text-slate-500 hover:text-blue-500 transition-colors"><span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="minimalist user profile avatar silhouette with clean modern aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLJFmS-93SCdFBRiQHz3i3yhZge3l3bvldx91BMq8uVKOUlf_GnuNq1z7Nd7dUnUaRrKBkC7lM1ZyZu96G0v4u6kcbk_l02qz6EyUpzBwCcqx93V0Uz7WqxUXBkZFONU-F7iyJDRp0328j5L5oy-lsPaF89K6oRQoxN8n78-UoYiOioMO9W9lzgInfRnILku0bP_zyokX9VtCGpvK2Jgcgm99RK2BYa3Wb3AndudUMaux1wRW2p_HmhJOsF3nKrZiUVDSLYQ8ua78"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 h-[calc(100vh-4rem)] overflow-y-auto bg-surface-container-low">
+<div class="max-w-5xl mx-auto space-y-10">
+<!-- Header Section -->
+<section>
+<h3 class="text-[1.75rem] font-semibold text-on-surface mb-2">Application Settings</h3>
+<p class="text-on-surface-variant text-sm">Configure the local processing engine and interface preferences.</p>
+</section>
+<!-- Settings Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Core Preferences -->
+<div class="md:col-span-7 space-y-8">
+<!-- Appearance Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-transparent hover:shadow-md transition-shadow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+<h4 class="font-semibold text-on-surface">Appearance</h4>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-medium">Visual Material</p>
+<p class="text-xs text-on-surface-variant">Adjust the transparency effect of the interface.</p>
+</div>
+<select class="bg-surface-container-high border-none rounded-lg text-xs px-3 py-2 outline-none focus:ring-2 focus:ring-primary/20">
+<option>Mica (Fluent Default)</option>
+<option>Acrylic (Vibrant)</option>
+<option>Solid (Performance)</option>
+</select>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-3 rounded-lg border-2 border-primary bg-primary/5">
+<div class="w-full h-12 bg-surface border border-outline-variant rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="light_mode">light_mode</span>
+</div>
+<span class="text-[10px] font-bold">LIGHT</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<div class="w-full h-12 bg-slate-900 rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="dark_mode">dark_mode</span>
+</div>
+<span class="text-[10px] font-bold opacity-60">DARK</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<div class="w-full h-12 bg-gradient-to-r from-surface to-slate-900 rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="settings_brightness">settings_brightness</span>
+</div>
+<span class="text-[10px] font-bold opacity-60">SYSTEM</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Language Management -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-transparent">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+<h4 class="font-semibold text-on-surface">Language Support</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white flex items-center justify-center text-xs font-bold text-on-surface-variant">EN</div>
+<div>
+<p class="text-sm font-medium">English (United States)</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Primary Engine Language</p>
+</div>
+</div>
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">INSTALLED</span>
+</div>
+<div class="flex items-center justify-between p-4 border border-outline-variant border-dashed rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-xs font-bold text-on-surface-variant">DE</div>
+<div>
+<p class="text-sm font-medium">German (Deutsch)</p>
+<p class="text-[10px] text-on-surface-variant">Optional Package</p>
+</div>
+</div>
+<button class="text-xs text-primary font-bold hover:underline">Download</button>
+</div>
+<button class="w-full py-2 border border-outline-variant rounded-lg text-xs font-semibold text-on-surface-variant flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Add Recognition Language
+              </button>
+</div>
+</div>
+</div>
+<!-- Right Column: Engine & Security -->
+<div class="md:col-span-5 space-y-8">
+<!-- OCR Engine Management -->
+<div class="bg-primary-container/5 rounded-xl p-6 border-2 border-primary/20">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+<h4 class="font-semibold text-on-surface">OCR Engine</h4>
+</div>
+<span class="text-[10px] bg-primary text-on-primary px-2 py-0.5 rounded-full font-bold">OPTIMIZED</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-white/60 backdrop-blur rounded-lg border border-primary/10">
+<div class="flex items-center justify-between mb-2">
+<p class="text-xs font-bold text-primary">Tesseract V5 Core</p>
+<span class="text-[10px] text-on-surface-variant">Ready</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-full h-full bg-primary"></div>
+</div>
+<div class="flex justify-between mt-2">
+<p class="text-[9px] text-on-surface-variant">Local Neural Processing</p>
+<p class="text-[9px] font-bold text-green-600">Active</p>
+</div>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Precision Level</span>
+<span class="text-xs font-bold">Ultra High</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Thread Usage</span>
+<span class="text-xs font-bold">6 Cores</span>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-white border border-outline-variant rounded-lg text-xs font-bold text-on-surface flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="restart_alt">restart_alt</span>
+                Reset Engine State
+              </button>
+</div>
+</div>
+<!-- Security Bento Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-transparent">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="encrypted">encrypted</span>
+<h4 class="font-semibold text-on-surface">Data Privacy</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-green-500"></div>
+<p class="text-xs leading-relaxed text-on-surface-variant">All text extraction is performed <b>on-device</b>. No data is ever transmitted to Luminous servers.</p>
+</div>
+<div class="flex items-start gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-green-500"></div>
+<p class="text-xs leading-relaxed text-on-surface-variant">Temporary files are automatically purged after <b>24 hours</b> of inactivity.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-surface-container-high">
+<button class="flex items-center gap-2 text-xs font-bold text-error">
+<span class="material-symbols-outlined text-sm" data-icon="delete_sweep">delete_sweep</span>
+                  Purge All Local Cache
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Help Section -->
+<footer class="flex items-center justify-between pt-8 border-t border-surface-container-high text-on-surface-variant">
+<div class="flex gap-6">
+<a class="text-[11px] font-semibold hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-[11px] font-semibold hover:text-primary transition-colors" href="#">Service Status</a>
+<a class="text-[11px] font-semibold hover:text-primary transition-colors" href="#">Documentation</a>
+</div>
+<div class="text-[11px] font-mono opacity-50">
+          SYSTEM_ID: LMN-293-PRC
+        </div>
+</footer>
+</div>
+</main>
+<!-- Contextual Floating Save Button (Fluent Style) -->
+<div class="fixed bottom-8 right-8">
+<button class="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform" data-icon="save">save</span>
+<span class="font-semibold text-sm">Save Changes</span>
+</button>
+</div>
+</body></html>

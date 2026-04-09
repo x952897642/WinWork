@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.LegalPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Spacing="12" Padding="24">
+            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="法律与合规" />
+            <TextBlock
+                Style="{ThemeResource BodyTextBlockStyle}"
+                Opacity="0.8"
+                Text="本页面用于展示开源许可证、第三方组件声明与隐私说明。后续会按“Provider 维度”补齐所有 OCR 引擎/模型/字体等依赖的许可条款。" />
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="开源项目与许可证（占位）" />
+                    <TextBlock
+                        Style="{ThemeResource BodyTextBlockStyle}"
+                        Text="- umi-ocr（默认 Provider）：LICENSE、版权声明、源码链接\n- 其它 Provider：各自列出引擎/模型/字体/运行时依赖的许可证与再分发条款" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="隐私说明（占位）" />
+                    <TextBlock
+                        Style="{ThemeResource BodyTextBlockStyle}"
+                        Text="- 默认离线：所有 OCR 处理在本机完成\n- 不上传图片/文本到服务器（除非用户未来启用远程 Provider）\n- 日志与缓存位置：后续在设置中展示并可一键清理" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

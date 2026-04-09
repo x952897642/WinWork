@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OCRTools.App/OCRTools.App.csproj" />
+    <Project Path="src/OCRTools.Core/OCRTools.Core.csproj" />
+    <Project Path="src/OCRTools.LocalApi/OCRTools.LocalApi.csproj" />
+    <Project Path="src/OCRTools.Tools.Basic/OCRTools.Tools.Basic.csproj" />
+  </Folder>
+</Solution>
