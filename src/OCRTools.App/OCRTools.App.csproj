@@ -45,7 +45,32 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OCRTools.Core\OCRTools.Core.csproj" />
+    <ProjectReference Include="..\OCRTools.OcrProviders\OCRTools.OcrProviders.csproj" />
     <ProjectReference Include="..\OCRTools.Tools.Basic\OCRTools.Tools.Basic.csproj" />
+  </ItemGroup>
+
+  <!-- Package Umi-OCR portable engine into MSIX under OcrEngine/umi-ocr/.
+       NOTE: Files are expected at repo path: ocr-engine/vendor/umi-ocr/** (per ocr-engine/README.txt). -->
+  <ItemGroup>
+    <UmiOcrEngineFiles Include="..\..\ocr-engine\vendor\umi-ocr\**\*.*" />
+  </ItemGroup>
+
+  <Target Name="CopyUmiOcrEngineToOutput" AfterTargets="Build">
+    <MakeDir Directories="$(OutDir)OcrEngine\umi-ocr\" />
+    <Copy
+      SourceFiles="@(UmiOcrEngineFiles)"
+      DestinationFiles="@(UmiOcrEngineFiles->'$(OutDir)OcrEngine\umi-ocr\%(RecursiveDir)%(Filename)%(Extension)')"
+      SkipUnchangedFiles="true"
+      Condition="Exists('..\..\ocr-engine\vendor\umi-ocr')" />
+  </Target>
+
+  <ItemGroup Condition="Exists('..\..\ocr-engine\vendor\umi-ocr')">
+    <Content Include="..\..\ocr-engine\vendor\umi-ocr\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Link>OcrEngine\umi-ocr\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <PackagePath>OcrEngine\umi-ocr\</PackagePath>
+    </Content>
   </ItemGroup>
 
   <!--

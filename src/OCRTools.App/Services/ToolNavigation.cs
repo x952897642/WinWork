@@ -10,6 +10,9 @@ public static class ToolNavigation
         // 后续：改为 ToolRegistry + Map(toolId -> PageType) 自动生成
         switch (toolId)
         {
+            case "basic.ocr.image":
+                frame.Navigate(typeof(ImageOcrToolPage));
+                return true;
             case "basic.sample":
                 frame.Navigate(typeof(SampleToolPage));
                 return true;

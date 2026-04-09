@@ -7,6 +7,15 @@ public static class ToolCatalog
     public static IEnumerable<ToolDefinition> GetTools()
     {
         yield return new ToolDefinition(
+            Id: "basic.ocr.image",
+            DisplayName: "单图 OCR",
+            Description: "选择一张图片并进行文字识别（默认 umi-ocr，端口 1224）。",
+            CategoryId: "ocr",
+            IconGlyph: "\uE91B",
+            Order: 0
+        );
+
+        yield return new ToolDefinition(
             Id: "basic.sample",
             DisplayName: "示例工具",
             Description: "这是一个用于验证工具注册与导航的示例页面。",

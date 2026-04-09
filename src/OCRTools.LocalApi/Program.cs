@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using OCRTools.LocalApi.UmiOcr;
 
 var port = GetPort(args);
 var token = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
@@ -64,6 +65,12 @@ var providers = new[]
     ),
 };
 
+var umiHost = new UmiOcrEngineHost();
+app.Lifetime.ApplicationStopping.Register(() =>
+{
+    _ = umiHost.DisposeAsync();
+});
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapGet("/providers", () =>
@@ -78,7 +85,77 @@ app.MapGet("/providers/{providerId}/capabilities", Results<Ok<ProviderCapabiliti
 });
 
 // Placeholder: will be implemented when umi-ocr/local engines are wired up.
-app.MapPost("/ocr/image", () => Results.StatusCode((int)HttpStatusCode.NotImplemented));
+app.MapPost("/ocr/image", async (HttpRequest request, CancellationToken ct) =>
+{
+    // multipart/form-data: image file + optional optionsJson + providerId
+    if (!request.HasFormContentType)
+    {
+        return Results.BadRequest(new { error = "expected multipart/form-data" });
+    }
+
+    var form = await request.ReadFormAsync(ct);
+    var providerId = form["providerId"].FirstOrDefault() ?? "umi-ocr";
+    if (!string.Equals(providerId, "umi-ocr", StringComparison.OrdinalIgnoreCase))
+    {
+        return Results.BadRequest(new { error = "unknown providerId" });
+    }
+
+    var file = form.Files.GetFile("image");
+    if (file is null)
+    {
+        return Results.BadRequest(new { error = "missing image file field 'image'" });
+    }
+
+    if (!await umiHost.EnsureStartedAsync(ct))
+    {
+        return Results.Problem(
+            title: "umi-ocr engine not available",
+            detail: "Umi-OCR.exe 未找到或启动失败。请将便携版放入 ocr-engine/vendor/umi-ocr/ 或打包到应用的 OcrEngine/umi-ocr/ 下。",
+            statusCode: (int)HttpStatusCode.ServiceUnavailable);
+    }
+
+    await using var s = file.OpenReadStream();
+    using var ms = new MemoryStream();
+    await s.CopyToAsync(ms, ct);
+    var base64 = Convert.ToBase64String(ms.ToArray());
+
+    // Default: return pure text (matches umi-ocr example)
+    var options = new Dictionary<string, object?>
+    {
+        ["data.format"] = "text",
+    };
+
+    var optionsJson = form["optionsJson"].FirstOrDefault();
+    if (!string.IsNullOrWhiteSpace(optionsJson))
+    {
+        try
+        {
+            var doc = JsonDocument.Parse(optionsJson);
+            if (doc.RootElement.ValueKind == JsonValueKind.Object)
+            {
+                foreach (var p in doc.RootElement.EnumerateObject())
+                {
+                    options[p.Name] = p.Value.ValueKind switch
+                    {
+                        JsonValueKind.String => p.Value.GetString(),
+                        JsonValueKind.Number => p.Value.TryGetInt64(out var l) ? l : p.Value.GetDouble(),
+                        JsonValueKind.True => true,
+                        JsonValueKind.False => false,
+                        JsonValueKind.Null => null,
+                        _ => p.Value.GetRawText(),
+                    };
+                }
+            }
+        }
+        catch
+        {
+            return Results.BadRequest(new { error = "optionsJson is invalid json object" });
+        }
+    }
+
+    var umiResp = await umiHost.OcrBase64Async(base64, options, ct);
+    return Results.Ok(new { providerId = "umi-ocr", raw = umiResp });
+});
 
 await app.StartAsync();
 
