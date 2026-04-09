@@ -15,21 +15,55 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Padding="24" Spacing="12">
-            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="工具" />
+        <StackPanel Padding="{StaticResource PagePadding}" Spacing="12">
+            <TextBlock x:Uid="HomeTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="工具" />
             <TextBox
                 x:Name="SearchBox"
+                x:Uid="HomeSearch"
                 PlaceholderText="搜索工具"
                 TextChanged="SearchBox_TextChanged" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1">
-            <Grid Padding="24">
+            <Grid Padding="{StaticResource PagePadding}">
                 <GridView
                     x:Name="ToolsGrid"
                     IsItemClickEnabled="True"
                     ItemClick="ToolsGrid_ItemClick"
                     SelectionMode="None">
+                    <GridView.ItemContainerStyle>
+                        <Style TargetType="GridViewItem">
+                            <!-- Remove default container chrome (focus/hover outline) -->
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                            <Setter Property="BorderThickness" Value="0" />
+                            <Setter Property="CornerRadius" Value="12" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                            <Setter Property="UseSystemFocusVisuals" Value="False" />
+                            <Setter Property="FocusVisualPrimaryThickness" Value="0" />
+                            <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                            <Setter Property="FocusVisualMargin" Value="0" />
+                            <Setter Property="IsTabStop" Value="False" />
+                            <!-- Override template to eliminate PointerOver overlay -->
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="GridViewItem">
+                                        <Grid Background="Transparent">
+                                            <ContentPresenter
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </GridView.ItemContainerStyle>
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ItemsWrapGrid MaximumRowsOrColumns="0" Orientation="Horizontal" />
@@ -40,9 +74,7 @@
                             <Border
                                 Width="320"
                                 Margin="0,0,16,16"
-                                Padding="16"
-                                CornerRadius="12"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                Style="{StaticResource AppCardStyle}">
                                 <StackPanel Spacing="8">
                                     <StackPanel Orientation="Horizontal" Spacing="12">
                                         <FontIcon Glyph="{x:Bind IconGlyph}" FontSize="20" />

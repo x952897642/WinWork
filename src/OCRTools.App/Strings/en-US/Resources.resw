@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- MainWindow -->
+  <data name="NavHome.Content" xml:space="preserve"><value>Home</value></data>
+  <data name="NavCapture.Content" xml:space="preserve"><value>Capture</value></data>
+  <data name="NavBatch.Content" xml:space="preserve"><value>Batch</value></data>
+  <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
+  <data name="NavLegal.Content" xml:space="preserve"><value>Legal</value></data>
+  <data name="TopBarTitle.Text" xml:space="preserve"><value>OCRTools</value></data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>100% Offline • Provider-ready</value></data>
+
+  <!-- HomePage -->
+  <data name="HomeTitle.Text" xml:space="preserve"><value>Tools</value></data>
+  <data name="HomeSearch.PlaceholderText" xml:space="preserve"><value>Search tools</value></data>
+
+  <!-- SettingsPage -->
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsTheme.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="SettingsOcrHeader.Text" xml:space="preserve"><value>OCR Engine</value></data>
+  <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>Default engine</value></data>
+  <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguage.Header" xml:space="preserve"><value>App language</value></data>
+  <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>Tip</value></data>
+  <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>Changing language usually requires restarting the app.</value></data>
+
+  <!-- AboutPage -->
+  <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
+</root>

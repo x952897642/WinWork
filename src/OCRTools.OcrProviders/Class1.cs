@@ -1,5 +1,7 @@
+using System.Buffers.Text;
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace OCRTools.OcrProviders;
 
@@ -45,6 +47,8 @@ public sealed class OcrProviderManager : IAsyncDisposable
 
     public IOcrProvider Get(OcrProviderId id) => _providers[id];
 
+    public bool TryGet(OcrProviderId id, out IOcrProvider provider) => _providers.TryGetValue(id, out provider!);
+
     public async ValueTask DisposeAsync()
     {
         foreach (var p in _providers.Values)
@@ -54,6 +58,27 @@ public sealed class OcrProviderManager : IAsyncDisposable
     }
 }
 
+public static class OcrProviderIds
+{
+    public static OcrProviderId Parse(string? id) =>
+        (id ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "umi-ocr" => OcrProviderId.UmiOcr,
+            "microsoft" => OcrProviderId.Microsoft,
+            "tencent" => OcrProviderId.Tencent,
+            _ => OcrProviderId.UmiOcr,
+        };
+
+    public static string ToSettingsId(OcrProviderId id) =>
+        id switch
+        {
+            OcrProviderId.UmiOcr => "umi-ocr",
+            OcrProviderId.Microsoft => "microsoft",
+            OcrProviderId.Tencent => "tencent",
+            _ => "umi-ocr",
+        };
+}
+
 public sealed class UmiOcrProvider : IOcrProvider
 {
     public OcrProviderId Id => OcrProviderId.UmiOcr;
@@ -61,23 +86,29 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     private const int FixedPort = 1224;
     private static readonly Uri BaseUri = new($"http://127.0.0.1:{FixedPort}");
+    private const string HealthPath = "/api/state";
+    private const string OcrPath = "/api/ocr";
+    private const int StartupWaitMs = 800;
+    private const int StartupTimeoutSec = 30;
 
     private readonly HttpClient _http = new()
     {
         BaseAddress = BaseUri,
-        Timeout = TimeSpan.FromSeconds(30),
+        Timeout = TimeSpan.FromSeconds(5), // 健康检查短超时（参考 WPF-Feat）
     };
 
     private Process? _process;
-    private readonly string? _exePath;
+    private string? _exePath;
+    private string? _writableExePath;
 
     public UmiOcrProvider()
     {
-        _exePath = ResolveExePath();
+        ResolvePaths();
     }
 
     public async Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
     {
+        ResolvePaths();
         if (await IsHealthyAsync(cancellationToken))
         {
             return true;
@@ -88,7 +119,7 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     public async Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default)
     {
-        if (!await EnsureStartedAsync(cancellationToken))
+        if (!await EnsureOcrServiceStartedAsync(_exePath, cancellationToken))
         {
             throw new InvalidOperationException("umi-ocr 不可用：未找到 Umi-OCR.exe 或启动失败。");
         }
@@ -99,7 +130,9 @@ public sealed class UmiOcrProvider : IOcrProvider
             ["data.format"] = "text",
         };
 
-        var resp = await _http.PostAsJsonAsync("/api/ocr", new { base64, options }, cancellationToken);
+        // OCR 请求允许更久：临时放宽超时（参考 WPF-Feat 的 long client 思路）
+        using var httpLong = new HttpClient { BaseAddress = BaseUri, Timeout = Timeout.InfiniteTimeSpan };
+        var resp = await httpLong.PostAsJsonAsync(OcrPath, new { base64, options }, cancellationToken);
         resp.EnsureSuccessStatusCode();
 
         var raw = await resp.Content.ReadFromJsonAsync<UmiOcrResponse>(cancellationToken: cancellationToken);
@@ -130,50 +163,58 @@ public sealed class UmiOcrProvider : IOcrProvider
         await Task.CompletedTask;
     }
 
-    private async Task<bool> EnsureStartedAsync(CancellationToken cancellationToken)
-    {
-        if (await IsHealthyAsync(cancellationToken))
-        {
-            return true;
-        }
+    //private async Task<bool> EnsureStartedAsync(CancellationToken cancellationToken)
+    //{
+    //    //ResolvePaths();
+    //    if (await IsHealthyAsync(cancellationToken))
+    //    {
+    //        return true;
+    //    }
 
-        if (_exePath is null || !File.Exists(_exePath))
-        {
-            return false;
-        }
+        
 
-        if (_process is null || _process.HasExited)
-        {
-            var psi = new ProcessStartInfo(_exePath)
-            {
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true,
-                WorkingDirectory = Path.GetDirectoryName(_exePath) ?? AppContext.BaseDirectory,
-            };
-            _process = Process.Start(psi);
-        }
+    //    if (_exePath is null || !File.Exists(_exePath))
+    //    {
+    //        return false;
+    //    }
+    //    EnsureOcrServiceStartedAsync(_exePath, cancellationToken);
+    //    return true;
+    //    if (_process is null || _process.HasExited)
+    //    {
+    //        var exeToRun = _writableExePath ?? _exePath;
+    //        // 参考 WPF-Feat：--hide + UseShellExecute=true（更接近用户双击启动的行为）
+    //        var psi = new ProcessStartInfo
+    //        {
+    //            FileName = exeToRun,
+    //            Arguments = "--hide",
+    //            UseShellExecute = true,
+    //            WindowStyle = ProcessWindowStyle.Minimized,
+    //            WorkingDirectory = Path.GetDirectoryName(exeToRun) ?? AppContext.BaseDirectory,
+    //        };
+    //        _process = Process.Start(psi);
+    //    }
 
-        var start = DateTimeOffset.UtcNow;
-        while (DateTimeOffset.UtcNow - start < TimeSpan.FromSeconds(20))
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            if (await IsHealthyAsync(cancellationToken))
-            {
-                return true;
-            }
-            await Task.Delay(300, cancellationToken);
-        }
+    //    var deadline = DateTimeOffset.UtcNow.AddSeconds(StartupTimeoutSec);
+    //    while (DateTimeOffset.UtcNow < deadline)
+    //    {
+    //        cancellationToken.ThrowIfCancellationRequested();
+    //        if (await IsHealthyAsync(cancellationToken))
+    //        {
+    //            return true;
+    //        }
+    //        await Task.Delay(StartupWaitMs, cancellationToken);
+    //    }
 
-        return await IsHealthyAsync(cancellationToken);
-    }
+    //    return await IsHealthyAsync(cancellationToken);
+    //}
 
     private async Task<bool> IsHealthyAsync(CancellationToken cancellationToken)
     {
         try
         {
-            using var resp = await _http.GetAsync("/", cancellationToken);
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            cts.CancelAfter(TimeSpan.FromSeconds(2));
+            using var resp = await _http.GetAsync(HealthPath, cts.Token);
             return resp.IsSuccessStatusCode;
         }
         catch
@@ -182,26 +223,241 @@ public sealed class UmiOcrProvider : IOcrProvider
         }
     }
 
+
+    private async Task<bool> EnsureOcrServiceStartedAsync(string exePath, CancellationToken ct)
+    {
+        try
+        {
+            if (await IsOcrHttpAliveAsync(ct).ConfigureAwait(false))
+                return true;
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = exePath,
+                Arguments = "--hide",
+                UseShellExecute = true,
+                WindowStyle = ProcessWindowStyle.Minimized
+            };
+            Process.Start(psi);
+
+            var deadline = DateTime.UtcNow.AddSeconds(StartupTimeoutSec);
+            while (DateTime.UtcNow < deadline && !ct.IsCancellationRequested)
+            {
+                await Task.Delay(StartupWaitMs, ct).ConfigureAwait(false);
+                if (await IsOcrHttpAliveAsync(ct).ConfigureAwait(false))
+                    return true;
+            }
+            return false;
+        }
+        catch { return false; }
+    }
+
+    private async Task<bool> IsOcrHttpAliveAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(TimeSpan.FromSeconds(2));
+            await _http.GetAsync(BaseUri + HealthPath, cts.Token).ConfigureAwait(false);
+            return true;
+        }
+        catch { return false; }
+    }
+
     private static string? ResolveExePath()
     {
-        // Packaged path: <AppBase>/OcrEngine/umi-ocr/Umi-OCR.exe
         var baseDir = AppContext.BaseDirectory;
-        var packaged = Path.Combine(baseDir, "OcrEngine", "umi-ocr", "Umi-OCR.exe");
-        if (File.Exists(packaged))
-        {
-            return packaged;
-        }
 
-        // Dev path: repoRoot/ocr-engine/vendor/umi-ocr/Umi-OCR.exe
-        var repoRootGuess = Path.GetFullPath(Path.Combine(baseDir, "..", "..", "..", "..", ".."));
-        var dev = Path.Combine(repoRootGuess, "ocr-engine", "vendor", "umi-ocr", "Umi-OCR.exe");
-        if (File.Exists(dev))
+        // 1) Output/package layout (WPF-Feat aligned)
+        var p1 = Path.Combine(baseDir, "ocr-engine", "Umi-OCR.exe");
+        if (File.Exists(p1)) return p1;
+
+        // 2) Legacy layout (older versions we used)
+        var p2 = Path.Combine(baseDir, "OcrEngine", "umi-ocr", "Umi-OCR.exe");
+        if (File.Exists(p2)) return p2;
+
+        // 3) Dev repo common layouts: repoRoot/ocr-engine/Umi-OCR.exe or repoRoot/ocr-engine/vendor/umi-ocr/Umi-OCR.exe
+        var repoRoot = FindRepoRoot(baseDir);
+        if (repoRoot is not null)
         {
-            return dev;
+            var p3 = Path.Combine(repoRoot, "OcrEngine", "umi-ocr", "Umi-OCR.exe");
+            if (File.Exists(p3)) return p3;
+
+            var p4 = Path.Combine(repoRoot, "ocr-engine", "vendor", "umi-ocr", "Umi-OCR.exe");
+            if (File.Exists(p4)) return p4;
         }
 
         return null;
     }
 
     private sealed record UmiOcrResponse(int code, object? data);
+
+    private static string? PrepareWritableEngineIfPackaged(string? exePath)
+    {
+        if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
+        {
+            return null;
+        }
+
+        // If it's not under app base, assume dev mode already writable.
+        var baseDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var normalizedExe = Path.GetFullPath(exePath);
+        if (!normalizedExe.StartsWith(baseDir, StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        // Copy engine to LocalAppData (writable) to avoid issues with MSIX read-only package.
+        // Layout (WPF-Feat aligned): %LocalAppData%\OCRTools\ocr-engine\...
+        var localRoot = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "OCRTools",
+            "ocr-engine");
+
+        try
+        {
+            var sourceDir = Path.GetDirectoryName(normalizedExe);
+            if (string.IsNullOrWhiteSpace(sourceDir) || !Directory.Exists(sourceDir))
+            {
+                return null;
+            }
+
+            var destExe = Path.Combine(localRoot, Path.GetFileName(normalizedExe));
+
+            // Fast path: already copied.
+            if (File.Exists(destExe))
+            {
+                return destExe;
+            }
+
+            CopyDirectory(sourceDir, localRoot);
+            return File.Exists(destExe) ? destExe : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static void CopyDirectory(string sourceDir, string destDir)
+    {
+        Directory.CreateDirectory(destDir);
+
+        foreach (var file in Directory.EnumerateFiles(sourceDir, "*", SearchOption.TopDirectoryOnly))
+        {
+            var dest = Path.Combine(destDir, Path.GetFileName(file));
+            File.Copy(file, dest, overwrite: true);
+        }
+
+        foreach (var dir in Directory.EnumerateDirectories(sourceDir, "*", SearchOption.TopDirectoryOnly))
+        {
+            var dest = Path.Combine(destDir, Path.GetFileName(dir));
+            CopyDirectory(dir, dest);
+        }
+    }
+
+    private void ResolvePaths()
+    {
+        _exePath = ResolveExePath();
+        _writableExePath = PrepareWritableEngineIfPackaged(_exePath);
+    }
+
+    private static string? FindRepoRoot(string startDir)
+    {
+        try
+        {
+            var dir = new DirectoryInfo(startDir);
+            for (var i = 0; i < 10 && dir is not null; i++)
+            {
+                var ocrEngineDir = Path.Combine(dir.FullName, "ocr-engine");
+                var sln = Path.Combine(dir.FullName, "OCRTools.sln");
+                if (Directory.Exists(ocrEngineDir) || File.Exists(sln))
+                {
+                    return dir.FullName;
+                }
+                dir = dir.Parent;
+            }
+        }
+        catch
+        {
+        }
+        return null;
+    }
+}
+
+public sealed class MicrosoftOcrProvider : IOcrProvider
+{
+    public OcrProviderId Id => OcrProviderId.Microsoft;
+    public string DisplayName => "Microsoft OCR";
+
+    public Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var engine = Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
+            return Task.FromResult(engine is not null);
+        }
+        catch
+        {
+            return Task.FromResult(false);
+        }
+    }
+
+    public async Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default)
+    {
+        var engine = CreateEngine(request.Language);
+        if (engine is null)
+        {
+            throw new InvalidOperationException("Microsoft OCR 引擎不可用（系统不支持或缺少语言包）。");
+        }
+
+        var bitmap = await DecodeToSoftwareBitmapAsync(request.ImageBytes, cancellationToken);
+        var ocr = await engine.RecognizeAsync(bitmap);
+
+        return new OcrResult(
+            Text: ocr.Text ?? string.Empty,
+            ProviderId: Id,
+            Raw: ocr
+        );
+    }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+    private static Windows.Media.Ocr.OcrEngine? CreateEngine(string? languageTag)
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(languageTag))
+            {
+                var lang = new Windows.Globalization.Language(languageTag);
+                return Windows.Media.Ocr.OcrEngine.TryCreateFromLanguage(lang);
+            }
+
+            return Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static async Task<Windows.Graphics.Imaging.SoftwareBitmap> DecodeToSoftwareBitmapAsync(byte[] bytes, CancellationToken ct)
+    {
+        using var ms = new MemoryStream(bytes);
+        var ras = ms.AsRandomAccessStream();
+        var decoder = await Windows.Graphics.Imaging.BitmapDecoder.CreateAsync(ras).AsTask(ct);
+        var bitmap = await decoder.GetSoftwareBitmapAsync().AsTask(ct);
+
+        // OCR engine typically expects BGRA8
+        if (bitmap.BitmapPixelFormat != Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8 ||
+            bitmap.BitmapAlphaMode == Windows.Graphics.Imaging.BitmapAlphaMode.Premultiplied)
+        {
+            bitmap = Windows.Graphics.Imaging.SoftwareBitmap.Convert(
+                bitmap,
+                Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8,
+                Windows.Graphics.Imaging.BitmapAlphaMode.Ignore);
+        }
+
+        return bitmap;
+    }
 }

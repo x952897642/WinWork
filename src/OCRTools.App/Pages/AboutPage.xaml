@@ -10,6 +10,7 @@
 
     <Grid>
         <TextBlock
+            x:Uid="AboutTitle"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             Text="About" />

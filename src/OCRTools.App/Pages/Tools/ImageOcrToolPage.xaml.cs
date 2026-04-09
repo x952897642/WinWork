@@ -3,13 +3,13 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using OCRTools.OcrProviders;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.Pages.Tools;
 
 public sealed partial class ImageOcrToolPage : Page
 {
     private string? _filePath;
-    private readonly IOcrProvider _provider = new UmiOcrProvider();
 
     public ImageOcrToolPage()
     {
@@ -59,7 +59,15 @@ public sealed partial class ImageOcrToolPage : Page
         try
         {
             var bytes = await System.IO.File.ReadAllBytesAsync(_filePath);
-            var result = await _provider.RecognizeAsync(new OcrRequest(bytes));
+
+            var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+            if (!App.OcrProviders.TryGet(providerId, out var provider))
+            {
+                ResultTextBox.Text = "所选 OCR Provider 未注册。";
+                return;
+            }
+
+            var result = await provider.RecognizeAsync(new OcrRequest(bytes));
             ResultTextBox.Text = result.Text;
         }
         catch (Exception ex)

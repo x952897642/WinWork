@@ -10,16 +10,17 @@
 
     <ScrollViewer>
         <StackPanel Spacing="16" Padding="24">
-            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="设置" />
+            <TextBlock x:Uid="SettingsTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="设置" />
 
             <Border
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 CornerRadius="12"
                 Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="外观" />
+                    <TextBlock x:Uid="SettingsAppearanceHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="外观" />
                     <ComboBox
                         x:Name="ThemeComboBox"
+                        x:Uid="SettingsTheme"
                         Header="主题"
                         SelectionChanged="ThemeComboBox_SelectionChanged">
                         <ComboBoxItem Tag="System">跟随系统</ComboBoxItem>
@@ -34,9 +35,38 @@
                 CornerRadius="12"
                 Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
+                    <TextBlock x:Uid="SettingsOcrHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="OCR 引擎" />
+                    <ComboBox
+                        x:Name="OcrProviderComboBox"
+                        x:Uid="SettingsOcrDefault"
+                        Header="默认识别引擎"
+                        SelectionChanged="OcrProviderComboBox_SelectionChanged">
+                        <ComboBoxItem Tag="umi-ocr">umi-ocr（本机离线）</ComboBoxItem>
+                        <ComboBoxItem Tag="microsoft">Microsoft OCR（系统离线）</ComboBoxItem>
+                        <ComboBoxItem Tag="tencent">腾讯 OCR（占位）</ComboBoxItem>
+                    </ComboBox>
+
+                    <InfoBar
+                        x:Name="OcrProviderInfoBar"
+                        IsOpen="False"
+                        IsClosable="True"
+                        Severity="Informational"
+                        x:Uid="SettingsRestartInfo"
+                        Title="提示"
+                        Message="当前仅实现 umi-ocr Provider；其它 Provider 后续接入。" />
+
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
                     <ComboBox
                         x:Name="LanguageComboBox"
+                        x:Uid="SettingsLanguage"
                         Header="界面语言"
                         SelectionChanged="LanguageComboBox_SelectionChanged">
                         <ComboBoxItem Tag="">跟随系统</ComboBoxItem>
@@ -48,6 +78,7 @@
                         IsOpen="False"
                         IsClosable="True"
                         Severity="Informational"
+                        x:Uid="SettingsRestartInfo"
                         Title="提示"
                         Message="切换语言通常需要重启应用后才能完全生效。" />
                 </StackPanel>

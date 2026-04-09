@@ -48,6 +48,15 @@ public sealed partial class MainWindow : Window
                 case "home":
                     NavFrame.Navigate(typeof(HomePage));
                     break;
+                case "capture":
+                    NavFrame.Navigate(typeof(HomePage));
+                    break;
+                case "batch":
+                    NavFrame.Navigate(typeof(HomePage));
+                    break;
+                case "history":
+                    NavFrame.Navigate(typeof(HomePage));
+                    break;
                 case "about":
                     NavFrame.Navigate(typeof(AboutPage));
                     break;

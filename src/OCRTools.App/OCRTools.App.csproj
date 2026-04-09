@@ -49,17 +49,18 @@
     <ProjectReference Include="..\OCRTools.Tools.Basic\OCRTools.Tools.Basic.csproj" />
   </ItemGroup>
 
-  <!-- Package Umi-OCR portable engine into MSIX under OcrEngine/umi-ocr/.
-       NOTE: Files are expected at repo path: ocr-engine/vendor/umi-ocr/** (per ocr-engine/README.txt). -->
+  <!-- 内置 OCR 引擎（对齐 WPF-Feat）：
+       将 repo 的 ocr-engine/vendor/umi-ocr/ 下所有文件复制到输出目录 ocr-engine\，
+       并打包进 MSIX 的 ocr-engine\ 下（其中直接包含 Umi-OCR.exe）。 -->
   <ItemGroup>
     <UmiOcrEngineFiles Include="..\..\ocr-engine\vendor\umi-ocr\**\*.*" />
   </ItemGroup>
 
   <Target Name="CopyUmiOcrEngineToOutput" AfterTargets="Build">
-    <MakeDir Directories="$(OutDir)OcrEngine\umi-ocr\" />
+    <MakeDir Directories="$(OutDir)ocr-engine\" />
     <Copy
       SourceFiles="@(UmiOcrEngineFiles)"
-      DestinationFiles="@(UmiOcrEngineFiles->'$(OutDir)OcrEngine\umi-ocr\%(RecursiveDir)%(Filename)%(Extension)')"
+      DestinationFiles="@(UmiOcrEngineFiles->'$(OutDir)ocr-engine\%(RecursiveDir)%(Filename)%(Extension)')"
       SkipUnchangedFiles="true"
       Condition="Exists('..\..\ocr-engine\vendor\umi-ocr')" />
   </Target>
@@ -68,8 +69,8 @@
     <Content Include="..\..\ocr-engine\vendor\umi-ocr\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <Link>OcrEngine\umi-ocr\%(RecursiveDir)%(Filename)%(Extension)</Link>
-      <PackagePath>OcrEngine\umi-ocr\</PackagePath>
+      <Link>ocr-engine\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <PackagePath>ocr-engine\</PackagePath>
     </Content>
   </ItemGroup>
 

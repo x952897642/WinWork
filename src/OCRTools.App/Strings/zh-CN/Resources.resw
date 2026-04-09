@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- MainWindow -->
+  <data name="NavHome.Content" xml:space="preserve"><value>主页</value></data>
+  <data name="NavCapture.Content" xml:space="preserve"><value>截屏</value></data>
+  <data name="NavBatch.Content" xml:space="preserve"><value>批量</value></data>
+  <data name="NavHistory.Content" xml:space="preserve"><value>历史</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>关于</value></data>
+  <data name="NavLegal.Content" xml:space="preserve"><value>法律</value></data>
+  <data name="TopBarTitle.Text" xml:space="preserve"><value>OCRTools</value></data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>100% 离线 • 可扩展引擎</value></data>
+
+  <!-- HomePage -->
+  <data name="HomeTitle.Text" xml:space="preserve"><value>工具</value></data>
+  <data name="HomeSearch.PlaceholderText" xml:space="preserve"><value>搜索工具</value></data>
+
+  <!-- SettingsPage -->
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>外观</value></data>
+  <data name="SettingsTheme.Header" xml:space="preserve"><value>主题</value></data>
+  <data name="SettingsOcrHeader.Text" xml:space="preserve"><value>OCR 引擎</value></data>
+  <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>默认识别引擎</value></data>
+  <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>语言</value></data>
+  <data name="SettingsLanguage.Header" xml:space="preserve"><value>界面语言</value></data>
+  <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>提示</value></data>
+  <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>切换语言通常需要重启应用才能完全生效。</value></data>
+
+  <!-- AboutPage -->
+  <data name="AboutTitle.Text" xml:space="preserve"><value>关于</value></data>
+</root>

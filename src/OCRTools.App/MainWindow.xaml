@@ -33,30 +33,96 @@
         <NavigationView
             x:Name="NavView"
             Grid.Row="1"
+            IsSettingsVisible="True"
             IsBackButtonVisible="Collapsed"
             IsPaneToggleButtonVisible="False"
+            PaneDisplayMode="Left"
             SelectionChanged="NavView_SelectionChanged">
+            <NavigationView.PaneHeader>
+                <StackPanel Spacing="6" Padding="16,12,16,8">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border
+                            Width="32"
+                            Height="32"
+                            CornerRadius="8"
+                            Background="{StaticResource BrandPrimaryContainerBrush}">
+                            <FontIcon
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                FontSize="16"
+                                Glyph="&#xE91B;" />
+                        </Border>
+                        <StackPanel Spacing="0">
+                            <TextBlock FontWeight="SemiBold" Text="OCRTools" />
+                            <TextBlock Opacity="0.7" FontSize="10" Text="Precision Engine" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </NavigationView.PaneHeader>
+            <!-- PaneFooter reserved for later -->
             <NavigationView.MenuItems>
                 <NavigationViewItem
+                x:Uid="NavHome"
                     Content="Home"
                     IsSelected="True"
                     Tag="home">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEA3A;" />
+                        <FontIcon Glyph="&#xE80F;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="About" Tag="about">
+                <NavigationViewItem x:Uid="NavCapture" Content="Capture" Tag="capture">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEA3A;" />
+                        <FontIcon Glyph="&#xE722;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Legal" Tag="legal">
+                <NavigationViewItem x:Uid="NavBatch" Content="Batch" Tag="batch">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE8A7;" />
+                        <FontIcon Glyph="&#xE762;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavHistory" Content="History" Tag="history">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE81C;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavAbout" Content="About" Tag="about">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE897;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavLegal" Content="Legal" Tag="legal">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8A5;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
-            <Frame x:Name="NavFrame" />
+
+            <NavigationView.Content>
+                <Grid Background="{StaticResource CanvasBackgroundBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- TopAppBar (prototype-inspired, lightweight) -->
+                    <Grid Padding="24,16,24,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Uid="TopBarTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="OCRTools" />
+                            <TextBlock x:Uid="TopBarSubtitle" Opacity="0.7" Text="100% Offline • Provider-ready" />
+                        </StackPanel>
+
+                        <!-- Intentionally no Settings button here; Settings is in NavigationView. -->
+                    </Grid>
+
+                    <Frame x:Name="NavFrame" Grid.Row="1" />
+                </Grid>
+            </NavigationView.Content>
         </NavigationView>
     </Grid>
 </Window>

@@ -16,6 +16,7 @@ public sealed class AppSettings
 {
     private const string ThemeKey = "Appearance.Theme";
     private const string LanguageKey = "Localization.Language"; // "" = system
+    private const string OcrProviderKey = "Ocr.DefaultProvider";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -37,6 +38,12 @@ public sealed class AppSettings
         set => _settings.Values[LanguageKey] = value ?? string.Empty;
     }
 
+    public string DefaultOcrProviderId
+    {
+        get => _settings.Values[OcrProviderKey] as string ?? "umi-ocr";
+        set => _settings.Values[OcrProviderKey] = string.IsNullOrWhiteSpace(value) ? "umi-ocr" : value;
+    }
+
     public void ApplyThemeToRoot(FrameworkElement root)
     {
         root.RequestedTheme = Theme switch
@@ -51,7 +58,8 @@ public sealed class AppSettings
     {
         // Note: changing PrimaryLanguageOverride typically requires app restart
         // to fully reload resources across all pages.
-        ApplicationLanguages.PrimaryLanguageOverride = LanguageOverride;
+        ApplicationLanguages.PrimaryLanguageOverride =
+            string.IsNullOrWhiteSpace(LanguageOverride) ? string.Empty : LanguageOverride.Trim();
     }
 }
 
