@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.UI;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -13,6 +14,8 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.Storage.Pickers;
+using Windows.System;
+using Windows.UI.Core;
 using OCRTools.OcrProviders;
 using OCRTools_App.Services;
 using Windows.UI;
@@ -24,12 +27,48 @@ public sealed partial class ImageOcrToolPage : Page
     private byte[]? _imageBytes;
     private IReadOnlyList<OCRTools.OcrProviders.OcrLine>? _lastOcrLines;
     private double _lastTextAngle;
+    private double _previewZoomScale = 1.0;
 
     public ImageOcrToolPage()
     {
         InitializeComponent();
         InitializeOcrProviders();
         PreviewGrid.SizeChanged += PreviewGrid_SizeChanged;
+        PreviewGrid.PointerWheelChanged += PreviewGrid_PointerWheelChanged;
+        PreviewZoomRoot.SizeChanged += (_, _) => ApplyPreviewZoom();
+    }
+
+    private void PreviewGrid_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
+    {
+        if (PreviewZoomRoot.Visibility != Visibility.Visible || PreviewImage.Visibility != Visibility.Visible)
+        {
+            return;
+        }
+
+        var ctrlState = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control);
+        if ((ctrlState & CoreVirtualKeyStates.Down) != CoreVirtualKeyStates.Down)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        var delta = e.GetCurrentPoint(PreviewGrid).Properties.MouseWheelDelta;
+        var factor = delta > 0 ? 1.08 : 1.0 / 1.08;
+        _previewZoomScale = Math.Clamp(_previewZoomScale * factor, 0.25, 4.0);
+        ApplyPreviewZoom();
+    }
+
+    private void ApplyPreviewZoom()
+    {
+        if (PreviewZoomRoot.ActualWidth <= 0 || PreviewZoomRoot.ActualHeight <= 0)
+        {
+            return;
+        }
+
+        PreviewZoomTransform.CenterX = PreviewZoomRoot.ActualWidth * 0.5;
+        PreviewZoomTransform.CenterY = PreviewZoomRoot.ActualHeight * 0.5;
+        PreviewZoomTransform.ScaleX = _previewZoomScale;
+        PreviewZoomTransform.ScaleY = _previewZoomScale;
     }
 
     private void PreviewGrid_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -172,15 +211,18 @@ public sealed partial class ImageOcrToolPage : Page
             await UpdatePreviewImage(_imageBytes);
 
             EmptyState.Visibility = Visibility.Collapsed;
+            PreviewZoomRoot.Visibility = Visibility.Visible;
             PreviewImage.Visibility = Visibility.Visible;
             ResultCanvas.Visibility = Visibility.Visible;
             PreviewImage.RenderTransform = null;
+            _previewZoomScale = 1.0;
+            ApplyPreviewZoom();
             ResultCanvas.Children.Clear();
             _lastOcrLines = null;
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
             RunOcrButton.IsEnabled = true;
-            RecognitionInfo.Text = $"已加载：{file.Name} · 点击「识别」或更换图片";
+            RecognitionInfo.Text = $"已加载：{file.Name} · 点击「开始识别」，或在右侧重新打开图片";
         }
         catch (Exception ex)
         {

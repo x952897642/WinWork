@@ -106,7 +106,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- TopAppBar (prototype-inspired, lightweight) -->
-                    <Grid Padding="24,16,24,12">
+                    <!--<Grid Padding="24,16,24,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -117,10 +117,13 @@
                             <TextBlock x:Uid="TopBarSubtitle" Opacity="0.7" Text="100% Offline • Provider-ready" />
                         </StackPanel>
 
-                        <!-- Intentionally no Settings button here; Settings is in NavigationView. -->
-                    </Grid>
+                        --><!-- Intentionally no Settings button here; Settings is in NavigationView. --><!--
+                    </Grid>-->
 
-                    <Frame x:Name="NavFrame" Grid.Row="1" />
+                    <Frame
+                        x:Name="NavFrame"
+                        Grid.Row="1"
+                        Background="Transparent" />
                 </Grid>
             </NavigationView.Content>
         </NavigationView>
