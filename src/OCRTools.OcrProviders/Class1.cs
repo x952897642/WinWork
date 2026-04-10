@@ -2,6 +2,8 @@ using System.Buffers.Text;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Text.Json;
+using Windows.Media.Ocr;
 
 namespace OCRTools.OcrProviders;
 
@@ -17,10 +19,23 @@ public sealed record OcrRequest(
     string? Language = null
 );
 
+public sealed record OcrWord(
+    string Text,
+    double Confidence,
+    Windows.Foundation.Rect BoundingRect
+);
+
+public sealed record OcrLine(
+    string Text,
+    IReadOnlyList<OcrWord> Words
+);
+
 public sealed record OcrResult(
     string Text,
     OcrProviderId ProviderId,
-    object? Raw = null
+    object? Raw = null,
+    IReadOnlyList<OcrLine>? Lines = null,
+    double TextAngle = 0.0
 );
 
 public interface IOcrProvider : IAsyncDisposable
@@ -127,18 +142,128 @@ public sealed class UmiOcrProvider : IOcrProvider
         var base64 = Convert.ToBase64String(request.ImageBytes);
         var options = new Dictionary<string, object?>
         {
-            ["data.format"] = "text",
+            ["data.format"] = "json",
         };
 
-        // OCR 请求允许更久：临时放宽超时（参考 WPF-Feat 的 long client 思路）
         using var httpLong = new HttpClient { BaseAddress = BaseUri, Timeout = Timeout.InfiniteTimeSpan };
         var resp = await httpLong.PostAsJsonAsync(OcrPath, new { base64, options }, cancellationToken);
         resp.EnsureSuccessStatusCode();
 
         var raw = await resp.Content.ReadFromJsonAsync<UmiOcrResponse>(cancellationToken: cancellationToken);
-        var text = raw?.data?.ToString() ?? string.Empty;
 
-        return new OcrResult(text, ProviderId: Id, Raw: raw);
+        string text;
+        IReadOnlyList<OcrLine>? lines = null;
+
+        if (raw?.data is System.Text.Json.JsonElement elem)
+        {
+            text = ExtractUmiText(elem);
+
+            if (elem.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                lines = ParseUmiJson(elem);
+            }
+            else if (elem.TryGetProperty("data", out var inner) && inner.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                lines = ParseUmiJson(inner);
+            }
+        }
+        else
+        {
+            text = raw?.data?.ToString() ?? string.Empty;
+        }
+
+        return new OcrResult(text, ProviderId: Id, Raw: raw, Lines: lines);
+    }
+
+    private static string ExtractUmiText(System.Text.Json.JsonElement root)
+    {
+        if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var item in root.EnumerateArray())
+            {
+                if (item.TryGetProperty("text", out var t))
+                {
+                    sb.Append(t.GetString() ?? string.Empty);
+                    sb.AppendLine();
+                }
+            }
+
+            var result = sb.ToString();
+            return result.Length > 0 && result[^1] == '\n'
+                ? result[..^1]
+                : result;
+        }
+
+        if (root.TryGetProperty("text", out var t2))
+        {
+            return t2.GetString() ?? string.Empty;
+        }
+
+        return root.GetRawText();
+    }
+
+    private static IReadOnlyList<OcrLine> ParseUmiJson(System.Text.Json.JsonElement dataArray)
+    {
+        var lines = new List<OcrLine>();
+        foreach (var block in dataArray.EnumerateArray())
+        {
+            var wordText = block.TryGetProperty("text", out var t) ? t.GetString() ?? "" : "";
+            // 置信度字段为 "score"，取值 0~1；无此字段时取 0.0（微软 OCR 风格）
+            var conf = block.TryGetProperty("score", out var sc) ? sc.GetDouble() : 0.0;
+
+            // box: [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] — 四个角点
+            var rect = new Windows.Foundation.Rect(0, 0, 0, 0);
+            if (block.TryGetProperty("box", out var boxElem) && boxElem.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                var points = boxElem.EnumerateArray().ToList();
+                if (points.Count >= 4)
+                {
+                    double minX = double.MaxValue, minY = double.MaxValue;
+                    double maxX = double.MinValue, maxY = double.MinValue;
+                    foreach (var pt in points)
+                    {
+                        if (pt.ValueKind != System.Text.Json.JsonValueKind.Array) continue;
+                        var coords = pt.EnumerateArray().ToList();
+                        if (coords.Count < 2) continue;
+                        var px = coords[0].GetDouble();
+                        var py = coords[1].GetDouble();
+                        if (px < minX) minX = px;
+                        if (py < minY) minY = py;
+                        if (px > maxX) maxX = px;
+                        if (py > maxY) maxY = py;
+                    }
+                    if (minX < double.MaxValue)
+                    {
+                        rect = new Windows.Foundation.Rect(minX, minY, maxX - minX, maxY - minY);
+                    }
+                }
+            }
+
+            // 按 Y 坐标大致分页：若与上一行的中心 Y 差超过阈值则开新行
+            const double lineThreshold = 20.0;
+            var lineCenterY = rect.Y + rect.Height * 0.5;
+
+            OcrLine? lastLine = lines.Count > 0 ? lines[^1] : null;
+            if (lastLine is null || lastLine.Words.Count == 0 ||
+                Math.Abs(lineCenterY - (lastLine.Words[0].BoundingRect.Y + lastLine.Words[0].BoundingRect.Height * 0.5)) > lineThreshold)
+            {
+                // 新行
+                var newWords = new List<OcrWord> { new OcrWord(wordText, conf, rect) };
+                lines.Add(new OcrLine(wordText, newWords));
+            }
+            else
+            {
+                // 追加到末行
+                var existing = ((List<OcrWord>)lastLine.Words);
+                existing.Add(new OcrWord(wordText, conf, rect));
+                // OcrLine.Text 是只读的，直接替换 lines 中最后一个条目
+                var newLineText = string.Join("", existing.Select(w => w.Text));
+                lines[^1] = new OcrLine(newLineText, existing);
+            }
+        }
+
+        return lines;
     }
 
     public async ValueTask DisposeAsync()
@@ -414,10 +539,21 @@ public sealed class MicrosoftOcrProvider : IOcrProvider
         var bitmap = await DecodeToSoftwareBitmapAsync(request.ImageBytes, cancellationToken);
         var ocr = await engine.RecognizeAsync(bitmap);
 
+        var lines = ocr.Lines?.Select(line => new OcrLine(
+            Text: line.Text ?? string.Empty,
+            Words: line.Words?.Select(word => new OcrWord(
+                Text: word.Text ?? string.Empty,
+                Confidence: -1.0,
+                BoundingRect: word.BoundingRect
+            )).ToList() ?? new List<OcrWord>()
+        )).ToList();
+
         return new OcrResult(
             Text: ocr.Text ?? string.Empty,
             ProviderId: Id,
-            Raw: ocr
+            Raw: ocr,
+            Lines: lines,
+            TextAngle: ocr.TextAngle != null ? (double)ocr.TextAngle : 0.0
         );
     }
 

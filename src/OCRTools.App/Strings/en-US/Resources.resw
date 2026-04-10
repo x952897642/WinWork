@@ -40,4 +40,28 @@
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
+
+  <!-- ImageOcrToolPage -->
+  <data name="ImageOcrTitle.Text" xml:space="preserve"><value>Single Image OCR</value></data>
+  <data name="ImageOcrDescription.Text" xml:space="preserve"><value>Select an image and it will be recognized via local LocalApi.</value></data>
+  <data name="ImageOcrImportSection.Text" xml:space="preserve"><value>Import Image</value></data>
+  <data name="ImageOcrPickButton.Content" xml:space="preserve"><value>Select File</value></data>
+  <data name="ImageOcrPasteButton.Content" xml:space="preserve"><value>Paste Image</value></data>
+  <data name="ImageOcrCaptureButton.Content" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="ImageOcrPreprocessSection.Text" xml:space="preserve"><value>Image Preprocessing</value></data>
+  <data name="ImageOcrRotateLeftButton.Content" xml:space="preserve"><value>Rotate Left</value></data>
+  <data name="ImageOcrRotateRightButton.Content" xml:space="preserve"><value>Rotate Right</value></data>
+  <data name="ImageOcrCropButton.Content" xml:space="preserve"><value>Crop</value></data>
+  <data name="ImageOcrResetButton.Content" xml:space="preserve"><value>Reset</value></data>
+  <data name="ImageOcrSettingsSection.Text" xml:space="preserve"><value>OCR Settings</value></data>
+  <data name="ImageOcrProviderPlaceholder.Text" xml:space="preserve"><value>Select OCR Engine</value></data>
+  <data name="ImageOcrRunButton.Content" xml:space="preserve"><value>Start Recognition</value></data>
+  <data name="ImageOcrResultSection.Text" xml:space="preserve"><value>Recognition Result</value></data>
+  <data name="ImageOcrResultPlaceholder.Text" xml:space="preserve"><value>Recognition result will be displayed here</value></data>
+  <data name="ImageOcrResultActionSection.Text" xml:space="preserve"><value>Result Actions</value></data>
+  <data name="ImageOcrCopyButton.Content" xml:space="preserve"><value>Copy Result</value></data>
+  <data name="ImageOcrSaveButton.Content" xml:space="preserve"><value>Save Result</value></data>
+  <data name="ImageOcrClearButton.Content" xml:space="preserve"><value>Clear</value></data>
+  <data name="ImageOcrInfoSection.Text" xml:space="preserve"><value>Recognition Info</value></data>
+  <data name="ImageOcrDragDropHint.Text" xml:space="preserve"><value>Drag and drop image here or click buttons below to select</value></data>
 </root>
