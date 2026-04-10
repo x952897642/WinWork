@@ -140,9 +140,11 @@ public sealed class UmiOcrProvider : IOcrProvider
         }
 
         var base64 = Convert.ToBase64String(request.ImageBytes);
+        // 始终请求 dict：返回含 text/box/score/end 的 JSON 数组，供坐标叠加与按 Umi 规则拼接纯文本；
+        // 纯文本 / Markdown 展示在客户端由同一份 Lines 与拼接文本派生，不因切换格式重复请求。
         var options = new Dictionary<string, object?>
         {
-            ["data.format"] = "json",
+            ["data.format"] = "dict",
         };
 
         using var httpLong = new HttpClient { BaseAddress = BaseUri, Timeout = Timeout.InfiniteTimeSpan };
@@ -157,7 +159,6 @@ public sealed class UmiOcrProvider : IOcrProvider
         if (raw?.data is System.Text.Json.JsonElement elem)
         {
             text = ExtractUmiText(elem);
-
             if (elem.ValueKind == System.Text.Json.JsonValueKind.Array)
             {
                 lines = ParseUmiJson(elem);
@@ -177,22 +178,43 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     private static string ExtractUmiText(System.Text.Json.JsonElement root)
     {
+        if (root.ValueKind == System.Text.Json.JsonValueKind.String)
+        {
+            return root.GetString() ?? string.Empty;
+        }
+
         if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
         {
-            var sb = new System.Text.StringBuilder();
+            // 与 Umi-OCR getDataText 一致：块 text 依次拼接，块之间用当前块的 end（非最后一块）
+            var blocks = new System.Collections.Generic.List<System.Text.Json.JsonElement>();
             foreach (var item in root.EnumerateArray())
             {
+                blocks.Add(item);
+            }
+
+            var sb = new System.Text.StringBuilder();
+            for (var i = 0; i < blocks.Count; i++)
+            {
+                var item = blocks[i];
                 if (item.TryGetProperty("text", out var t))
                 {
                     sb.Append(t.GetString() ?? string.Empty);
-                    sb.AppendLine();
+                }
+
+                if (i < blocks.Count - 1)
+                {
+                    if (item.TryGetProperty("end", out var endEl))
+                    {
+                        sb.Append(endEl.GetString() ?? string.Empty);
+                    }
+                    else
+                    {
+                        sb.Append('\n');
+                    }
                 }
             }
 
-            var result = sb.ToString();
-            return result.Length > 0 && result[^1] == '\n'
-                ? result[..^1]
-                : result;
+            return sb.ToString();
         }
 
         if (root.TryGetProperty("text", out var t2))

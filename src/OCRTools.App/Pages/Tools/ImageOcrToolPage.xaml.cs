@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -39,13 +40,83 @@ public sealed partial class ImageOcrToolPage : Page
     private double _lastTextAngle;
     private double _previewZoomScale = 1.0;
 
+    /// <summary>最近一次识别成功时的纯文本快照，用于在「纯文本 / Markdown」间切换且未手工改动时同步内容。</summary>
+    private string? _lastOcrPlainSnapshot;
+
+    /// <summary>最近一次识别由行结构生成的 Markdown 快照。</summary>
+    private string? _lastOcrMarkdownSnapshot;
+
     public ImageOcrToolPage()
     {
         InitializeComponent();
+        ResultTextFormatComboBox.SelectedIndex = 0;
+        ApplyResultFormatPlaceholder();
         InitializeOcrProviders();
         PreviewGrid.SizeChanged += PreviewGrid_SizeChanged;
         PreviewGrid.PointerWheelChanged += PreviewGrid_PointerWheelChanged;
         PreviewZoomRoot.SizeChanged += (_, _) => ApplyPreviewZoom();
+    }
+
+    private bool IsMarkdownResultFormat()
+    {
+        if (ResultTextFormatComboBox.SelectedItem is ComboBoxItem item && item.Tag is string tag)
+        {
+            return tag == "md";
+        }
+
+        return false;
+    }
+
+    private void ApplyResultFormatPlaceholder()
+    {
+        ResultTextBox.PlaceholderText = IsMarkdownResultFormat()
+            ? "支持 Markdown；可将标题、列表等写入此处，保存为 .md 文件"
+            : "识别结果将在此处显示，可直接编辑";
+    }
+
+    private static string LinesToMarkdown(IReadOnlyList<OcrLine>? lines, string fallbackPlain)
+    {
+        if (lines is { Count: > 0 })
+        {
+            return string.Join("\n\n", lines.Select(l => l.Text.Trim()));
+        }
+
+        return fallbackPlain ?? string.Empty;
+    }
+
+    private void TrySyncResultTextOnFormatSwitch()
+    {
+        if (_lastOcrPlainSnapshot is null)
+        {
+            return;
+        }
+
+        var wantMd = IsMarkdownResultFormat();
+        var current = ResultTextBox.Text ?? string.Empty;
+        var plain = _lastOcrPlainSnapshot ?? string.Empty;
+
+        if (wantMd)
+        {
+            if (_lastOcrMarkdownSnapshot is not null
+                && string.Equals(current.Trim(), plain.Trim(), StringComparison.Ordinal))
+            {
+                ResultTextBox.Text = _lastOcrMarkdownSnapshot;
+            }
+        }
+        else
+        {
+            if (_lastOcrMarkdownSnapshot is not null
+                && string.Equals(current.Trim(), _lastOcrMarkdownSnapshot.Trim(), StringComparison.Ordinal))
+            {
+                ResultTextBox.Text = plain;
+            }
+        }
+    }
+
+    private void ResultTextFormatComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        ApplyResultFormatPlaceholder();
+        TrySyncResultTextOnFormatSwitch();
     }
 
     private void PreviewGrid_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
@@ -387,7 +458,10 @@ public sealed partial class ImageOcrToolPage : Page
             var endTime = DateTime.Now;
             var duration = endTime - startTime;
 
-            ResultTextBox.Text = result.Text;
+            // 同一次识别结果：引擎返回的整段文本（Umi 为 dict 按 text+end 拼接）+ 按行段落化的 Markdown；切换格式只换展示，不重复请求。
+            _lastOcrPlainSnapshot = result.Text ?? string.Empty;
+            _lastOcrMarkdownSnapshot = LinesToMarkdown(result.Lines, _lastOcrPlainSnapshot);
+            ResultTextBox.Text = IsMarkdownResultFormat() ? _lastOcrMarkdownSnapshot : _lastOcrPlainSnapshot;
 
             _lastOcrLines = result.Lines;
             _lastTextAngle = result.TextAngle;
@@ -405,6 +479,8 @@ public sealed partial class ImageOcrToolPage : Page
         catch (Exception ex)
         {
             RecognitionInfo.Text = $"识别错误：{ex.Message}";
+            _lastOcrPlainSnapshot = null;
+            _lastOcrMarkdownSnapshot = null;
             ResultTextBox.Text = ex.ToString();
         }
         finally
@@ -433,9 +509,18 @@ public sealed partial class ImageOcrToolPage : Page
             {
                 var savePicker = new FileSavePicker();
                 savePicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-                savePicker.FileTypeChoices.Add("文本文件", new[] { ".txt" });
-                savePicker.FileTypeChoices.Add("Word文档", new[] { ".docx" });
-                savePicker.SuggestedFileName = "OCR_Result";
+                if (IsMarkdownResultFormat())
+                {
+                    savePicker.FileTypeChoices.Add("Markdown", new[] { ".md" });
+                    savePicker.FileTypeChoices.Add("纯文本", new[] { ".txt" });
+                    savePicker.SuggestedFileName = "OCR_Result.md";
+                }
+                else
+                {
+                    savePicker.FileTypeChoices.Add("纯文本", new[] { ".txt" });
+                    savePicker.FileTypeChoices.Add("Markdown", new[] { ".md" });
+                    savePicker.SuggestedFileName = "OCR_Result.txt";
+                }
 
                 if (App.MainWindowInstance is not null)
                 {
@@ -462,6 +547,8 @@ public sealed partial class ImageOcrToolPage : Page
         ResultTextBox.Text = string.Empty;
         ResultCanvas.Children.Clear();
         _lastOcrLines = null;
+        _lastOcrPlainSnapshot = null;
+        _lastOcrMarkdownSnapshot = null;
         _overlayEditableTexts.Clear();
         RecognitionInfo.Text = "结果已清空";
     }

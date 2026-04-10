@@ -261,6 +261,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     Grid.Column="0"
@@ -268,9 +269,23 @@
                                     FontWeight="SemiBold"
                                     Style="{ThemeResource SubtitleTextBlockStyle}"
                                     Text="识别文本" />
+                                <ComboBox
+                                    x:Name="ResultTextFormatComboBox"
+                                    Grid.Column="1"
+                                    MinWidth="120"
+                                    Height="30"
+                                    Margin="8,0,8,0"
+                                    Padding="8,4"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    SelectionChanged="ResultTextFormatComboBox_SelectionChanged"
+                                    ToolTipService.ToolTip="同一次识别结果下切换展示：纯文本为引擎拼接的整段文字；Markdown 为按行段落化（空行分段）。坐标框选始终来自同一份结构化结果（如 Umi 的 dict），不因切换格式重复识别。">
+                                    <ComboBoxItem Content="纯文本" Tag="plain" />
+                                    <ComboBoxItem Content="Markdown" Tag="md" />
+                                </ComboBox>
                                 <Button
                                     x:Name="ClearResultButton"
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     Height="26"
                                     Padding="6,2"
                                     Background="Transparent"
@@ -321,7 +336,7 @@
                                     Grid.Column="2"
                                     Height="38"
                                     Click="SaveResultButton_Click"
-                                    ToolTipService.ToolTip="保存为文件">
+                                    ToolTipService.ToolTip="按上方所选格式保存（默认 .txt 或 .md），内容为当前文本框">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <FontIcon FontSize="13" Glyph="&#xE74E;" />
                                         <TextBlock FontSize="13" Text="保存文件" />
