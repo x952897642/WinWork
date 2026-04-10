@@ -55,6 +55,24 @@ public sealed partial class ImageOcrToolPage : Page
         PreviewGrid.SizeChanged += PreviewGrid_SizeChanged;
         PreviewGrid.PointerWheelChanged += PreviewGrid_PointerWheelChanged;
         PreviewZoomRoot.SizeChanged += (_, _) => ApplyPreviewZoom();
+        Loaded += ImageOcrToolPage_Loaded;
+    }
+
+    private void ImageOcrToolPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (!ScreenshotHotkeyService.PendingCaptureAfterNavigate)
+        {
+            return;
+        }
+
+        ScreenshotHotkeyService.PendingCaptureAfterNavigate = false;
+        RequestScreenshotCapture();
+    }
+
+    /// <summary>供全局快捷键调用，与「截图」按钮同一流程。</summary>
+    public void RequestScreenshotCapture()
+    {
+        _ = RunScreenshotCaptureAsync(manageButtonState: false);
     }
 
     private bool IsMarkdownResultFormat()
@@ -289,7 +307,16 @@ public sealed partial class ImageOcrToolPage : Page
 
     private async void CaptureScreenButton_Click(object sender, RoutedEventArgs e)
     {
-        CaptureScreenButton.IsEnabled = false;
+        await RunScreenshotCaptureAsync(manageButtonState: true);
+    }
+
+    private async Task RunScreenshotCaptureAsync(bool manageButtonState)
+    {
+        if (manageButtonState)
+        {
+            CaptureScreenButton.IsEnabled = false;
+        }
+
         RecognitionInfo.Text = "正在截取屏幕…";
 
         var mainHwnd = IntPtr.Zero;
@@ -356,7 +383,10 @@ public sealed partial class ImageOcrToolPage : Page
                 ShowWindow(mainHwnd, SwRestore);
             }
 
-            CaptureScreenButton.IsEnabled = true;
+            if (manageButtonState)
+            {
+                CaptureScreenButton.IsEnabled = true;
+            }
         }
     }
 

@@ -65,7 +65,7 @@
 
                         <Border
                             Grid.Row="1"
-                            MinHeight="360"
+                            MinHeight="500"
                             Padding="12"
                             Background="{ThemeResource SubtleFillColorTransparentBrush}">
                             <Grid

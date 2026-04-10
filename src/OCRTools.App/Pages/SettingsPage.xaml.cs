@@ -42,7 +42,80 @@ public sealed partial class SettingsPage : Page
             "tencent" => 2,
             _ => 0, // umi-ocr
         };
+
+        ScreenshotHotkeyEnabledToggle.IsOn = settings.ScreenshotHotkeyEnabled;
+        var mods = settings.ScreenshotHotkeyModifiers;
+        var vk = settings.ScreenshotHotkeyVirtualKey;
+        var tag = $"{mods}|{vk}";
+        var presetIdx = 0;
+        for (var i = 0; i < ScreenshotHotkeyPresetCombo.Items.Count; i++)
+        {
+            if (ScreenshotHotkeyPresetCombo.Items[i] is ComboBoxItem item
+                && string.Equals(item.Tag as string, tag, StringComparison.Ordinal))
+            {
+                presetIdx = i;
+                break;
+            }
+        }
+
+        ScreenshotHotkeyPresetCombo.SelectedIndex = presetIdx;
         _isInitializing = false;
+    }
+
+    private void ScreenshotHotkeyEnabledToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        var settings = AppSettings.Current;
+        if (!ScreenshotHotkeyEnabledToggle.IsOn)
+        {
+            settings.ScreenshotHotkeyEnabled = false;
+            ScreenshotHotkeyService.ApplyFromSettings();
+            return;
+        }
+
+        settings.ScreenshotHotkeyEnabled = true;
+        ApplyScreenshotHotkeyPresetToSettings();
+        ScreenshotHotkeyService.ApplyFromSettings();
+    }
+
+    private void ScreenshotHotkeyPresetCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        if (!ScreenshotHotkeyEnabledToggle.IsOn)
+        {
+            return;
+        }
+
+        ApplyScreenshotHotkeyPresetToSettings();
+        ScreenshotHotkeyService.ApplyFromSettings();
+    }
+
+    private void ApplyScreenshotHotkeyPresetToSettings()
+    {
+        if (ScreenshotHotkeyPresetCombo.SelectedItem is not ComboBoxItem item || item.Tag is not string tag)
+        {
+            return;
+        }
+
+        var parts = tag.Split('|');
+        if (parts.Length != 2
+            || !uint.TryParse(parts[0], out var mods)
+            || !uint.TryParse(parts[1], out var vk))
+        {
+            return;
+        }
+
+        var settings = AppSettings.Current;
+        settings.ScreenshotHotkeyModifiers = mods;
+        settings.ScreenshotHotkeyVirtualKey = vk;
     }
 
     private void ThemeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

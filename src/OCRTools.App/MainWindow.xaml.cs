@@ -12,6 +12,8 @@ namespace OCRTools_App;
 
 public sealed partial class MainWindow : Window
 {
+    internal Frame RootFrame => NavFrame;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -23,6 +25,7 @@ public sealed partial class MainWindow : Window
 
         AppSettings.Current.ApplyThemeToRoot(RootGrid);
         NavFrame.Navigate(typeof(HomePage));
+        RootGrid.Loaded += (_, _) => ScreenshotHotkeyService.Attach(this);
     }
 
     private void TitleBar_PaneToggleRequested(TitleBar sender, object args)

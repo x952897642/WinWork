@@ -63,6 +63,33 @@
                 CornerRadius="12"
                 Padding="16">
                 <StackPanel Spacing="12">
+                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="截图识别" />
+                    <ToggleSwitch
+                        x:Name="ScreenshotHotkeyEnabledToggle"
+                        Header="启用全局快捷键"
+                        Toggled="ScreenshotHotkeyEnabledToggle_Toggled" />
+                    <ComboBox
+                        x:Name="ScreenshotHotkeyPresetCombo"
+                        Header="快捷键"
+                        IsEnabled="{x:Bind ScreenshotHotkeyEnabledToggle.IsOn, Mode=OneWay}"
+                        SelectionChanged="ScreenshotHotkeyPresetCombo_SelectionChanged">
+                        <ComboBoxItem Content="Ctrl+Shift+S" Tag="6|83" />
+                        <ComboBoxItem Content="Ctrl+Alt+S" Tag="3|83" />
+                        <ComboBoxItem Content="Ctrl+Shift+X" Tag="6|88" />
+                    </ComboBox>
+                    <TextBlock
+                        FontSize="12"
+                        Opacity="0.55"
+                        Text="全局热键在任意界面生效；将打开单图 OCR 并开始框选截图（与其它软件冲突时可能注册失败）。"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="12">
                     <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
                     <ComboBox
                         x:Name="LanguageComboBox"
