@@ -20,8 +20,10 @@
   <data name="NavHistory.Content" xml:space="preserve"><value>历史</value></data>
   <data name="NavAbout.Content" xml:space="preserve"><value>关于</value></data>
   <data name="NavLegal.Content" xml:space="preserve"><value>法律</value></data>
-  <data name="TopBarTitle.Text" xml:space="preserve"><value>OCRTools</value></data>
-  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>100% 离线 • 可扩展引擎</value></data>
+  <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>离线全能办公助手</value></data>
+  <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="PaneBrandSubtitle.Text" xml:space="preserve"><value>离线全能办公助手</value></data>
 
   <!-- HomePage -->
   <data name="HomeTitle.Text" xml:space="preserve"><value>工具</value></data>

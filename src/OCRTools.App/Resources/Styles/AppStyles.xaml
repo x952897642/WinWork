@@ -4,8 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Design tokens (approximate mapping of DESIGN.md to Fluent resources) -->
-    <Color x:Key="BrandPrimaryColor">#005FAA</Color>
-    <Color x:Key="BrandPrimaryContainerColor">#0078D4</Color>
+    <!-- Aligned with WinWork app icon (Fluent blue) -->
+    <Color x:Key="BrandPrimaryColor">#0F6CBD</Color>
+    <Color x:Key="BrandPrimaryContainerColor">#115EA3</Color>
 
     <SolidColorBrush x:Key="BrandPrimaryBrush" Color="{StaticResource BrandPrimaryColor}" />
     <SolidColorBrush x:Key="BrandPrimaryContainerBrush" Color="{StaticResource BrandPrimaryContainerColor}" />

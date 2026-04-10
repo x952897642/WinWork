@@ -16,7 +16,7 @@
   <mp:PhoneIdentity PhoneProductId="D4B4C3A8-188E-4191-BD45-06ED737FA5EA" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>OCRTools.App</DisplayName>
+    <DisplayName>WinWork</DisplayName>
     <PublisherDisplayName>AppPublisher</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -36,8 +36,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="OCRTools.App"
-        Description="OCRTools.App"
+        DisplayName="WinWork"
+        Description="离线全能办公助手"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

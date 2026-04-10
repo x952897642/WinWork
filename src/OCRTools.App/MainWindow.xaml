@@ -6,7 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:OCRTools_App"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="OCRTools.App"
+    Title="WinWork"
     mc:Ignorable="d">
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -20,13 +20,13 @@
 
         <TitleBar
             x:Name="AppTitleBar"
-            Title="OCRTools.App"
+            Title="WinWork"
             BackRequested="TitleBar_BackRequested"
             IsBackButtonVisible="{x:Bind NavFrame.CanGoBack, Mode=OneWay}"
             IsPaneToggleButtonVisible="True"
             PaneToggleRequested="TitleBar_PaneToggleRequested">
             <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+                <ImageIconSource ImageSource="Assets/AppIcon.png" />
             </TitleBar.IconSource>
         </TitleBar>
 
@@ -41,21 +41,19 @@
             <NavigationView.PaneHeader>
                 <StackPanel Spacing="6" Padding="16,12,16,8">
                     <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                        <Border
-                            Width="32"
-                            Height="32"
-                            CornerRadius="8"
-                            Background="{StaticResource BrandPrimaryContainerBrush}">
-                            <FontIcon
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Foreground="White"
-                                FontSize="16"
-                                Glyph="&#xE91B;" />
+                        <!-- ImageBrush 铺满圆角矩形，避免 Image+Uniform 在方形容器里留边 -->
+                        <Border Width="32" Height="32" CornerRadius="8">
+                            <Border.Background>
+                                <ImageBrush ImageSource="Assets/AppIcon.png" Stretch="UniformToFill" />
+                            </Border.Background>
                         </Border>
                         <StackPanel Spacing="0">
-                            <TextBlock FontWeight="SemiBold" Text="OCRTools" />
-                            <TextBlock Opacity="0.7" FontSize="10" Text="Precision Engine" />
+                            <TextBlock x:Uid="PaneBrandTitle" FontWeight="SemiBold" Text="WinWork" />
+                            <TextBlock
+                                x:Uid="PaneBrandSubtitle"
+                                Opacity="0.7"
+                                FontSize="10"
+                                Text="离线全能办公助手" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>

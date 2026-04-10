@@ -20,8 +20,10 @@
   <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
   <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
   <data name="NavLegal.Content" xml:space="preserve"><value>Legal</value></data>
-  <data name="TopBarTitle.Text" xml:space="preserve"><value>OCRTools</value></data>
-  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>100% Offline • Provider-ready</value></data>
+  <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>Offline all-in-one office assistant</value></data>
+  <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="PaneBrandSubtitle.Text" xml:space="preserve"><value>Offline all-in-one office assistant</value></data>
 
   <!-- HomePage -->
   <data name="HomeTitle.Text" xml:space="preserve"><value>Tools</value></data>
