@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.UI;
@@ -14,16 +15,25 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.Storage.Pickers;
+using Windows.Storage.Streams;
+using WinRT.Interop;
 using Windows.System;
 using Windows.UI.Core;
 using OCRTools.OcrProviders;
 using OCRTools_App.Services;
+using OCRTools_App.Windows;
 using Windows.UI;
 
 namespace OCRTools_App.Pages.Tools;
 
 public sealed partial class ImageOcrToolPage : Page
 {
+    private const int SwMinimize = 6;
+    private const int SwRestore = 9;
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
     private byte[]? _imageBytes;
     private IReadOnlyList<OCRTools.OcrProviders.OcrLine>? _lastOcrLines;
     private double _lastTextAngle;
@@ -174,9 +184,14 @@ public sealed partial class ImageOcrToolPage : Page
             var dataPackageView = Clipboard.GetContent();
             if (dataPackageView.Contains(StandardDataFormats.Bitmap))
             {
-                var bitmap = await dataPackageView.GetBitmapAsync();
-                // 实现从剪贴板获取图片的逻辑
-                RecognitionInfo.Text = "从剪贴板粘贴图片功能开发中...";
+                var bitmapRef = await dataPackageView.GetBitmapAsync();
+                using var stream = await bitmapRef.OpenReadAsync();
+                var reader = new DataReader(stream);
+                var size = (uint)stream.Size;
+                await reader.LoadAsync(size);
+                var bytes = new byte[size];
+                reader.ReadBytes(bytes);
+                await LoadImageFromBytesAsync(bytes, "剪贴板图片");
             }
             else if (dataPackageView.Contains(StandardDataFormats.StorageItems))
             {
@@ -190,6 +205,10 @@ public sealed partial class ImageOcrToolPage : Page
                     }
                 }
             }
+            else
+            {
+                RecognitionInfo.Text = "剪贴板中没有图片或文件";
+            }
         }
         catch (Exception ex)
         {
@@ -197,17 +216,114 @@ public sealed partial class ImageOcrToolPage : Page
         }
     }
 
-    private void CaptureScreenButton_Click(object sender, RoutedEventArgs e)
+    private async void CaptureScreenButton_Click(object sender, RoutedEventArgs e)
     {
-        // 实现截图功能
-        RecognitionInfo.Text = "截图功能开发中...";
+        CaptureScreenButton.IsEnabled = false;
+        RecognitionInfo.Text = "正在截取屏幕…";
+
+        var mainHwnd = IntPtr.Zero;
+        var minimizedMain = false;
+        try
+        {
+            await Task.Yield();
+
+            if (App.MainWindowInstance is not null)
+            {
+                mainHwnd = WindowNative.GetWindowHandle(App.MainWindowInstance);
+                if (mainHwnd != IntPtr.Zero)
+                {
+                    ShowWindow(mainHwnd, SwMinimize);
+                    minimizedMain = true;
+                    await Task.Delay(320);
+                }
+            }
+
+            // 整屏抓图与 PNG 编码较重，放后台线程避免长时间卡死 UI；失败则回退到 UI 线程（GDI+ 在部分环境需 STA）
+            byte[] fullPng;
+            try
+            {
+                fullPng = await Task.Run(ScreenCaptureService.CaptureVirtualScreenToPngBytes);
+            }
+            catch
+            {
+                fullPng = ScreenCaptureService.CaptureVirtualScreenToPngBytes();
+            }
+
+            RecognitionInfo.Text = "拖动鼠标框选识别区域";
+
+            var tcs = new TaskCompletionSource<byte[]?>();
+            var overlay = new ScreenshotRegionWindow(fullPng, tcs);
+            overlay.Activate();
+
+            var cropped = await tcs.Task;
+
+            if (minimizedMain && mainHwnd != IntPtr.Zero)
+            {
+                ShowWindow(mainHwnd, SwRestore);
+                minimizedMain = false;
+            }
+
+            if (cropped is { Length: > 0 })
+            {
+                await LoadImageFromBytesAsync(cropped, "框选截图");
+                await CopyPngBytesToClipboardAsync(cropped);
+                RecognitionInfo.Text = "已加载：框选截图 · 已复制到剪贴板 · 点击「开始识别」，或在右侧重新打开图片";
+            }
+            else
+            {
+                RecognitionInfo.Text = "已取消截图";
+            }
+        }
+        catch (Exception ex)
+        {
+            RecognitionInfo.Text = $"截图失败：{ex.Message}";
+        }
+        finally
+        {
+            if (minimizedMain && mainHwnd != IntPtr.Zero)
+            {
+                ShowWindow(mainHwnd, SwRestore);
+            }
+
+            CaptureScreenButton.IsEnabled = true;
+        }
+    }
+
+    private static async Task CopyPngBytesToClipboardAsync(byte[] pngBytes)
+    {
+        var stream = new InMemoryRandomAccessStream();
+        using (var outputStream = stream.GetOutputStreamAt(0))
+        {
+            var writer = new DataWriter(outputStream);
+            writer.WriteBytes(pngBytes);
+            await writer.StoreAsync();
+            await outputStream.FlushAsync();
+        }
+
+        stream.Seek(0);
+        var package = new DataPackage();
+        package.SetBitmap(RandomAccessStreamReference.CreateFromStream(stream));
+        Clipboard.SetContent(package);
     }
 
     private async Task LoadImageFromFile(StorageFile file)
     {
         try
         {
-            _imageBytes = await File.ReadAllBytesAsync(file.Path);
+            var bytes = await File.ReadAllBytesAsync(file.Path);
+            await LoadImageFromBytesAsync(bytes, file.Name);
+        }
+        catch (Exception ex)
+        {
+            RecognitionInfo.Text = $"错误：{ex.Message}";
+        }
+    }
+
+    private async Task LoadImageFromBytesAsync(byte[] bytes, string displayNameForStatus)
+    {
+        try
+        {
+            _imageBytes = bytes;
             await UpdatePreviewImage(_imageBytes);
 
             EmptyState.Visibility = Visibility.Collapsed;
@@ -222,7 +338,7 @@ public sealed partial class ImageOcrToolPage : Page
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
             RunOcrButton.IsEnabled = true;
-            RecognitionInfo.Text = $"已加载：{file.Name} · 点击「开始识别」，或在右侧重新打开图片";
+            RecognitionInfo.Text = $"已加载：{displayNameForStatus} · 点击「开始识别」，或在右侧重新打开图片";
         }
         catch (Exception ex)
         {
@@ -448,7 +564,12 @@ public sealed partial class ImageOcrToolPage : Page
         ResultCanvas.Children.Clear();
         _overlayEditableTexts.Clear();
 
-        if (PreviewImage.ActualWidth <= 0 || PreviewImage.ActualHeight <= 0)
+        // 叠加层画在铺满容器的 Canvas 上，必须与「位图在预览区里如何 Uniform 居中」用同一套参考矩形。
+        // Image 在极端宽高比下有时会按内容测量并居中，ActualWidth/Height 会小于父级，若仍用 Image 尺寸算 letterbox，
+        // offset 会变成 0，而 Canvas 仍铺满父级，窄条图会表现为框线整体偏上/偏一侧。
+        var containerW = PreviewZoomRoot.ActualWidth;
+        var containerH = PreviewZoomRoot.ActualHeight;
+        if (containerW <= 0 || containerH <= 0)
         {
             return;
         }
@@ -460,22 +581,23 @@ public sealed partial class ImageOcrToolPage : Page
             return;
         }
 
-        // 与 Stretch=Uniform 一致：实际缩放为 min(横向比例, 纵向比例)
-        var scaleX = PreviewImage.ActualWidth / bitmapSource.PixelWidth;
-        var scaleY = PreviewImage.ActualHeight / bitmapSource.PixelHeight;
+        // 与 Stretch=Uniform 一致：在「预览容器」内等比缩放，位图居中（矮条图上下留白、宽条图左右留白）
+        var scaleX = containerW / bitmapSource.PixelWidth;
+        var scaleY = containerH / bitmapSource.PixelHeight;
         var uniformScale = Math.Min(scaleX, scaleY);
 
-        // 图片居中显示，偏移量为 0
-        var offsetX = 0.0;
-        var offsetY = 0.0;
+        var displayedW = bitmapSource.PixelWidth * uniformScale;
+        var displayedH = bitmapSource.PixelHeight * uniformScale;
+        var offsetX = (containerW - displayedW) * 0.5;
+        var offsetY = (containerH - displayedH) * 0.5;
 
         if (Math.Abs(textAngle) > 0.001)
         {
             ResultCanvas.RenderTransform = new RotateTransform
             {
                 Angle = textAngle,
-                CenterX = PreviewImage.ActualWidth * 0.5,
-                CenterY = PreviewImage.ActualHeight * 0.5
+                CenterX = offsetX + displayedW * 0.5,
+                CenterY = offsetY + displayedH * 0.5
             };
         }
         else

@@ -118,10 +118,14 @@
                                     </Grid.RenderTransform>
                                     <Image
                                         x:Name="PreviewImage"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
                                         Stretch="Uniform"
                                         Visibility="Collapsed" />
                                     <Canvas
                                         x:Name="ResultCanvas"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
                                         IsHitTestVisible="True"
                                         Visibility="Collapsed" />
 
@@ -158,43 +162,66 @@
                                 FontWeight="SemiBold"
                                 Text="图片来源"
                                 ToolTipService.ToolTip="从文件、剪贴板或截图载入" />
-                            <Button
-                                Height="34"
-                                Padding="12,0"
-                                Click="PickImageButton_Click"
-                                Style="{ThemeResource AccentButtonStyle}"
-                                ToolTipService.ToolTip="选择图片文件">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <FontIcon FontSize="14" Glyph="&#xE8B7;" />
-                                    <TextBlock FontSize="13" Text="打开图片" />
-                                </StackPanel>
-                            </Button>
-                            <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    Grid.Column="0"
+                                    Height="34"
+                                    MinWidth="0"
+                                    Padding="6,0"
+                                    HorizontalAlignment="Stretch"
+                                    Click="PickImageButton_Click"
+                                    ToolTipService.ToolTip="打开图片文件">
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
+                                        <FontIcon FontSize="13" Glyph="&#xE8B7;" />
+                                        <TextBlock
+                                            FontSize="12"
+                                            Text="打开"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
                                 <Button
                                     x:Name="PasteImageButton"
-                                    Height="30"
+                                    Grid.Column="1"
+                                    Height="34"
                                     MinWidth="0"
-                                    Padding="8,0"
+                                    Padding="6,0"
+                                    HorizontalAlignment="Stretch"
                                     Click="PasteImageButton_Click"
                                     ToolTipService.ToolTip="从剪贴板粘贴图片">
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
-                                        <FontIcon FontSize="12" Glyph="&#xE77F;" />
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
+                                        <FontIcon FontSize="13" Glyph="&#xE77F;" />
                                         <TextBlock FontSize="12" Text="粘贴" />
                                     </StackPanel>
                                 </Button>
                                 <Button
                                     x:Name="CaptureScreenButton"
-                                    Height="30"
+                                    Grid.Column="2"
+                                    Height="34"
                                     MinWidth="0"
-                                    Padding="8,0"
+                                    Padding="6,0"
+                                    HorizontalAlignment="Stretch"
                                     Click="CaptureScreenButton_Click"
-                                    ToolTipService.ToolTip="截图（开发中）">
-                                    <StackPanel Orientation="Horizontal" Spacing="4">
-                                        <FontIcon FontSize="12" Glyph="&#xE7C4;" />
+                                    ToolTipService.ToolTip="先最小化本窗口，再框选区域；完成后复制到剪贴板">
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
+                                        <FontIcon FontSize="13" Glyph="&#xE7C4;" />
                                         <TextBlock FontSize="12" Text="截图" />
                                     </StackPanel>
                                 </Button>
-                            </StackPanel>
+                            </Grid>
                         </StackPanel>
                     </Border>
 
