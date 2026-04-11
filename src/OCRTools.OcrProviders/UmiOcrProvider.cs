@@ -1,98 +1,8 @@
-using System.Buffers.Text;
 using System.Diagnostics;
 using System.Net.Http.Json;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.Json;
-using Windows.Media.Ocr;
 
 namespace OCRTools.OcrProviders;
-
-public enum OcrProviderId
-{
-    UmiOcr = 0,
-    Microsoft = 1,
-    Tencent = 2,
-}
-
-public sealed record OcrRequest(
-    byte[] ImageBytes,
-    string? Language = null
-);
-
-public sealed record OcrWord(
-    string Text,
-    double Confidence,
-    Windows.Foundation.Rect BoundingRect
-);
-
-public sealed record OcrLine(
-    string Text,
-    IReadOnlyList<OcrWord> Words
-);
-
-public sealed record OcrResult(
-    string Text,
-    OcrProviderId ProviderId,
-    object? Raw = null,
-    IReadOnlyList<OcrLine>? Lines = null,
-    double TextAngle = 0.0
-);
-
-public interface IOcrProvider : IAsyncDisposable
-{
-    OcrProviderId Id { get; }
-    string DisplayName { get; }
-
-    Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default);
-
-    Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default);
-}
-
-public sealed class OcrProviderManager : IAsyncDisposable
-{
-    private readonly Dictionary<OcrProviderId, IOcrProvider> _providers = new();
-
-    public OcrProviderManager(IEnumerable<IOcrProvider> providers)
-    {
-        foreach (var p in providers)
-        {
-            _providers[p.Id] = p;
-        }
-    }
-
-    public IOcrProvider Get(OcrProviderId id) => _providers[id];
-
-    public bool TryGet(OcrProviderId id, out IOcrProvider provider) => _providers.TryGetValue(id, out provider!);
-
-    public async ValueTask DisposeAsync()
-    {
-        foreach (var p in _providers.Values)
-        {
-            await p.DisposeAsync();
-        }
-    }
-}
-
-public static class OcrProviderIds
-{
-    public static OcrProviderId Parse(string? id) =>
-        (id ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "umi-ocr" => OcrProviderId.UmiOcr,
-            "microsoft" => OcrProviderId.Microsoft,
-            "tencent" => OcrProviderId.Tencent,
-            _ => OcrProviderId.UmiOcr,
-        };
-
-    public static string ToSettingsId(OcrProviderId id) =>
-        id switch
-        {
-            OcrProviderId.UmiOcr => "umi-ocr",
-            OcrProviderId.Microsoft => "microsoft",
-            OcrProviderId.Tencent => "tencent",
-            _ => "umi-ocr",
-        };
-}
 
 public sealed class UmiOcrProvider : IOcrProvider
 {
@@ -134,9 +44,15 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     public async Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default)
     {
+        ResolvePaths();
+        if (_exePath is null || !File.Exists(_exePath))
+        {
+            throw new InvalidOperationException("umi-ocr 不可用：未找到 Umi-OCR.exe。");
+        }
+
         if (!await EnsureOcrServiceStartedAsync(_exePath, cancellationToken))
         {
-            throw new InvalidOperationException("umi-ocr 不可用：未找到 Umi-OCR.exe 或启动失败。");
+            throw new InvalidOperationException("umi-ocr 不可用：Umi-OCR.exe 启动失败或超时。");
         }
 
         var base64 = Convert.ToBase64String(request.ImageBytes);
@@ -156,14 +72,14 @@ public sealed class UmiOcrProvider : IOcrProvider
         string text;
         IReadOnlyList<OcrLine>? lines = null;
 
-        if (raw?.data is System.Text.Json.JsonElement elem)
+        if (raw?.data is JsonElement elem)
         {
             text = ExtractUmiText(elem);
-            if (elem.ValueKind == System.Text.Json.JsonValueKind.Array)
+            if (elem.ValueKind == JsonValueKind.Array)
             {
                 lines = ParseUmiJson(elem);
             }
-            else if (elem.TryGetProperty("data", out var inner) && inner.ValueKind == System.Text.Json.JsonValueKind.Array)
+            else if (elem.TryGetProperty("data", out var inner) && inner.ValueKind == JsonValueKind.Array)
             {
                 lines = ParseUmiJson(inner);
             }
@@ -176,17 +92,17 @@ public sealed class UmiOcrProvider : IOcrProvider
         return new OcrResult(text, ProviderId: Id, Raw: raw, Lines: lines);
     }
 
-    private static string ExtractUmiText(System.Text.Json.JsonElement root)
+    private static string ExtractUmiText(JsonElement root)
     {
-        if (root.ValueKind == System.Text.Json.JsonValueKind.String)
+        if (root.ValueKind == JsonValueKind.String)
         {
             return root.GetString() ?? string.Empty;
         }
 
-        if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
+        if (root.ValueKind == JsonValueKind.Array)
         {
             // 与 Umi-OCR getDataText 一致：块 text 依次拼接，块之间用当前块的 end（非最后一块）
-            var blocks = new System.Collections.Generic.List<System.Text.Json.JsonElement>();
+            var blocks = new List<JsonElement>();
             foreach (var item in root.EnumerateArray())
             {
                 blocks.Add(item);
@@ -225,7 +141,7 @@ public sealed class UmiOcrProvider : IOcrProvider
         return root.GetRawText();
     }
 
-    private static IReadOnlyList<OcrLine> ParseUmiJson(System.Text.Json.JsonElement dataArray)
+    private static IReadOnlyList<OcrLine> ParseUmiJson(JsonElement dataArray)
     {
         var lines = new List<OcrLine>();
         foreach (var block in dataArray.EnumerateArray())
@@ -236,7 +152,7 @@ public sealed class UmiOcrProvider : IOcrProvider
 
             // box: [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] — 四个角点
             var rect = new Windows.Foundation.Rect(0, 0, 0, 0);
-            if (block.TryGetProperty("box", out var boxElem) && boxElem.ValueKind == System.Text.Json.JsonValueKind.Array)
+            if (block.TryGetProperty("box", out var boxElem) && boxElem.ValueKind == JsonValueKind.Array)
             {
                 var points = boxElem.EnumerateArray().ToList();
                 if (points.Count >= 4)
@@ -245,7 +161,7 @@ public sealed class UmiOcrProvider : IOcrProvider
                     double maxX = double.MinValue, maxY = double.MinValue;
                     foreach (var pt in points)
                     {
-                        if (pt.ValueKind != System.Text.Json.JsonValueKind.Array) continue;
+                        if (pt.ValueKind != JsonValueKind.Array) continue;
                         var coords = pt.EnumerateArray().ToList();
                         if (coords.Count < 2) continue;
                         var px = coords[0].GetDouble();
@@ -277,7 +193,7 @@ public sealed class UmiOcrProvider : IOcrProvider
             else
             {
                 // 追加到末行
-                var existing = ((List<OcrWord>)lastLine.Words);
+                var existing = (List<OcrWord>)lastLine.Words;
                 existing.Add(new OcrWord(wordText, conf, rect));
                 // OcrLine.Text 是只读的，直接替换 lines 中最后一个条目
                 var newLineText = string.Join("", existing.Select(w => w.Text));
@@ -310,51 +226,6 @@ public sealed class UmiOcrProvider : IOcrProvider
         await Task.CompletedTask;
     }
 
-    //private async Task<bool> EnsureStartedAsync(CancellationToken cancellationToken)
-    //{
-    //    //ResolvePaths();
-    //    if (await IsHealthyAsync(cancellationToken))
-    //    {
-    //        return true;
-    //    }
-
-        
-
-    //    if (_exePath is null || !File.Exists(_exePath))
-    //    {
-    //        return false;
-    //    }
-    //    EnsureOcrServiceStartedAsync(_exePath, cancellationToken);
-    //    return true;
-    //    if (_process is null || _process.HasExited)
-    //    {
-    //        var exeToRun = _writableExePath ?? _exePath;
-    //        // 参考 WPF-Feat：--hide + UseShellExecute=true（更接近用户双击启动的行为）
-    //        var psi = new ProcessStartInfo
-    //        {
-    //            FileName = exeToRun,
-    //            Arguments = "--hide",
-    //            UseShellExecute = true,
-    //            WindowStyle = ProcessWindowStyle.Minimized,
-    //            WorkingDirectory = Path.GetDirectoryName(exeToRun) ?? AppContext.BaseDirectory,
-    //        };
-    //        _process = Process.Start(psi);
-    //    }
-
-    //    var deadline = DateTimeOffset.UtcNow.AddSeconds(StartupTimeoutSec);
-    //    while (DateTimeOffset.UtcNow < deadline)
-    //    {
-    //        cancellationToken.ThrowIfCancellationRequested();
-    //        if (await IsHealthyAsync(cancellationToken))
-    //        {
-    //            return true;
-    //        }
-    //        await Task.Delay(StartupWaitMs, cancellationToken);
-    //    }
-
-    //    return await IsHealthyAsync(cancellationToken);
-    //}
-
     private async Task<bool> IsHealthyAsync(CancellationToken cancellationToken)
     {
         try
@@ -369,7 +240,6 @@ public sealed class UmiOcrProvider : IOcrProvider
             return false;
         }
     }
-
 
     private async Task<bool> EnsureOcrServiceStartedAsync(string exePath, CancellationToken ct)
     {
@@ -529,93 +399,5 @@ public sealed class UmiOcrProvider : IOcrProvider
         {
         }
         return null;
-    }
-}
-
-public sealed class MicrosoftOcrProvider : IOcrProvider
-{
-    public OcrProviderId Id => OcrProviderId.Microsoft;
-    public string DisplayName => "Microsoft OCR";
-
-    public Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            var engine = Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
-            return Task.FromResult(engine is not null);
-        }
-        catch
-        {
-            return Task.FromResult(false);
-        }
-    }
-
-    public async Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default)
-    {
-        var engine = CreateEngine(request.Language);
-        if (engine is null)
-        {
-            throw new InvalidOperationException("Microsoft OCR 引擎不可用（系统不支持或缺少语言包）。");
-        }
-
-        var bitmap = await DecodeToSoftwareBitmapAsync(request.ImageBytes, cancellationToken);
-        var ocr = await engine.RecognizeAsync(bitmap);
-
-        var lines = ocr.Lines?.Select(line => new OcrLine(
-            Text: line.Text ?? string.Empty,
-            Words: line.Words?.Select(word => new OcrWord(
-                Text: word.Text ?? string.Empty,
-                Confidence: -1.0,
-                BoundingRect: word.BoundingRect
-            )).ToList() ?? new List<OcrWord>()
-        )).ToList();
-
-        return new OcrResult(
-            Text: ocr.Text ?? string.Empty,
-            ProviderId: Id,
-            Raw: ocr,
-            Lines: lines,
-            TextAngle: ocr.TextAngle != null ? (double)ocr.TextAngle : 0.0
-        );
-    }
-
-    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
-
-    private static Windows.Media.Ocr.OcrEngine? CreateEngine(string? languageTag)
-    {
-        try
-        {
-            if (!string.IsNullOrWhiteSpace(languageTag))
-            {
-                var lang = new Windows.Globalization.Language(languageTag);
-                return Windows.Media.Ocr.OcrEngine.TryCreateFromLanguage(lang);
-            }
-
-            return Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
-    private static async Task<Windows.Graphics.Imaging.SoftwareBitmap> DecodeToSoftwareBitmapAsync(byte[] bytes, CancellationToken ct)
-    {
-        using var ms = new MemoryStream(bytes);
-        var ras = ms.AsRandomAccessStream();
-        var decoder = await Windows.Graphics.Imaging.BitmapDecoder.CreateAsync(ras).AsTask(ct);
-        var bitmap = await decoder.GetSoftwareBitmapAsync().AsTask(ct);
-
-        // OCR engine typically expects BGRA8
-        if (bitmap.BitmapPixelFormat != Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8 ||
-            bitmap.BitmapAlphaMode == Windows.Graphics.Imaging.BitmapAlphaMode.Premultiplied)
-        {
-            bitmap = Windows.Graphics.Imaging.SoftwareBitmap.Convert(
-                bitmap,
-                Windows.Graphics.Imaging.BitmapPixelFormat.Bgra8,
-                Windows.Graphics.Imaging.BitmapAlphaMode.Ignore);
-        }
-
-        return bitmap;
     }
 }
