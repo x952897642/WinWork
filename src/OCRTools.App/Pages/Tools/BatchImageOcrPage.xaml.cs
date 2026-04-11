@@ -88,12 +88,12 @@ public sealed partial class BatchImageOcrPage : Page
                 _ = LoadThumbnailAsync(item);
             }
 
-            StatusInfoTextBlock.Text = $"已添加 {files.Count} 个文件";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_Batch_AddedN", files.Count);
             UpdateExportButtonState();
         }
         catch (Exception ex)
         {
-            StatusInfoTextBlock.Text = $"添加失败：{ex.Message}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_Format_BatchAddFailed", ex.Message);
         }
     }
 
@@ -120,7 +120,9 @@ public sealed partial class BatchImageOcrPage : Page
             _items.Remove(item);
         }
 
-        StatusInfoTextBlock.Text = selected.Count > 0 ? $"已移除 {selected.Count} 项" : "请先选择要移除的项";
+        StatusInfoTextBlock.Text = selected.Count > 0
+            ? AppResources.Format("Code_Format_BatchRemovedN", selected.Count)
+            : AppResources.Get("Code_Batch_SelectToRemove");
         UpdateExportButtonState();
     }
 
@@ -130,7 +132,7 @@ public sealed partial class BatchImageOcrPage : Page
         DetailImage.Source = null;
         DetailResultTextBox.Text = string.Empty;
         DetailErrorTextBlock.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
-        StatusInfoTextBlock.Text = "已清空列表";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_Batch_ListCleared");
         UpdateExportButtonState();
     }
 
@@ -143,21 +145,21 @@ public sealed partial class BatchImageOcrPage : Page
 
         if (_items.Count == 0)
         {
-            StatusInfoTextBlock.Text = "请先添加图片";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_Batch_AddImagesFirst");
             return;
         }
 
         var pending = _items.Where(i => i.Status == BatchItemStatus.Pending).ToList();
         if (pending.Count == 0)
         {
-            StatusInfoTextBlock.Text = "没有待处理任务（仅处理「待处理」项）";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_Batch_NoPendingTasks");
             return;
         }
 
         var providerId = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
         if (!App.OcrProviders.TryGet(providerId, out var provider))
         {
-            StatusInfoTextBlock.Text = "所选 OCR 引擎未注册";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_ImageOcr_ProviderNotRegistered");
             return;
         }
 
@@ -174,13 +176,15 @@ public sealed partial class BatchImageOcrPage : Page
 
         var dq = DispatcherQueue;
         var sem = new SemaphoreSlim(2);
-        StatusInfoTextBlock.Text = $"识别中…（{pending.Count} 张）";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_Batch_RecognizingN", pending.Count);
 
         try
         {
             var tasks = pending.Select(item => ProcessOneItemAsync(item, provider, sem, dq, token));
             await Task.WhenAll(tasks);
-            StatusInfoTextBlock.Text = token.IsCancellationRequested ? "已取消" : "批量识别完成";
+            StatusInfoTextBlock.Text = token.IsCancellationRequested
+                ? AppResources.Get("Code_Batch_Cancelled")
+                : AppResources.Get("Code_Batch_DoneOrCancelled");
         }
         finally
         {
@@ -231,6 +235,8 @@ public sealed partial class BatchImageOcrPage : Page
             dq.TryEnqueue(() => item.Status = BatchItemStatus.Running);
 
             var bytes = await File.ReadAllBytesAsync(item.File.Path, token).ConfigureAwait(false);
+            bytes = OcrImagePreprocessor.PrepareForOcr(bytes, OcrImagePreprocessOptions.RecommendedForBatch());
+
             var result = await provider.RecognizeAsync(new OcrRequest(bytes), token).ConfigureAwait(false);
             var metrics = OcrConfidenceHelper.ComputeMetrics(result.Lines);
 
@@ -281,7 +287,7 @@ public sealed partial class BatchImageOcrPage : Page
             // ignore
         }
 
-        StatusInfoTextBlock.Text = "正在取消…";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_Batch_Cancelling");
     }
 
     private async void ExportWordButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
@@ -297,7 +303,7 @@ public sealed partial class BatchImageOcrPage : Page
 
         if (sections.Count == 0)
         {
-            StatusInfoTextBlock.Text = "没有可导出的识别结果";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_Batch_NoExportable");
             return;
         }
 
@@ -308,7 +314,7 @@ public sealed partial class BatchImageOcrPage : Page
                 SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
                 SuggestedFileName = $"OCRTools-批量-{DateTime.Now:yyyyMMdd-HHmm}.docx",
             };
-            savePicker.FileTypeChoices.Add("Word 文档", new[] { ".docx" });
+            savePicker.FileTypeChoices.Add(AppResources.Get("Code_FileType_Word"), new[] { ".docx" });
 
             if (App.MainWindowInstance is not null)
             {
@@ -326,12 +332,12 @@ public sealed partial class BatchImageOcrPage : Page
             using var buffer = new MemoryStream();
             BatchWordDocumentExporter.Export(sections, buffer);
             await FileIO.WriteBytesAsync(file, buffer.ToArray());
-            StatusInfoTextBlock.Text = $"已导出：{file.Name}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_Format_BatchExported", file.Name);
         }
         catch (Exception ex)
         {
             var detail = ex.InnerException is { } inner ? $"{ex.Message}（{inner.Message}）" : ex.Message;
-            StatusInfoTextBlock.Text = $"导出失败：{detail}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_Format_BatchExportFailed", detail);
         }
     }
 
@@ -359,10 +365,10 @@ public sealed partial class BatchImageOcrPage : Page
         {
             DetailResultTextBox.Text = item.Status switch
             {
-                BatchItemStatus.Pending => "尚未识别",
-                BatchItemStatus.Running => "识别中…",
-                BatchItemStatus.Failed => "识别失败（见下方错误）",
-                BatchItemStatus.Cancelled => "已取消",
+                BatchItemStatus.Pending => AppResources.Get("Code_BatchDetail_Pending"),
+                BatchItemStatus.Running => AppResources.Get("Code_BatchDetail_Running"),
+                BatchItemStatus.Failed => AppResources.Get("Code_BatchDetail_Failed"),
+                BatchItemStatus.Cancelled => AppResources.Get("Code_BatchDetail_Cancelled"),
                 _ => string.Empty,
             };
         }

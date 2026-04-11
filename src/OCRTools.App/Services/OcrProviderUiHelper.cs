@@ -8,9 +8,9 @@ public static class OcrProviderUiHelper
     public static void FillOcrProviderComboBox(ComboBox comboBox)
     {
         comboBox.Items.Clear();
-        comboBox.Items.Add(new ComboBoxItem { Content = "umi-ocr（推荐，本机离线）", Tag = "umi-ocr" });
-        comboBox.Items.Add(new ComboBoxItem { Content = "腾讯 OCR（占位）", Tag = "tencent" });
-        comboBox.Items.Add(new ComboBoxItem { Content = "Windows 系统 OCR（兼容，效果较差）", Tag = "microsoft" });
+        comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_UmiLabel"), Tag = "umi-ocr" });
+        comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_TencentLabel"), Tag = "tencent" });
+        comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_MicrosoftLabel"), Tag = "microsoft" });
 
         var defaultProvider = AppSettings.Current.DefaultOcrProviderId;
         foreach (ComboBoxItem item in comboBox.Items)

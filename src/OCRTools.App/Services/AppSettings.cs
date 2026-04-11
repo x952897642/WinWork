@@ -18,6 +18,15 @@ public sealed class AppSettings
     private const string ThemeKey = "Appearance.Theme";
     private const string LanguageKey = "Localization.Language"; // "" = system
     private const string OcrProviderKey = "Ocr.DefaultProvider";
+    private const string OcrPreprocessEnabledKey = "Ocr.Preprocess.Enabled";
+    private const string OcrPreprocessDeskewKey = "Ocr.Preprocess.Deskew";
+    private const string OcrPreprocessBinarizeKey = "Ocr.Preprocess.Binarize";
+    /// <summary>历史键名保留：现表示将长边缩放到 OCR 合适像素范围，而非按 DPI 换算（避免截图 96dpi 元数据导致巨幅放大发糊）。</summary>
+    private const string OcrPreprocessDpiKey = "Ocr.Preprocess.Normalize300Dpi";
+    private const string OcrPreprocessDenoiseKey = "Ocr.Preprocess.Denoise";
+    private const string OcrPreprocessTrimKey = "Ocr.Preprocess.TrimMargins";
+    private const string OcrPreprocessClaheKey = "Ocr.Preprocess.ContrastClahe";
+    private const string OcrPreprocessPerspectiveKey = "Ocr.Preprocess.Perspective";
     private const string ScreenshotHotkeyEnabledKey = "Hotkey.ScreenshotEnabled";
     private const string ScreenshotHotkeyModifiersKey = "Hotkey.ScreenshotModifiers";
     private const string ScreenshotHotkeyVkKey = "Hotkey.ScreenshotVk";
@@ -46,6 +55,55 @@ public sealed class AppSettings
     {
         get => _settings.Values[OcrProviderKey] as string ?? "umi-ocr";
         set => _settings.Values[OcrProviderKey] = string.IsNullOrWhiteSpace(value) ? "umi-ocr" : value;
+    }
+
+    /// <summary>单图 OCR 页是否启用预处理试验（不影响批量；批量固定 <see cref="OcrImagePreprocessOptions.RecommendedForBatch"/>）。</summary>
+    public bool OcrPreprocessEnabled
+    {
+        get => _settings.Values[OcrPreprocessEnabledKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessEnabledKey] = value;
+    }
+
+    public bool OcrPreprocessDeskew
+    {
+        get => _settings.Values[OcrPreprocessDeskewKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessDeskewKey] = value;
+    }
+
+    public bool OcrPreprocessBinarize
+    {
+        get => _settings.Values[OcrPreprocessBinarizeKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessBinarizeKey] = value;
+    }
+
+    public bool OcrPreprocessNormalize300Dpi
+    {
+        get => _settings.Values[OcrPreprocessDpiKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessDpiKey] = value;
+    }
+
+    public bool OcrPreprocessTrimMargins
+    {
+        get => _settings.Values[OcrPreprocessTrimKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessTrimKey] = value;
+    }
+
+    public bool OcrPreprocessContrastClahe
+    {
+        get => _settings.Values[OcrPreprocessClaheKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessClaheKey] = value;
+    }
+
+    public bool OcrPreprocessPerspective
+    {
+        get => _settings.Values[OcrPreprocessPerspectiveKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessPerspectiveKey] = value;
+    }
+
+    public bool OcrPreprocessDenoise
+    {
+        get => _settings.Values[OcrPreprocessDenoiseKey] is bool b && b;
+        set => _settings.Values[OcrPreprocessDenoiseKey] = value;
     }
 
     /// <summary>是否注册全局截图识别快捷键（RegisterHotKey）。</summary>

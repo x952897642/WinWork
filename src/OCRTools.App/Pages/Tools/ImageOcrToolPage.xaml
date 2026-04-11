@@ -1,362 +1,746 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <Page
+
     x:Class="OCRTools_App.Pages.Tools.ImageOcrToolPage"
+
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
     Background="{StaticResource CanvasBackgroundBrush}"
+
     mc:Ignorable="d">
 
+
+
     <!-- 整页仅此一处纵向滚动；预览区不再单独占一层滚动视口 -->
+
     <ScrollViewer
+
         HorizontalAlignment="Stretch"
+
         VerticalAlignment="Stretch"
+
         HorizontalScrollBarVisibility="Disabled"
+
         HorizontalScrollMode="Disabled"
+
         VerticalScrollBarVisibility="Auto"
+
         VerticalScrollMode="Auto"
+
         ZoomMode="Disabled"
+
         BringIntoViewOnFocusChange="False">
+
         <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
+
             <!-- 页头 -->
+
             <StackPanel Spacing="4">
-                <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="单图 OCR" />
+
+                <TextBlock x:Uid="ImageOcrTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="单图 OCR" />
+
                 <TextBlock
+
+                    x:Uid="ImageOcrSubtitle"
+
                     FontSize="13"
+
                     Opacity="0.55"
-                    Text="从图片中提取文字，支持拖拽、粘贴与导出" />
+
+                    TextWrapping="Wrap" />
+
             </StackPanel>
 
+
+
             <!-- 主区：两列 -->
+
             <Grid ColumnSpacing="16">
+
                 <Grid.ColumnDefinitions>
+
                     <ColumnDefinition Width="*" MinWidth="280" />
+
                     <ColumnDefinition Width="300" />
+
                 </Grid.ColumnDefinitions>
 
+
+
                 <!-- 左侧：图片预览（与右侧同列顶对齐，避免滚动时像“只有预览在动”） -->
+
                 <Border
+
                     Grid.Column="0"
+
                     VerticalAlignment="Top"
+
                     Style="{StaticResource AppCardStyle}">
+
                     <Grid>
+
                         <Grid.RowDefinitions>
+
                             <RowDefinition Height="Auto" />
+
                             <RowDefinition Height="Auto" />
+
                         </Grid.RowDefinitions>
 
-                        <Border
-                            Grid.Row="0"
-                            Padding="16,12"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="0,0,0,1">
-                            <StackPanel Spacing="4">
-                                <TextBlock
-                                    FontWeight="SemiBold"
-                                    Style="{ThemeResource SubtitleTextBlockStyle}"
-                                    Text="图片预览" />
-                                <TextBlock
-                                    FontSize="11"
-                                    Opacity="0.45"
-                                    Text="按住 Ctrl 并滚动滚轮可缩放预览" />
-                            </StackPanel>
-                        </Border>
+
 
                         <Border
+
+                            Grid.Row="0"
+
+                            Padding="16,12"
+
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+
+                            BorderThickness="0,0,0,1">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock
+
+                                    x:Uid="ImageOcrPreviewHeader"
+
+                                    FontWeight="SemiBold"
+
+                                    Style="{ThemeResource SubtitleTextBlockStyle}"
+
+                                    Text="图片预览" />
+
+                                <TextBlock
+
+                                    x:Uid="ImageOcrPreviewZoomHint"
+
+                                    FontSize="11"
+
+                                    Opacity="0.45"
+
+                                    TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                        </Border>
+
+
+
+                        <Border
+
                             Grid.Row="1"
+
                             MinHeight="500"
+
                             Padding="12"
+
                             Background="{ThemeResource SubtleFillColorTransparentBrush}">
+
                             <Grid
+
                                 x:Name="PreviewGrid"
+
                                 AllowDrop="True"
+
                                 HorizontalAlignment="Stretch"
+
                                 VerticalAlignment="Stretch"
+
                                 MinHeight="336"
+
                                 DragOver="PreviewGrid_DragOver"
+
                                 Drop="PreviewGrid_Drop"
+
                                 SizeChanged="PreviewGrid_SizeChanged">
 
+
+
                                 <StackPanel
+
                                     x:Name="EmptyState"
+
                                     HorizontalAlignment="Center"
+
                                     VerticalAlignment="Center"
+
                                     Spacing="14">
+
                                     <FontIcon
+
                                         HorizontalAlignment="Center"
+
                                         FontSize="52"
+
                                         Glyph="&#xEB9F;"
+
                                         Opacity="0.35" />
+
                                     <TextBlock
+
+                                        x:Uid="ImageOcrEmptyDrop"
+
                                         HorizontalAlignment="Center"
+
                                         FontSize="15"
+
                                         Opacity="0.5"
-                                        Text="拖拽图片到此处" />
+
+                                        TextAlignment="Center"
+
+                                        TextWrapping="Wrap" />
+
                                     <TextBlock
+
+                                        x:Uid="ImageOcrEmptyFormats"
+
                                         HorizontalAlignment="Center"
+
                                         FontSize="12"
+
                                         Opacity="0.35"
-                                        Text="支持 PNG、JPG、BMP、WebP 等格式" />
+
+                                        TextAlignment="Center"
+
+                                        TextWrapping="Wrap" />
+
                                     <Button
+
                                         x:Name="PickImageButton"
+
+                                        x:Uid="ImageOcrEmptyPickButton"
+
                                         HorizontalAlignment="Center"
+
                                         Padding="36,8"
+
                                         Click="PickImageButton_Click"
-                                        Content="选择文件"
+
                                         Style="{ThemeResource AccentButtonStyle}" />
+
                                 </StackPanel>
+
+
 
                                 <!-- 缩放仅作用在图片与叠加层，避免影响整页 ScrollViewer 的滚轮行为 -->
+
                                 <Grid
+
                                     x:Name="PreviewZoomRoot"
+
                                     HorizontalAlignment="Stretch"
+
                                     VerticalAlignment="Stretch"
+
                                     Visibility="Collapsed">
+
                                     <Grid.RenderTransform>
+
                                         <CompositeTransform x:Name="PreviewZoomTransform" />
+
                                     </Grid.RenderTransform>
+
                                     <Image
+
                                         x:Name="PreviewImage"
+
                                         HorizontalAlignment="Stretch"
+
                                         VerticalAlignment="Stretch"
+
                                         Stretch="Uniform"
+
                                         Visibility="Collapsed" />
+
                                     <Canvas
+
                                         x:Name="ResultCanvas"
+
                                         HorizontalAlignment="Stretch"
+
                                         VerticalAlignment="Stretch"
+
                                         IsHitTestVisible="True"
+
                                         Visibility="Collapsed" />
+
+
 
                                     <Border
+
                                         x:Name="LoadingOverlay"
+
                                         HorizontalAlignment="Center"
+
                                         VerticalAlignment="Center"
+
                                         Padding="20,14"
+
                                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+
                                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+
                                         BorderThickness="1"
+
                                         CornerRadius="10"
+
                                         Visibility="Collapsed">
+
                                         <StackPanel Orientation="Horizontal" Spacing="10">
+
                                             <ProgressRing Width="18" Height="18" IsActive="True" />
+
                                             <TextBlock
+
+                                                x:Uid="ImageOcrLoadingLabel"
+
                                                 FontSize="13"
+
                                                 Opacity="0.85"
-                                                Text="正在识别..." />
+
+                                                TextWrapping="Wrap" />
+
                                         </StackPanel>
+
                                     </Border>
+
                                 </Grid>
+
                             </Grid>
+
                         </Border>
+
                     </Grid>
+
                 </Border>
 
+
+
                 <!-- 右侧：操作列 -->
+
                 <StackPanel Grid.Column="1" VerticalAlignment="Top" Spacing="16">
+
                     <Border Padding="12,10" Style="{StaticResource AppCardStyle}">
+
                         <StackPanel Spacing="6">
+
                             <TextBlock
+
+                                x:Name="ImageOcrSourceHeaderBlock"
+
+                                x:Uid="ImageOcrSourceHeader"
+
                                 FontSize="14"
+
                                 FontWeight="SemiBold"
-                                Text="图片来源"
-                                ToolTipService.ToolTip="从文件、剪贴板或截图载入" />
+
+                                Text="图片来源" />
+
                             <Grid ColumnSpacing="8">
+
                                 <Grid.ColumnDefinitions>
+
                                     <ColumnDefinition Width="*" />
+
                                     <ColumnDefinition Width="*" />
+
                                     <ColumnDefinition Width="*" />
+
                                 </Grid.ColumnDefinitions>
+
                                 <Button
+
+                                    x:Name="ToolbarOpenImageButton"
+
                                     Grid.Column="0"
+
                                     Height="34"
+
                                     MinWidth="0"
+
                                     Padding="6,0"
+
                                     HorizontalAlignment="Stretch"
-                                    Click="PickImageButton_Click"
-                                    ToolTipService.ToolTip="打开图片文件">
+
+                                    Click="PickImageButton_Click">
+
                                     <StackPanel
+
                                         HorizontalAlignment="Center"
+
                                         Orientation="Horizontal"
+
                                         Spacing="4">
+
                                         <FontIcon FontSize="13" Glyph="&#xE8B7;" />
+
                                         <TextBlock
+
+                                            x:Uid="ImageOcrToolbarOpenLabel"
+
                                             FontSize="12"
-                                            Text="打开"
+
                                             TextTrimming="CharacterEllipsis" />
+
                                     </StackPanel>
+
                                 </Button>
+
                                 <Button
+
                                     x:Name="PasteImageButton"
+
                                     Grid.Column="1"
+
                                     Height="34"
+
                                     MinWidth="0"
+
                                     Padding="6,0"
+
                                     HorizontalAlignment="Stretch"
-                                    Click="PasteImageButton_Click"
-                                    ToolTipService.ToolTip="从剪贴板粘贴图片">
+
+                                    Click="PasteImageButton_Click">
+
                                     <StackPanel
+
                                         HorizontalAlignment="Center"
+
                                         Orientation="Horizontal"
+
                                         Spacing="4">
+
                                         <FontIcon FontSize="13" Glyph="&#xE77F;" />
-                                        <TextBlock FontSize="12" Text="粘贴" />
+
+                                        <TextBlock x:Uid="ImageOcrToolbarPasteLabel" FontSize="12" />
+
                                     </StackPanel>
+
                                 </Button>
+
                                 <Button
+
                                     x:Name="CaptureScreenButton"
+
                                     Grid.Column="2"
+
                                     Height="34"
+
                                     MinWidth="0"
+
                                     Padding="6,0"
+
                                     HorizontalAlignment="Stretch"
-                                    Click="CaptureScreenButton_Click"
-                                    ToolTipService.ToolTip="先最小化本窗口，再框选区域；完成后复制到剪贴板">
+
+                                    Click="CaptureScreenButton_Click">
+
                                     <StackPanel
+
                                         HorizontalAlignment="Center"
+
                                         Orientation="Horizontal"
+
                                         Spacing="4">
+
                                         <FontIcon FontSize="13" Glyph="&#xE7C4;" />
-                                        <TextBlock FontSize="12" Text="截图" />
+
+                                        <TextBlock x:Uid="ImageOcrToolbarCaptureLabel" FontSize="12" />
+
                                     </StackPanel>
+
                                 </Button>
+
                             </Grid>
+
                         </StackPanel>
+
                     </Border>
+
+
+
+                    <Border
+
+                        x:Name="OcrPreprocessSectionHost"
+
+                        Padding="12,10"
+
+                        Style="{StaticResource AppCardStyle}" />
+
+
 
                     <Border Padding="12,10" Style="{StaticResource AppCardStyle}">
+
                         <StackPanel Spacing="6">
+
                             <TextBlock
+
+                                x:Name="ImageOcrRecognizeSectionBlock"
+
+                                x:Uid="ImageOcrRecognizeSectionHeader"
+
                                 FontSize="14"
+
                                 FontWeight="SemiBold"
-                                Text="文字识别"
-                                ToolTipService.ToolTip="选择本机 OCR 引擎并执行识别" />
+
+                                Text="文字识别" />
+
                             <ComboBox
+
                                 x:Name="OcrProviderComboBox"
+
+                                x:Uid="ImageOcrProviderCombo"
+
                                 MinHeight="30"
+
                                 Height="32"
+
                                 Padding="8,4"
-                                FontSize="12"
-                                PlaceholderText="选择识别引擎" />
+
+                                FontSize="12" />
+
                             <Button
+
                                 x:Name="RunOcrButton"
+
                                 Height="34"
+
                                 Padding="12,0"
+
                                 Click="RunOcrButton_Click"
+
                                 IsEnabled="False"
-                                Style="{ThemeResource AccentButtonStyle}"
-                                ToolTipService.ToolTip="开始识别">
+
+                                Style="{ThemeResource AccentButtonStyle}">
+
                                 <StackPanel Orientation="Horizontal" Spacing="6">
+
                                     <FontIcon FontSize="14" Glyph="&#xE768;" />
-                                    <TextBlock FontSize="13" Text="开始识别" />
+
+                                    <TextBlock x:Uid="ImageOcrRunLabel" FontSize="13" />
+
                                 </StackPanel>
+
                             </Button>
+
                         </StackPanel>
+
                     </Border>
 
+
+
                     <Border Style="{StaticResource AppCardStyle}">
+
                         <StackPanel Spacing="10">
+
                             <Grid>
+
                                 <Grid.ColumnDefinitions>
+
                                     <ColumnDefinition Width="*" />
+
                                     <ColumnDefinition Width="Auto" />
+
                                     <ColumnDefinition Width="Auto" />
+
                                 </Grid.ColumnDefinitions>
+
                                 <TextBlock
+
+                                    x:Uid="ImageOcrResultSectionHeader"
+
                                     Grid.Column="0"
+
                                     VerticalAlignment="Center"
+
                                     FontWeight="SemiBold"
+
                                     Style="{ThemeResource SubtitleTextBlockStyle}"
+
                                     Text="识别文本" />
+
                                 <ComboBox
+
                                     x:Name="ResultTextFormatComboBox"
+
                                     Grid.Column="1"
+
                                     MinWidth="120"
+
                                     Height="30"
+
                                     Margin="8,0,8,0"
+
                                     Padding="8,4"
+
                                     VerticalAlignment="Center"
+
                                     FontSize="12"
-                                    SelectionChanged="ResultTextFormatComboBox_SelectionChanged"
-                                    ToolTipService.ToolTip="同一次识别结果下切换展示：纯文本为引擎拼接的整段文字；Markdown 为按行段落化（空行分段）。坐标框选始终来自同一份结构化结果（如 Umi 的 dict），不因切换格式重复识别。">
-                                    <ComboBoxItem Content="纯文本" Tag="plain" />
-                                    <ComboBoxItem Content="Markdown" Tag="md" />
+
+                                    SelectionChanged="ResultTextFormatComboBox_SelectionChanged">
+
+                                    <ComboBoxItem x:Uid="ImageOcrFormatPlain" Tag="plain" />
+
+                                    <ComboBoxItem x:Uid="ImageOcrFormatMd" Tag="md" />
+
                                 </ComboBox>
+
                                 <Button
+
                                     x:Name="ClearResultButton"
+
                                     Grid.Column="2"
+
                                     Height="26"
+
                                     Padding="6,2"
+
                                     Background="Transparent"
+
                                     BorderThickness="0"
-                                    Click="ClearResultButton_Click"
-                                    ToolTipService.ToolTip="清空结果">
+
+                                    Click="ClearResultButton_Click">
+
                                     <FontIcon FontSize="12" Glyph="&#xE74D;" />
+
                                 </Button>
+
                             </Grid>
+
                             <TextBox
+
                                 x:Name="ResultTextBox"
+
+                                x:Uid="ImageOcrResultBox"
+
                                 MinHeight="180"
+
                                 AcceptsReturn="True"
+
                                 BorderThickness="1"
+
                                 FontFamily="Consolas, Microsoft YaHei UI"
+
                                 FontSize="13"
+
                                 Padding="10,8"
-                                PlaceholderText="识别结果将在此处显示，可直接编辑"
+
                                 TextWrapping="Wrap" />
+
                         </StackPanel>
+
                     </Border>
 
+
+
                     <Border Style="{StaticResource AppCardStyle}">
+
                         <StackPanel Spacing="10">
+
                             <TextBlock
+
+                                x:Uid="ImageOcrResultActionsHeader"
+
                                 FontWeight="SemiBold"
+
                                 Style="{ThemeResource SubtitleTextBlockStyle}"
+
                                 Text="结果操作" />
+
                             <Grid>
+
                                 <Grid.ColumnDefinitions>
+
                                     <ColumnDefinition Width="*" />
+
                                     <ColumnDefinition Width="8" />
+
                                     <ColumnDefinition Width="*" />
+
                                 </Grid.ColumnDefinitions>
+
                                 <Button
+
                                     x:Name="CopyResultButton"
+
                                     Grid.Column="0"
+
                                     Height="38"
-                                    Click="CopyResultButton_Click"
-                                    ToolTipService.ToolTip="复制到剪贴板">
+
+                                    Click="CopyResultButton_Click">
+
                                     <StackPanel Orientation="Horizontal" Spacing="6">
+
                                         <FontIcon FontSize="13" Glyph="&#xE8C8;" />
-                                        <TextBlock FontSize="13" Text="复制文本" />
+
+                                        <TextBlock x:Uid="ImageOcrCopyLabel" FontSize="13" />
+
                                     </StackPanel>
+
                                 </Button>
+
                                 <Button
+
                                     x:Name="SaveResultButton"
+
                                     Grid.Column="2"
+
                                     Height="38"
-                                    Click="SaveResultButton_Click"
-                                    ToolTipService.ToolTip="按上方所选格式保存（默认 .txt 或 .md），内容为当前文本框">
+
+                                    Click="SaveResultButton_Click">
+
                                     <StackPanel Orientation="Horizontal" Spacing="6">
+
                                         <FontIcon FontSize="13" Glyph="&#xE74E;" />
-                                        <TextBlock FontSize="13" Text="保存文件" />
+
+                                        <TextBlock x:Uid="ImageOcrSaveLabel" FontSize="13" />
+
                                     </StackPanel>
+
                                 </Button>
+
                             </Grid>
+
                         </StackPanel>
+
                     </Border>
+
                 </StackPanel>
+
             </Grid>
 
+
+
             <!-- 底部状态（随整页一起滚动） -->
+
             <Border Padding="16,12" Style="{StaticResource AppCardStyle}">
+
                 <TextBlock
+
                     x:Name="RecognitionInfo"
+
+                    x:Uid="ImageOcrStatusIdle"
+
                     VerticalAlignment="Center"
+
                     FontSize="13"
+
                     Opacity="0.65"
-                    Text="等待识别..." />
+
+                    TextWrapping="Wrap" />
+
             </Border>
+
         </StackPanel>
+
     </ScrollViewer>
+
 </Page>
+

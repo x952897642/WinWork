@@ -168,4 +168,5 @@ public sealed partial class SettingsPage : Page
             string.Equals(tag, "tencent", StringComparison.OrdinalIgnoreCase)
             || string.Equals(tag, "microsoft", StringComparison.OrdinalIgnoreCase);
     }
+
 }

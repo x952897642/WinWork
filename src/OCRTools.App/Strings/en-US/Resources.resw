@@ -39,37 +39,138 @@
   <data name="SettingsLanguage.Header" xml:space="preserve"><value>App language</value></data>
   <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>Tip</value></data>
   <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>Changing language usually requires restarting the app.</value></data>
+  <data name="SettingsLanguageTip.Title" xml:space="preserve"><value>Tip</value></data>
+  <data name="SettingsLanguageTip.Message" xml:space="preserve"><value>Changing language usually requires restarting the app to take full effect.</value></data>
+  <data name="SettingsOcrTip.Title" xml:space="preserve"><value>Tip</value></data>
+  <data name="SettingsOcrTip.Message" xml:space="preserve"><value>umi-ocr is recommended for coordinates and line layout. Windows system OCR is fallback-only and often lower quality.</value></data>
+  <data name="SettingsThemeSystem.Content" xml:space="preserve"><value>System</value></data>
+  <data name="SettingsThemeLight.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="SettingsThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsScreenshotHeader.Text" xml:space="preserve"><value>Screenshot OCR</value></data>
+  <data name="SettingsScreenshotHotkeyToggle.Header" xml:space="preserve"><value>Enable global hotkey</value></data>
+  <data name="SettingsScreenshotPreset.Header" xml:space="preserve"><value>Hotkey</value></data>
+  <data name="SettingsScreenshotHint.Text" xml:space="preserve"><value>The hotkey works from any UI; it opens single-image OCR and starts region capture (may fail if another app registers the same hotkey).</value></data>
+  <data name="SettingsOcrItemUmi.Content" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
+  <data name="SettingsOcrItemTencent.Content" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
+  <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
+  <data name="SettingsLangSystem.Content" xml:space="preserve"><value>System default</value></data>
+  <data name="SettingsLangZhCn.Content" xml:space="preserve"><value>Chinese (Simplified)</value></data>
+  <data name="SettingsLangEnUs.Content" xml:space="preserve"><value>English (US)</value></data>
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
 
-  <!-- ImageOcrToolPage -->
-  <data name="ImageOcrTitle.Text" xml:space="preserve"><value>Single Image OCR</value></data>
-  <data name="ImageOcrDescription.Text" xml:space="preserve"><value>Select an image and it will be recognized via local LocalApi.</value></data>
-  <data name="ImageOcrImportSection.Text" xml:space="preserve"><value>Import Image</value></data>
-  <data name="ImageOcrPickButton.Content" xml:space="preserve"><value>Select File</value></data>
-  <data name="ImageOcrPasteButton.Content" xml:space="preserve"><value>Paste Image</value></data>
-  <data name="ImageOcrCaptureButton.Content" xml:space="preserve"><value>Screenshot</value></data>
-  <data name="ImageOcrPreprocessSection.Text" xml:space="preserve"><value>Image Preprocessing</value></data>
-  <data name="ImageOcrRotateLeftButton.Content" xml:space="preserve"><value>Rotate Left</value></data>
-  <data name="ImageOcrRotateRightButton.Content" xml:space="preserve"><value>Rotate Right</value></data>
-  <data name="ImageOcrCropButton.Content" xml:space="preserve"><value>Crop</value></data>
-  <data name="ImageOcrResetButton.Content" xml:space="preserve"><value>Reset</value></data>
-  <data name="ImageOcrSettingsSection.Text" xml:space="preserve"><value>OCR Settings</value></data>
-  <data name="ImageOcrProviderPlaceholder.Text" xml:space="preserve"><value>Select OCR Engine</value></data>
-  <data name="ImageOcrRunButton.Content" xml:space="preserve"><value>Start Recognition</value></data>
-  <data name="ImageOcrResultSection.Text" xml:space="preserve"><value>Recognition Result</value></data>
-  <data name="ImageOcrResultPlaceholder.Text" xml:space="preserve"><value>Recognition result will be displayed here</value></data>
-  <data name="ImageOcrResultActionSection.Text" xml:space="preserve"><value>Result Actions</value></data>
-  <data name="ImageOcrCopyButton.Content" xml:space="preserve"><value>Copy Result</value></data>
-  <data name="ImageOcrSaveButton.Content" xml:space="preserve"><value>Save Result</value></data>
-  <data name="ImageOcrClearButton.Content" xml:space="preserve"><value>Clear</value></data>
-  <data name="ImageOcrInfoSection.Text" xml:space="preserve"><value>Recognition Info</value></data>
-  <data name="ImageOcrDragDropHint.Text" xml:space="preserve"><value>Drag and drop image here or click buttons below to select</value></data>
+  <!-- ImageOcrToolPage (x:Uid) -->
+  <data name="ImageOcrTitle.Text" xml:space="preserve"><value>Single image OCR</value></data>
+  <data name="ImageOcrSubtitle.Text" xml:space="preserve"><value>OCR lab: extract text; try preprocessing and engines; drag, paste, and export</value></data>
+  <data name="ImageOcrPreviewHeader.Text" xml:space="preserve"><value>Preview</value></data>
+  <data name="ImageOcrPreviewZoomHint.Text" xml:space="preserve"><value>Ctrl + mouse wheel to zoom preview</value></data>
+  <data name="ImageOcrEmptyDrop.Text" xml:space="preserve"><value>Drag an image here</value></data>
+  <data name="ImageOcrEmptyFormats.Text" xml:space="preserve"><value>PNG, JPG, BMP, WebP, …</value></data>
+  <data name="ImageOcrEmptyPickLabel.Text" xml:space="preserve"><value>Choose file</value></data>
+  <data name="ImageOcrEmptyPickButton.Content" xml:space="preserve"><value>Choose file</value></data>
+  <data name="ImageOcrLoadingLabel.Text" xml:space="preserve"><value>Recognizing…</value></data>
+  <data name="ImageOcrSourceHeader.Text" xml:space="preserve"><value>Image source</value></data>
+  <data name="ImageOcrToolbarOpenLabel.Text" xml:space="preserve"><value>Open</value></data>
+  <data name="ImageOcrToolbarPasteLabel.Text" xml:space="preserve"><value>Paste</value></data>
+  <data name="ImageOcrToolbarCaptureLabel.Text" xml:space="preserve"><value>Capture</value></data>
+  <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve"><value>Recognition</value></data>
+  <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>Select OCR engine</value></data>
+  <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>Run OCR</value></data>
+  <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>Recognized text</value></data>
+  <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>Plain text</value></data>
+  <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
+  <data name="ImageOcrResultActionsHeader.Text" xml:space="preserve"><value>Actions</value></data>
+  <data name="ImageOcrCopyLabel.Text" xml:space="preserve"><value>Copy text</value></data>
+  <data name="ImageOcrSaveLabel.Text" xml:space="preserve"><value>Save file</value></data>
+  <data name="ImageOcrStatusIdle.Text" xml:space="preserve"><value>Waiting…</value></data>
+  <data name="ImageOcrResultBox.PlaceholderText" xml:space="preserve"><value>Results appear here; you can edit</value></data>
+
+  <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve"><value>Markdown supported; headings, lists, etc. Save as .md</value></data>
+  <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve"><value>Results appear here; you can edit</value></data>
+  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Image preprocessing</value></data>
+  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>Applied before OCR; options are saved for batch OCR too</value></data>
+  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>OpenCV pipeline: trim margins → long-edge resize (not DPI) → CLAHE → bilateral denoise → deskew → optional perspective → optional adaptive binarize. Deep-learning OCR (e.g. PP-OCR) often works better without binarization; avoids bogus 96 DPI upscaling blur.</value></data>
+  <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve"><value>Preprocessing off</value></data>
+  <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve"><value>Preprocessing on</value></data>
+  <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve"><value>Trim white margins</value></data>
+  <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve"><value>Scale long edge to 720–2048 px (recommended)</value></data>
+  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>CLAHE contrast</value></data>
+  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>Bilateral denoise (edge-preserving)</value></data>
+  <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve"><value>Auto deskew</value></data>
+  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>Adaptive binarize (light scans; turn off for neural OCR if unclear)</value></data>
+  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve"><value>Perspective correction (needs clear quadrilateral)</value></data>
+  <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve"><value>Preview updated · run OCR again to refresh text and boxes</value></data>
+  <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve"><value>Drop image to load</value></data>
+  <data name="Code_Format_Error" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Code_ImageOcr_DisplayName_Clipboard" xml:space="preserve"><value>Clipboard image</value></data>
+  <data name="Code_ImageOcr_ClipboardEmpty" xml:space="preserve"><value>No image or file in clipboard</value></data>
+  <data name="Code_ImageOcr_ScreenshotWorking" xml:space="preserve"><value>Capturing screen…</value></data>
+  <data name="Code_ImageOcr_ScreenshotSelectRegion" xml:space="preserve"><value>Drag to select region</value></data>
+  <data name="Code_ImageOcr_DisplayName_Region" xml:space="preserve"><value>Region capture</value></data>
+  <data name="Code_ImageOcr_LoadedRegionClipboard" xml:space="preserve"><value>Loaded: {0} · copied to clipboard · run OCR or reopen on the right</value></data>
+  <data name="Code_ImageOcr_ScreenshotCancelled" xml:space="preserve"><value>Capture cancelled</value></data>
+  <data name="Code_Format_ScreenshotFailed" xml:space="preserve"><value>Capture failed: {0}</value></data>
+  <data name="Code_Format_LoadedHint" xml:space="preserve"><value>Loaded: {0} · run OCR or reopen on the right</value></data>
+  <data name="Code_ImageOcr_PickImageFirst" xml:space="preserve"><value>Choose an image first</value></data>
+  <data name="Code_ImageOcr_Recognizing" xml:space="preserve"><value>Recognizing…</value></data>
+  <data name="Code_ImageOcr_ProviderNotRegistered" xml:space="preserve"><value>Selected OCR engine is not registered</value></data>
+  <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve"><value>Could not prepare image for OCR</value></data>
+  <data name="Code_Format_RecognizeDone" xml:space="preserve"><value>Done in {0:F2} s, {1} line(s)</value></data>
+  <data name="Code_Format_RecognizeError" xml:space="preserve"><value>OCR error: {0}</value></data>
+  <data name="Code_ImageOcr_Copied" xml:space="preserve"><value>Copied to clipboard</value></data>
+  <data name="Code_FileType_Markdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="Code_FileType_PlainText" xml:space="preserve"><value>Plain text</value></data>
+  <data name="Code_Format_SavedTo" xml:space="preserve"><value>Saved to: {0}</value></data>
+  <data name="Code_Format_SaveError" xml:space="preserve"><value>Save error: {0}</value></data>
+  <data name="Code_ImageOcr_ResultCleared" xml:space="preserve"><value>Result cleared</value></data>
+  <data name="Code_ImageOcr_WordEditHint" xml:space="preserve"><value>Edit text (saved when flyout closes)</value></data>
+  <data name="Code_Format_WordTooltip" xml:space="preserve"><value>Click to edit “{0}”</value></data>
+  <data name="Code_ImageOcrTt_SourceSection" xml:space="preserve"><value>From file, clipboard, or screenshot</value></data>
+  <data name="Code_ImageOcrTt_OpenFile" xml:space="preserve"><value>Open image file</value></data>
+  <data name="Code_ImageOcrTt_Paste" xml:space="preserve"><value>Paste image from clipboard</value></data>
+  <data name="Code_ImageOcrTt_Capture" xml:space="preserve"><value>Minimize this window, then select region; copied to clipboard when done</value></data>
+  <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve"><value>Run OCR</value></data>
+  <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve"><value>Switch display only; same OCR result. Plain = engine text; Markdown = line breaks. Boxes follow structured data (e.g. Umi dict).</value></data>
+  <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve"><value>Clear result</value></data>
+  <data name="Code_ImageOcrTt_Copy" xml:space="preserve"><value>Copy to clipboard</value></data>
+  <data name="Code_ImageOcrTt_Save" xml:space="preserve"><value>Save using format above (.txt / .md)</value></data>
+  <data name="Code_ImageOcrTt_EngineSection" xml:space="preserve"><value>Choose engine and run</value></data>
+
+  <data name="OcrProvider_UmiLabel" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
+  <data name="OcrProvider_TencentLabel" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
+  <data name="OcrProvider_MicrosoftLabel" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
+
+  <data name="BatchStatus_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="BatchStatus_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="BatchStatus_Succeeded" xml:space="preserve"><value>Done</value></data>
+  <data name="BatchStatus_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="BatchStatus_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Code_Batch_QualityUnknown" xml:space="preserve"><value>Confidence unknown</value></data>
+  <data name="Code_Batch_QualityHint" xml:space="preserve"><value>Low-confidence words {0}% · min {1}</value></data>
+  <data name="Code_Batch_AddedN" xml:space="preserve"><value>Added {0} file(s)</value></data>
+  <data name="Code_Format_BatchAddFailed" xml:space="preserve"><value>Add failed: {0}</value></data>
+  <data name="Code_Format_BatchRemovedN" xml:space="preserve"><value>Removed {0} item(s)</value></data>
+  <data name="Code_Batch_SelectToRemove" xml:space="preserve"><value>Select items to remove</value></data>
+  <data name="Code_Batch_ListCleared" xml:space="preserve"><value>List cleared</value></data>
+  <data name="Code_Batch_AddImagesFirst" xml:space="preserve"><value>Add images first</value></data>
+  <data name="Code_Batch_NoPendingTasks" xml:space="preserve"><value>No pending tasks (only “pending” items run)</value></data>
+  <data name="Code_Batch_RecognizingN" xml:space="preserve"><value>Recognizing… ({0} image(s))</value></data>
+  <data name="Code_Batch_DoneOrCancelled" xml:space="preserve"><value>Batch finished</value></data>
+  <data name="Code_Batch_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Code_Batch_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="Code_Batch_NoExportable" xml:space="preserve"><value>No successful results to export</value></data>
+  <data name="Code_FileType_Word" xml:space="preserve"><value>Word document</value></data>
+  <data name="Code_Format_BatchExported" xml:space="preserve"><value>Exported: {0}</value></data>
+  <data name="Code_Format_BatchExportFailed" xml:space="preserve"><value>Export failed: {0}</value></data>
+  <data name="Code_BatchDetail_Pending" xml:space="preserve"><value>Not started</value></data>
+  <data name="Code_BatchDetail_Running" xml:space="preserve"><value>Running…</value></data>
+  <data name="Code_BatchDetail_Failed" xml:space="preserve"><value>Failed (see error below)</value></data>
+  <data name="Code_BatchDetail_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
 
   <!-- BatchImageOcrPage -->
   <data name="BatchOcrTitle.Text" xml:space="preserve"><value>Batch OCR</value></data>
-  <data name="BatchOcrDescription.Text" xml:space="preserve"><value>Recognize multiple images and export one Word document; low-confidence text is highlighted</value></data>
+  <data name="BatchOcrDescription.Text" xml:space="preserve"><value>Recognize multiple images and export one Word document; low-confidence text is highlighted. Each image is auto preprocessed for OCR (long-edge scale, contrast, denoise, deskew). Single image OCR toggles are for experiments only and do not affect batch.</value></data>
   <data name="BatchOcrAddImages.Content" xml:space="preserve"><value>Add images</value></data>
   <data name="BatchOcrRemoveSelected.Content" xml:space="preserve"><value>Remove selected</value></data>
   <data name="BatchOcrClearAll.Content" xml:space="preserve"><value>Clear all</value></data>

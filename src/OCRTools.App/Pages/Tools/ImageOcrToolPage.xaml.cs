@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.UI;
 using Microsoft.UI.Input;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -35,7 +36,21 @@ public sealed partial class ImageOcrToolPage : Page
     [DllImport("user32.dll")]
     private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
-    private byte[]? _imageBytes;
+    private byte[]? _sourceImageBytes;
+    private byte[]? _cachedPreparedBytes;
+    private string? _preparedFingerprint;
+    private int _preprocessRebuildSeq;
+    private bool _suppressPreprocessEvents;
+
+    private ToggleSwitch _preprocessMasterToggle = null!;
+    private StackPanel _preprocessOptionsPanel = null!;
+    private CheckBox _preprocessTrimCheck = null!;
+    private CheckBox _preprocessLongEdgeCheck = null!;
+    private CheckBox _preprocessClaheCheck = null!;
+    private CheckBox _preprocessDenoiseCheck = null!;
+    private CheckBox _preprocessDeskewCheck = null!;
+    private CheckBox _preprocessBinarizeCheck = null!;
+    private CheckBox _preprocessPerspectiveCheck = null!;
     private IReadOnlyList<OCRTools.OcrProviders.OcrLine>? _lastOcrLines;
     private double _lastTextAngle;
     private double _previewZoomScale = 1.0;
@@ -49,6 +64,8 @@ public sealed partial class ImageOcrToolPage : Page
     public ImageOcrToolPage()
     {
         InitializeComponent();
+        BuildOcrPreprocessSectionUi();
+        LoadPreprocessUiFromSettings();
         ResultTextFormatComboBox.SelectedIndex = 0;
         ApplyResultFormatPlaceholder();
         InitializeOcrProviders();
@@ -60,6 +77,8 @@ public sealed partial class ImageOcrToolPage : Page
 
     private void ImageOcrToolPage_Loaded(object sender, RoutedEventArgs e)
     {
+        ApplyLocalizedToolTips();
+
         if (!ScreenshotHotkeyService.PendingCaptureAfterNavigate)
         {
             return;
@@ -67,6 +86,20 @@ public sealed partial class ImageOcrToolPage : Page
 
         ScreenshotHotkeyService.PendingCaptureAfterNavigate = false;
         RequestScreenshotCapture();
+    }
+
+    private void ApplyLocalizedToolTips()
+    {
+        ToolTipService.SetToolTip(ImageOcrSourceHeaderBlock, AppResources.Get("Code_ImageOcrTt_SourceSection"));
+        ToolTipService.SetToolTip(ToolbarOpenImageButton, AppResources.Get("Code_ImageOcrTt_OpenFile"));
+        ToolTipService.SetToolTip(PasteImageButton, AppResources.Get("Code_ImageOcrTt_Paste"));
+        ToolTipService.SetToolTip(CaptureScreenButton, AppResources.Get("Code_ImageOcrTt_Capture"));
+        ToolTipService.SetToolTip(ImageOcrRecognizeSectionBlock, AppResources.Get("Code_ImageOcrTt_EngineSection"));
+        ToolTipService.SetToolTip(RunOcrButton, AppResources.Get("Code_ImageOcrTt_RunOcr"));
+        ToolTipService.SetToolTip(ResultTextFormatComboBox, AppResources.Get("Code_ImageOcrTt_ResultFormat"));
+        ToolTipService.SetToolTip(ClearResultButton, AppResources.Get("Code_ImageOcrTt_ClearResult"));
+        ToolTipService.SetToolTip(CopyResultButton, AppResources.Get("Code_ImageOcrTt_Copy"));
+        ToolTipService.SetToolTip(SaveResultButton, AppResources.Get("Code_ImageOcrTt_Save"));
     }
 
     /// <summary>供全局快捷键调用，与「截图」按钮同一流程。</summary>
@@ -88,8 +121,8 @@ public sealed partial class ImageOcrToolPage : Page
     private void ApplyResultFormatPlaceholder()
     {
         ResultTextBox.PlaceholderText = IsMarkdownResultFormat()
-            ? "支持 Markdown；可将标题、列表等写入此处，保存为 .md 文件"
-            : "识别结果将在此处显示，可直接编辑";
+            ? AppResources.Get("Code_ImageOcr_ResultPlaceholderMd")
+            : AppResources.Get("Code_ImageOcr_ResultPlaceholderPlain");
     }
 
     private static string LinesToMarkdown(IReadOnlyList<OcrLine>? lines, string fallbackPlain)
@@ -182,10 +215,242 @@ public sealed partial class ImageOcrToolPage : Page
 
     private void InitializeOcrProviders() => OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
 
+    private void BuildOcrPreprocessSectionUi()
+    {
+        var root = new StackPanel { Spacing = 8 };
+        var title = new TextBlock
+        {
+            Text = AppResources.Get("Code_ImageOcr_PreprocessTitle"),
+            FontSize = 14,
+            FontWeight = FontWeights.SemiBold,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        ToolTipService.SetToolTip(title, AppResources.Get("Code_ImageOcr_PreprocessIntro"));
+        root.Children.Add(title);
+
+        root.Children.Add(new TextBlock
+        {
+            Text = AppResources.Get("Code_ImageOcr_PreprocessOrderHint"),
+            FontSize = 11,
+            Opacity = 0.48,
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        _preprocessMasterToggle = new ToggleSwitch
+        {
+            MinWidth = 0,
+            OffContent = AppResources.Get("Code_ImageOcr_PreprocessOff"),
+            OnContent = AppResources.Get("Code_ImageOcr_PreprocessOn"),
+        };
+        _preprocessMasterToggle.Toggled += PreprocessMasterToggle_Toggled;
+        root.Children.Add(_preprocessMasterToggle);
+
+        _preprocessOptionsPanel = new StackPanel { Spacing = 4 };
+        _preprocessTrimCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessTrim"));
+        _preprocessLongEdgeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessLongEdge"));
+        _preprocessClaheCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessClahe"));
+        _preprocessDenoiseCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDenoise"));
+        _preprocessDeskewCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDeskew"));
+        _preprocessBinarizeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessBinarize"));
+        _preprocessPerspectiveCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessPerspective"));
+        _preprocessOptionsPanel.Children.Add(_preprocessTrimCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessLongEdgeCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessClaheCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessDenoiseCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessDeskewCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessBinarizeCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessPerspectiveCheck);
+        root.Children.Add(_preprocessOptionsPanel);
+
+        OcrPreprocessSectionHost.Child = root;
+    }
+
+    private CheckBox CreatePreprocessCheckBox(string label)
+    {
+        var cb = new CheckBox { Content = label };
+        cb.Checked += PreprocessSubOption_Changed;
+        cb.Unchecked += PreprocessSubOption_Changed;
+        return cb;
+    }
+
+    private void LoadPreprocessUiFromSettings()
+    {
+        _suppressPreprocessEvents = true;
+        var s = AppSettings.Current;
+        _preprocessMasterToggle.IsOn = s.OcrPreprocessEnabled;
+        _preprocessTrimCheck.IsChecked = s.OcrPreprocessTrimMargins;
+        _preprocessLongEdgeCheck.IsChecked = s.OcrPreprocessNormalize300Dpi;
+        _preprocessClaheCheck.IsChecked = s.OcrPreprocessContrastClahe;
+        _preprocessDenoiseCheck.IsChecked = s.OcrPreprocessDenoise;
+        _preprocessDeskewCheck.IsChecked = s.OcrPreprocessDeskew;
+        _preprocessBinarizeCheck.IsChecked = s.OcrPreprocessBinarize;
+        _preprocessPerspectiveCheck.IsChecked = s.OcrPreprocessPerspective;
+        SetPreprocessSubOptionsInteractive(_preprocessMasterToggle.IsOn);
+        _suppressPreprocessEvents = false;
+    }
+
+    private void SetPreprocessSubOptionsInteractive(bool preprocessOn)
+    {
+        _preprocessTrimCheck.IsEnabled = preprocessOn;
+        _preprocessLongEdgeCheck.IsEnabled = preprocessOn;
+        _preprocessClaheCheck.IsEnabled = preprocessOn;
+        _preprocessDenoiseCheck.IsEnabled = preprocessOn;
+        _preprocessDeskewCheck.IsEnabled = preprocessOn;
+        _preprocessBinarizeCheck.IsEnabled = preprocessOn;
+        _preprocessPerspectiveCheck.IsEnabled = preprocessOn;
+    }
+
+    private OcrImagePreprocessOptions ReadPreprocessOptionsFromUi() => new(
+        _preprocessMasterToggle.IsOn,
+        _preprocessTrimCheck.IsChecked == true,
+        _preprocessDeskewCheck.IsChecked == true,
+        _preprocessBinarizeCheck.IsChecked == true,
+        _preprocessLongEdgeCheck.IsChecked == true,
+        _preprocessDenoiseCheck.IsChecked == true,
+        _preprocessClaheCheck.IsChecked == true,
+        _preprocessPerspectiveCheck.IsChecked == true);
+
+    private void SavePreprocessSettingsFromUi() => ReadPreprocessOptionsFromUi().ApplyToAppSettings();
+
+    private static string BuildPreprocessFingerprint(byte[] src, OcrImagePreprocessOptions o) =>
+        $"{src.Length}\u001f{o.Enable}\u001f{o.TrimMargins}\u001f{o.Deskew}\u001f{o.Binarize}\u001f{o.NormalizeLongEdge}\u001f{o.Denoise}\u001f{o.ContrastClahe}\u001f{o.PerspectiveCorrection}";
+
+    private void PreprocessMasterToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        SetPreprocessSubOptionsInteractive(_preprocessMasterToggle.IsOn);
+        if (_suppressPreprocessEvents)
+        {
+            return;
+        }
+
+        AppSettings.Current.OcrPreprocessEnabled = _preprocessMasterToggle.IsOn;
+        SchedulePreprocessRebuild();
+    }
+
+    private void PreprocessSubOption_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressPreprocessEvents)
+        {
+            return;
+        }
+
+        SavePreprocessSettingsFromUi();
+        SchedulePreprocessRebuild();
+    }
+
+    private void SchedulePreprocessRebuild()
+    {
+        if (_suppressPreprocessEvents)
+        {
+            return;
+        }
+
+        var dq = global::Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (dq is null)
+        {
+            return;
+        }
+
+        var src = _sourceImageBytes;
+        if (src is null)
+        {
+            return;
+        }
+
+        var seq = ++_preprocessRebuildSeq;
+        var opts = ReadPreprocessOptionsFromUi();
+        SavePreprocessSettingsFromUi();
+
+        _ = Task.Run(() =>
+        {
+            byte[] preview;
+            try
+            {
+                preview = opts.HasWork ? OcrImagePreprocessor.PrepareForOcr(src, opts) : src;
+            }
+            catch
+            {
+                preview = src;
+            }
+
+            dq.TryEnqueue(() =>
+            {
+                if (seq != _preprocessRebuildSeq)
+                {
+                    return;
+                }
+
+                _cachedPreparedBytes = opts.HasWork ? preview : null;
+                _preparedFingerprint = BuildPreprocessFingerprint(src, opts);
+                _ = ApplyPreprocessedPreviewAsync(preview);
+            });
+        });
+    }
+
+    private async Task ApplyPreprocessedPreviewAsync(byte[] previewBytes)
+    {
+        await UpdatePreviewImage(previewBytes);
+        InvalidateOverlayAfterPreprocessVisualChanged();
+    }
+
+    private void InvalidateOverlayAfterPreprocessVisualChanged()
+    {
+        if (_lastOcrLines is null)
+        {
+            return;
+        }
+
+        _lastOcrLines = null;
+        _lastTextAngle = 0;
+        _lastOcrPlainSnapshot = null;
+        _lastOcrMarkdownSnapshot = null;
+        ResultCanvas.Children.Clear();
+        _overlayEditableTexts.Clear();
+        RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_PreprocessPreviewStale");
+    }
+
+    private async Task EnsurePreparedForOcrAsync()
+    {
+        if (_sourceImageBytes is null)
+        {
+            return;
+        }
+
+        var opts = ReadPreprocessOptionsFromUi();
+        SavePreprocessSettingsFromUi();
+        if (!opts.HasWork)
+        {
+            _cachedPreparedBytes = null;
+            _preparedFingerprint = null;
+            return;
+        }
+
+        var fp = BuildPreprocessFingerprint(_sourceImageBytes, opts);
+        if (_cachedPreparedBytes is not null && fp == _preparedFingerprint)
+        {
+            return;
+        }
+
+        var src = _sourceImageBytes;
+        _cachedPreparedBytes = await Task.Run(() => OcrImagePreprocessor.PrepareForOcr(src, opts));
+        _preparedFingerprint = fp;
+    }
+
+    private byte[]? GetBytesForOcr()
+    {
+        if (_sourceImageBytes is null)
+        {
+            return null;
+        }
+
+        var o = ReadPreprocessOptionsFromUi();
+        return o.HasWork ? (_cachedPreparedBytes ?? _sourceImageBytes) : _sourceImageBytes;
+    }
+
     private void PreviewGrid_DragOver(object sender, DragEventArgs e)
     {
         e.AcceptedOperation = DataPackageOperation.Copy;
-        e.DragUIOverride.Caption = "放置图片以加载";
+        e.DragUIOverride.Caption = AppResources.Get("Code_ImageOcr_DragDropCaption");
     }
 
     private async void PreviewGrid_Drop(object sender, DragEventArgs e)
@@ -203,7 +468,7 @@ public sealed partial class ImageOcrToolPage : Page
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_Error", ex.Message);
         }
     }
 
@@ -242,7 +507,7 @@ public sealed partial class ImageOcrToolPage : Page
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_Error", ex.Message);
         }
     }
 
@@ -260,7 +525,7 @@ public sealed partial class ImageOcrToolPage : Page
                 await reader.LoadAsync(size);
                 var bytes = new byte[size];
                 reader.ReadBytes(bytes);
-                await LoadImageFromBytesAsync(bytes, "剪贴板图片");
+                await LoadImageFromBytesAsync(bytes, AppResources.Get("Code_ImageOcr_DisplayName_Clipboard"));
             }
             else if (dataPackageView.Contains(StandardDataFormats.StorageItems))
             {
@@ -276,12 +541,12 @@ public sealed partial class ImageOcrToolPage : Page
             }
             else
             {
-                RecognitionInfo.Text = "剪贴板中没有图片或文件";
+                RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ClipboardEmpty");
             }
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_Error", ex.Message);
         }
     }
 
@@ -297,7 +562,7 @@ public sealed partial class ImageOcrToolPage : Page
             CaptureScreenButton.IsEnabled = false;
         }
 
-        RecognitionInfo.Text = "正在截取屏幕…";
+        RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ScreenshotWorking");
 
         var mainHwnd = IntPtr.Zero;
         var minimizedMain = false;
@@ -327,7 +592,7 @@ public sealed partial class ImageOcrToolPage : Page
                 fullPng = ScreenCaptureService.CaptureVirtualScreenToPngBytes();
             }
 
-            RecognitionInfo.Text = "拖动鼠标框选识别区域";
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ScreenshotSelectRegion");
 
             var tcs = new TaskCompletionSource<byte[]?>();
             var overlay = new ScreenshotRegionWindow(fullPng, tcs);
@@ -343,18 +608,19 @@ public sealed partial class ImageOcrToolPage : Page
 
             if (cropped is { Length: > 0 })
             {
-                await LoadImageFromBytesAsync(cropped, "框选截图");
+                var regionName = AppResources.Get("Code_ImageOcr_DisplayName_Region");
+                await LoadImageFromBytesAsync(cropped, regionName);
                 await CopyPngBytesToClipboardAsync(cropped);
-                RecognitionInfo.Text = "已加载：框选截图 · 已复制到剪贴板 · 点击「开始识别」，或在右侧重新打开图片";
+                RecognitionInfo.Text = AppResources.Format("Code_ImageOcr_LoadedRegionClipboard", regionName);
             }
             else
             {
-                RecognitionInfo.Text = "已取消截图";
+                RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ScreenshotCancelled");
             }
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"截图失败：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_ScreenshotFailed", ex.Message);
         }
         finally
         {
@@ -396,7 +662,7 @@ public sealed partial class ImageOcrToolPage : Page
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_Error", ex.Message);
         }
     }
 
@@ -404,8 +670,11 @@ public sealed partial class ImageOcrToolPage : Page
     {
         try
         {
-            _imageBytes = bytes;
-            await UpdatePreviewImage(_imageBytes);
+            _sourceImageBytes = bytes;
+            _cachedPreparedBytes = null;
+            _preparedFingerprint = null;
+            await UpdatePreviewImage(_sourceImageBytes);
+            SchedulePreprocessRebuild();
 
             EmptyState.Visibility = Visibility.Collapsed;
             PreviewZoomRoot.Visibility = Visibility.Visible;
@@ -419,11 +688,11 @@ public sealed partial class ImageOcrToolPage : Page
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
             RunOcrButton.IsEnabled = true;
-            RecognitionInfo.Text = $"已加载：{displayNameForStatus} · 点击「开始识别」，或在右侧重新打开图片";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_LoadedHint", displayNameForStatus);
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_Error", ex.Message);
         }
     }
 
@@ -437,9 +706,9 @@ public sealed partial class ImageOcrToolPage : Page
 
     private async void RunOcrButton_Click(object sender, RoutedEventArgs e)
     {
-        if (_imageBytes == null)
+        if (_sourceImageBytes == null)
         {
-            RecognitionInfo.Text = "请先选择图片";
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_PickImageFirst");
             return;
         }
 
@@ -447,18 +716,33 @@ public sealed partial class ImageOcrToolPage : Page
         {
             RunOcrButton.IsEnabled = false;
             LoadingOverlay.Visibility = Visibility.Visible;
-            RecognitionInfo.Text = "正在识别...";
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_Recognizing");
 
             var ocrProviderId = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
             if (!App.OcrProviders.TryGet(ocrProviderId, out var provider))
             {
-                RecognitionInfo.Text = "所选 OCR 引擎未注册";
+                RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ProviderNotRegistered");
                 RunOcrButton.IsEnabled = true;
                 return;
             }
 
+            await EnsurePreparedForOcrAsync();
+            if (ReadPreprocessOptionsFromUi().HasWork && _cachedPreparedBytes is not null)
+            {
+                await UpdatePreviewImage(_cachedPreparedBytes);
+            }
+
+            var bytesForOcr = GetBytesForOcr();
+            if (bytesForOcr is null || bytesForOcr.Length == 0)
+            {
+                RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_CannotPrepareImage");
+                RunOcrButton.IsEnabled = true;
+                LoadingOverlay.Visibility = Visibility.Collapsed;
+                return;
+            }
+
             var startTime = DateTime.Now;
-            var result = await provider.RecognizeAsync(new OcrRequest(_imageBytes));
+            var result = await provider.RecognizeAsync(new OcrRequest(bytesForOcr));
             var endTime = DateTime.Now;
             var duration = endTime - startTime;
 
@@ -478,11 +762,11 @@ public sealed partial class ImageOcrToolPage : Page
                 ResultCanvas.Children.Clear();
             }
 
-            RecognitionInfo.Text = $"识别完成，耗时：{duration.TotalSeconds:F2} 秒，共 {result.Lines?.Count ?? 0} 行";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_RecognizeDone", duration.TotalSeconds, result.Lines?.Count ?? 0);
         }
         catch (Exception ex)
         {
-            RecognitionInfo.Text = $"识别错误：{ex.Message}";
+            RecognitionInfo.Text = AppResources.Format("Code_Format_RecognizeError", ex.Message);
             _lastOcrPlainSnapshot = null;
             _lastOcrMarkdownSnapshot = null;
             ResultTextBox.Text = ex.ToString();
@@ -501,7 +785,7 @@ public sealed partial class ImageOcrToolPage : Page
             var dataPackage = new DataPackage();
             dataPackage.SetText(ResultTextBox.Text);
             Clipboard.SetContent(dataPackage);
-            RecognitionInfo.Text = "结果已复制到剪贴板";
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_Copied");
         }
     }
 
@@ -515,14 +799,14 @@ public sealed partial class ImageOcrToolPage : Page
                 savePicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
                 if (IsMarkdownResultFormat())
                 {
-                    savePicker.FileTypeChoices.Add("Markdown", new[] { ".md" });
-                    savePicker.FileTypeChoices.Add("纯文本", new[] { ".txt" });
+                    savePicker.FileTypeChoices.Add(AppResources.Get("Code_FileType_Markdown"), new[] { ".md" });
+                    savePicker.FileTypeChoices.Add(AppResources.Get("Code_FileType_PlainText"), new[] { ".txt" });
                     savePicker.SuggestedFileName = "OCR_Result.md";
                 }
                 else
                 {
-                    savePicker.FileTypeChoices.Add("纯文本", new[] { ".txt" });
-                    savePicker.FileTypeChoices.Add("Markdown", new[] { ".md" });
+                    savePicker.FileTypeChoices.Add(AppResources.Get("Code_FileType_PlainText"), new[] { ".txt" });
+                    savePicker.FileTypeChoices.Add(AppResources.Get("Code_FileType_Markdown"), new[] { ".md" });
                     savePicker.SuggestedFileName = "OCR_Result.txt";
                 }
 
@@ -536,12 +820,12 @@ public sealed partial class ImageOcrToolPage : Page
                 if (file != null)
                 {
                     await File.WriteAllTextAsync(file.Path, ResultTextBox.Text);
-                    RecognitionInfo.Text = $"结果已保存到：{file.Path}";
+                    RecognitionInfo.Text = AppResources.Format("Code_Format_SavedTo", file.Path);
                 }
             }
             catch (Exception ex)
             {
-                RecognitionInfo.Text = $"保存错误：{ex.Message}";
+                RecognitionInfo.Text = AppResources.Format("Code_Format_SaveError", ex.Message);
             }
         }
     }
@@ -554,7 +838,7 @@ public sealed partial class ImageOcrToolPage : Page
         _lastOcrPlainSnapshot = null;
         _lastOcrMarkdownSnapshot = null;
         _overlayEditableTexts.Clear();
-        RecognitionInfo.Text = "结果已清空";
+        RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ResultCleared");
     }
 
     private readonly List<string> _overlayEditableTexts = new();
@@ -613,7 +897,7 @@ public sealed partial class ImageOcrToolPage : Page
 
         var hint = new TextBlock
         {
-            Text = "修改识别文字（关闭浮层后自动保存）",
+            Text = AppResources.Get("Code_ImageOcr_WordEditHint"),
             Opacity = 0.65,
             FontSize = 12
         };
@@ -718,7 +1002,7 @@ public sealed partial class ImageOcrToolPage : Page
                     BorderThickness = new Thickness(1)
                 };
 
-                ToolTipService.SetToolTip(border, $"点击修改「{word.Text}」");
+                ToolTipService.SetToolTip(border, AppResources.Format("Code_Format_WordTooltip", word.Text));
 
                 var capturedIndex = wordIndex;
                 border.Tapped += (sender, e) =>

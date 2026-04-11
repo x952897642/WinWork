@@ -26,7 +26,7 @@
                     x:Uid="BatchOcrDescription"
                     FontSize="13"
                     Opacity="0.55"
-                    Text="多图识别后合并导出 Word，低置信内容在列表与文档中标示" />
+                    Text="多图识别后合并导出 Word，低置信内容在列表与文档中标示。若已在「单图 OCR」开启图片预处理，批量将自动使用相同选项。" />
             </StackPanel>
 
             <Border Style="{StaticResource AppCardStyle}">

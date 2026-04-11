@@ -56,11 +56,11 @@ public sealed class BatchOcrItem : INotifyPropertyChanged
 
     public string StatusText => Status switch
     {
-        BatchItemStatus.Pending => "待处理",
-        BatchItemStatus.Running => "识别中",
-        BatchItemStatus.Succeeded => "成功",
-        BatchItemStatus.Failed => "失败",
-        BatchItemStatus.Cancelled => "已取消",
+        BatchItemStatus.Pending => AppResources.Get("BatchStatus_Pending"),
+        BatchItemStatus.Running => AppResources.Get("BatchStatus_Running"),
+        BatchItemStatus.Succeeded => AppResources.Get("BatchStatus_Succeeded"),
+        BatchItemStatus.Failed => AppResources.Get("BatchStatus_Failed"),
+        BatchItemStatus.Cancelled => AppResources.Get("BatchStatus_Cancelled"),
         _ => string.Empty,
     };
 
@@ -112,12 +112,12 @@ public sealed class BatchOcrItem : INotifyPropertyChanged
     {
         if (m.KnownWordCount == 0)
         {
-            return "置信度未知";
+            return AppResources.Get("Code_Batch_QualityUnknown");
         }
 
         var pct = (m.LowConfidenceRatio * 100.0).ToString("F0");
         var min = m.MinConfidenceAmongKnown?.ToString("F2") ?? "—";
-        return $"低置信词 {pct}% · 最低 {min}";
+        return AppResources.Format("Code_Batch_QualityHint", pct, min);
     }
 
     private bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)

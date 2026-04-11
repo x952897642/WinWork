@@ -23,9 +23,9 @@
                         x:Uid="SettingsTheme"
                         Header="主题"
                         SelectionChanged="ThemeComboBox_SelectionChanged">
-                        <ComboBoxItem Tag="System">跟随系统</ComboBoxItem>
-                        <ComboBoxItem Tag="Light">明亮</ComboBoxItem>
-                        <ComboBoxItem Tag="Dark">暗黑</ComboBoxItem>
+                        <ComboBoxItem x:Uid="SettingsThemeSystem" Tag="System" />
+                        <ComboBoxItem x:Uid="SettingsThemeLight" Tag="Light" />
+                        <ComboBoxItem x:Uid="SettingsThemeDark" Tag="Dark" />
                     </ComboBox>
                 </StackPanel>
             </Border>
@@ -41,9 +41,9 @@
                         x:Uid="SettingsOcrDefault"
                         Header="默认识别引擎"
                         SelectionChanged="OcrProviderComboBox_SelectionChanged">
-                        <ComboBoxItem Tag="umi-ocr">umi-ocr（推荐，本机离线）</ComboBoxItem>
-                        <ComboBoxItem Tag="tencent">腾讯 OCR（占位）</ComboBoxItem>
-                        <ComboBoxItem Tag="microsoft">Windows 系统 OCR（兼容，效果较差）</ComboBoxItem>
+                        <ComboBoxItem x:Uid="SettingsOcrItemUmi" Tag="umi-ocr" />
+                        <ComboBoxItem x:Uid="SettingsOcrItemTencent" Tag="tencent" />
+                        <ComboBoxItem x:Uid="SettingsOcrItemMicrosoft" Tag="microsoft" />
                     </ComboBox>
 
                     <InfoBar
@@ -51,9 +51,7 @@
                         IsOpen="False"
                         IsClosable="True"
                         Severity="Informational"
-                        x:Uid="SettingsRestartInfo"
-                        Title="提示"
-                        Message="推荐默认使用 umi-ocr：坐标与分行以其实现为基准。Windows 系统 OCR 仅作兜底兼容，识别效果通常较差。" />
+                        x:Uid="SettingsOcrTip" />
 
                 </StackPanel>
             </Border>
@@ -63,13 +61,15 @@
                 CornerRadius="12"
                 Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="截图识别" />
+                    <TextBlock x:Uid="SettingsScreenshotHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="截图识别" />
                     <ToggleSwitch
                         x:Name="ScreenshotHotkeyEnabledToggle"
+                        x:Uid="SettingsScreenshotHotkeyToggle"
                         Header="启用全局快捷键"
                         Toggled="ScreenshotHotkeyEnabledToggle_Toggled" />
                     <ComboBox
                         x:Name="ScreenshotHotkeyPresetCombo"
+                        x:Uid="SettingsScreenshotPreset"
                         Header="快捷键"
                         IsEnabled="{x:Bind ScreenshotHotkeyEnabledToggle.IsOn, Mode=OneWay}"
                         SelectionChanged="ScreenshotHotkeyPresetCombo_SelectionChanged">
@@ -78,9 +78,9 @@
                         <ComboBoxItem Content="Ctrl+Shift+X" Tag="6|88" />
                     </ComboBox>
                     <TextBlock
+                        x:Uid="SettingsScreenshotHint"
                         FontSize="12"
                         Opacity="0.55"
-                        Text="全局热键在任意界面生效；将打开单图 OCR 并开始框选截图（与其它软件冲突时可能注册失败）。"
                         TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
@@ -96,18 +96,16 @@
                         x:Uid="SettingsLanguage"
                         Header="界面语言"
                         SelectionChanged="LanguageComboBox_SelectionChanged">
-                        <ComboBoxItem Tag="">跟随系统</ComboBoxItem>
-                        <ComboBoxItem Tag="zh-CN">中文（简体）</ComboBoxItem>
-                        <ComboBoxItem Tag="en-US">English (US)</ComboBoxItem>
+                        <ComboBoxItem x:Uid="SettingsLangSystem" Tag="" />
+                        <ComboBoxItem x:Uid="SettingsLangZhCn" Tag="zh-CN" />
+                        <ComboBoxItem x:Uid="SettingsLangEnUs" Tag="en-US" />
                     </ComboBox>
                     <InfoBar
                         x:Name="LanguageRestartInfoBar"
                         IsOpen="False"
                         IsClosable="True"
                         Severity="Informational"
-                        x:Uid="SettingsRestartInfo"
-                        Title="提示"
-                        Message="切换语言通常需要重启应用后才能完全生效。" />
+                        x:Uid="SettingsLanguageTip" />
                 </StackPanel>
             </Border>
         </StackPanel>
