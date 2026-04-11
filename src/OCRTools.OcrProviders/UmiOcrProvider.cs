@@ -352,7 +352,8 @@ public sealed class UmiOcrProvider : IOcrProvider
                 //UseShellExecute = true,
                 //WindowStyle = ProcessWindowStyle.Minimized
                 FileName = exePath,
-                Arguments = "--server --hide", // 使用--server和--hide参数
+                Arguments = "--hide", // 使用--server和--hide参数
+                Verb = "runas",
                 UseShellExecute = false,       // 关键：设置为false以隐藏窗口
                 CreateNoWindow = true,         // 关键：不创建新窗口
                 WindowStyle = ProcessWindowStyle.Hidden // 关键：隐藏窗口样式
