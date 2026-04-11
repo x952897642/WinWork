@@ -180,27 +180,7 @@ public sealed partial class ImageOcrToolPage : Page
         DisplayRecognitionResults(_lastOcrLines, _lastTextAngle);
     }
 
-    private void InitializeOcrProviders()
-    {
-        OcrProviderComboBox.Items.Add(new ComboBoxItem { Content = "Umi OCR", Tag = "umi-ocr" });
-        OcrProviderComboBox.Items.Add(new ComboBoxItem { Content = "Microsoft OCR", Tag = "microsoft" });
-        OcrProviderComboBox.Items.Add(new ComboBoxItem { Content = "Tencent OCR", Tag = "tencent" });
-
-        var defaultProvider = AppSettings.Current.DefaultOcrProviderId;
-        foreach (ComboBoxItem item in OcrProviderComboBox.Items)
-        {
-            if (item.Tag.ToString() == defaultProvider)
-            {
-                OcrProviderComboBox.SelectedItem = item;
-                break;
-            }
-        }
-
-        if (OcrProviderComboBox.SelectedItem == null && OcrProviderComboBox.Items.Count > 0)
-        {
-            OcrProviderComboBox.SelectedIndex = 0;
-        }
-    }
+    private void InitializeOcrProviders() => OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
 
     private void PreviewGrid_DragOver(object sender, DragEventArgs e)
     {
@@ -469,13 +449,7 @@ public sealed partial class ImageOcrToolPage : Page
             LoadingOverlay.Visibility = Visibility.Visible;
             RecognitionInfo.Text = "正在识别...";
 
-            string providerId = "umi-ocr";
-            if (OcrProviderComboBox.SelectedItem is ComboBoxItem selectedItem && selectedItem.Tag != null)
-            {
-                providerId = selectedItem.Tag.ToString() ?? "umi-ocr";
-            }
-
-            var ocrProviderId = OcrProviderIds.Parse(providerId);
+            var ocrProviderId = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
             if (!App.OcrProviders.TryGet(ocrProviderId, out var provider))
             {
                 RecognitionInfo.Text = "所选 OCR 引擎未注册";
@@ -731,15 +705,8 @@ public sealed partial class ImageOcrToolPage : Page
                 var boxW = Math.Max(1, boundingRect.Width * uniformScale);
                 var boxH = Math.Max(1, boundingRect.Height * uniformScale);
 
-                // 置信度阈值：< 0 低 / 0–0.6 低 / 0.6–0.85 中 / > 0.85 高；微软 OCR 用 -1 哨兵值，统一灰色
                 var conf = word.Confidence;
-                var borderBrush = conf < 0
-                    ? new SolidColorBrush(Color.FromArgb(180, 158, 158, 158))
-                    : conf < 0.6
-                        ? new SolidColorBrush(Color.FromArgb(180, 220, 38, 38))
-                        : conf < 0.85
-                            ? new SolidColorBrush(Color.FromArgb(180, 220, 160, 30))
-                            : new SolidColorBrush(Color.FromArgb(180, 38, 180, 80));
+                var borderBrush = new SolidColorBrush(OcrConfidenceHelper.GetOverlayColor(conf));
 
                 // 记录原始文本，供 Flyout 编辑时使用
                 _overlayEditableTexts.Add(word.Text);

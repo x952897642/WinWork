@@ -66,4 +66,16 @@
   <data name="ImageOcrClearButton.Content" xml:space="preserve"><value>Clear</value></data>
   <data name="ImageOcrInfoSection.Text" xml:space="preserve"><value>Recognition Info</value></data>
   <data name="ImageOcrDragDropHint.Text" xml:space="preserve"><value>Drag and drop image here or click buttons below to select</value></data>
+
+  <!-- BatchImageOcrPage -->
+  <data name="BatchOcrTitle.Text" xml:space="preserve"><value>Batch OCR</value></data>
+  <data name="BatchOcrDescription.Text" xml:space="preserve"><value>Recognize multiple images and export one Word document; low-confidence text is highlighted</value></data>
+  <data name="BatchOcrAddImages.Content" xml:space="preserve"><value>Add images</value></data>
+  <data name="BatchOcrRemoveSelected.Content" xml:space="preserve"><value>Remove selected</value></data>
+  <data name="BatchOcrClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
+  <data name="BatchOcrStart.Content" xml:space="preserve"><value>Start</value></data>
+  <data name="BatchOcrCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="BatchOcrExportWord.Content" xml:space="preserve"><value>Export Word</value></data>
+  <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>Tasks</value></data>
+  <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
 </root>

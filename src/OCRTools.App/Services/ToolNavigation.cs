@@ -13,6 +13,9 @@ public static class ToolNavigation
             case "basic.ocr.image":
                 frame.Navigate(typeof(ImageOcrToolPage));
                 return true;
+            case "basic.ocr.batch":
+                frame.Navigate(typeof(BatchImageOcrPage));
+                return true;
             case "basic.sample":
                 frame.Navigate(typeof(SampleToolPage));
                 return true;

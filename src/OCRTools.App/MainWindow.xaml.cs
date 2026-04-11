@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using OCRTools_App.Pages;
+using OCRTools_App.Pages.Tools;
 using OCRTools_App.Services;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -55,7 +56,7 @@ public sealed partial class MainWindow : Window
                     NavFrame.Navigate(typeof(HomePage));
                     break;
                 case "batch":
-                    NavFrame.Navigate(typeof(HomePage));
+                    NavFrame.Navigate(typeof(BatchImageOcrPage));
                     break;
                 case "history":
                     NavFrame.Navigate(typeof(HomePage));

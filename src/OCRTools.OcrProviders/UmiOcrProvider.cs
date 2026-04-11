@@ -1,9 +1,14 @@
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace OCRTools.OcrProviders;
 
+/// <summary>
+/// 主用 OCR：请求 dict，客户端按 Umi 规则拼接全文，并将块解析为 <see cref="OcrLine"/> / <see cref="OcrWord"/>。
+/// 坐标、分行、批量导出等能力均以此路径为权威实现基准。
+/// </summary>
 public sealed class UmiOcrProvider : IOcrProvider
 {
     public OcrProviderId Id => OcrProviderId.UmiOcr;
@@ -15,6 +20,9 @@ public sealed class UmiOcrProvider : IOcrProvider
     private const string OcrPath = "/api/ocr";
     private const int StartupWaitMs = 800;
     private const int StartupTimeoutSec = 30;
+
+    /// <summary>参与行聚类的最小框尺寸（像素）。</summary>
+    private const double MinBBoxDimension = 2.0;
 
     private readonly HttpClient _http = new()
     {
@@ -141,6 +149,100 @@ public sealed class UmiOcrProvider : IOcrProvider
         return root.GetRawText();
     }
 
+    private static bool IsMeaningfulBBox(Windows.Foundation.Rect r) =>
+        r.Width >= MinBBoxDimension && r.Height >= MinBBoxDimension;
+
+    /// <summary>
+    /// 当前行已有词的垂直范围与中位行高；仅统计有效框。
+    /// </summary>
+    private static bool TryGetLineVerticalMetrics(
+        IReadOnlyList<OcrWord> words,
+        out double lineTop,
+        out double lineBottom,
+        out double medianWordHeight)
+    {
+        lineTop = double.MaxValue;
+        lineBottom = double.MinValue;
+        var heights = new List<double>();
+        foreach (var w in words)
+        {
+            var r = w.BoundingRect;
+            if (!IsMeaningfulBBox(r))
+            {
+                continue;
+            }
+
+            var t = r.Y;
+            var b = r.Y + r.Height;
+            if (t < lineTop)
+            {
+                lineTop = t;
+            }
+
+            if (b > lineBottom)
+            {
+                lineBottom = b;
+            }
+
+            heights.Add(r.Height);
+        }
+
+        if (lineTop >= double.MaxValue - 1 || heights.Count == 0)
+        {
+            medianWordHeight = 0;
+            return false;
+        }
+
+        heights.Sort();
+        medianWordHeight = heights[heights.Count / 2];
+        return true;
+    }
+
+    /// <summary>
+    /// 将下一块并入末行：用整行垂直包围盒 + 重叠比例 + 相对行高判断，避免固定像素阈值与「只对齐首词」的误合并。
+    /// </summary>
+    private static bool ShouldAppendToLastLine(IReadOnlyList<OcrWord> lineWords, Windows.Foundation.Rect newRect)
+    {
+        if (lineWords.Count == 0)
+        {
+            return false;
+        }
+
+        if (!TryGetLineVerticalMetrics(lineWords, out var lineTop, out var lineBottom, out var medianH))
+        {
+            var anchor = lineWords[^1].BoundingRect;
+            var anchorMidY = anchor.Y + anchor.Height * 0.5;
+            var newMidY = newRect.Y + newRect.Height * 0.5;
+            var fallbackRefH = System.Math.Max(System.Math.Max(anchor.Height, newRect.Height), 10.0);
+            return System.Math.Abs(newMidY - anchorMidY) <= 0.45 * fallbackRefH;
+        }
+
+        var newTop = newRect.Y;
+        var newBottom = newRect.Y + newRect.Height;
+        var newH = newRect.Height;
+        var newCenter = (newTop + newBottom) * 0.5;
+        var lineCenter = (lineTop + lineBottom) * 0.5;
+        var lineSpanH = lineBottom - lineTop;
+        var refH = System.Math.Max(
+            medianH,
+            System.Math.Max(newH, System.Math.Max(lineSpanH * 0.35, 8.0)));
+
+        var gapBelow = newTop - lineBottom;
+        var gapAbove = lineTop - newBottom;
+        if (gapBelow > 0.4 * refH || gapAbove > 0.4 * refH)
+        {
+            return false;
+        }
+
+        var overlap = System.Math.Min(lineBottom, newBottom) - System.Math.Max(lineTop, newTop);
+        var minSpan = System.Math.Max(System.Math.Min(lineSpanH, System.Math.Max(newH, 1e-3)), 1.0);
+        var strongOverlap = overlap >= 0.32 * minSpan;
+        var weakOverlap = overlap >= 0.12 * refH;
+        var centerClose = System.Math.Abs(newCenter - lineCenter) <= 0.48 * refH;
+
+        return strongOverlap || (weakOverlap && centerClose);
+    }
+
     private static IReadOnlyList<OcrLine> ParseUmiJson(JsonElement dataArray)
     {
         var lines = new List<OcrLine>();
@@ -178,13 +280,8 @@ public sealed class UmiOcrProvider : IOcrProvider
                 }
             }
 
-            // 按 Y 坐标大致分页：若与上一行的中心 Y 差超过阈值则开新行
-            const double lineThreshold = 20.0;
-            var lineCenterY = rect.Y + rect.Height * 0.5;
-
             OcrLine? lastLine = lines.Count > 0 ? lines[^1] : null;
-            if (lastLine is null || lastLine.Words.Count == 0 ||
-                Math.Abs(lineCenterY - (lastLine.Words[0].BoundingRect.Y + lastLine.Words[0].BoundingRect.Height * 0.5)) > lineThreshold)
+            if (lastLine is null || lastLine.Words.Count == 0 || !ShouldAppendToLastLine(lastLine.Words, rect))
             {
                 // 新行
                 var newWords = new List<OcrWord> { new OcrWord(wordText, conf, rect) };

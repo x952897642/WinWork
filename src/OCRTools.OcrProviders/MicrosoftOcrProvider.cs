@@ -7,10 +7,14 @@ using Windows.Media.Ocr;
 
 namespace OCRTools.OcrProviders;
 
+/// <summary>
+/// Windows 系统 OCR（旧版 <see cref="Windows.Media.Ocr"/> / 可选 Windows AI）的兜底实现。
+/// 识别率与结构化行、词框与 Umi 不一致；仅作兼容，后续可能移除。新功能请以 <see cref="UmiOcrProvider"/> 为准。
+/// </summary>
 public sealed class MicrosoftOcrProvider : IOcrProvider
 {
     public OcrProviderId Id => OcrProviderId.Microsoft;
-    public string DisplayName => "Microsoft OCR";
+    public string DisplayName => "Windows 系统 OCR（兼容）";
 
     public Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
     {

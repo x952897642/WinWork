@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.Tools.BatchImageOcrPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:OCRTools_App.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:models="using:OCRTools_App.Models"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource CanvasBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:BatchSeverityToBrushConverter x:Key="SeverityBrushConverter" />
+    </Page.Resources>
+
+    <ScrollViewer
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        HorizontalScrollBarVisibility="Disabled"
+        VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
+            <StackPanel Spacing="4">
+                <TextBlock x:Uid="BatchOcrTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="批量 OCR" />
+                <TextBlock
+                    x:Uid="BatchOcrDescription"
+                    FontSize="13"
+                    Opacity="0.55"
+                    Text="多图识别后合并导出 Word，低置信内容在列表与文档中标示" />
+            </StackPanel>
+
+            <Border Style="{StaticResource AppCardStyle}">
+                <StackPanel Spacing="10">
+                    <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="AddImagesButton"
+                                x:Uid="BatchOcrAddImages"
+                                MinHeight="34"
+                                Click="AddImagesButton_Click"
+                                Content="添加图片" />
+                            <Button
+                                x:Name="RemoveSelectedButton"
+                                x:Uid="BatchOcrRemoveSelected"
+                                MinHeight="34"
+                                Click="RemoveSelectedButton_Click"
+                                Content="移除选中" />
+                            <Button
+                                x:Name="ClearAllButton"
+                                x:Uid="BatchOcrClearAll"
+                                MinHeight="34"
+                                Click="ClearAllButton_Click"
+                                Content="清空" />
+                            <AppBarSeparator Margin="4,0" />
+                            <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="引擎" />
+                            <ComboBox
+                                x:Name="OcrProviderComboBox"
+                                Width="180"
+                                MinHeight="32" />
+                            <Button
+                                x:Name="StartBatchButton"
+                                x:Uid="BatchOcrStart"
+                                MinHeight="34"
+                                Click="StartBatchButton_Click"
+                                Content="开始识别"
+                                Style="{ThemeResource AccentButtonStyle}" />
+                            <Button
+                                x:Name="CancelBatchButton"
+                                x:Uid="BatchOcrCancel"
+                                MinHeight="34"
+                                Click="CancelBatchButton_Click"
+                                Content="取消"
+                                IsEnabled="False" />
+                            <Button
+                                x:Name="ExportWordButton"
+                                x:Uid="BatchOcrExportWord"
+                                MinHeight="34"
+                                Click="ExportWordButton_Click"
+                                Content="导出 Word"
+                                IsEnabled="False" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnSpacing="16" MinHeight="420">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" MinWidth="320" />
+                    <ColumnDefinition Width="*" MinWidth="280" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource AppCardStyle}">
+                    <Grid RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            x:Uid="BatchOcrTaskListHeader"
+                            Grid.Row="0"
+                            FontWeight="SemiBold"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            Text="任务列表" />
+                        <ListView
+                            x:Name="ItemList"
+                            Grid.Row="1"
+                            MinHeight="360"
+                            SelectionMode="Extended"
+                            SelectionChanged="ItemList_SelectionChanged">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:BatchOcrItem">
+                                    <Grid Padding="4" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="48" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            Grid.Column="0"
+                                            Width="10"
+                                            Height="10"
+                                            Margin="0,0,2,0"
+                                            VerticalAlignment="Center"
+                                            Background="{Binding Severity, Converter={StaticResource SeverityBrushConverter}, Mode=OneWay}"
+                                            CornerRadius="5" />
+                                        <Border
+                                            Grid.Column="1"
+                                            Width="48"
+                                            Height="48"
+                                            VerticalAlignment="Center"
+                                            Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                            CornerRadius="6">
+                                            <Image
+                                                HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Stretch"
+                                                Source="{x:Bind Thumbnail, Mode=OneWay}"
+                                                Stretch="UniformToFill" />
+                                        </Border>
+                                        <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Text="{x:Bind DisplayName, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                Opacity="0.55"
+                                                Text="{x:Bind StatusText, Mode=OneWay}" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                Opacity="0.65"
+                                                Text="{x:Bind QualityHint, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource AppCardStyle}">
+                    <Grid RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            x:Uid="BatchOcrDetailHeader"
+                            Grid.Row="0"
+                            FontWeight="SemiBold"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            Text="详情" />
+                        <Border
+                            x:Name="DetailPreviewHost"
+                            Grid.Row="1"
+                            MaxHeight="200"
+                            MinHeight="120"
+                            HorizontalAlignment="Stretch"
+                            Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                            CornerRadius="8">
+                            <Image
+                                x:Name="DetailImage"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Stretch="Uniform" />
+                        </Border>
+                        <TextBox
+                            x:Name="DetailResultTextBox"
+                            Grid.Row="2"
+                            MinHeight="160"
+                            AcceptsReturn="True"
+                            IsReadOnly="True"
+                            TextWrapping="Wrap"
+                            PlaceholderText="选择左侧任务查看识别文本" />
+                        <TextBlock
+                            x:Name="DetailErrorTextBlock"
+                            Grid.Row="3"
+                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                            TextWrapping="Wrap"
+                            Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <TextBlock
+                x:Name="StatusInfoTextBlock"
+                FontSize="12"
+                Opacity="0.65"
+                Text="" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -38,8 +38,8 @@ public sealed partial class SettingsPage : Page
 
         OcrProviderComboBox.SelectedIndex = settings.DefaultOcrProviderId switch
         {
-            "microsoft" => 1,
-            "tencent" => 2,
+            "tencent" => 1,
+            "microsoft" => 2,
             _ => 0, // umi-ocr
         };
 
@@ -164,6 +164,8 @@ public sealed partial class SettingsPage : Page
 
         var settings = AppSettings.Current;
         settings.DefaultOcrProviderId = tag;
-        OcrProviderInfoBar.IsOpen = string.Equals(tag, "tencent", StringComparison.OrdinalIgnoreCase);
+        OcrProviderInfoBar.IsOpen =
+            string.Equals(tag, "tencent", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(tag, "microsoft", StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -16,6 +16,15 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "basic.ocr.batch",
+            DisplayName: "批量 OCR",
+            Description: "多图批量识别，按置信度标示并合并导出 Word。",
+            CategoryId: "ocr",
+            IconGlyph: "\uE762",
+            Order: 1
+        );
+
+        yield return new ToolDefinition(
             Id: "basic.sample",
             DisplayName: "示例工具",
             Description: "这是一个用于验证工具注册与导航的示例页面。",

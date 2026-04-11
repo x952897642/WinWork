@@ -41,9 +41,9 @@
                         x:Uid="SettingsOcrDefault"
                         Header="默认识别引擎"
                         SelectionChanged="OcrProviderComboBox_SelectionChanged">
-                        <ComboBoxItem Tag="umi-ocr">umi-ocr（本机离线）</ComboBoxItem>
-                        <ComboBoxItem Tag="microsoft">Microsoft OCR（系统离线）</ComboBoxItem>
+                        <ComboBoxItem Tag="umi-ocr">umi-ocr（推荐，本机离线）</ComboBoxItem>
                         <ComboBoxItem Tag="tencent">腾讯 OCR（占位）</ComboBoxItem>
+                        <ComboBoxItem Tag="microsoft">Windows 系统 OCR（兼容，效果较差）</ComboBoxItem>
                     </ComboBox>
 
                     <InfoBar
@@ -53,7 +53,7 @@
                         Severity="Informational"
                         x:Uid="SettingsRestartInfo"
                         Title="提示"
-                        Message="当前仅实现 umi-ocr Provider；其它 Provider 后续接入。" />
+                        Message="推荐默认使用 umi-ocr：坐标与分行以其实现为基准。Windows 系统 OCR 仅作兜底兼容，识别效果通常较差。" />
 
                 </StackPanel>
             </Border>
