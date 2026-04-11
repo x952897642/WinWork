@@ -59,7 +59,7 @@ public sealed partial class MainWindow : Window
                     NavFrame.Navigate(typeof(BatchImageOcrPage));
                     break;
                 case "history":
-                    NavFrame.Navigate(typeof(HomePage));
+                    NavFrame.Navigate(typeof(HistoryPage));
                     break;
                 case "about":
                     NavFrame.Navigate(typeof(AboutPage));

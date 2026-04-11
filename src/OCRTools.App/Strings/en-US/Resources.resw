@@ -56,6 +56,12 @@
   <data name="SettingsLangSystem.Content" xml:space="preserve"><value>System default</value></data>
   <data name="SettingsLangZhCn.Content" xml:space="preserve"><value>Chinese (Simplified)</value></data>
   <data name="SettingsLangEnUs.Content" xml:space="preserve"><value>English (US)</value></data>
+  <data name="SettingsHistoryHeader.Text" xml:space="preserve"><value>History</value></data>
+  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve"><value>Save OCR history automatically</value></data>
+  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve"><value>Copy original files into app data</value></data>
+  <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>Never</value></data>
+  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>Always</value></data>
+  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>Ask each time</value></data>
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
@@ -167,6 +173,48 @@
   <data name="Code_BatchDetail_Running" xml:space="preserve"><value>Running…</value></data>
   <data name="Code_BatchDetail_Failed" xml:space="preserve"><value>Failed (see error below)</value></data>
   <data name="Code_BatchDetail_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="History_BatchTitleFmt" xml:space="preserve"><value>Batch OCR · {0} file(s) · {1} succeeded</value></data>
+  <data name="History_UntitledImage" xml:space="preserve"><value>Untitled image</value></data>
+  <data name="History_AskSaveSourceTitle" xml:space="preserve"><value>Save original files?</value></data>
+  <data name="History_AskSaveSourceBody" xml:space="preserve"><value>Copy originals into app data for easier restore (uses disk space).</value></data>
+  <data name="History_AskSaveSourceYes" xml:space="preserve"><value>Save</value></data>
+  <data name="History_AskSaveSourceNo" xml:space="preserve"><value>Don’t save</value></data>
+  <data name="HistoryPageTitle.Text" xml:space="preserve"><value>History</value></data>
+  <data name="HistorySearch.PlaceholderText" xml:space="preserve"><value>Search title or text…</value></data>
+  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve"><value>Search</value></data>
+  <data name="HistoryFilterToolLabel.Text" xml:space="preserve"><value>Tool</value></data>
+  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve"><value>Engine</value></data>
+  <data name="HistoryFilterToolAll.Content" xml:space="preserve"><value>All</value></data>
+  <data name="HistoryFilterToolImage.Content" xml:space="preserve"><value>Single image OCR</value></data>
+  <data name="HistoryFilterToolBatch.Content" xml:space="preserve"><value>Batch OCR</value></data>
+  <data name="HistoryFilterProviderAll.Content" xml:space="preserve"><value>All</value></data>
+  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
+  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
+  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
+  <data name="HistoryRefresh.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="HistoryDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
+  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve"><value>Open in single-image OCR</value></data>
+  <data name="HistoryExportWord.Label" xml:space="preserve"><value>Export Word</value></data>
+  <data name="HistoryCopyText.Label" xml:space="preserve"><value>Copy all text</value></data>
+  <data name="HistoryDelete.Label" xml:space="preserve"><value>Delete record</value></data>
+  <data name="HistoryDialogCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="HistoryEmpty.Text" xml:space="preserve"><value>No history yet</value></data>
+  <data name="History_LoadFailed" xml:space="preserve"><value>Load failed: {0}</value></data>
+  <data name="History_RestoreFailed" xml:space="preserve"><value>Could not restore image data</value></data>
+  <data name="History_FromHistoryHint" xml:space="preserve"><value>Restored from history</value></data>
+  <data name="History_FilesExpanderFmt" xml:space="preserve"><value>Files ({0})</value></data>
+  <data name="History_ListRowSubtitleFmt" xml:space="preserve"><value>{0} · {1} · {2} of {3} succeeded</value></data>
+  <data name="History_ExportSuggestedFileName" xml:space="preserve"><value>OCR-History-{0}.docx</value></data>
+  <data name="History_DialogOk" xml:space="preserve"><value>OK</value></data>
+  <data name="History_DeleteDialogTitle" xml:space="preserve"><value>Delete this history record?</value></data>
+  <data name="History_DeleteDialogBody" xml:space="preserve"><value>Delete “{0}” and its linked file entries? This cannot be undone.</value></data>
+  <data name="History_DeleteDialogPrimary" xml:space="preserve"><value>Delete</value></data>
+  <data name="HistoryPreviewHeader.Text" xml:space="preserve"><value>Summary text</value></data>
+  <data name="History_OpenToolBatch" xml:space="preserve"><value>Open in batch OCR</value></data>
+  <data name="History_OpenToolSingle" xml:space="preserve"><value>Open in single-image OCR</value></data>
+  <data name="History_BatchRestoredFmt" xml:space="preserve"><value>Restored {0} / {1} items (files still on disk)</value></data>
+  <data name="History_BatchRestoreFailed" xml:space="preserve"><value>Could not load this batch history</value></data>
+  <data name="History_BatchRestoreZeroFiles" xml:space="preserve"><value>No files from this record are available locally</value></data>
 
   <!-- BatchImageOcrPage -->
   <data name="BatchOcrTitle.Text" xml:space="preserve"><value>Batch OCR</value></data>

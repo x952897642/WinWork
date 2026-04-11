@@ -90,6 +90,29 @@
                 CornerRadius="12"
                 Padding="16">
                 <StackPanel Spacing="12">
+                    <TextBlock x:Uid="SettingsHistoryHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="历史记录" />
+                    <ToggleSwitch
+                        x:Name="HistoryEnabledToggle"
+                        x:Uid="SettingsHistoryEnabledToggle"
+                        Header="自动保存识别历史"
+                        Toggled="HistoryEnabledToggle_Toggled" />
+                    <ComboBox
+                        x:Name="HistorySourcePolicyCombo"
+                        x:Uid="SettingsHistorySourcePolicy"
+                        Header="保存原始文件副本"
+                        SelectionChanged="HistorySourcePolicyCombo_SelectionChanged">
+                        <ComboBoxItem x:Uid="SettingsHistorySourceNever" Tag="0" />
+                        <ComboBoxItem x:Uid="SettingsHistorySourceAlways" Tag="1" />
+                        <ComboBoxItem x:Uid="SettingsHistorySourceAsk" Tag="2" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                CornerRadius="12"
+                Padding="16">
+                <StackPanel Spacing="12">
                     <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
                     <ComboBox
                         x:Name="LanguageComboBox"

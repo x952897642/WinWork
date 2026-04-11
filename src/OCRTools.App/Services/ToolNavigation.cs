@@ -5,13 +5,13 @@ namespace OCRTools_App.Services;
 
 public static class ToolNavigation
 {
-    public static bool TryNavigate(Frame frame, string toolId)
+    public static bool TryNavigate(Frame frame, string toolId, object? parameter = null)
     {
         // 后续：改为 ToolRegistry + Map(toolId -> PageType) 自动生成
         switch (toolId)
         {
             case "basic.ocr.image":
-                frame.Navigate(typeof(ImageOcrToolPage));
+                frame.Navigate(typeof(ImageOcrToolPage), parameter);
                 return true;
             case "basic.ocr.batch":
                 frame.Navigate(typeof(BatchImageOcrPage));

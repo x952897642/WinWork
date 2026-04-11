@@ -1,3 +1,4 @@
+using System;
 using Microsoft.UI.Xaml.Controls;
 using OCRTools.OcrProviders;
 
@@ -37,5 +38,19 @@ public static class OcrProviderUiHelper
         }
 
         return OcrProviderIds.Parse(providerId);
+    }
+
+    public static void SelectProviderBySettingsId(ComboBox comboBox, string settingsId)
+    {
+        var id = string.IsNullOrWhiteSpace(settingsId) ? "umi-ocr" : settingsId.Trim().ToLowerInvariant();
+        foreach (var o in comboBox.Items)
+        {
+            if (o is ComboBoxItem item
+                && string.Equals(item.Tag as string, id, StringComparison.OrdinalIgnoreCase))
+            {
+                comboBox.SelectedItem = item;
+                return;
+            }
+        }
     }
 }

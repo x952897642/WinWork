@@ -30,6 +30,8 @@ public sealed class AppSettings
     private const string ScreenshotHotkeyEnabledKey = "Hotkey.ScreenshotEnabled";
     private const string ScreenshotHotkeyModifiersKey = "Hotkey.ScreenshotModifiers";
     private const string ScreenshotHotkeyVkKey = "Hotkey.ScreenshotVk";
+    private const string HistoryEnabledKey = "History.Enabled";
+    private const string HistorySourceFilePolicyKey = "History.SourceFilePolicy";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -157,6 +159,26 @@ public sealed class AppSettings
 
     private const uint ModControl = 0x0002;
     private const uint ModShift = 0x0004;
+
+    /// <summary>是否自动写入 OCR 历史（应用级数据库）。</summary>
+    public bool HistoryEnabled
+    {
+        get => _settings.Values[HistoryEnabledKey] is bool b ? b : true;
+        set => _settings.Values[HistoryEnabledKey] = value;
+    }
+
+    /// <summary>是否在历史记录中复制用户原始文件到应用数据目录。</summary>
+    public HistorySourceFilePolicy HistorySourceFilePolicy
+    {
+        get
+        {
+            var raw = _settings.Values[HistorySourceFilePolicyKey];
+            return raw is int i && Enum.IsDefined(typeof(HistorySourceFilePolicy), i)
+                ? (HistorySourceFilePolicy)i
+                : HistorySourceFilePolicy.Never;
+        }
+        set => _settings.Values[HistorySourceFilePolicyKey] = (int)value;
+    }
 
     public void ApplyThemeToRoot(FrameworkElement root)
     {

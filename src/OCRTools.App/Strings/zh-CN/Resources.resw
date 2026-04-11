@@ -56,6 +56,12 @@
   <data name="SettingsLangSystem.Content" xml:space="preserve"><value>跟随系统</value></data>
   <data name="SettingsLangZhCn.Content" xml:space="preserve"><value>中文（简体）</value></data>
   <data name="SettingsLangEnUs.Content" xml:space="preserve"><value>English (US)</value></data>
+  <data name="SettingsHistoryHeader.Text" xml:space="preserve"><value>历史记录</value></data>
+  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve"><value>自动保存识别历史</value></data>
+  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve"><value>保存原始文件副本</value></data>
+  <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>不保存</value></data>
+  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>始终保存到应用数据目录</value></data>
+  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>每次询问</value></data>
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>关于</value></data>
@@ -168,6 +174,48 @@
   <data name="Code_BatchDetail_Running" xml:space="preserve"><value>识别中…</value></data>
   <data name="Code_BatchDetail_Failed" xml:space="preserve"><value>识别失败（见下方错误）</value></data>
   <data name="Code_BatchDetail_Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="History_BatchTitleFmt" xml:space="preserve"><value>批量 OCR · {0} 张 · 成功 {1}</value></data>
+  <data name="History_UntitledImage" xml:space="preserve"><value>未命名图片</value></data>
+  <data name="History_AskSaveSourceTitle" xml:space="preserve"><value>保存原始文件？</value></data>
+  <data name="History_AskSaveSourceBody" xml:space="preserve"><value>将原始文件复制到应用数据目录，便于日后恢复（占用磁盘空间）。</value></data>
+  <data name="History_AskSaveSourceYes" xml:space="preserve"><value>保存</value></data>
+  <data name="History_AskSaveSourceNo" xml:space="preserve"><value>不保存</value></data>
+  <data name="HistoryPageTitle.Text" xml:space="preserve"><value>历史</value></data>
+  <data name="HistorySearch.PlaceholderText" xml:space="preserve"><value>搜索标题或正文…</value></data>
+  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve"><value>搜索</value></data>
+  <data name="HistoryFilterToolLabel.Text" xml:space="preserve"><value>模块</value></data>
+  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve"><value>引擎</value></data>
+  <data name="HistoryFilterToolAll.Content" xml:space="preserve"><value>全部</value></data>
+  <data name="HistoryFilterToolImage.Content" xml:space="preserve"><value>单图 OCR</value></data>
+  <data name="HistoryFilterToolBatch.Content" xml:space="preserve"><value>批量 OCR</value></data>
+  <data name="HistoryFilterProviderAll.Content" xml:space="preserve"><value>全部</value></data>
+  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve"><value>umi-ocr（推荐，本机离线）</value></data>
+  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve"><value>Windows 系统 OCR（兼容，效果较差）</value></data>
+  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve"><value>腾讯 OCR（占位）</value></data>
+  <data name="HistoryRefresh.Content" xml:space="preserve"><value>刷新</value></data>
+  <data name="HistoryDetailHeader.Text" xml:space="preserve"><value>详情</value></data>
+  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve"><value>在单图 OCR 打开</value></data>
+  <data name="HistoryExportWord.Label" xml:space="preserve"><value>导出 Word</value></data>
+  <data name="HistoryCopyText.Label" xml:space="preserve"><value>复制全文</value></data>
+  <data name="HistoryDelete.Label" xml:space="preserve"><value>删除记录</value></data>
+  <data name="HistoryDialogCancel" xml:space="preserve"><value>取消</value></data>
+  <data name="HistoryEmpty.Text" xml:space="preserve"><value>暂无历史记录</value></data>
+  <data name="History_LoadFailed" xml:space="preserve"><value>加载失败：{0}</value></data>
+  <data name="History_RestoreFailed" xml:space="preserve"><value>无法恢复图像文件</value></data>
+  <data name="History_FromHistoryHint" xml:space="preserve"><value>已从历史恢复</value></data>
+  <data name="History_FilesExpanderFmt" xml:space="preserve"><value>文件列表（{0}）</value></data>
+  <data name="History_ListRowSubtitleFmt" xml:space="preserve"><value>{0} · {1} · 成功 {2} / {3}</value></data>
+  <data name="History_ExportSuggestedFileName" xml:space="preserve"><value>OCR-历史-{0}.docx</value></data>
+  <data name="History_DialogOk" xml:space="preserve"><value>确定</value></data>
+  <data name="History_DeleteDialogTitle" xml:space="preserve"><value>删除历史记录？</value></data>
+  <data name="History_DeleteDialogBody" xml:space="preserve"><value>将删除「{0}」及其关联文件。此操作不可撤销。</value></data>
+  <data name="History_DeleteDialogPrimary" xml:space="preserve"><value>删除</value></data>
+  <data name="HistoryPreviewHeader.Text" xml:space="preserve"><value>全文摘要</value></data>
+  <data name="History_OpenToolBatch" xml:space="preserve"><value>在批量 OCR 打开</value></data>
+  <data name="History_OpenToolSingle" xml:space="preserve"><value>在单图 OCR 打开</value></data>
+  <data name="History_BatchRestoredFmt" xml:space="preserve"><value>已从历史恢复 {0} / {1} 项（仅含本地仍可访问的文件）</value></data>
+  <data name="History_BatchRestoreFailed" xml:space="preserve"><value>无法加载该批量历史</value></data>
+  <data name="History_BatchRestoreZeroFiles" xml:space="preserve"><value>记录中的文件在本地已不可用，无法恢复列表</value></data>
 
   <!-- BatchImageOcrPage -->
   <data name="BatchOcrTitle.Text" xml:space="preserve"><value>批量 OCR</value></data>

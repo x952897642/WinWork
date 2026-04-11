@@ -59,7 +59,34 @@ public sealed partial class SettingsPage : Page
         }
 
         ScreenshotHotkeyPresetCombo.SelectedIndex = presetIdx;
+
+        HistoryEnabledToggle.IsOn = settings.HistoryEnabled;
+        HistorySourcePolicyCombo.SelectedIndex = (int)settings.HistorySourceFilePolicy;
+
         _isInitializing = false;
+    }
+
+    private void HistoryEnabledToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        AppSettings.Current.HistoryEnabled = HistoryEnabledToggle.IsOn;
+    }
+
+    private void HistorySourcePolicyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        if (HistorySourcePolicyCombo.SelectedItem is ComboBoxItem item && item.Tag is string tag && int.TryParse(tag, out var v))
+        {
+            AppSettings.Current.HistorySourceFilePolicy = (HistorySourceFilePolicy)v;
+        }
     }
 
     private void ScreenshotHotkeyEnabledToggle_Toggled(object sender, RoutedEventArgs e)

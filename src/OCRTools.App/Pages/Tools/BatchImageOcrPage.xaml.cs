@@ -5,8 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Xaml.Media.Imaging;
+using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App;
 using OCRTools_App.Models;
@@ -29,6 +32,111 @@ public sealed partial class BatchImageOcrPage : Page
         ItemList.ItemsSource = _items;
         OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        if (e.Parameter is HistoryBatchRestoreArgs hb)
+        {
+            _ = RestoreFromHistoryAsync(hb.OperationId);
+        }
+    }
+
+    private static string? PickExistingAbsolutePath(OcrOperationFileRow f)
+    {
+        foreach (var rel in new[] { f.OcrImageRelativePath, f.SourceStoredRelativePath })
+        {
+            if (string.IsNullOrWhiteSpace(rel))
+            {
+                continue;
+            }
+
+            var abs = AppDataSession.AbsolutePathFromRelative(rel);
+            if (File.Exists(abs))
+            {
+                return abs;
+            }
+        }
+
+        return null;
+    }
+
+    private static BatchItemStatus MapHistoryToBatchStatus(string s) =>
+        s switch
+        {
+            OcrFileStatus.Succeeded => BatchItemStatus.Succeeded,
+            OcrFileStatus.Failed => BatchItemStatus.Failed,
+            OcrFileStatus.Cancelled => BatchItemStatus.Cancelled,
+            _ => BatchItemStatus.Pending,
+        };
+
+    private async Task RestoreFromHistoryAsync(string operationId)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null)
+        {
+            return;
+        }
+
+        OcrOperationDetail? detail;
+        try
+        {
+            detail = await repo.GetOperationWithFilesAsync(operationId);
+        }
+        catch
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("History_BatchRestoreFailed");
+            return;
+        }
+
+        if (detail is null)
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("History_BatchRestoreFailed");
+            return;
+        }
+
+        _items.Clear();
+        OcrProviderUiHelper.SelectProviderBySettingsId(OcrProviderComboBox, detail.Operation.ProviderId);
+        var pid = OcrProviderIds.Parse(detail.Operation.ProviderId);
+        var loaded = 0;
+        foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
+        {
+            var abs = PickExistingAbsolutePath(f);
+            if (abs is null)
+            {
+                continue;
+            }
+
+            StorageFile sf;
+            try
+            {
+                sf = await StorageFile.GetFileFromPathAsync(abs);
+            }
+            catch
+            {
+                continue;
+            }
+
+            var item = new BatchOcrItem(sf, f.DisplayName);
+            item.Status = MapHistoryToBatchStatus(f.Status);
+            item.ErrorMessage = f.ErrorMessage;
+            if (f.Status == OcrFileStatus.Succeeded && !string.IsNullOrWhiteSpace(f.ResultJson))
+            {
+                var result = OcrPersistMapper.FromResultJson(f.ResultJson, pid);
+                item.Result = result;
+                item.Metrics = OcrConfidenceHelper.ComputeMetrics(result.Lines);
+            }
+
+            _items.Add(item);
+            _ = LoadThumbnailAsync(item);
+            loaded++;
+        }
+
+        StatusInfoTextBlock.Text = loaded > 0
+            ? AppResources.Format("History_BatchRestoredFmt", loaded, detail.Files.Count)
+            : AppResources.Get("History_BatchRestoreZeroFiles");
+        UpdateExportButtonState();
     }
 
     private void UpdateExportButtonState()
@@ -136,7 +244,7 @@ public sealed partial class BatchImageOcrPage : Page
         UpdateExportButtonState();
     }
 
-    private async void StartBatchButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    private async void StartBatchButton_Click(object sender, RoutedEventArgs e)
     {
         if (_batchRunning)
         {
@@ -156,12 +264,16 @@ public sealed partial class BatchImageOcrPage : Page
             return;
         }
 
-        var providerId = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
-        if (!App.OcrProviders.TryGet(providerId, out var provider))
+        var providerIdEnum = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
+        if (!App.OcrProviders.TryGet(providerIdEnum, out var provider))
         {
             StatusInfoTextBlock.Text = AppResources.Get("Code_ImageOcr_ProviderNotRegistered");
             return;
         }
+
+        var batchProvSid = OcrProviderIds.ToSettingsId(providerIdEnum);
+        var batchProvName = provider.DisplayName;
+        var pendingForHistory = pending.ToList();
 
         _runCts = new CancellationTokenSource();
         var token = _runCts.Token;
@@ -178,11 +290,13 @@ public sealed partial class BatchImageOcrPage : Page
         var sem = new SemaphoreSlim(2);
         StatusInfoTextBlock.Text = AppResources.Format("Code_Batch_RecognizingN", pending.Count);
 
+        var batchCancelled = false;
         try
         {
             var tasks = pending.Select(item => ProcessOneItemAsync(item, provider, sem, dq, token));
             await Task.WhenAll(tasks);
-            StatusInfoTextBlock.Text = token.IsCancellationRequested
+            batchCancelled = token.IsCancellationRequested;
+            StatusInfoTextBlock.Text = batchCancelled
                 ? AppResources.Get("Code_Batch_Cancelled")
                 : AppResources.Get("Code_Batch_DoneOrCancelled");
         }
@@ -198,6 +312,24 @@ public sealed partial class BatchImageOcrPage : Page
             RemoveSelectedButton.IsEnabled = true;
             OcrProviderComboBox.IsEnabled = true;
             UpdateExportButtonState();
+
+            if (AppSettings.Current.HistoryEnabled && pendingForHistory.Count > 0 && XamlRoot is not null)
+            {
+                var copy = AppSettings.Current.HistorySourceFilePolicy switch
+                {
+                    HistorySourceFilePolicy.Always => true,
+                    HistorySourceFilePolicy.Never => false,
+                    _ => await HistoryDialogs.AskSaveSourceCopyAsync(XamlRoot),
+                };
+
+                await OcrHistoryRecorder.TryRecordBatchAsync(
+                    pendingForHistory,
+                    batchProvSid,
+                    batchProvName,
+                    copy,
+                    batchCancelled,
+                    "{\"preprocess\":\"batch_recommended\"}");
+            }
         }
     }
 

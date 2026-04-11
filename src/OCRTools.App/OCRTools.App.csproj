@@ -51,6 +51,7 @@
     <ProjectReference Include="..\OCRTools.Core\OCRTools.Core.csproj" />
     <ProjectReference Include="..\OCRTools.OcrProviders\OCRTools.OcrProviders.csproj" />
     <ProjectReference Include="..\OCRTools.Tools.Basic\OCRTools.Tools.Basic.csproj" />
+    <ProjectReference Include="..\OCRTools.Data\OCRTools.Data.csproj" />
   </ItemGroup>
 
   <!-- 内置 OCR 引擎（对齐 WPF-Feat）：

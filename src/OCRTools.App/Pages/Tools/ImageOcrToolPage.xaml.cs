@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.UI;
 using Microsoft.UI.Input;
@@ -12,6 +13,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
@@ -21,7 +23,9 @@ using Windows.Storage.Streams;
 using WinRT.Interop;
 using Windows.System;
 using Windows.UI.Core;
+using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
+using OCRTools_App.Models;
 using OCRTools_App.Services;
 using OCRTools_App.Windows;
 using Windows.UI;
@@ -61,6 +65,9 @@ public sealed partial class ImageOcrToolPage : Page
     /// <summary>最近一次识别由行结构生成的 Markdown 快照。</summary>
     private string? _lastOcrMarkdownSnapshot;
 
+    private string? _loadedSourcePath;
+    private string _lastImageTitle = "";
+
     public ImageOcrToolPage()
     {
         InitializeComponent();
@@ -73,6 +80,110 @@ public sealed partial class ImageOcrToolPage : Page
         PreviewGrid.PointerWheelChanged += PreviewGrid_PointerWheelChanged;
         PreviewZoomRoot.SizeChanged += (_, _) => ApplyPreviewZoom();
         Loaded += ImageOcrToolPage_Loaded;
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        if (e.Parameter is HistoryRestoreArgs ha)
+        {
+            _ = LoadFromHistoryAsync(ha);
+        }
+    }
+
+    private async Task LoadFromHistoryAsync(HistoryRestoreArgs args)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var detail = await repo.GetOperationWithFilesAsync(args.OperationId);
+            if (detail is null)
+            {
+                return;
+            }
+
+            var file = !string.IsNullOrEmpty(args.FileId)
+                ? detail.Files.FirstOrDefault(f => f.Id == args.FileId)
+                : detail.Files.FirstOrDefault(f => f.Status == OcrFileStatus.Succeeded) ?? detail.Files.FirstOrDefault();
+            if (file is null)
+            {
+                return;
+            }
+
+            byte[]? bytes = null;
+            if (!string.IsNullOrEmpty(file.OcrImageRelativePath))
+            {
+                var p = AppDataSession.AbsolutePathFromRelative(file.OcrImageRelativePath);
+                if (File.Exists(p))
+                {
+                    bytes = await File.ReadAllBytesAsync(p);
+                }
+            }
+
+            if ((bytes is null || bytes.Length == 0) && !string.IsNullOrEmpty(file.SourceStoredRelativePath))
+            {
+                var p2 = AppDataSession.AbsolutePathFromRelative(file.SourceStoredRelativePath);
+                if (File.Exists(p2))
+                {
+                    bytes = await File.ReadAllBytesAsync(p2);
+                }
+            }
+
+            if (bytes is null || bytes.Length == 0)
+            {
+                RecognitionInfo.Text = AppResources.Get("History_RestoreFailed");
+                return;
+            }
+
+            _loadedSourcePath = null;
+            await LoadImageFromBytesAsync(bytes, file.DisplayName);
+
+            OcrProviderUiHelper.SelectProviderBySettingsId(OcrProviderComboBox, detail.Operation.ProviderId);
+
+            var pid = OcrProviderIds.Parse(detail.Operation.ProviderId);
+            var result = OcrPersistMapper.FromResultJson(file.ResultJson, pid);
+            _lastOcrPlainSnapshot = result.Text ?? string.Empty;
+            _lastOcrMarkdownSnapshot = LinesToMarkdown(result.Lines, _lastOcrPlainSnapshot);
+            ResultTextBox.Text = IsMarkdownResultFormat() ? _lastOcrMarkdownSnapshot : _lastOcrPlainSnapshot;
+            _lastOcrLines = result.Lines;
+            _lastTextAngle = result.TextAngle;
+            ResultCanvas.Children.Clear();
+            _overlayEditableTexts.Clear();
+            if (result.Lines is { Count: > 0 })
+            {
+                DisplayRecognitionResults(result.Lines, result.TextAngle);
+            }
+
+            RecognitionInfo.Text = AppResources.Get("History_FromHistoryHint");
+        }
+        catch (Exception ex)
+        {
+            RecognitionInfo.Text = AppResources.Format("History_LoadFailed", ex.Message);
+        }
+    }
+
+    private static string BuildHistoryEngineDetailJson()
+    {
+        var s = AppSettings.Current;
+        return JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["preprocess"] = new Dictionary<string, object?>
+            {
+                ["enabled"] = s.OcrPreprocessEnabled,
+                ["trim"] = s.OcrPreprocessTrimMargins,
+                ["longEdge"] = s.OcrPreprocessNormalize300Dpi,
+                ["clahe"] = s.OcrPreprocessContrastClahe,
+                ["denoise"] = s.OcrPreprocessDenoise,
+                ["deskew"] = s.OcrPreprocessDeskew,
+                ["binarize"] = s.OcrPreprocessBinarize,
+                ["perspective"] = s.OcrPreprocessPerspective,
+            },
+        });
     }
 
     private void ImageOcrToolPage_Loaded(object sender, RoutedEventArgs e)
@@ -657,8 +768,9 @@ public sealed partial class ImageOcrToolPage : Page
     {
         try
         {
+            _loadedSourcePath = file.Path;
             var bytes = await File.ReadAllBytesAsync(file.Path);
-            await LoadImageFromBytesAsync(bytes, file.Name);
+            await LoadImageFromBytesAsync(bytes, file.Name, keepLoadedSourcePath: true);
         }
         catch (Exception ex)
         {
@@ -666,10 +778,16 @@ public sealed partial class ImageOcrToolPage : Page
         }
     }
 
-    private async Task LoadImageFromBytesAsync(byte[] bytes, string displayNameForStatus)
+    private async Task LoadImageFromBytesAsync(byte[] bytes, string displayNameForStatus, bool keepLoadedSourcePath = false)
     {
         try
         {
+            if (!keepLoadedSourcePath)
+            {
+                _loadedSourcePath = null;
+            }
+
+            _lastImageTitle = displayNameForStatus;
             _sourceImageBytes = bytes;
             _cachedPreparedBytes = null;
             _preparedFingerprint = null;
@@ -760,6 +878,27 @@ public sealed partial class ImageOcrToolPage : Page
             else
             {
                 ResultCanvas.Children.Clear();
+            }
+
+            if (AppSettings.Current.HistoryEnabled && XamlRoot is not null)
+            {
+                var copy = AppSettings.Current.HistorySourceFilePolicy switch
+                {
+                    HistorySourceFilePolicy.Always => true,
+                    HistorySourceFilePolicy.Never => false,
+                    _ => await HistoryDialogs.AskSaveSourceCopyAsync(XamlRoot),
+                };
+
+                await OcrHistoryRecorder.TryRecordSingleImageAsync(
+                    _lastImageTitle.Length > 0 ? _lastImageTitle : AppResources.Get("History_UntitledImage"),
+                    ToolIds.ImageOcr,
+                    OcrProviderIds.ToSettingsId(ocrProviderId),
+                    provider.DisplayName,
+                    result,
+                    bytesForOcr,
+                    _loadedSourcePath,
+                    copy,
+                    BuildHistoryEngineDetailJson());
             }
 
             RecognitionInfo.Text = AppResources.Format("Code_Format_RecognizeDone", duration.TotalSeconds, result.Lines?.Count ?? 0);
