@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using OCRTools.Ai;
 using OCRTools.Ai.Layout;
+using OCRTools.Ai.Table;
 
 namespace OCRTools_App.Services;
 
@@ -15,6 +16,9 @@ public static class AiServices
 
     private static PpLayoutCdlaRunner? _layoutCdlaRunner;
     private static string? _layoutCdlaResolvedPath;
+
+    private static PpSlanetTableRunner? _slanetRunner;
+    private static string? _slanetResolvedPath;
 
     public static void Initialize()
     {
@@ -38,6 +42,7 @@ public static class AiServices
         Inference = null;
         Models = null;
         InvalidateLayoutRunner();
+        InvalidateSlanetRunner();
 
         try
         {
@@ -56,6 +61,7 @@ public static class AiServices
     {
         Inference?.InvalidateSessions();
         InvalidateLayoutRunner();
+        InvalidateSlanetRunner();
     }
 
     public static PpLayoutCdlaRunner GetOrCreateLayoutCdlaRunner()
@@ -94,5 +100,43 @@ public static class AiServices
 
         _layoutCdlaRunner = null;
         _layoutCdlaResolvedPath = null;
+    }
+
+    public static PpSlanetTableRunner GetOrCreateSlanetRunner()
+    {
+        if (Models is null)
+        {
+            throw new InvalidOperationException("ModelManager 未初始化。");
+        }
+
+        var path = Models.GetResolvedModelPath("pp-slanet-mobile-v2");
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+        {
+            throw new FileNotFoundException("未安装 pp-slanet-mobile-v2 模型，请检查内置资源或重新安装应用。");
+        }
+
+        if (_slanetRunner is not null && string.Equals(_slanetResolvedPath, path, StringComparison.OrdinalIgnoreCase))
+        {
+            return _slanetRunner;
+        }
+
+        InvalidateSlanetRunner();
+        _slanetResolvedPath = path;
+        _slanetRunner = new PpSlanetTableRunner(path!, AppSettings.Current.AiExecutionPreference);
+        return _slanetRunner;
+    }
+
+    public static void InvalidateSlanetRunner()
+    {
+        try
+        {
+            _slanetRunner?.Dispose();
+        }
+        catch
+        {
+        }
+
+        _slanetRunner = null;
+        _slanetResolvedPath = null;
     }
 }

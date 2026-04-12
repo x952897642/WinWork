@@ -93,10 +93,15 @@
   <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>Select OCR engine</value></data>
   <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>Run OCR</value></data>
   <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>Invoice layout structure</value></data>
-  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>Requires umi-ocr with line-level boxes. Uses the same image bytes as the last OCR run (including preprocessing). Switch engine and run OCR again for other providers.</value></data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>Requires umi-ocr with line-level boxes. Shares the same image bytes as “Table structure” below (including preprocessing). Switch engine and run OCR again for other providers.</value></data>
+  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve"><value>Table structure recovery</value></data>
+  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve"><value>Table HTML (PP-SLANet)</value></data>
   <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>Running PP-CDLA layout and linking OCR lines…</value></data>
   <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>Layout structuring done (see JSON below).</value></data>
   <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>Layout structuring failed: {0}</value></data>
+  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve"><value>Running PP-SLANet table model and matching OCR lines…</value></data>
+  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve"><value>Table structure recovery done (see HTML below).</value></data>
+  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve"><value>Table structure recovery failed: {0}</value></data>
   <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>Recognized text</value></data>
   <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>Plain text</value></data>
   <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
@@ -152,6 +157,7 @@
   <data name="Code_ImageOcrTt_Paste" xml:space="preserve"><value>Paste image from clipboard</value></data>
   <data name="Code_ImageOcrTt_Capture" xml:space="preserve"><value>Minimize this window, then select region; copied to clipboard when done</value></data>
   <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve"><value>Run OCR</value></data>
+  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve"><value>PP-Structure SLANet ONNX predicts table HTML; umi line boxes are matched into &lt;td&gt; cells by geometry</value></data>
   <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve"><value>Switch display only; same OCR result. Plain = engine text; Markdown = line breaks. Boxes follow structured data (e.g. Umi dict).</value></data>
   <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve"><value>Clear result</value></data>
   <data name="Code_ImageOcrTt_Copy" xml:space="preserve"><value>Copy to clipboard</value></data>

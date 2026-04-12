@@ -552,6 +552,28 @@
 
                             </Button>
 
+                            <Button
+
+                                x:Name="TableStructureButton"
+
+                                Height="34"
+
+                                Padding="12,0"
+
+                                Click="TableStructureButton_Click"
+
+                                IsEnabled="False">
+
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+
+                                    <FontIcon FontSize="14" Glyph="&#xE8FD;" />
+
+                                    <TextBlock x:Uid="ImageOcrTableStructureLabel" FontSize="13" />
+
+                                </StackPanel>
+
+                            </Button>
+
                             <TextBlock
 
                                 x:Name="InvoiceStructureHintText"
@@ -581,6 +603,40 @@
                                 <TextBox
 
                                     x:Name="InvoiceStructureJsonTextBox"
+
+                                    AcceptsReturn="True"
+
+                                    FontFamily="Consolas"
+
+                                    FontSize="12"
+
+                                    IsReadOnly="True"
+
+                                    MinHeight="160"
+
+                                    TextWrapping="Wrap" />
+
+                            </Expander>
+
+                            <Expander
+
+                                x:Name="TableStructureExpander"
+
+                                HorizontalAlignment="Stretch"
+
+                                IsExpanded="False"
+
+                                Visibility="Collapsed">
+
+                                <Expander.Header>
+
+                                    <TextBlock x:Uid="ImageOcrTableStructureExpanderHeader" FontSize="13" />
+
+                                </Expander.Header>
+
+                                <TextBox
+
+                                    x:Name="TableStructureHtmlTextBox"
 
                                     AcceptsReturn="True"
 

@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using OCRTools.Ai.Invoice;
+using OCRTools.Ai.Table;
 using OCRTools.Data.Ocr;
 using OCRTools.ImageSmartPreprocess;
 using OCRTools.OcrProviders;
@@ -225,6 +226,7 @@ public sealed partial class ImageOcrToolPage : Page
         ToolTipService.SetToolTip(ClearResultButton, AppResources.Get("Code_ImageOcrTt_ClearResult"));
         ToolTipService.SetToolTip(CopyResultButton, AppResources.Get("Code_ImageOcrTt_Copy"));
         ToolTipService.SetToolTip(SaveResultButton, AppResources.Get("Code_ImageOcrTt_Save"));
+        ToolTipService.SetToolTip(TableStructureButton, AppResources.Get("Code_ImageOcrTt_TableStructure"));
     }
 
     /// <summary>供全局快捷键调用，与「截图」按钮同一流程。</summary>
@@ -539,6 +541,10 @@ public sealed partial class ImageOcrToolPage : Page
         _lastOcrMarkdownSnapshot = null;
         ResultCanvas.Children.Clear();
         _overlayEditableTexts.Clear();
+        InvoiceStructureButton.IsEnabled = false;
+        TableStructureButton.IsEnabled = false;
+        InvoiceStructureExpander.Visibility = Visibility.Collapsed;
+        TableStructureExpander.Visibility = Visibility.Collapsed;
         RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_PreprocessPreviewStale");
     }
 
@@ -827,7 +833,9 @@ public sealed partial class ImageOcrToolPage : Page
             _lastOcrLines = null;
             _lastLayoutImageBytes = null;
             InvoiceStructureButton.IsEnabled = false;
+            TableStructureButton.IsEnabled = false;
             InvoiceStructureExpander.Visibility = Visibility.Collapsed;
+            TableStructureExpander.Visibility = Visibility.Collapsed;
             InvoiceStructureHintText.Visibility = Visibility.Collapsed;
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
@@ -900,10 +908,11 @@ public sealed partial class ImageOcrToolPage : Page
                 _lastLayoutImageHeight = bmp.Height;
             }
 
-            var canInvoiceStructure = ocrProviderId == OcrProviderId.UmiOcr
+            var canAiStructure = ocrProviderId == OcrProviderId.UmiOcr
                 && result.Lines is { Count: > 0 };
-            InvoiceStructureButton.IsEnabled = canInvoiceStructure;
-            InvoiceStructureHintText.Visibility = canInvoiceStructure ? Visibility.Collapsed : Visibility.Visible;
+            InvoiceStructureButton.IsEnabled = canAiStructure;
+            TableStructureButton.IsEnabled = canAiStructure;
+            InvoiceStructureHintText.Visibility = canAiStructure ? Visibility.Collapsed : Visibility.Visible;
 
             // 同一次识别结果：引擎返回的整段文本（Umi 为 dict 按 text+end 拼接）+ 按行段落化的 Markdown；切换格式只换展示，不重复请求。
             _lastOcrPlainSnapshot = result.Text ?? string.Empty;
@@ -951,6 +960,7 @@ public sealed partial class ImageOcrToolPage : Page
             _lastOcrMarkdownSnapshot = null;
             _lastLayoutImageBytes = null;
             InvoiceStructureButton.IsEnabled = false;
+            TableStructureButton.IsEnabled = false;
             InvoiceStructureHintText.Visibility = Visibility.Collapsed;
             ResultTextBox.Text = ex.ToString();
         }
@@ -1021,6 +1031,10 @@ public sealed partial class ImageOcrToolPage : Page
         _lastOcrPlainSnapshot = null;
         _lastOcrMarkdownSnapshot = null;
         _overlayEditableTexts.Clear();
+        InvoiceStructureButton.IsEnabled = false;
+        TableStructureButton.IsEnabled = false;
+        InvoiceStructureExpander.Visibility = Visibility.Collapsed;
+        TableStructureExpander.Visibility = Visibility.Collapsed;
         RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ResultCleared");
     }
 
@@ -1269,6 +1283,7 @@ public sealed partial class ImageOcrToolPage : Page
         try
         {
             InvoiceStructureButton.IsEnabled = false;
+            TableStructureButton.IsEnabled = false;
             RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_InvoiceStructureRunning");
             await AiServices.Models.EnsureModelAsync("pp-layout-cdla", null, default).ConfigureAwait(true);
             var runner = AiServices.GetOrCreateLayoutCdlaRunner();
@@ -1304,8 +1319,66 @@ public sealed partial class ImageOcrToolPage : Page
         }
         finally
         {
-            InvoiceStructureButton.IsEnabled = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
+            var can = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
                 && _lastOcrLines is { Count: > 0 };
+            InvoiceStructureButton.IsEnabled = can;
+            TableStructureButton.IsEnabled = can;
+        }
+    }
+
+    private static List<OcrLine> SortLinesReadingOrder(IReadOnlyList<OcrLine> lines) =>
+        lines.OrderBy(line =>
+        {
+            if (line.Words is not { Count: > 0 })
+            {
+                return (0.0, 0.0);
+            }
+
+            var minY = line.Words.Min(w => w.BoundingRect.Y);
+            var minX = line.Words.Min(w => w.BoundingRect.X);
+            return (minY, minX);
+        }).ToList();
+
+    private async void TableStructureButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lastLayoutImageBytes is null || _lastOcrLines is null || AiServices.Models is null)
+        {
+            return;
+        }
+
+        try
+        {
+            TableStructureButton.IsEnabled = false;
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_TableStructureRunning");
+            await AiServices.Models.EnsureModelAsync("pp-slanet-mobile-v2", null, default).ConfigureAwait(true);
+            var runner = AiServices.GetOrCreateSlanetRunner();
+            var decode = runner.RunDecode(_lastLayoutImageBytes);
+            var wrapped = PpSlanetTableRunner.WrapStructureTags(decode.StructureTags);
+            var sortedLines = SortLinesReadingOrder(_lastOcrLines);
+            var geoms = ToInvoiceLineGeoms(sortedLines);
+            var dtBoxes = geoms.Select(g => (g.X1, g.Y1, g.X2, g.Y2)).ToList();
+            var recTexts = sortedLines.Select(l => l.Text.Trim()).ToList();
+            var html = PaddleTableHtmlBuilder.BuildHtml(
+                wrapped,
+                decode.CellBboxes,
+                decode.ClosingTdPredIndices,
+                dtBoxes,
+                recTexts);
+            TableStructureHtmlTextBox.Text = html;
+            TableStructureExpander.Visibility = Visibility.Visible;
+            TableStructureExpander.IsExpanded = true;
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_TableStructureDone");
+        }
+        catch (Exception ex)
+        {
+            RecognitionInfo.Text = AppResources.Format("Code_ImageOcr_TableStructureError", ex.Message);
+        }
+        finally
+        {
+            var can = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
+                && _lastOcrLines is { Count: > 0 };
+            InvoiceStructureButton.IsEnabled = can;
+            TableStructureButton.IsEnabled = can;
         }
     }
 }

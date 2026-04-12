@@ -18,7 +18,8 @@ public sealed partial class AiModelsDemoPage : Page
         try
         {
             _ = AiServices.GetOrCreateLayoutCdlaRunner();
-            WarmupResultText.Text = "PP-CDLA 版面模型会话已就绪（与单图 OCR 发票结构化使用同一 ONNX）。";
+            _ = AiServices.GetOrCreateSlanetRunner();
+            WarmupResultText.Text = "PP-CDLA 版面与 PP-SLANet 表格模型会话已就绪（与单图 OCR 页一致）。";
         }
         catch (Exception ex)
         {

@@ -93,10 +93,15 @@
   <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>选择识别引擎</value></data>
   <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>开始识别</value></data>
   <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>发票版面结构化</value></data>
-  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>需使用 umi-ocr 且识别结果含行级坐标；结构化使用与本次识别相同的图像（含预处理）。其它引擎可切换后重新识别。</value></data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>需使用 umi-ocr 且识别结果含行级坐标；与下方「表格结构还原」共用同一套图像字节（含预处理）。其它引擎可切换后重新识别。</value></data>
+  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve"><value>表格结构还原</value></data>
+  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve"><value>表格 HTML（PP-SLANet）</value></data>
   <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>正在运行 PP-CDLA 版面模型并关联 OCR 行…</value></data>
   <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>版面结构化完成（JSON 见下方）。</value></data>
   <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>版面结构化失败：{0}</value></data>
+  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve"><value>正在运行 PP-SLANet 表格结构模型并匹配 OCR 行…</value></data>
+  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve"><value>表格结构还原完成（HTML 见下方）。</value></data>
+  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve"><value>表格结构还原失败：{0}</value></data>
   <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>识别文本</value></data>
   <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>纯文本</value></data>
   <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
@@ -153,6 +158,7 @@
   <data name="Code_ImageOcrTt_Paste" xml:space="preserve"><value>从剪贴板粘贴图片</value></data>
   <data name="Code_ImageOcrTt_Capture" xml:space="preserve"><value>先最小化本窗口，再框选区域；完成后复制到剪贴板</value></data>
   <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve"><value>开始识别</value></data>
+  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve"><value>使用百度 PP-Structure SLANet ONNX 预测表格 HTML，并把 umi 行框按单元格几何填入 &lt;td&gt;</value></data>
   <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve"><value>同一次识别结果下切换展示：纯文本为引擎拼接的整段文字；Markdown 为按行段落化（空行分段）。坐标框选始终来自同一份结构化结果（如 Umi 的 dict），不因切换格式重复识别。</value></data>
   <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve"><value>清空结果</value></data>
   <data name="Code_ImageOcrTt_Copy" xml:space="preserve"><value>复制到剪贴板</value></data>

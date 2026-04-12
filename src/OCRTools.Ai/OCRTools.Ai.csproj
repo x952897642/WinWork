@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Models\catalog.json" />
+    <EmbeddedResource Include="Table\table_structure_dict_ch.txt" />
   </ItemGroup>
 
 </Project>
