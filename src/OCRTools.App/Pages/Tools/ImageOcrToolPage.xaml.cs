@@ -180,7 +180,7 @@ public sealed partial class ImageOcrToolPage : Page
                 ["enabled"] = s.OcrPreprocessEnabled,
                 ["trim"] = s.OcrPreprocessTrimMargins,
                 ["longEdge"] = s.OcrPreprocessNormalize300Dpi,
-                ["pipeline"] = "ImageSharp.Smart",
+                ["pipeline"] = "ImageSharp.Lab",
                 ["contrastBoost"] = s.OcrPreprocessContrastClahe,
                 ["clahe"] = s.OcrPreprocessContrastClahe,
                 ["denoise"] = s.OcrPreprocessDenoise,
@@ -370,15 +370,15 @@ public sealed partial class ImageOcrToolPage : Page
         root.Children.Add(_preprocessMasterToggle);
 
         _preprocessOptionsPanel = new StackPanel { Spacing = 4 };
-        _preprocessLongEdgeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessLongEdge"));
         _preprocessTrimCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessTrim"));
+        _preprocessLongEdgeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessLongEdge"));
         _preprocessDeskewCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDeskew"));
         _preprocessClaheCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessClahe"));
         _preprocessDenoiseCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDenoise"));
         _preprocessBinarizeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessBinarize"));
         _preprocessPerspectiveCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessPerspective"));
-        _preprocessOptionsPanel.Children.Add(_preprocessLongEdgeCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessTrimCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessLongEdgeCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessDeskewCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessClaheCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessDenoiseCheck);
@@ -437,7 +437,7 @@ public sealed partial class ImageOcrToolPage : Page
     private void SavePreprocessSettingsFromUi() => ReadPreprocessOptionsFromUi().ApplyToAppSettings();
 
     private static string BuildPreprocessFingerprint(byte[] src, OcrImagePreprocessOptions o) =>
-        $"{src.Length}\u001f{o.Enable}\u001f{o.TrimMargins}\u001f{o.Deskew}\u001f{o.Binarize}\u001f{o.NormalizeLongEdge}\u001f{o.Denoise}\u001f{o.ContrastClahe}\u001f{o.PerspectiveCorrection}\u001f{SmartImagePreprocessor.PipelineRevision}";
+        $"{src.Length}\u001f{o.Enable}\u001f{o.TrimMargins}\u001f{o.Deskew}\u001f{o.Binarize}\u001f{o.NormalizeLongEdge}\u001f{o.Denoise}\u001f{o.ContrastClahe}\u001f{o.PerspectiveCorrection}\u001f{LabImagePreprocessor.PipelineRevision}";
 
     private void PreprocessMasterToggle_Toggled(object sender, RoutedEventArgs e)
     {

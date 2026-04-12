@@ -94,15 +94,15 @@
 
   <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve"><value>Markdown supported; headings, lists, etc. Save as .md</value></data>
   <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve"><value>Results appear here; you can edit</value></data>
-  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Smart preprocessing</value></data>
-  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>ImageSharp: optional geometry first, then brightness/contrast/texture analysis with adaptive enhancement. Options are saved locally.</value></data>
-  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve"><value>Uses OCRTools.ImageSmartPreprocess (pluggable rules for future table enhancement, etc.).</value></data>
-  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>Flow: long-edge resize &amp; trim → deskew → grayscale + metrics → auto brighten/stretch/sharpen (skipped in long-edge-only mode) → optional blur denoise and forced Otsu. Perspective flatten is still skipped in this build. Neural OCR often prefers binarize off.</value></data>
+  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Preprocessing (lab)</value></data>
+  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>Single-image mode runs only the steps you check—no quality analysis or adaptive rules. Settings are saved locally; batch OCR still uses smart preprocessing.</value></data>
+  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve"><value>Separate from batch smart preprocessing (ImageSmartPreprocess); use this page to compare each step.</value></data>
+  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>Order: trim margins → long-edge scale → deskew → (if contrast/denoise/binarize) grayscale → histogram stretch → Gaussian denoise → Otsu. Geometry-only checks skip gray-domain steps. Perspective is still a no-op. Neural OCR often keeps binarize off.</value></data>
   <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve"><value>Preprocessing off</value></data>
   <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve"><value>Preprocessing on</value></data>
   <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve"><value>Trim white margins</value></data>
   <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve"><value>Scale long edge to 720–2048 px (recommended)</value></data>
-  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>Stronger contrast bias (smart pipeline)</value></data>
+  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>Grayscale histogram stretch (2%–98%)</value></data>
   <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>Light Gaussian denoise (before binarize)</value></data>
   <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve"><value>Auto deskew</value></data>
   <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>Force Otsu binarize (light scans; often off for neural OCR)</value></data>

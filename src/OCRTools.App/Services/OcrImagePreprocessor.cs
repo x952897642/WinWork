@@ -3,7 +3,7 @@ using OCRTools.ImageSmartPreprocess;
 namespace OCRTools_App.Services;
 
 /// <summary>
-/// 与历史代码兼容的入口：<see cref="OcrImagePreprocessOptions"/> → ImageSharp 智能管线。
+/// 单图页：<see cref="OcrImagePreprocessOptions"/> → <see cref="LabImagePreprocessor"/> 显式步骤（试验场）。
 /// </summary>
 public static class OcrImagePreprocessor
 {
@@ -17,7 +17,17 @@ public static class OcrImagePreprocessor
             return imageBytes;
         }
 
-        var smart = SmartPreprocessOptionsMapper.FromUiOptions(options, SmartPreprocessProfile.Interactive);
-        return OcrSmartImagePreprocessor.PrepareForOcr(imageBytes, smart);
+        var lab = new LabPreprocessOptions
+        {
+            TrimMargins = options.TrimMargins,
+            NormalizeLongEdge = options.NormalizeLongEdge,
+            Deskew = options.Deskew,
+            HistogramContrast = options.ContrastClahe,
+            Denoise = options.Denoise,
+            Binarize = options.Binarize,
+        };
+
+        var result = LabImagePreprocessor.Prepare(imageBytes, lab);
+        return result.Success ? result.ImageBytes : imageBytes;
     }
 }

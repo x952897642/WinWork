@@ -1,7 +1,7 @@
 namespace OCRTools_App.Services;
 
 /// <summary>
-/// OCR 前图片预处理选项。<see cref="FromAppSettings"/> 与单图试验场同步，经 <see cref="OcrImagePreprocessor"/> 映射为 ImageSharp 智能管线。
+/// OCR 前图片预处理选项。<see cref="FromAppSettings"/> 与单图试验场同步，经 <see cref="OcrImagePreprocessor"/> 走显式步骤（非智能管线）。
 /// </summary>
 public readonly record struct OcrImagePreprocessOptions(
     bool Enable,
