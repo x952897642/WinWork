@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Ai.Invoice;
 using OCRTools.Data.Ocr;
 using OCRTools.ImageSmartPreprocess;
 using OCRTools.OcrProviders;
@@ -20,7 +21,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Drawing;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
@@ -70,6 +73,12 @@ public sealed partial class ImageOcrToolPage : Page
 
     private string? _loadedSourcePath;
     private string _lastImageTitle = "";
+
+    /// <summary>与最后一次成功 OCR 对应的图像字节（可能与原图不同，含预处理），用于 PP 版面模型。</summary>
+    private byte[]? _lastLayoutImageBytes;
+
+    private int _lastLayoutImageWidth;
+    private int _lastLayoutImageHeight;
 
     public ImageOcrToolPage()
     {
@@ -816,6 +825,10 @@ public sealed partial class ImageOcrToolPage : Page
             ApplyPreviewZoom();
             ResultCanvas.Children.Clear();
             _lastOcrLines = null;
+            _lastLayoutImageBytes = null;
+            InvoiceStructureButton.IsEnabled = false;
+            InvoiceStructureExpander.Visibility = Visibility.Collapsed;
+            InvoiceStructureHintText.Visibility = Visibility.Collapsed;
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
             RunOcrButton.IsEnabled = true;
@@ -879,6 +892,19 @@ public sealed partial class ImageOcrToolPage : Page
             var endTime = DateTime.Now;
             var duration = endTime - startTime;
 
+            _lastLayoutImageBytes = bytesForOcr;
+            using (var ms = new MemoryStream(bytesForOcr))
+            using (var bmp = new Bitmap(ms))
+            {
+                _lastLayoutImageWidth = bmp.Width;
+                _lastLayoutImageHeight = bmp.Height;
+            }
+
+            var canInvoiceStructure = ocrProviderId == OcrProviderId.UmiOcr
+                && result.Lines is { Count: > 0 };
+            InvoiceStructureButton.IsEnabled = canInvoiceStructure;
+            InvoiceStructureHintText.Visibility = canInvoiceStructure ? Visibility.Collapsed : Visibility.Visible;
+
             // 同一次识别结果：引擎返回的整段文本（Umi 为 dict 按 text+end 拼接）+ 按行段落化的 Markdown；切换格式只换展示，不重复请求。
             _lastOcrPlainSnapshot = result.Text ?? string.Empty;
             _lastOcrMarkdownSnapshot = LinesToMarkdown(result.Lines, _lastOcrPlainSnapshot);
@@ -923,6 +949,9 @@ public sealed partial class ImageOcrToolPage : Page
             RecognitionInfo.Text = AppResources.Format("Code_Format_RecognizeError", ex.Message);
             _lastOcrPlainSnapshot = null;
             _lastOcrMarkdownSnapshot = null;
+            _lastLayoutImageBytes = null;
+            InvoiceStructureButton.IsEnabled = false;
+            InvoiceStructureHintText.Visibility = Visibility.Collapsed;
             ResultTextBox.Text = ex.ToString();
         }
         finally
@@ -1173,6 +1202,110 @@ public sealed partial class ImageOcrToolPage : Page
                 ResultCanvas.Children.Add(border);
                 wordIndex++;
             }
+        }
+    }
+
+    private static List<OcrLineGeom> ToInvoiceLineGeoms(IReadOnlyList<OcrLine> lines)
+    {
+        var list = new List<OcrLineGeom>();
+        foreach (var line in lines)
+        {
+            if (line.Words.Count == 0)
+            {
+                continue;
+            }
+
+            var minX = double.MaxValue;
+            var minY = double.MaxValue;
+            var maxX = double.MinValue;
+            var maxY = double.MinValue;
+            var any = false;
+            foreach (var w in line.Words)
+            {
+                var r = w.BoundingRect;
+                if (r.Width < 2 || r.Height < 2)
+                {
+                    continue;
+                }
+
+                any = true;
+                if (r.X < minX)
+                {
+                    minX = r.X;
+                }
+
+                if (r.Y < minY)
+                {
+                    minY = r.Y;
+                }
+
+                if (r.X + r.Width > maxX)
+                {
+                    maxX = r.X + r.Width;
+                }
+
+                if (r.Y + r.Height > maxY)
+                {
+                    maxY = r.Y + r.Height;
+                }
+            }
+
+            if (any)
+            {
+                list.Add(new OcrLineGeom(line.Text, (float)minX, (float)minY, (float)maxX, (float)maxY));
+            }
+        }
+
+        return list;
+    }
+
+    private async void InvoiceStructureButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_lastLayoutImageBytes is null || _lastOcrLines is null || AiServices.Models is null)
+        {
+            return;
+        }
+
+        try
+        {
+            InvoiceStructureButton.IsEnabled = false;
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_InvoiceStructureRunning");
+            await AiServices.Models.EnsureModelAsync("pp-layout-cdla", null, default).ConfigureAwait(true);
+            var runner = AiServices.GetOrCreateLayoutCdlaRunner();
+            var geoms = ToInvoiceLineGeoms(_lastOcrLines);
+            var doc = InvoiceOcrPostProcess.Run(
+                _lastLayoutImageBytes,
+                _lastLayoutImageWidth,
+                _lastLayoutImageHeight,
+                geoms,
+                runner);
+            var payload = doc.Regions.Select(r => new
+            {
+                r.Label,
+                r.Score,
+                box = new { x1 = r.X1, y1 = r.Y1, x2 = r.X2, y2 = r.Y2 },
+                r.MergedText,
+            });
+            var json = JsonSerializer.Serialize(
+                payload,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                });
+            InvoiceStructureJsonTextBox.Text = json;
+            InvoiceStructureExpander.Visibility = Visibility.Visible;
+            InvoiceStructureExpander.IsExpanded = true;
+            RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_InvoiceStructureDone");
+        }
+        catch (Exception ex)
+        {
+            RecognitionInfo.Text = AppResources.Format("Code_ImageOcr_InvoiceStructureError", ex.Message);
+        }
+        finally
+        {
+            InvoiceStructureButton.IsEnabled = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
+                && _lastOcrLines is { Count: > 0 };
         }
     }
 }

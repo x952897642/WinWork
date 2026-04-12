@@ -27,6 +27,7 @@ public sealed partial class MainWindow : Window
         AppSettings.Current.ApplyThemeToRoot(RootGrid);
         NavFrame.Navigate(typeof(HomePage));
         RootGrid.Loaded += (_, _) => ScreenshotHotkeyService.Attach(this);
+        Closed += (_, _) => AiServices.Shutdown();
     }
 
     private void TitleBar_PaneToggleRequested(TitleBar sender, object args)
@@ -60,6 +61,9 @@ public sealed partial class MainWindow : Window
                     break;
                 case "history":
                     NavFrame.Navigate(typeof(HistoryPage));
+                    break;
+                case "ai-demo":
+                    NavFrame.Navigate(typeof(AiModelsDemoPage));
                     break;
                 case "about":
                     NavFrame.Navigate(typeof(AboutPage));

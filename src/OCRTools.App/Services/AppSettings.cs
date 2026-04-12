@@ -1,5 +1,6 @@
 using System;
 using Microsoft.UI.Xaml;
+using OCRTools.Ai;
 using Windows.Storage;
 using Windows.Globalization;
 using Windows.System;
@@ -32,6 +33,7 @@ public sealed class AppSettings
     private const string ScreenshotHotkeyVkKey = "Hotkey.ScreenshotVk";
     private const string HistoryEnabledKey = "History.Enabled";
     private const string HistorySourceFilePolicyKey = "History.SourceFilePolicy";
+    private const string AiExecutionPreferenceKey = "Ai.ExecutionPreference";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -178,6 +180,19 @@ public sealed class AppSettings
                 : HistorySourceFilePolicy.Never;
         }
         set => _settings.Values[HistorySourceFilePolicyKey] = (int)value;
+    }
+
+    /// <summary>ONNX 推理执行提供程序偏好（DirectML / CPU）。</summary>
+    public AiExecutionPreference AiExecutionPreference
+    {
+        get
+        {
+            var raw = _settings.Values[AiExecutionPreferenceKey];
+            return raw is int i && Enum.IsDefined(typeof(AiExecutionPreference), i)
+                ? (AiExecutionPreference)i
+                : AiExecutionPreference.Auto;
+        }
+        set => _settings.Values[AiExecutionPreferenceKey] = (int)value;
     }
 
     public void ApplyThemeToRoot(FrameworkElement root)

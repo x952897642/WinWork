@@ -18,6 +18,7 @@
   <data name="NavCapture.Content" xml:space="preserve"><value>Capture</value></data>
   <data name="NavBatch.Content" xml:space="preserve"><value>Batch</value></data>
   <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
+  <data name="NavAi.Content" xml:space="preserve"><value>AI models</value></data>
   <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
   <data name="NavLegal.Content" xml:space="preserve"><value>Legal</value></data>
   <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
@@ -62,6 +63,14 @@
   <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>Never</value></data>
   <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>Always</value></data>
   <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>Ask each time</value></data>
+  <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI and models</value></data>
+  <data name="SettingsAiEp.Header" xml:space="preserve"><value>Inference acceleration</value></data>
+  <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>CPU only</value></data>
+  <data name="SettingsAiEpAuto.Content" xml:space="preserve"><value>Auto (prefer GPU)</value></data>
+  <data name="SettingsAiEpGpu.Content" xml:space="preserve"><value>Prefer GPU (DirectML)</value></data>
+  <data name="SettingsAiGpuHint.Text" xml:space="preserve"><value>GPU uses DirectML and depends on drivers; the app falls back to CPU if unavailable. This is normal on VMs or without a compatible GPU.</value></data>
+  <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>Catalog models</value></data>
+  <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>Remove local data</value></data>
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
@@ -83,6 +92,11 @@
   <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve"><value>Recognition</value></data>
   <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>Select OCR engine</value></data>
   <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>Run OCR</value></data>
+  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>Invoice layout structure</value></data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>Requires umi-ocr with line-level boxes. Uses the same image bytes as the last OCR run (including preprocessing). Switch engine and run OCR again for other providers.</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>Running PP-CDLA layout and linking OCR lines…</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>Layout structuring done (see JSON below).</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>Layout structuring failed: {0}</value></data>
   <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>Recognized text</value></data>
   <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>Plain text</value></data>
   <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
@@ -228,4 +242,11 @@
   <data name="BatchOcrExportWord.Content" xml:space="preserve"><value>Export Word</value></data>
   <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>Tasks</value></data>
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
+
+  <!-- AiModelsDemoPage -->
+  <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI models</value></data>
+  <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>Shares the built-in PP-Structure CDLA layout ONNX (RapidLayout) with single-image OCR. Plug in invoice field extraction on top of the JSON output.</value></data>
+  <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>Model ready</value></data>
+  <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>You can plug in invoice structuring and other tasks here.</value></data>
+  <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>Test ONNX session</value></data>
 </root>

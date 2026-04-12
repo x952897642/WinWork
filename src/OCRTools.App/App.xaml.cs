@@ -34,6 +34,7 @@ public partial class App : Application
         {
             // best-effort: keep engines from lingering if app crashes
             TryDisposeProviders();
+            AiServices.Shutdown();
         };
     }
 
@@ -44,6 +45,7 @@ public partial class App : Application
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         AppDataSession.Initialize();
+        AiServices.Initialize();
 
         // 注册顺序无关；产品逻辑以 Umi 为权威，Microsoft 仅兜底（见各 Provider / OcrResult 注释）。
         _ocrProviders = new OcrProviderManager(new IOcrProvider[]

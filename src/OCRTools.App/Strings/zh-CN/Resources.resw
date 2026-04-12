@@ -18,6 +18,7 @@
   <data name="NavCapture.Content" xml:space="preserve"><value>截屏</value></data>
   <data name="NavBatch.Content" xml:space="preserve"><value>批量</value></data>
   <data name="NavHistory.Content" xml:space="preserve"><value>历史</value></data>
+  <data name="NavAi.Content" xml:space="preserve"><value>AI 模型</value></data>
   <data name="NavAbout.Content" xml:space="preserve"><value>关于</value></data>
   <data name="NavLegal.Content" xml:space="preserve"><value>法律</value></data>
   <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
@@ -62,6 +63,14 @@
   <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>不保存</value></data>
   <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>始终保存到应用数据目录</value></data>
   <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>每次询问</value></data>
+  <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI 与模型</value></data>
+  <data name="SettingsAiEp.Header" xml:space="preserve"><value>推理加速</value></data>
+  <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>仅 CPU</value></data>
+  <data name="SettingsAiEpAuto.Content" xml:space="preserve"><value>自动（优先 GPU）</value></data>
+  <data name="SettingsAiEpGpu.Content" xml:space="preserve"><value>优先 GPU（DirectML）</value></data>
+  <data name="SettingsAiGpuHint.Text" xml:space="preserve"><value>GPU 使用 DirectML，依赖显卡驱动；失败时会自动回退 CPU。虚拟机或无兼容 GPU 时属正常现象。</value></data>
+  <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>已登记模型</value></data>
+  <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>删除本地数据</value></data>
 
   <!-- AboutPage -->
   <data name="AboutTitle.Text" xml:space="preserve"><value>关于</value></data>
@@ -83,6 +92,11 @@
   <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve"><value>文字识别</value></data>
   <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>选择识别引擎</value></data>
   <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>开始识别</value></data>
+  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>发票版面结构化</value></data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>需使用 umi-ocr 且识别结果含行级坐标；结构化使用与本次识别相同的图像（含预处理）。其它引擎可切换后重新识别。</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>正在运行 PP-CDLA 版面模型并关联 OCR 行…</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>版面结构化完成（JSON 见下方）。</value></data>
+  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>版面结构化失败：{0}</value></data>
   <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>识别文本</value></data>
   <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>纯文本</value></data>
   <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
@@ -229,4 +243,11 @@
   <data name="BatchOcrExportWord.Content" xml:space="preserve"><value>导出 Word</value></data>
   <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>任务列表</value></data>
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>详情</value></data>
+
+  <!-- AiModelsDemoPage -->
+  <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI 模型</value></data>
+  <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>与单图 OCR 共用 PP-Structure CDLA 版面 ONNX（RapidLayout 分发，内置）。正式发票字段抽取可在下方 JSON 结果上继续对接。</value></data>
+  <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>模型已就绪</value></data>
+  <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>可以接入发票结构化等后续能力。</value></data>
+  <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>测试 ONNX 会话</value></data>
 </root>

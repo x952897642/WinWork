@@ -10,6 +10,9 @@ public static class AppDataSession
 {
     public static string LocalFolderPath { get; private set; } = string.Empty;
 
+    /// <summary>按需下载与用户安装 ONNX 模型的根目录。</summary>
+    public static string ModelsDirectoryPath => Path.Combine(LocalFolderPath, "models");
+
     public static OcrHistoryRepository? HistoryRepository { get; private set; }
 
     public static void Initialize()
@@ -19,6 +22,7 @@ public static class AppDataSession
         var dataDir = Path.Combine(local, "Data");
         Directory.CreateDirectory(dataDir);
         Directory.CreateDirectory(Path.Combine(local, "store"));
+        Directory.CreateDirectory(ModelsDirectoryPath);
 
         var dbPath = Path.Combine(dataDir, "app.db");
         var repo = new OcrHistoryRepository(dbPath);
