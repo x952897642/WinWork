@@ -1,3 +1,20 @@
+using DocumentFormat.OpenXml.Vml;
+using Microsoft.UI;
+using Microsoft.UI.Input;
+using Microsoft.UI.Text;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Data.Ocr;
+using OCRTools.ImageSmartPreprocess;
+using OCRTools.OcrProviders;
+using OCRTools_App.Models;
+using OCRTools_App.Services;
+using OCRTools_App.Windows;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,30 +23,15 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Microsoft.UI;
-using Microsoft.UI.Input;
-using Microsoft.UI.Text;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Navigation;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.Storage.Streams;
-using WinRT.Interop;
 using Windows.System;
-using Windows.UI.Core;
-using OCRTools.Data.Ocr;
-using OCRTools.ImageSmartPreprocess;
-using OCRTools.OcrProviders;
-using OCRTools_App.Models;
-using OCRTools_App.Services;
-using OCRTools_App.Windows;
 using Windows.UI;
+using Windows.UI.Core;
+using WinRT.Interop;
+using TextBox = Microsoft.UI.Xaml.Controls.TextBox;
 
 namespace OCRTools_App.Pages.Tools;
 
@@ -178,6 +180,8 @@ public sealed partial class ImageOcrToolPage : Page
                 ["enabled"] = s.OcrPreprocessEnabled,
                 ["trim"] = s.OcrPreprocessTrimMargins,
                 ["longEdge"] = s.OcrPreprocessNormalize300Dpi,
+                ["pipeline"] = "ImageSharp.Smart",
+                ["contrastBoost"] = s.OcrPreprocessContrastClahe,
                 ["clahe"] = s.OcrPreprocessContrastClahe,
                 ["denoise"] = s.OcrPreprocessDenoise,
                 ["deskew"] = s.OcrPreprocessDeskew,
@@ -342,6 +346,14 @@ public sealed partial class ImageOcrToolPage : Page
 
         root.Children.Add(new TextBlock
         {
+            Text = AppResources.Get("Code_ImageOcr_PreprocessSmartLine"),
+            FontSize = 12,
+            Opacity = 0.72,
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        root.Children.Add(new TextBlock
+        {
             Text = AppResources.Get("Code_ImageOcr_PreprocessOrderHint"),
             FontSize = 11,
             Opacity = 0.48,
@@ -358,18 +370,18 @@ public sealed partial class ImageOcrToolPage : Page
         root.Children.Add(_preprocessMasterToggle);
 
         _preprocessOptionsPanel = new StackPanel { Spacing = 4 };
-        _preprocessTrimCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessTrim"));
         _preprocessLongEdgeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessLongEdge"));
+        _preprocessTrimCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessTrim"));
+        _preprocessDeskewCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDeskew"));
         _preprocessClaheCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessClahe"));
         _preprocessDenoiseCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDenoise"));
-        _preprocessDeskewCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessDeskew"));
         _preprocessBinarizeCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessBinarize"));
         _preprocessPerspectiveCheck = CreatePreprocessCheckBox(AppResources.Get("Code_ImageOcr_PreprocessPerspective"));
-        _preprocessOptionsPanel.Children.Add(_preprocessTrimCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessLongEdgeCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessTrimCheck);
+        _preprocessOptionsPanel.Children.Add(_preprocessDeskewCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessClaheCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessDenoiseCheck);
-        _preprocessOptionsPanel.Children.Add(_preprocessDeskewCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessBinarizeCheck);
         _preprocessOptionsPanel.Children.Add(_preprocessPerspectiveCheck);
         root.Children.Add(_preprocessOptionsPanel);
@@ -403,8 +415,8 @@ public sealed partial class ImageOcrToolPage : Page
 
     private void SetPreprocessSubOptionsInteractive(bool preprocessOn)
     {
-        _preprocessTrimCheck.IsEnabled = preprocessOn;
         _preprocessLongEdgeCheck.IsEnabled = preprocessOn;
+        _preprocessTrimCheck.IsEnabled = preprocessOn;
         _preprocessClaheCheck.IsEnabled = preprocessOn;
         _preprocessDenoiseCheck.IsEnabled = preprocessOn;
         _preprocessDeskewCheck.IsEnabled = preprocessOn;
@@ -859,6 +871,8 @@ public sealed partial class ImageOcrToolPage : Page
                 LoadingOverlay.Visibility = Visibility.Collapsed;
                 return;
             }
+            // 将字节数组写入文件
+            //File.WriteAllBytes("F:\\赵雄\\WorkData\\OCRTools\\aa.png", bytesForOcr);
 
             var startTime = DateTime.Now;
             var result = await provider.RecognizeAsync(new OcrRequest(bytesForOcr));

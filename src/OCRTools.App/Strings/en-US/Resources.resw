@@ -94,18 +94,19 @@
 
   <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve"><value>Markdown supported; headings, lists, etc. Save as .md</value></data>
   <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve"><value>Results appear here; you can edit</value></data>
-  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Image preprocessing</value></data>
-  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>Applied before OCR; options are saved for batch OCR too</value></data>
-  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>OpenCV pipeline: trim margins → long-edge resize (not DPI) → CLAHE → bilateral denoise → deskew → optional perspective → optional adaptive binarize. Deep-learning OCR (e.g. PP-OCR) often works better without binarization; avoids bogus 96 DPI upscaling blur.</value></data>
+  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Smart preprocessing</value></data>
+  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>ImageSharp: optional geometry first, then brightness/contrast/texture analysis with adaptive enhancement. Options are saved locally.</value></data>
+  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve"><value>Uses OCRTools.ImageSmartPreprocess (pluggable rules for future table enhancement, etc.).</value></data>
+  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>Flow: long-edge resize &amp; trim → deskew → grayscale + metrics → auto brighten/stretch/sharpen (skipped in long-edge-only mode) → optional blur denoise and forced Otsu. Perspective flatten is still skipped in this build. Neural OCR often prefers binarize off.</value></data>
   <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve"><value>Preprocessing off</value></data>
   <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve"><value>Preprocessing on</value></data>
   <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve"><value>Trim white margins</value></data>
   <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve"><value>Scale long edge to 720–2048 px (recommended)</value></data>
-  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>CLAHE contrast</value></data>
-  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>Bilateral denoise (edge-preserving)</value></data>
+  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>Stronger contrast bias (smart pipeline)</value></data>
+  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>Light Gaussian denoise (before binarize)</value></data>
   <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve"><value>Auto deskew</value></data>
-  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>Adaptive binarize (light scans; turn off for neural OCR if unclear)</value></data>
-  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve"><value>Perspective correction (needs clear quadrilateral)</value></data>
+  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>Force Otsu binarize (light scans; often off for neural OCR)</value></data>
+  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve"><value>Perspective flatten (not run in this build)</value></data>
   <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve"><value>Preview updated · run OCR again to refresh text and boxes</value></data>
   <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve"><value>Drop image to load</value></data>
   <data name="Code_Format_Error" xml:space="preserve"><value>Error: {0}</value></data>
