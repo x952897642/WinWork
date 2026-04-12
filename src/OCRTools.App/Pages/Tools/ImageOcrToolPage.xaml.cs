@@ -24,6 +24,7 @@ using WinRT.Interop;
 using Windows.System;
 using Windows.UI.Core;
 using OCRTools.Data.Ocr;
+using OCRTools.ImageSmartPreprocess;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
 using OCRTools_App.Services;
@@ -424,7 +425,7 @@ public sealed partial class ImageOcrToolPage : Page
     private void SavePreprocessSettingsFromUi() => ReadPreprocessOptionsFromUi().ApplyToAppSettings();
 
     private static string BuildPreprocessFingerprint(byte[] src, OcrImagePreprocessOptions o) =>
-        $"{src.Length}\u001f{o.Enable}\u001f{o.TrimMargins}\u001f{o.Deskew}\u001f{o.Binarize}\u001f{o.NormalizeLongEdge}\u001f{o.Denoise}\u001f{o.ContrastClahe}\u001f{o.PerspectiveCorrection}";
+        $"{src.Length}\u001f{o.Enable}\u001f{o.TrimMargins}\u001f{o.Deskew}\u001f{o.Binarize}\u001f{o.NormalizeLongEdge}\u001f{o.Denoise}\u001f{o.ContrastClahe}\u001f{o.PerspectiveCorrection}\u001f{SmartImagePreprocessor.PipelineRevision}";
 
     private void PreprocessMasterToggle_Toggled(object sender, RoutedEventArgs e)
     {

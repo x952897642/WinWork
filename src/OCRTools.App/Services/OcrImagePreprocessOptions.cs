@@ -1,8 +1,7 @@
 namespace OCRTools_App.Services;
 
 /// <summary>
-/// OCR 前图片预处理选项。<see cref="FromAppSettings"/> 与单图试验场同步；批量识别固定使用 <see cref="RecommendedForBatch"/>，无需用户配置。
-/// 实现基于 OpenCvSharp（OpenCV），按像素长边缩放而非依赖可能错误的 DPI 元数据。
+/// OCR 前图片预处理选项。<see cref="FromAppSettings"/> 与单图试验场同步，经 <see cref="OcrImagePreprocessor"/> 映射为 ImageSharp 智能管线。
 /// </summary>
 public readonly record struct OcrImagePreprocessOptions(
     bool Enable,
@@ -46,10 +45,7 @@ public readonly record struct OcrImagePreprocessOptions(
         s.OcrPreprocessPerspective = PerspectiveCorrection;
     }
 
-    /// <summary>
-    /// 批量识别专用内置方案（用户不可选）：长边缩放到 OCR 常用范围、CLAHE 对比度、双边去噪、倾斜校正。
-    /// 不做裁边/透视/二值化，避免误伤 UI 截图与深度学习检测对灰阶的依赖；与单图试验场勾选项完全独立。
-    /// </summary>
+    /// <summary>与 <see cref="OcrSmartImagePreprocessor"/> 批量预设等价的勾选项（供文档/对照）。</summary>
     public static OcrImagePreprocessOptions RecommendedForBatch() => new(
         Enable: true,
         TrimMargins: false,

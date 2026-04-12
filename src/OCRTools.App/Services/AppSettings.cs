@@ -59,7 +59,7 @@ public sealed class AppSettings
         set => _settings.Values[OcrProviderKey] = string.IsNullOrWhiteSpace(value) ? "umi-ocr" : value;
     }
 
-    /// <summary>单图 OCR 页是否启用预处理试验（不影响批量；批量固定 <see cref="OcrImagePreprocessOptions.RecommendedForBatch"/>）。</summary>
+    /// <summary>单图 OCR 页是否启用预处理（与勾选项一并映射到 ImageSharp 智能管线）。</summary>
     public bool OcrPreprocessEnabled
     {
         get => _settings.Values[OcrPreprocessEnabledKey] is bool b && b;

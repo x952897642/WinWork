@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OCRTools.ImageSmartPreprocess</RootNamespace>
+    <AssemblyName>OCRTools.ImageSmartPreprocess</AssemblyName>
+    <Description>基于 ImageSharp 的 OCR 用轻量智能预处理（质量分析 + 可插拔规则）。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+  </ItemGroup>
+
+</Project>

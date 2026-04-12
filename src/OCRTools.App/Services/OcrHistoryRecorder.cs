@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using OpenCvSharp;
+using OCRTools.ImageSmartPreprocess;
 using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
@@ -25,9 +25,7 @@ public static class OcrHistoryRecorder
             return _placeholderJpeg;
         }
 
-        using var m = new Mat(48, 48, MatType.CV_8UC3, Scalar.All(220));
-        Cv2.ImEncode(".jpg", m, out var buf);
-        _placeholderJpeg = buf;
+        _placeholderJpeg = SmartImageExport.CreateNeutralGrayJpeg(48, 70);
         return _placeholderJpeg;
     }
 
@@ -222,7 +220,7 @@ public static class OcrHistoryRecorder
 
                     if (item.Status == BatchItemStatus.Succeeded && item.Result is { } r)
                     {
-                        var prepared = OcrImagePreprocessor.PrepareForOcr(raw ?? Array.Empty<byte>(), OcrImagePreprocessOptions.RecommendedForBatch());
+                        var prepared = OcrSmartImagePreprocessor.PrepareForOcr(raw ?? Array.Empty<byte>());
                         ocrRel = $"{baseRel}/ocr.jpg";
                         await HistoryImageEncoding.WriteJpegMaxEdgeAsync(
                             prepared,

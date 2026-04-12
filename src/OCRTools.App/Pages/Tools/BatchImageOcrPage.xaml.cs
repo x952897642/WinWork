@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using OCRTools.Data.Ocr;
+using OCRTools.ImageSmartPreprocess;
 using OCRTools.OcrProviders;
 using OCRTools_App;
 using OCRTools_App.Models;
@@ -367,7 +368,7 @@ public sealed partial class BatchImageOcrPage : Page
             dq.TryEnqueue(() => item.Status = BatchItemStatus.Running);
 
             var bytes = await File.ReadAllBytesAsync(item.File.Path, token).ConfigureAwait(false);
-            bytes = OcrImagePreprocessor.PrepareForOcr(bytes, OcrImagePreprocessOptions.RecommendedForBatch());
+            bytes = OcrSmartImagePreprocessor.PrepareForOcr(bytes, SmartPreprocessOptions.ForBatch());
 
             var result = await provider.RecognizeAsync(new OcrRequest(bytes), token).ConfigureAwait(false);
             var metrics = OcrConfidenceHelper.ComputeMetrics(result.Lines);
