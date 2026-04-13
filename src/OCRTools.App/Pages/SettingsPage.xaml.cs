@@ -64,7 +64,7 @@ public sealed partial class SettingsPage : Page
         HistoryEnabledToggle.IsOn = settings.HistoryEnabled;
         HistorySourcePolicyCombo.SelectedIndex = (int)settings.HistorySourceFilePolicy;
 
-        AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
+        //AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
 
         _isInitializing = false;
@@ -74,11 +74,11 @@ public sealed partial class SettingsPage : Page
     {
         if (AiServices.Models is null)
         {
-            AiModelListView.ItemsSource = Array.Empty<ModelStorageRow>();
+            //AiModelListView.ItemsSource = Array.Empty<ModelStorageRow>();
             return;
         }
 
-        AiModelListView.ItemsSource = AiServices.Models.ListModelStorageRows();
+        //AiModelListView.ItemsSource = AiServices.Models.ListModelStorageRows();
     }
 
     private async void AiModelRemove_Click(object sender, RoutedEventArgs e)
@@ -99,14 +99,14 @@ public sealed partial class SettingsPage : Page
             return;
         }
 
-        if (AiExecutionComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string tag
-            || !int.TryParse(tag, out var v) || !Enum.IsDefined(typeof(AiExecutionPreference), v))
-        {
-            return;
-        }
+        //if (AiExecutionComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string tag
+        //    || !int.TryParse(tag, out var v) || !Enum.IsDefined(typeof(AiExecutionPreference), v))
+        //{
+        //    return;
+        //}
 
-        AppSettings.Current.AiExecutionPreference = (AiExecutionPreference)v;
-        AiServices.NotifyExecutionPreferenceChanged();
+        //AppSettings.Current.AiExecutionPreference = (AiExecutionPreference)v;
+        //AiServices.NotifyExecutionPreferenceChanged();
     }
 
     private void HistoryEnabledToggle_Toggled(object sender, RoutedEventArgs e)

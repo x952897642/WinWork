@@ -530,7 +530,7 @@
 
                             </Button>
 
-                            <Button
+                            <Button Visibility="Collapsed"
 
                                 x:Name="InvoiceStructureButton"
 
@@ -552,7 +552,7 @@
 
                             </Button>
 
-                            <Button
+                            <Button Visibility="Collapsed"
 
                                 x:Name="TableStructureButton"
 

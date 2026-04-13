@@ -10,186 +10,165 @@
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Spacing="16" Padding="24">
-            <TextBlock x:Uid="SettingsTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="设置" />
+        <StackPanel Spacing="4" Padding="24,16,24,32">
+            <TextBlock x:Uid="SettingsTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="设置" Margin="0,0,0,16" />
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsAppearanceHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="外观" />
-                    <ComboBox
-                        x:Name="ThemeComboBox"
-                        x:Uid="SettingsTheme"
-                        Header="主题"
-                        SelectionChanged="ThemeComboBox_SelectionChanged">
-                        <ComboBoxItem x:Uid="SettingsThemeSystem" Tag="System" />
-                        <ComboBoxItem x:Uid="SettingsThemeLight" Tag="Light" />
-                        <ComboBoxItem x:Uid="SettingsThemeDark" Tag="Dark" />
-                    </ComboBox>
+            <!-- 外观 -->
+            <TextBlock x:Uid="SettingsAppearanceHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="外观" Margin="0,12,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 主题 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE790;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsThemeLabel" Grid.Column="1" Text="主题" VerticalAlignment="Center" />
+                        <ComboBox x:Name="ThemeComboBox" Grid.Column="2" SelectionChanged="ThemeComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsThemeSystem" Tag="System" />
+                            <ComboBoxItem x:Uid="SettingsThemeLight" Tag="Light" />
+                            <ComboBoxItem x:Uid="SettingsThemeDark" Tag="Dark" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsOcrHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="OCR 引擎" />
-                    <ComboBox
-                        x:Name="OcrProviderComboBox"
-                        x:Uid="SettingsOcrDefault"
-                        Header="默认识别引擎"
-                        SelectionChanged="OcrProviderComboBox_SelectionChanged">
-                        <ComboBoxItem x:Uid="SettingsOcrItemUmi" Tag="umi-ocr" />
-                        <ComboBoxItem x:Uid="SettingsOcrItemTencent" Tag="tencent" />
-                        <ComboBoxItem x:Uid="SettingsOcrItemMicrosoft" Tag="microsoft" />
-                    </ComboBox>
-
-                    <InfoBar
-                        x:Name="OcrProviderInfoBar"
-                        IsOpen="False"
-                        IsClosable="True"
-                        Severity="Informational"
-                        x:Uid="SettingsOcrTip" />
-
+            <!-- OCR 引擎 -->
+            <TextBlock x:Uid="SettingsOcrHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="OCR 引擎" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 默认识别引擎 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE8B5;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsOcrDefaultLabel" Grid.Column="1" Text="默认识别引擎" VerticalAlignment="Center" />
+                        <ComboBox x:Name="OcrProviderComboBox" Grid.Column="2" SelectionChanged="OcrProviderComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsOcrItemUmi" Tag="umi-ocr" />
+                            <ComboBoxItem x:Uid="SettingsOcrItemTencent" Tag="tencent" />
+                            <ComboBoxItem x:Uid="SettingsOcrItemMicrosoft" Tag="microsoft" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsScreenshotHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="截图识别" />
-                    <ToggleSwitch
-                        x:Name="ScreenshotHotkeyEnabledToggle"
-                        x:Uid="SettingsScreenshotHotkeyToggle"
-                        Header="启用全局快捷键"
-                        Toggled="ScreenshotHotkeyEnabledToggle_Toggled" />
-                    <ComboBox
-                        x:Name="ScreenshotHotkeyPresetCombo"
-                        x:Uid="SettingsScreenshotPreset"
-                        Header="快捷键"
-                        IsEnabled="{x:Bind ScreenshotHotkeyEnabledToggle.IsOn, Mode=OneWay}"
-                        SelectionChanged="ScreenshotHotkeyPresetCombo_SelectionChanged">
-                        <ComboBoxItem Content="Ctrl+Shift+S" Tag="6|83" />
-                        <ComboBoxItem Content="Ctrl+Alt+S" Tag="3|83" />
-                        <ComboBoxItem Content="Ctrl+Shift+X" Tag="6|88" />
-                    </ComboBox>
-                    <TextBlock
-                        x:Uid="SettingsScreenshotHint"
-                        FontSize="12"
-                        Opacity="0.55"
-                        TextWrapping="Wrap" />
+            <!-- 截图识别 -->
+            <TextBlock x:Uid="SettingsScreenshotHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="截图识别" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 启用全局快捷键 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE7BF;" FontSize="20" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock x:Uid="SettingsScreenshotHotkeyToggleLabel" Text="启用全局快捷键" />
+                            <TextBlock x:Uid="SettingsScreenshotHint" FontSize="12" Opacity="0.6" Text="使用快捷键快速启动截图识别" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="ScreenshotHotkeyEnabledToggle" Grid.Column="2" Toggled="ScreenshotHotkeyEnabledToggle_Toggled" />
+                    </Grid>
+                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                    <!-- 快捷键 -->
+                    <Grid Padding="16,12" ColumnSpacing="12" >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE765;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsScreenshotPresetLabel" Grid.Column="1" Text="快捷键" VerticalAlignment="Center" />
+                        <ComboBox x:Name="ScreenshotHotkeyPresetCombo" Grid.Column="2" SelectionChanged="ScreenshotHotkeyPresetCombo_SelectionChanged" IsEnabled="{x:Bind ScreenshotHotkeyEnabledToggle.IsOn, Mode=OneWay}">
+                            <ComboBoxItem Content="Ctrl+Shift+S" Tag="6|83" />
+                            <ComboBoxItem Content="Ctrl+Alt+S" Tag="3|83" />
+                            <ComboBoxItem Content="Ctrl+Shift+X" Tag="6|88" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsHistoryHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="历史记录" />
-                    <ToggleSwitch
-                        x:Name="HistoryEnabledToggle"
-                        x:Uid="SettingsHistoryEnabledToggle"
-                        Header="自动保存识别历史"
-                        Toggled="HistoryEnabledToggle_Toggled" />
-                    <ComboBox
-                        x:Name="HistorySourcePolicyCombo"
-                        x:Uid="SettingsHistorySourcePolicy"
-                        Header="保存原始文件副本"
-                        SelectionChanged="HistorySourcePolicyCombo_SelectionChanged">
-                        <ComboBoxItem x:Uid="SettingsHistorySourceNever" Tag="0" />
-                        <ComboBoxItem x:Uid="SettingsHistorySourceAlways" Tag="1" />
-                        <ComboBoxItem x:Uid="SettingsHistorySourceAsk" Tag="2" />
-                    </ComboBox>
+            <!-- 历史记录 -->
+            <TextBlock x:Uid="SettingsHistoryHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="历史记录" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 自动保存识别历史 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE81C;" FontSize="20" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock x:Uid="SettingsHistoryEnabledToggleLabel" Text="自动保存识别历史" />
+                            <TextBlock FontSize="12" Opacity="0.6" Text="保存所有识别结果以便后续查看" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="HistoryEnabledToggle" Grid.Column="2" Toggled="HistoryEnabledToggle_Toggled" />
+                    </Grid>
+                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                    <!-- 保存原始文件副本 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE8B7;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsHistorySourcePolicyLabel" Grid.Column="1" Text="保存原始文件副本" VerticalAlignment="Center" />
+                        <ComboBox x:Name="HistorySourcePolicyCombo" Grid.Column="2" SelectionChanged="HistorySourcePolicyCombo_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsHistorySourceNever" Tag="0" />
+                            <ComboBoxItem x:Uid="SettingsHistorySourceAlways" Tag="1" />
+                            <ComboBoxItem x:Uid="SettingsHistorySourceAsk" Tag="2" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="语言" />
-                    <ComboBox
-                        x:Name="LanguageComboBox"
-                        x:Uid="SettingsLanguage"
-                        Header="界面语言"
-                        SelectionChanged="LanguageComboBox_SelectionChanged">
-                        <ComboBoxItem x:Uid="SettingsLangSystem" Tag="" />
-                        <ComboBoxItem x:Uid="SettingsLangZhCn" Tag="zh-CN" />
-                        <ComboBoxItem x:Uid="SettingsLangEnUs" Tag="en-US" />
-                    </ComboBox>
-                    <InfoBar
-                        x:Name="LanguageRestartInfoBar"
-                        IsOpen="False"
-                        IsClosable="True"
-                        Severity="Informational"
-                        x:Uid="SettingsLanguageTip" />
+            <!-- 语言 -->
+            <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="语言" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 界面语言 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xF2B7;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsLanguageLabel" Grid.Column="1" Text="界面语言" VerticalAlignment="Center" />
+                        <ComboBox x:Name="LanguageComboBox" Grid.Column="2" SelectionChanged="LanguageComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsLangSystem" Tag="" />
+                            <ComboBoxItem x:Uid="SettingsLangZhCn" Tag="zh-CN" />
+                            <ComboBoxItem x:Uid="SettingsLangEnUs" Tag="en-US" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 
-            <Border
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                CornerRadius="12"
-                Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="SettingsAiHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="AI 与模型" />
-                    <ComboBox
-                        x:Name="AiExecutionComboBox"
-                        x:Uid="SettingsAiEp"
-                        Header="推理加速"
-                        SelectionChanged="AiExecutionComboBox_SelectionChanged">
-                        <ComboBoxItem x:Uid="SettingsAiEpCpu" Tag="0" />
-                        <ComboBoxItem x:Uid="SettingsAiEpAuto" Tag="1" />
-                        <ComboBoxItem x:Uid="SettingsAiEpGpu" Tag="2" />
-                    </ComboBox>
-                    <TextBlock
-                        x:Uid="SettingsAiGpuHint"
-                        FontSize="12"
-                        Opacity="0.55"
-                        TextWrapping="Wrap" />
-                    <TextBlock x:Uid="SettingsAiModelsHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="已登记模型" />
-                    <ListView
-                        x:Name="AiModelListView"
-                        MaxHeight="320"
-                        SelectionMode="None">
-                        <ListView.ItemTemplate>
-                            <DataTemplate x:DataType="ai:ModelStorageRow">
-                                <Grid Padding="4,8" ColumnSpacing="12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0" Spacing="2">
-                                        <TextBlock
-                                            FontWeight="SemiBold"
-                                            Text="{x:Bind DisplayName}"
-                                            TextTrimming="CharacterEllipsis" />
-                                        <TextBlock
-                                            FontSize="12"
-                                            Opacity="0.65"
-                                            Text="{x:Bind Id}"
-                                            TextTrimming="CharacterEllipsis" />
-                                        <TextBlock FontSize="12" Opacity="0.65" Text="{x:Bind SizeSummary}" />
-                                    </StackPanel>
-                                    <Button
-                                        Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        x:Uid="SettingsAiModelRemove"
-                                        Click="AiModelRemove_Click"
-                                        IsEnabled="{x:Bind IsInstalled}"
-                                        Tag="{x:Bind Id}" />
-                                </Grid>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
-                </StackPanel>
-            </Border>
+            <InfoBar
+                x:Name="LanguageRestartInfoBar"
+                IsOpen="False"
+                IsClosable="True"
+                Severity="Informational"
+                x:Uid="SettingsLanguageTip"
+                Margin="0,8,0,0" />
+
+            <InfoBar
+                x:Name="OcrProviderInfoBar"
+                IsOpen="False"
+                IsClosable="True"
+                Severity="Informational"
+                x:Uid="SettingsOcrTip"
+                Margin="0,8,0,0" />
+
         </StackPanel>
     </ScrollViewer>
 </Page>

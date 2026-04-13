@@ -38,6 +38,13 @@
   <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>Default engine</value></data>
   <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>Language</value></data>
   <data name="SettingsLanguage.Header" xml:space="preserve"><value>App language</value></data>
+  <data name="SettingsThemeLabel.Text" xml:space="preserve"><value>Theme</value></data>
+  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve"><value>Default engine</value></data>
+  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve"><value>Enable global hotkey</value></data>
+  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve"><value>Hotkey</value></data>
+  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve"><value>Save OCR history automatically</value></data>
+  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve"><value>Copy original files into app data</value></data>
+  <data name="SettingsLanguageLabel.Text" xml:space="preserve"><value>App language</value></data>
   <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>Tip</value></data>
   <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>Changing language usually requires restarting the app.</value></data>
   <data name="SettingsLanguageTip.Title" xml:space="preserve"><value>Tip</value></data>

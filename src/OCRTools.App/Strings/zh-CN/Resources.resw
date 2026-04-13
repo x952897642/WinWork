@@ -38,6 +38,13 @@
   <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>默认识别引擎</value></data>
   <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>语言</value></data>
   <data name="SettingsLanguage.Header" xml:space="preserve"><value>界面语言</value></data>
+  <data name="SettingsThemeLabel.Text" xml:space="preserve"><value>主题</value></data>
+  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve"><value>默认识别引擎</value></data>
+  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve"><value>启用全局快捷键</value></data>
+  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve"><value>快捷键</value></data>
+  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve"><value>自动保存识别历史</value></data>
+  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve"><value>保存原始文件副本</value></data>
+  <data name="SettingsLanguageLabel.Text" xml:space="preserve"><value>界面语言</value></data>
   <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>提示</value></data>
   <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>切换语言通常需要重启应用才能完全生效。</value></data>
   <data name="SettingsLanguageTip.Title" xml:space="preserve"><value>提示</value></data>
