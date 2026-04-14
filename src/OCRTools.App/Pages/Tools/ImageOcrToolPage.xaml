@@ -830,6 +830,26 @@
 
                             </Grid>
 
+                            <Button
+
+                                x:Name="OpenInEditorButton"
+
+                                HorizontalAlignment="Stretch"
+
+                                Height="38"
+
+                                Click="OpenInEditorButton_Click">
+
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+
+                                    <FontIcon FontSize="13" Glyph="&#xE8A5;" />
+
+                                    <TextBlock x:Name="OpenInEditorLabel" FontSize="13" Text="在编辑器中打开" />
+
+                                </StackPanel>
+
+                            </Button>
+
                         </StackPanel>
 
                     </Border>

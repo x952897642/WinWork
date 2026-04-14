@@ -227,6 +227,7 @@ public sealed partial class ImageOcrToolPage : Page
         ToolTipService.SetToolTip(CopyResultButton, AppResources.Get("Code_ImageOcrTt_Copy"));
         ToolTipService.SetToolTip(SaveResultButton, AppResources.Get("Code_ImageOcrTt_Save"));
         ToolTipService.SetToolTip(TableStructureButton, AppResources.Get("Code_ImageOcrTt_TableStructure"));
+        OpenInEditorLabel.Text = AppResources.Get("RichEditor_OpenEditor");
     }
 
     /// <summary>供全局快捷键调用，与「截图」按钮同一流程。</summary>
@@ -1380,6 +1381,18 @@ public sealed partial class ImageOcrToolPage : Page
             InvoiceStructureButton.IsEnabled = can;
             TableStructureButton.IsEnabled = can;
         }
+    }
+
+    private void OpenInEditorButton_Click(object sender, RoutedEventArgs e)
+    {
+        var text = ResultTextBox.Text ?? string.Empty;
+        var args = new OCRTools_App.Models.RichTextEditorArgs
+        {
+            Title = _lastImageTitle,
+            InitialText = text,
+        };
+        var editorWindow = new OCRTools_App.Windows.RichTextEditorWindow(args);
+        editorWindow.Activate();
     }
 }
 

@@ -166,6 +166,7 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <TextBlock
                             x:Uid="BatchOcrDetailHeader"
@@ -195,9 +196,22 @@
                             IsReadOnly="True"
                             TextWrapping="Wrap"
                             PlaceholderText="选择左侧任务查看识别文本" />
+                        <Button
+                            x:Name="BatchOpenInEditorButton"
+                            Grid.Row="3"
+                            HorizontalAlignment="Stretch"
+                            Height="36"
+                            Margin="0,4,0,0"
+                            Click="BatchOpenInEditorButton_Click"
+                            IsEnabled="False">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon FontSize="13" Glyph="&#xE8A5;" />
+                                <TextBlock x:Name="BatchOpenInEditorLabel" FontSize="13" Text="在编辑器中打开" />
+                            </StackPanel>
+                        </Button>
                         <TextBlock
                             x:Name="DetailErrorTextBlock"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                             TextWrapping="Wrap"
                             Visibility="Collapsed" />

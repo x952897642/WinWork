@@ -256,6 +256,26 @@
   <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>Tasks</value></data>
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
 
+  <!-- RichTextEditorWindow -->
+  <data name="RichEditor_WindowTitle" xml:space="preserve"><value>Rich Text Editor</value></data>
+  <data name="RichEditor_Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="RichEditor_Italic" xml:space="preserve"><value>Italic</value></data>
+  <data name="RichEditor_Underline" xml:space="preserve"><value>Underline</value></data>
+  <data name="RichEditor_AlignLeft" xml:space="preserve"><value>Align left</value></data>
+  <data name="RichEditor_AlignCenter" xml:space="preserve"><value>Center</value></data>
+  <data name="RichEditor_AlignRight" xml:space="preserve"><value>Align right</value></data>
+  <data name="RichEditor_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="RichEditor_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="RichEditor_CopyAll" xml:space="preserve"><value>Copy all</value></data>
+  <data name="RichEditor_Copied" xml:space="preserve"><value>Copied!</value></data>
+  <data name="RichEditor_ExportTxt" xml:space="preserve"><value>Export TXT</value></data>
+  <data name="RichEditor_ExportAsTxt" xml:space="preserve"><value>Export as TXT</value></data>
+  <data name="RichEditor_ExportAsWord" xml:space="preserve"><value>Export as Word (.docx)</value></data>
+  <data name="RichEditor_ExportAsMd" xml:space="preserve"><value>Export as Markdown (.md)</value></data>
+  <data name="RichEditor_ExportFailed" xml:space="preserve"><value>Export failed</value></data>
+  <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} characters</value></data>
+  <data name="RichEditor_OpenEditor" xml:space="preserve"><value>Open in editor</value></data>
+
   <!-- AiModelsDemoPage -->
   <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI models</value></data>
   <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>Shares the built-in PP-Structure CDLA layout ONNX (RapidLayout) with single-image OCR. Plug in invoice field extraction on top of the JSON output.</value></data>

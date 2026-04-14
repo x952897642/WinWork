@@ -257,6 +257,26 @@
   <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>任务列表</value></data>
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>详情</value></data>
 
+  <!-- RichTextEditorWindow -->
+  <data name="RichEditor_WindowTitle" xml:space="preserve"><value>富文本编辑器</value></data>
+  <data name="RichEditor_Bold" xml:space="preserve"><value>粗体</value></data>
+  <data name="RichEditor_Italic" xml:space="preserve"><value>斜体</value></data>
+  <data name="RichEditor_Underline" xml:space="preserve"><value>下划线</value></data>
+  <data name="RichEditor_AlignLeft" xml:space="preserve"><value>左对齐</value></data>
+  <data name="RichEditor_AlignCenter" xml:space="preserve"><value>居中</value></data>
+  <data name="RichEditor_AlignRight" xml:space="preserve"><value>右对齐</value></data>
+  <data name="RichEditor_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="RichEditor_Redo" xml:space="preserve"><value>重做</value></data>
+  <data name="RichEditor_CopyAll" xml:space="preserve"><value>复制全文</value></data>
+  <data name="RichEditor_Copied" xml:space="preserve"><value>已复制！</value></data>
+  <data name="RichEditor_ExportTxt" xml:space="preserve"><value>导出 TXT</value></data>
+  <data name="RichEditor_ExportAsTxt" xml:space="preserve"><value>导出为 TXT</value></data>
+  <data name="RichEditor_ExportAsWord" xml:space="preserve"><value>导出为 Word (.docx)</value></data>
+  <data name="RichEditor_ExportAsMd" xml:space="preserve"><value>导出为 Markdown (.md)</value></data>
+  <data name="RichEditor_ExportFailed" xml:space="preserve"><value>导出失败</value></data>
+  <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} 字符</value></data>
+  <data name="RichEditor_OpenEditor" xml:space="preserve"><value>在编辑器中打开</value></data>
+
   <!-- AiModelsDemoPage -->
   <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI 模型</value></data>
   <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>与单图 OCR 共用 PP-Structure CDLA 版面 ONNX（RapidLayout 分发，内置）。正式发票字段抽取可在下方 JSON 结果上继续对接。</value></data>

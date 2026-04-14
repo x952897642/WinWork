@@ -33,6 +33,10 @@ public sealed partial class BatchImageOcrPage : Page
         ItemList.ItemsSource = _items;
         OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
+        Loaded += (_, _) =>
+        {
+            BatchOpenInEditorLabel.Text = AppResources.Get("RichEditor_OpenEditor");
+        };
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -481,6 +485,7 @@ public sealed partial class BatchImageOcrPage : Page
             DetailImage.Source = null;
             DetailResultTextBox.Text = string.Empty;
             DetailErrorTextBlock.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
+            BatchOpenInEditorButton.IsEnabled = false;
             return;
         }
 
@@ -493,6 +498,7 @@ public sealed partial class BatchImageOcrPage : Page
         if (item.Result is { } r)
         {
             DetailResultTextBox.Text = r.Text ?? string.Empty;
+            BatchOpenInEditorButton.IsEnabled = !string.IsNullOrWhiteSpace(r.Text);
         }
         else
         {
@@ -504,6 +510,23 @@ public sealed partial class BatchImageOcrPage : Page
                 BatchItemStatus.Cancelled => AppResources.Get("Code_BatchDetail_Cancelled"),
                 _ => string.Empty,
             };
+            BatchOpenInEditorButton.IsEnabled = false;
         }
+    }
+
+    private void BatchOpenInEditorButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        if (ItemList.SelectedItem is not BatchOcrItem item || item.Result is null)
+        {
+            return;
+        }
+
+        var args = new OCRTools_App.Models.RichTextEditorArgs
+        {
+            Title = item.DisplayName,
+            InitialText = item.Result.Text ?? string.Empty,
+        };
+        var editorWindow = new OCRTools_App.Windows.RichTextEditorWindow(args);
+        editorWindow.Activate();
     }
 }

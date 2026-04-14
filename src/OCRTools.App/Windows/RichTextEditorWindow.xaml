@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="OCRTools_App.Windows.RichTextEditorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="富文本编辑器"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- TitleBar -->
+        <TitleBar
+            x:Name="AppTitleBar"
+            Grid.Row="0"
+            Title="富文本编辑器">
+            <TitleBar.IconSource>
+                <FontIconSource Glyph="&#xE8A5;" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <!-- 格式工具栏 -->
+        <CommandBar
+            x:Name="FormatBar"
+            Grid.Row="1"
+            DefaultLabelPosition="Collapsed"
+            Background="Transparent"
+            HorizontalAlignment="Left"
+            Padding="8,0">
+
+            <AppBarButton x:Name="BoldButton" Icon="Bold" Label="粗体" Click="BoldButton_Click">
+                <AppBarButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Control" Key="B" />
+                </AppBarButton.KeyboardAccelerators>
+            </AppBarButton>
+            <AppBarButton x:Name="ItalicButton" Icon="Italic" Label="斜体" Click="ItalicButton_Click">
+                <AppBarButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Control" Key="I" />
+                </AppBarButton.KeyboardAccelerators>
+            </AppBarButton>
+            <AppBarButton x:Name="UnderlineButton" Icon="Underline" Label="下划线" Click="UnderlineButton_Click">
+                <AppBarButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Control" Key="U" />
+                </AppBarButton.KeyboardAccelerators>
+            </AppBarButton>
+
+            <AppBarSeparator />
+
+            <!-- 字号选择 -->
+            <AppBarElementContainer VerticalContentAlignment="Center">
+                <ComboBox
+                    x:Name="FontSizeComboBox"
+                    Width="80"
+                    VerticalAlignment="Center"
+                    SelectionChanged="FontSizeComboBox_SelectionChanged">
+                    <ComboBoxItem Content="10" Tag="10" />
+                    <ComboBoxItem Content="11" Tag="11" />
+                    <ComboBoxItem Content="12" Tag="12" IsSelected="True" />
+                    <ComboBoxItem Content="14" Tag="14" />
+                    <ComboBoxItem Content="16" Tag="16" />
+                    <ComboBoxItem Content="18" Tag="18" />
+                    <ComboBoxItem Content="20" Tag="20" />
+                    <ComboBoxItem Content="24" Tag="24" />
+                    <ComboBoxItem Content="28" Tag="28" />
+                    <ComboBoxItem Content="32" Tag="32" />
+                    <ComboBoxItem Content="36" Tag="36" />
+                    <ComboBoxItem Content="48" Tag="48" />
+                </ComboBox>
+            </AppBarElementContainer>
+
+            <AppBarSeparator />
+
+            <!-- 对齐 -->
+            <AppBarButton x:Name="AlignLeftButton" Label="左对齐" Click="AlignLeftButton_Click">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE8E4;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton x:Name="AlignCenterButton" Label="居中" Click="AlignCenterButton_Click">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE8E3;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton x:Name="AlignRightButton" Label="右对齐" Click="AlignRightButton_Click">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE8E2;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+
+            <AppBarSeparator />
+
+            <!-- 撤销/重做 -->
+            <AppBarButton x:Name="UndoButton" Icon="Undo" Label="撤销" Click="UndoButton_Click">
+                <AppBarButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Control" Key="Z" />
+                </AppBarButton.KeyboardAccelerators>
+            </AppBarButton>
+            <AppBarButton x:Name="RedoButton" Icon="Redo" Label="重做" Click="RedoButton_Click">
+                <AppBarButton.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Control" Key="Y" />
+                </AppBarButton.KeyboardAccelerators>
+            </AppBarButton>
+        </CommandBar>
+
+        <!-- 分隔线 -->
+        <Border Grid.Row="2" Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="12,0" />
+
+        <!-- 编辑区 -->
+        <RichEditBox
+            x:Name="Editor"
+            Grid.Row="3"
+            Margin="16,8,16,8"
+            Padding="12"
+            FontSize="14"
+            AcceptsReturn="True"
+            IsSpellCheckEnabled="True"
+            TextWrapping="Wrap"
+            VerticalAlignment="Stretch"
+            SelectionChanged="Editor_SelectionChanged"
+            BorderThickness="1"
+            CornerRadius="6" />
+
+        <!-- 底部操作栏 -->
+        <Grid Grid.Row="4" Padding="16,8,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 字数统计 -->
+            <TextBlock
+                x:Name="WordCountBlock"
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Opacity="0.6"
+                FontSize="12"
+                Text="0 字符" />
+
+            <!-- 操作按钮 -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="CopyAllButton" Click="CopyAllButton_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE8C8;" FontSize="14" />
+                        <TextBlock x:Name="CopyAllText" Text="复制全文" />
+                    </StackPanel>
+                </Button>
+
+                <SplitButton x:Name="ExportButton" Click="ExportButton_Click">
+                    <SplitButton.Content>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE74E;" FontSize="14" />
+                            <TextBlock x:Name="ExportTxtText" Text="导出 TXT" />
+                        </StackPanel>
+                    </SplitButton.Content>
+                    <SplitButton.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="ExportTxtItem" Text="导出为 TXT" Click="ExportTxt_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8A5;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem x:Name="ExportWordItem" Text="导出为 Word (.docx)" Click="ExportWord_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8A5;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem x:Name="ExportMdItem" Text="导出为 Markdown (.md)" Click="ExportMarkdown_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8A5;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </SplitButton.Flyout>
+                </SplitButton>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
