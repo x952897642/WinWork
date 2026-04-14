@@ -4,7 +4,7 @@ namespace OCRTools.Data.Database;
 
 internal static class SqliteMigrator
 {
-    internal const int LatestVersion = 1;
+    internal const int LatestVersion = 3;
 
     public static void ApplyPendingMigrations(SqliteConnection connection)
     {
@@ -32,6 +32,18 @@ internal static class SqliteMigrator
             {
                 ApplyVersion1(connection);
                 RecordMigration(connection, 1);
+            }
+
+            if (current < 2)
+            {
+                ApplyVersion2(connection);
+                RecordMigration(connection, 2);
+            }
+
+            if (current < 3)
+            {
+                ApplyVersion3(connection);
+                RecordMigration(connection, 3);
             }
 
             tx.Commit();
@@ -100,5 +112,73 @@ internal static class SqliteMigrator
             CREATE INDEX IF NOT EXISTS idx_ocr_files_op ON ocr_operation_files(operation_id, sort_order);
             """;
         cmd.ExecuteNonQuery();
+    }
+
+    private static void ApplyVersion2(SqliteConnection connection)
+    {
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            PRAGMA foreign_keys = ON;
+
+            CREATE TABLE IF NOT EXISTS invoice_templates (
+              id TEXT PRIMARY KEY NOT NULL,
+              name TEXT NOT NULL,
+              json TEXT NOT NULL,
+              updated_at INTEGER NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS invoice_batch_operations (
+              id TEXT PRIMARY KEY NOT NULL,
+              created_at INTEGER NOT NULL,
+              template_id TEXT,
+              provider_id TEXT NOT NULL,
+              provider_display_name TEXT NOT NULL,
+              title TEXT NOT NULL,
+              status TEXT NOT NULL,
+              file_count INTEGER NOT NULL,
+              success_count INTEGER NOT NULL,
+              failed_count INTEGER NOT NULL,
+              FOREIGN KEY (template_id) REFERENCES invoice_templates(id) ON DELETE SET NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS invoice_batch_files (
+              id TEXT PRIMARY KEY NOT NULL,
+              operation_id TEXT NOT NULL,
+              sort_order INTEGER NOT NULL,
+              display_name TEXT NOT NULL,
+              source_type TEXT NOT NULL,
+              source_name TEXT,
+              page_index INTEGER NOT NULL,
+              image_bytes BLOB,
+              thumbnail_bytes BLOB,
+              ocr_result_json TEXT,
+              field_values_json TEXT,
+              status TEXT NOT NULL,
+              error_message TEXT,
+              FOREIGN KEY (operation_id) REFERENCES invoice_batch_operations(id) ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_invoice_files_op ON invoice_batch_files(operation_id, sort_order);
+            """;
+        cmd.ExecuteNonQuery();
+    }
+
+    private static void ApplyVersion3(SqliteConnection connection)
+    {
+        // 为模板增加样例图片（用于左侧大图预览与 ROI 坐标系基准）。
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            PRAGMA foreign_keys = ON;
+
+            ALTER TABLE invoice_templates ADD COLUMN sample_image_bytes BLOB;
+            """;
+        try
+        {
+            cmd.ExecuteNonQuery();
+        }
+        catch
+        {
+            // SQLite 若列已存在会抛错；忽略以支持重复迁移/多次启动。
+        }
     }
 }

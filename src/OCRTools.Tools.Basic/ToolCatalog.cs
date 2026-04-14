@@ -25,6 +25,15 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "basic.invoice.batch",
+            DisplayName: "发票批量识别",
+            Description: "导入图片或 PDF，按模板字段批量识别并导出 Excel。",
+            CategoryId: "ocr",
+            IconGlyph: "\uE8A3",
+            Order: 2
+        );
+
+        yield return new ToolDefinition(
             Id: "basic.sample",
             DisplayName: "示例工具",
             Description: "这是一个用于验证工具注册与导航的示例页面。",

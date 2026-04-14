@@ -41,11 +41,7 @@ namespace OCRTools_App.Pages.Tools;
 
 public sealed partial class ImageOcrToolPage : Page
 {
-    private const int SwMinimize = 6;
-    private const int SwRestore = 9;
-
-    [DllImport("user32.dll")]
-    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    // 截图流程已统一到 ScreenshotCaptureCoordinator（负责最小化/恢复主窗与框选裁剪）。
 
     private byte[]? _sourceImageBytes;
     private byte[]? _cachedPreparedBytes;
@@ -704,47 +700,10 @@ public sealed partial class ImageOcrToolPage : Page
 
         RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ScreenshotWorking");
 
-        var mainHwnd = IntPtr.Zero;
-        var minimizedMain = false;
         try
         {
-            await Task.Yield();
-
-            if (App.MainWindowInstance is not null)
-            {
-                mainHwnd = WindowNative.GetWindowHandle(App.MainWindowInstance);
-                if (mainHwnd != IntPtr.Zero)
-                {
-                    ShowWindow(mainHwnd, SwMinimize);
-                    minimizedMain = true;
-                    await Task.Delay(320);
-                }
-            }
-
-            // 整屏抓图与 PNG 编码较重，放后台线程避免长时间卡死 UI；失败则回退到 UI 线程（GDI+ 在部分环境需 STA）
-            byte[] fullPng;
-            try
-            {
-                fullPng = await Task.Run(ScreenCaptureService.CaptureVirtualScreenToPngBytes);
-            }
-            catch
-            {
-                fullPng = ScreenCaptureService.CaptureVirtualScreenToPngBytes();
-            }
-
             RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ScreenshotSelectRegion");
-
-            var tcs = new TaskCompletionSource<byte[]?>();
-            var overlay = new ScreenshotRegionWindow(fullPng, tcs);
-            overlay.Activate();
-
-            var cropped = await tcs.Task;
-
-            if (minimizedMain && mainHwnd != IntPtr.Zero)
-            {
-                ShowWindow(mainHwnd, SwRestore);
-                minimizedMain = false;
-            }
+            var cropped = await ScreenshotCaptureCoordinator.CaptureRegionPngAsync();
 
             if (cropped is { Length: > 0 })
             {
@@ -764,11 +723,6 @@ public sealed partial class ImageOcrToolPage : Page
         }
         finally
         {
-            if (minimizedMain && mainHwnd != IntPtr.Zero)
-            {
-                ShowWindow(mainHwnd, SwRestore);
-            }
-
             if (manageButtonState)
             {
                 CaptureScreenButton.IsEnabled = true;

@@ -34,6 +34,7 @@ public sealed class AppSettings
     private const string HistoryEnabledKey = "History.Enabled";
     private const string HistorySourceFilePolicyKey = "History.SourceFilePolicy";
     private const string AiExecutionPreferenceKey = "Ai.ExecutionPreference";
+    private const string InvoiceDefaultTemplateIdKey = "Invoice.DefaultTemplateId";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -193,6 +194,12 @@ public sealed class AppSettings
                 : AiExecutionPreference.Auto;
         }
         set => _settings.Values[AiExecutionPreferenceKey] = (int)value;
+    }
+
+    public string InvoiceDefaultTemplateId
+    {
+        get => _settings.Values[InvoiceDefaultTemplateIdKey] as string ?? string.Empty;
+        set => _settings.Values[InvoiceDefaultTemplateIdKey] = value ?? string.Empty;
     }
 
     public void ApplyThemeToRoot(FrameworkElement root)

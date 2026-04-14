@@ -16,6 +16,12 @@ public static class ToolNavigation
             case "basic.ocr.batch":
                 frame.Navigate(typeof(BatchImageOcrPage));
                 return true;
+            case "basic.invoice.batch":
+                frame.Navigate(typeof(InvoiceBatchOcrPage));
+                return true;
+            case "basic.invoice.template":
+                frame.Navigate(typeof(InvoiceTemplateConfigPage), parameter);
+                return true;
             case "basic.sample":
                 frame.Navigate(typeof(SampleToolPage));
                 return true;
