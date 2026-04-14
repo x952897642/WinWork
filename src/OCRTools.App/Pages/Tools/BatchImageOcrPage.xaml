@@ -191,9 +191,10 @@
                         <TextBox
                             x:Name="DetailResultTextBox"
                             Grid.Row="2"
-                            MinHeight="160"
+                            Height="200"
                             AcceptsReturn="True"
                             IsReadOnly="True"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
                             TextWrapping="Wrap"
                             PlaceholderText="选择左侧任务查看识别文本" />
                         <Button

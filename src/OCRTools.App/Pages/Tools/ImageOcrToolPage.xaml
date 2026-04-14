@@ -466,7 +466,7 @@
 
 
 
-                    <Border
+                    <Border Visibility="Collapsed"
 
                         x:Name="OcrPreprocessSectionHost"
 
@@ -742,7 +742,7 @@
 
                                 x:Uid="ImageOcrResultBox"
 
-                                MinHeight="180"
+                                Height="220"
 
                                 AcceptsReturn="True"
 
@@ -753,6 +753,8 @@
                                 FontSize="13"
 
                                 Padding="10,8"
+
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
 
                                 TextWrapping="Wrap" />
 
