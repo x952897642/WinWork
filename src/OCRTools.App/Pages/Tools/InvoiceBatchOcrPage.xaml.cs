@@ -384,13 +384,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 }
 
                 item.Result = result;
-                var full = item.Fields.FirstOrDefault(f => string.Equals(f.FieldKey, "_fulltext", StringComparison.Ordinal));
-                if (full is not null)
-                {
-                    full.IsEdited = false;
-                    full.Value = result.Text ?? string.Empty;
-                    full.IsEdited = false;
-                }
+                ApplyOcrResultToFields(item, result, providerId);
                 item.Status = BatchItemStatus.Succeeded;
                 item.ErrorMessage = null;
                 success++;
@@ -411,6 +405,51 @@ public sealed partial class InvoiceBatchOcrPage : Page
     private void CancelButton_Click(object sender, RoutedEventArgs e)
     {
         _runCts?.Cancel();
+    }
+
+    private void ApplyOcrResultToFields(InvoiceBatchItem item, OcrResult result, OcrProviderId providerId)
+    {
+        // 不覆盖用户手改字段
+        if (_currentTemplate is { Fields.Count: > 0 } template)
+        {
+            foreach (var def in template.Fields)
+            {
+                var fv = item.Fields.FirstOrDefault(x => string.Equals(x.FieldKey, def.FieldKey, StringComparison.Ordinal));
+                if (fv is null || fv.IsEdited)
+                {
+                    continue;
+                }
+
+                if (providerId == OcrProviderId.UmiOcr && result.Lines is { Count: > 0 })
+                {
+                    var (text, conf) = InvoiceRoiTextExtractor.ExtractByWords(result, def.Rect);
+                    fv.IsEdited = false;
+                    fv.Value = text;
+                    fv.IsEdited = false;
+                    fv.Confidence = conf;
+                }
+                else
+                {
+                    // 其它引擎：先填空（后续可加“裁剪 ROI 再 OCR”兜底）
+                    fv.IsEdited = false;
+                    fv.Value = fv.Value ?? string.Empty;
+                    fv.IsEdited = false;
+                    fv.Confidence = null;
+                }
+            }
+
+            return;
+        }
+
+        // 无模板：回退全文字段
+        var full = item.Fields.FirstOrDefault(f => string.Equals(f.FieldKey, "_fulltext", StringComparison.Ordinal));
+        if (full is not null && !full.IsEdited)
+        {
+            full.IsEdited = false;
+            full.Value = result.Text ?? string.Empty;
+            full.IsEdited = false;
+            full.Confidence = null;
+        }
     }
 
     private async void ExportXlsxButton_Click(object sender, RoutedEventArgs e)
