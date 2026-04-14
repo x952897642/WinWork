@@ -275,6 +275,7 @@
   <data name="RichEditor_ExportFailed" xml:space="preserve"><value>Export failed</value></data>
   <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} characters</value></data>
   <data name="RichEditor_OpenEditor" xml:space="preserve"><value>Open in editor</value></data>
+  <data name="RichEditor_SavedTo" xml:space="preserve"><value>Saved: {0}</value></data>
 
   <!-- AiModelsDemoPage -->
   <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI models</value></data>

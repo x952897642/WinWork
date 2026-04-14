@@ -40,13 +40,10 @@ public sealed partial class RichTextEditorWindow : Window
         AppSettings.Current.ApplyThemeToRoot(RootGrid);
         ApplyLocalization();
 
-        // RichEditBox 必须等自身 Loaded 后才能操作 Document，否则为 null
         Editor.Loaded += (_, _) =>
         {
             if (!string.IsNullOrEmpty(args.InitialText))
-            {
                 Editor.Document.SetText(TextSetOptions.None, args.InitialText);
-            }
             UpdateWordCount();
             Editor.Focus(FocusState.Programmatic);
         };
@@ -164,9 +161,9 @@ public sealed partial class RichTextEditorWindow : Window
 
     private void SyncFormatBarState()
     {
+        if (Editor?.Document is null) return;
         var sel = Editor.Document.Selection;
         if (sel is null) return;
-        var cf = sel.CharacterFormat;
         BoldButton.IsEnabled = true;
         ItalicButton.IsEnabled = true;
         UnderlineButton.IsEnabled = true;
@@ -190,16 +187,11 @@ public sealed partial class RichTextEditorWindow : Window
         pkg.SetText(text ?? string.Empty);
         Clipboard.SetContent(pkg);
 
-        // 短暂反馈
         CopyAllText.Text = AppResources.Get("RichEditor_Copied");
         var timer = DispatcherQueue.CreateTimer();
         timer.Interval = TimeSpan.FromSeconds(1.5);
         timer.IsRepeating = false;
-        timer.Tick += (_, _) =>
-        {
-            CopyAllText.Text = AppResources.Get("RichEditor_CopyAll");
-            timer.Stop();
-        };
+        timer.Tick += (_, _) => { CopyAllText.Text = AppResources.Get("RichEditor_CopyAll"); timer.Stop(); };
         timer.Start();
     }
 
@@ -224,7 +216,9 @@ public sealed partial class RichTextEditorWindow : Window
             var picker = new FileSavePicker();
             InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(this));
 
+            // 去掉标题里可能带的文件扩展名，避免出现 "foo.png.docx"
             var baseName = string.IsNullOrWhiteSpace(_documentTitle) ? "document" : _documentTitle;
+            baseName = Path.GetFileNameWithoutExtension(baseName);
             picker.SuggestedFileName = baseName;
 
             switch (format)
@@ -246,28 +240,31 @@ public sealed partial class RichTextEditorWindow : Window
             var file = await picker.PickSaveFileAsync();
             if (file is null) return;
 
-            var plainText = string.Empty;
-            if (Editor?.Document is not null)
-            {
-                Editor.Document.GetText(TextGetOptions.None, out var t);
-                plainText = t ?? string.Empty;
-            }
-
             using var stream = await file.OpenStreamForWriteAsync();
             stream.SetLength(0);
 
             if (format == "docx")
             {
-                ExportToWord(stream, plainText, _documentTitle);
+                // 用 ITextDocument API 直接读取格式，避免 RTF 编码问题
+                ExportDocumentToWord(stream, Editor, _documentTitle);
             }
             else
             {
+                var plainText = string.Empty;
+                if (Editor?.Document is not null)
+                {
+                    Editor.Document.GetText(TextGetOptions.None, out var t);
+                    plainText = t ?? string.Empty;
+                }
                 var content = format == "md" ? PlainToMarkdown(plainText) : plainText;
                 var bytes = Encoding.UTF8.GetBytes(content);
                 await stream.WriteAsync(bytes);
             }
 
             await stream.FlushAsync();
+
+            // 保存成功反馈：在底部状态栏显示 2 秒
+            ShowStatusFeedback(AppResources.Format("RichEditor_SavedTo", file.Name));
         }
         catch (Exception ex)
         {
@@ -282,13 +279,31 @@ public sealed partial class RichTextEditorWindow : Window
         }
     }
 
-    private static void ExportToWord(Stream outputStream, string plainText, string title)
+    private void ShowStatusFeedback(string message)
     {
-        using var doc = WordprocessingDocument.Create(outputStream, WordprocessingDocumentType.Document, true);
-        var mainPart = doc.AddMainDocumentPart();
+        WordCountBlock.Text = message;
+        var timer = DispatcherQueue.CreateTimer();
+        timer.Interval = TimeSpan.FromSeconds(2.5);
+        timer.IsRepeating = false;
+        timer.Tick += (_, _) => { UpdateWordCount(); timer.Stop(); };
+        timer.Start();
+    }
+
+    // ── Word 导出（通过 ITextDocument API 读取格式，无编码问题）────────
+
+    /// <summary>
+    /// 逐字符遍历 ITextDocument，在格式发生变化时切分 run，
+    /// 在段落边界（\r）切分段落，写入 OpenXml Word 文档。
+    /// </summary>
+    private static void ExportDocumentToWord(Stream outputStream, RichEditBox editor, string title)
+    {
+        var doc = editor.Document;
+        using var wordDoc = WordprocessingDocument.Create(outputStream, WordprocessingDocumentType.Document, true);
+        var mainPart = wordDoc.AddMainDocumentPart();
         var body = new Body();
         mainPart.Document = new Document(body);
 
+        // 可选标题行
         if (!string.IsNullOrWhiteSpace(title))
         {
             body.AppendChild(new Paragraph(
@@ -300,25 +315,108 @@ public sealed partial class RichTextEditorWindow : Window
             body.AppendChild(new Paragraph());
         }
 
-        var normalized = plainText.Replace("\r\n", "\n").Replace('\r', '\n');
-        foreach (var line in normalized.Split('\n'))
+        // 获取全文长度
+        doc.GetText(TextGetOptions.None, out var fullText);
+        if (string.IsNullOrEmpty(fullText))
         {
-            if (line.Length == 0)
-                body.AppendChild(new Paragraph());
-            else
-                body.AppendChild(new Paragraph(new Run(
-                    new Text(BatchWordDocumentExporter.SanitizeForOpenXml(line))
-                    { Space = SpaceProcessingModeValues.Preserve })));
+            body.AppendChild(new Paragraph());
+            mainPart.Document.Save();
+            return;
+        }
+
+        // 按 \r 拆成段落（RichEditBox 用 \r 作段落分隔符）
+        // 末尾通常有一个多余的 \r，去掉
+        var paraTexts = fullText.TrimEnd('\r').Split('\r');
+
+        // 记录每段在全文中的起始字符偏移，用于定位 ITextRange
+        int offset = 0;
+        foreach (var paraText in paraTexts)
+        {
+            var wp = new Paragraph();
+
+            if (paraText.Length == 0)
+            {
+                body.AppendChild(wp);
+                offset += 1; // 跳过 \r
+                continue;
+            }
+
+            // 读取段落对齐（取段落第一个字符的段落格式）
+            var paraRange = doc.GetRange(offset, offset + 1);
+            var pf = paraRange.ParagraphFormat;
+            var alignment = pf.Alignment;
+            if (alignment == ParagraphAlignment.Center || alignment == ParagraphAlignment.Right)
+            {
+                var jc = alignment == ParagraphAlignment.Center
+                    ? JustificationValues.Center
+                    : JustificationValues.Right;
+                wp.AppendChild(new ParagraphProperties(new Justification { Val = jc }));
+            }
+
+            // 逐字符扫描，在格式变化处切分 run
+            var runText = new StringBuilder();
+            bool curBold = false, curItalic = false, curUnderline = false;
+            float curSize = 12f;
+            bool first = true;
+
+            for (int ci = 0; ci < paraText.Length; ci++)
+            {
+                var charRange = doc.GetRange(offset + ci, offset + ci + 1);
+                var cf = charRange.CharacterFormat;
+                bool b = cf.Bold == FormatEffect.On;
+                bool it = cf.Italic == FormatEffect.On;
+                bool ul = cf.Underline != UnderlineType.None;
+                float sz = cf.Size > 0 ? cf.Size : 12f;
+
+                bool formatChanged = !first && (b != curBold || it != curItalic || ul != curUnderline || Math.Abs(sz - curSize) > 0.1f);
+
+                if (formatChanged)
+                {
+                    // 提交上一段 run
+                    AppendRun(wp, runText.ToString(), curBold, curItalic, curUnderline, curSize);
+                    runText.Clear();
+                }
+
+                if (first || formatChanged)
+                {
+                    curBold = b; curItalic = it; curUnderline = ul; curSize = sz;
+                    first = false;
+                }
+
+                runText.Append(paraText[ci]);
+            }
+
+            // 提交最后一段 run
+            if (runText.Length > 0)
+                AppendRun(wp, runText.ToString(), curBold, curItalic, curUnderline, curSize);
+
+            body.AppendChild(wp);
+            offset += paraText.Length + 1; // +1 for \r
         }
 
         mainPart.Document.Save();
     }
 
+    private static void AppendRun(Paragraph wp, string text, bool bold, bool italic, bool underline, float sizePt)
+    {
+        if (string.IsNullOrEmpty(text)) return;
+        var rp = new RunProperties();
+        if (bold) rp.AppendChild(new Bold());
+        if (italic) rp.AppendChild(new Italic());
+        if (underline) rp.AppendChild(new Underline { Val = UnderlineValues.Single });
+        // Word FontSize 单位是半磅
+        rp.AppendChild(new FontSize { Val = ((int)(sizePt * 2)).ToString() });
+
+        var wr = new Run();
+        if (rp.HasChildren) wr.AppendChild(rp);
+        wr.AppendChild(new Text(BatchWordDocumentExporter.SanitizeForOpenXml(text))
+            { Space = SpaceProcessingModeValues.Preserve });
+        wp.AppendChild(wr);
+    }
+
     private static string PlainToMarkdown(string plain)
     {
-        // 简单转换：每段之间加空行（Markdown 段落语义）
         var normalized = plain.Replace("\r\n", "\n").Replace('\r', '\n');
-        var lines = normalized.Split('\n');
-        return string.Join("\n\n", lines);
+        return string.Join("\n\n", normalized.Split('\n'));
     }
 }

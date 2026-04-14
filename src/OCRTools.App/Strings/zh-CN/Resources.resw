@@ -276,6 +276,7 @@
   <data name="RichEditor_ExportFailed" xml:space="preserve"><value>导出失败</value></data>
   <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} 字符</value></data>
   <data name="RichEditor_OpenEditor" xml:space="preserve"><value>在编辑器中打开</value></data>
+  <data name="RichEditor_SavedTo" xml:space="preserve"><value>已保存：{0}</value></data>
 
   <!-- AiModelsDemoPage -->
   <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI 模型</value></data>
