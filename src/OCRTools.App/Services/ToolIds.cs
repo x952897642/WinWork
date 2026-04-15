@@ -6,4 +6,5 @@ public static class ToolIds
     public const string BatchOcr = "basic.ocr.batch";
     public const string InvoiceBatchOcr = "basic.invoice.batch";
     public const string PdfMerge = "pdf.merge";
+    public const string PdfToImage = "pdf.to-image";
 }

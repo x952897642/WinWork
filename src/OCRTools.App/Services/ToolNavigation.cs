@@ -28,6 +28,9 @@ public static class ToolNavigation
             case "pdf.merge":
                 frame.Navigate(typeof(PdfMergePage));
                 return true;
+            case "pdf.to-image":
+                frame.Navigate(typeof(PdfToImagePage), parameter);
+                return true;
             default:
                 return false;
         }

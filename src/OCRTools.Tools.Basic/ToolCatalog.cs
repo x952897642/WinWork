@@ -50,6 +50,15 @@ public static class ToolCatalog
             IconGlyph: "\uEA90",
             Order: 0
         );
+
+        yield return new ToolDefinition(
+            Id: "pdf.to-image",
+            DisplayName: "PDF 转图片",
+            Description: "批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。",
+            CategoryId: "pdf",
+            IconGlyph: "\uEB9F",
+            Order: 1
+        );
     }
 }
 
