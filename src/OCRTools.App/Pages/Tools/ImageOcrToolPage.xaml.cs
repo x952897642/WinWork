@@ -163,6 +163,10 @@ public sealed partial class ImageOcrToolPage : Page
             _lastTextAngle = result.TextAngle;
             ResultCanvas.Children.Clear();
             _overlayEditableTexts.Clear();
+            // 作废 LoadImageFromBytesAsync 里触发的预处理后台任务，防止它完成后调用
+            // InvalidateOverlayAfterPreprocessVisualChanged 清掉下面即将绘制的叠加层。
+            ++_preprocessRebuildSeq;
+
             if (result.Lines is { Count: > 0 })
             {
                 DisplayRecognitionResults(result.Lines, result.TextAngle);
