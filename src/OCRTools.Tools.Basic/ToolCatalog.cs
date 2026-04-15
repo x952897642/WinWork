@@ -41,6 +41,15 @@ public static class ToolCatalog
             IconGlyph: "\uE8A5",
             Order: 0
         );
+
+        yield return new ToolDefinition(
+            Id: "pdf.merge",
+            DisplayName: "PDF 合并",
+            Description: "批量选择多个 PDF 文件，拖拽调整顺序后一键合并为单个 PDF。",
+            CategoryId: "pdf",
+            IconGlyph: "\uEA90",
+            Order: 0
+        );
     }
 }
 

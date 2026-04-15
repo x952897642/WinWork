@@ -163,9 +163,18 @@ public sealed partial class HistoryPage : Page
             FilesExpanderHeader.Text = AppResources.Format("History_FilesExpanderFmt", fvm.Count);
             FilesExpander.IsExpanded = false;
 
-            var isBatch = string.Equals(detail.Operation.ToolId, ToolIds.BatchOcr, StringComparison.Ordinal);
-            OpenInToolButton.Label = AppResources.Get(isBatch ? "History_OpenToolBatch" : "History_OpenToolSingle");
-            OpenInToolButton.IsEnabled = fvm.Count > 0;
+            if (string.Equals(detail.Operation.ToolId, ToolIds.PdfMerge, StringComparison.Ordinal))
+            {
+                // PDF 合并：只要有文件记录就启用（实际可用性在点击时检查）
+                OpenInToolButton.IsEnabled = fvm.Count > 0;
+                OpenInToolButton.Label = "重新打开";
+            }
+            else
+            {
+                var isBatch = string.Equals(detail.Operation.ToolId, ToolIds.BatchOcr, StringComparison.Ordinal);
+                OpenInToolButton.Label = AppResources.Get(isBatch ? "History_OpenToolBatch" : "History_OpenToolSingle");
+                OpenInToolButton.IsEnabled = fvm.Count > 0;
+            }
 
             ExportWordButton.IsEnabled = detail.Files.Any(f => f.Status == OcrFileStatus.Succeeded && !string.IsNullOrEmpty(f.ResultJson));
             CopyTextButton.IsEnabled = !string.IsNullOrWhiteSpace(detail.Operation.SummaryPlain);
@@ -186,7 +195,7 @@ public sealed partial class HistoryPage : Page
             _ => s,
         };
 
-    private void OpenInToolButton_Click(object sender, RoutedEventArgs e)
+    private async void OpenInToolButton_Click(object sender, RoutedEventArgs e)
     {
         if (_currentDetail is null || Frame is null)
         {
@@ -196,6 +205,36 @@ public sealed partial class HistoryPage : Page
         if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.BatchOcr, StringComparison.Ordinal))
         {
             Frame.Navigate(typeof(BatchImageOcrPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.PdfMerge, StringComparison.Ordinal))
+        {
+            // 检查是否至少有一个文件可以恢复
+            bool canRestore = _currentDetail.Files.Any(f =>
+                (!string.IsNullOrEmpty(f.SourceStoredRelativePath) &&
+                 File.Exists(AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath)))
+                ||
+                (!string.IsNullOrEmpty(f.SourceOriginalPath) &&
+                 File.Exists(f.SourceOriginalPath)));
+
+            if (!canRestore)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = "无法重新打开",
+                    Content = "所有历史文件均已无法找到，无法重新进入 PDF 合并页。",
+                    CloseButtonText = "确定",
+                    XamlRoot = XamlRoot!,
+                };
+                await dialog.ShowAsyncTask();
+                return;
+            }
+
+            Frame.Navigate(typeof(PdfMergePage), new HistoryBatchRestoreArgs
             {
                 OperationId = _currentDetail.Operation.Id,
             });
