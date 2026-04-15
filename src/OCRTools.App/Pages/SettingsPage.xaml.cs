@@ -2,10 +2,12 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Reflection;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml;
 using OCRTools.Ai;
 using OCRTools_App.Services;
+using OCRTools_App.Pages;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -45,6 +47,9 @@ public sealed partial class SettingsPage : Page
         };
 
         ScreenshotHotkeyEnabledToggle.IsOn = settings.ScreenshotHotkeyEnabled;
+        ScreenshotHotkeyStateText.Text = ScreenshotHotkeyEnabledToggle.IsOn
+            ? AppResources.Get("Code_Settings_ToggleOn")
+            : AppResources.Get("Code_Settings_ToggleOff");
         var mods = settings.ScreenshotHotkeyModifiers;
         var vk = settings.ScreenshotHotkeyVirtualKey;
         var tag = $"{mods}|{vk}";
@@ -62,12 +67,43 @@ public sealed partial class SettingsPage : Page
         ScreenshotHotkeyPresetCombo.SelectedIndex = presetIdx;
 
         HistoryEnabledToggle.IsOn = settings.HistoryEnabled;
+        HistoryEnabledStateText.Text = HistoryEnabledToggle.IsOn
+            ? AppResources.Get("Code_Settings_ToggleOn")
+            : AppResources.Get("Code_Settings_ToggleOff");
         HistorySourcePolicyCombo.SelectedIndex = (int)settings.HistorySourceFilePolicy;
 
         //AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
 
+        AboutVersionText.Text = GetDisplayVersion();
+
         _isInitializing = false;
+    }
+
+    private static string GetDisplayVersion()
+    {
+        try
+        {
+            var v = global::Windows.ApplicationModel.Package.Current.Id.Version;
+            return AppResources.Format("Code_Settings_VersionFmt", $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}");
+        }
+        catch
+        {
+            var v = Assembly.GetExecutingAssembly().GetName().Version;
+            return v is null
+                ? AppResources.Get("Code_Settings_VersionUnknown")
+                : AppResources.Format("Code_Settings_VersionFmt", $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}");
+        }
+    }
+
+    private void AboutPrivacy_Click(object sender, RoutedEventArgs e)
+    {
+        Frame.Navigate(typeof(PrivacyPage));
+    }
+
+    private void AboutThirdParty_Click(object sender, RoutedEventArgs e)
+    {
+        Frame.Navigate(typeof(ThirdPartyNoticesPage));
     }
 
     private void RefreshAiModelList()
@@ -117,6 +153,9 @@ public sealed partial class SettingsPage : Page
         }
 
         AppSettings.Current.HistoryEnabled = HistoryEnabledToggle.IsOn;
+        HistoryEnabledStateText.Text = HistoryEnabledToggle.IsOn
+            ? AppResources.Get("Code_Settings_ToggleOn")
+            : AppResources.Get("Code_Settings_ToggleOff");
     }
 
     private void HistorySourcePolicyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -144,12 +183,14 @@ public sealed partial class SettingsPage : Page
         {
             settings.ScreenshotHotkeyEnabled = false;
             ScreenshotHotkeyService.ApplyFromSettings();
+            ScreenshotHotkeyStateText.Text = AppResources.Get("Code_Settings_ToggleOff");
             return;
         }
 
         settings.ScreenshotHotkeyEnabled = true;
         ApplyScreenshotHotkeyPresetToSettings();
         ScreenshotHotkeyService.ApplyFromSettings();
+        ScreenshotHotkeyStateText.Text = AppResources.Get("Code_Settings_ToggleOn");
     }
 
     private void ScreenshotHotkeyPresetCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)

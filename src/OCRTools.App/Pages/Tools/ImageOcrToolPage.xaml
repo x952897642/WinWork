@@ -784,7 +784,7 @@
 
                                     <ColumnDefinition Width="*" />
 
-                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="18" />
 
                                     <ColumnDefinition Width="*" />
 

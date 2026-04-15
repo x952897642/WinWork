@@ -211,6 +211,15 @@ public sealed partial class HistoryPage : Page
             return;
         }
 
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.InvoiceBatchOcr, StringComparison.Ordinal))
+        {
+            Frame.Navigate(typeof(InvoiceBatchOcrPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
         if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.PdfMerge, StringComparison.Ordinal))
         {
             // 检查是否至少有一个文件可以恢复

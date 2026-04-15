@@ -59,6 +59,16 @@ public static class InvoiceRoiTextExtractor
 
     private static bool IntersectsEnough(global::Windows.Foundation.Rect word, global::Windows.Foundation.Rect roi)
     {
+        // 更贴近用户预期：尽量只取框内字符。
+        // 优先用“词框中心点落在 ROI 内”过滤，避免类似 “姓名：张三” 时把 “姓名：” 也捎带进来。
+        var cx = word.X + word.Width * 0.5;
+        var cy = word.Y + word.Height * 0.5;
+        if (cx >= roi.X && cx <= roi.X + roi.Width && cy >= roi.Y && cy <= roi.Y + roi.Height)
+        {
+            return true;
+        }
+
+        // 对边缘情况做少量容忍：只有当词框绝大部分落在 ROI 内才算入
         var ix = Math.Max(word.X, roi.X);
         var iy = Math.Max(word.Y, roi.Y);
         var ax = Math.Min(word.X + word.Width, roi.X + roi.Width);
@@ -72,8 +82,7 @@ public static class InvoiceRoiTextExtractor
 
         var interArea = iw * ih;
         var wordArea = Math.Max(1e-3, word.Width * word.Height);
-        // 交叠面积达到词框一定比例即可算入（字段边缘容忍）
-        return interArea / wordArea >= 0.35;
+        return interArea / wordArea >= 0.80;
     }
 
     private static List<List<OcrWord>> GroupIntoVisualLines(List<OcrWord> words)

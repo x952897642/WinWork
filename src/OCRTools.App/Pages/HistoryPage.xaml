@@ -76,6 +76,7 @@
                 <ComboBoxItem x:Uid="HistoryFilterToolAll" Tag="" IsSelected="True" />
                 <ComboBoxItem x:Uid="HistoryFilterToolImage" Tag="basic.ocr.image" />
                 <ComboBoxItem x:Uid="HistoryFilterToolBatch" Tag="basic.ocr.batch" />
+                <ComboBoxItem Tag="basic.invoice.batch" Content="发票批量" />
             </ComboBox>
             <ComboBox
                 x:Name="ProviderFilterCombo"

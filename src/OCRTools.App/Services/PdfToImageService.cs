@@ -155,6 +155,56 @@ public sealed class PdfToImageService
     }
 
     /// <summary>
+    /// 渲染 PDF 指定页并直接编码为目标图片格式（PNG/JPG/BMP）。
+    /// pageIndex 为 0-based。返回编码后的图片字节与像素尺寸。
+    /// </summary>
+    public Task<(byte[] EncodedBytes, int WidthPx, int HeightPx)> RenderPageEncodedAsync(
+        string filePath,
+        int pageIndex,
+        ConversionOptions options,
+        CancellationToken cancellationToken = default)
+    {
+        return Task.Run(() =>
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            PdfMergerService.EnsureInitialized();
+
+            var doc = fpdfview.FPDF_LoadDocument(filePath, null);
+            if (doc == null)
+                throw new InvalidOperationException($"无法打开 PDF 文件：{filePath}");
+
+            try
+            {
+                var page = fpdfview.FPDF_LoadPage(doc, pageIndex);
+                if (page == null)
+                    throw new InvalidOperationException($"无法加载页面 {pageIndex}：{filePath}");
+
+                try
+                {
+                    double widthPt = fpdfview.FPDF_GetPageWidthF(page);
+                    double heightPt = fpdfview.FPDF_GetPageHeightF(page);
+                    int widthPx = (int)Math.Round(widthPt / 72.0 * options.Dpi);
+                    int heightPx = (int)Math.Round(heightPt / 72.0 * options.Dpi);
+                    int stride = widthPx * 4;
+
+                    byte[] pixels = RenderPageCore(page, options);
+                    byte[] encoded = EncodePixels(pixels, widthPx, heightPx, stride, options);
+                    return (encoded, widthPx, heightPx);
+                }
+                finally
+                {
+                    fpdfview.FPDF_ClosePage(page);
+                }
+            }
+            finally
+            {
+                fpdfview.FPDF_CloseDocument(doc);
+            }
+        }, cancellationToken);
+    }
+
+    /// <summary>
     /// 批量转换单个 PDF 文件。
     /// SeparatePages 模式：每页输出独立图片文件。
     /// MergedLongImage 模式：将所有页面垂直拼接为一张长图输出。

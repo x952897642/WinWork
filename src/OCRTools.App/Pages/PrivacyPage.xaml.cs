@@ -2,9 +2,9 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace OCRTools_App.Pages;
 
-public sealed partial class LegalPage : Page
+public sealed partial class PrivacyPage : Page
 {
-    public LegalPage()
+    public PrivacyPage()
     {
         InitializeComponent();
     }

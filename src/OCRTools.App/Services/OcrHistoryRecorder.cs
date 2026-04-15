@@ -289,6 +289,189 @@ public static class OcrHistoryRecorder
         }
     }
 
+    public static async Task TryRecordInvoiceBatchAsync(
+        IReadOnlyList<InvoiceBatchItem> itemsFromRun,
+        string providerSettingsId,
+        string providerDisplayName,
+        string? templateId,
+        string? templateName,
+        bool copySourceFiles,
+        bool runWasCancelled,
+        string? engineDetailJson,
+        CancellationToken cancellationToken = default)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null || !AppSettings.Current.HistoryEnabled || itemsFromRun.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            var opId = Guid.NewGuid().ToString("N");
+            var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var success = itemsFromRun.Count(i => i.Status == BatchItemStatus.Succeeded);
+            var failed = itemsFromRun.Count(i => i.Status is BatchItemStatus.Failed or BatchItemStatus.Cancelled or BatchItemStatus.Pending);
+
+            var title = $"发票批量（{itemsFromRun.Count}，成功 {success}）";
+            var summaryParts = new List<string>();
+            foreach (var item in itemsFromRun)
+            {
+                if (item.Status == BatchItemStatus.Succeeded && item.Fields.Count > 0)
+                {
+                    var line = string.Join("；", item.Fields.Where(f => f.FieldKey != "_fulltext").Select(f => $"{f.DisplayName}:{f.Value}".Trim()));
+                    if (!string.IsNullOrWhiteSpace(line))
+                    {
+                        summaryParts.Add($"{item.DisplayName}：{line}");
+                    }
+                }
+            }
+
+            var summaryPlain = string.Join("\n", summaryParts);
+            if (summaryPlain.Length > 32000)
+            {
+                summaryPlain = summaryPlain[..32000];
+            }
+
+            // 将模板信息写入 EngineDetailJson（不改历史表结构）
+            var detail = engineDetailJson;
+            try
+            {
+                var extra = System.Text.Json.JsonSerializer.Serialize(new
+                {
+                    templateId,
+                    templateName,
+                });
+                detail = string.IsNullOrWhiteSpace(detail) ? extra : detail;
+            }
+            catch
+            {
+                // ignore
+            }
+
+            var op = new OcrOperationInsert
+            {
+                Id = opId,
+                CreatedAtUnixMs = now,
+                ToolId = ToolIds.InvoiceBatchOcr,
+                ProviderId = providerSettingsId,
+                ProviderDisplayName = providerDisplayName,
+                EngineDetailJson = detail,
+                Title = title,
+                SummaryPlain = string.IsNullOrEmpty(summaryPlain) ? title : summaryPlain,
+                FileCount = itemsFromRun.Count,
+                SuccessCount = success,
+                FailedCount = failed,
+                BatchStatus = runWasCancelled ? OcrBatchRunStatus.Cancelled : OcrBatchRunStatus.Completed,
+            };
+
+            var files = new List<OcrOperationFileInsert>();
+            var order = 0;
+            foreach (var item in itemsFromRun)
+            {
+                var fileId = Guid.NewGuid().ToString("N");
+                var baseRel = $"store/ocr/{opId}/{fileId}";
+                var baseAbs = AppDataSession.AbsolutePathFromRelative(baseRel);
+                Directory.CreateDirectory(baseAbs);
+
+                var thumbRel = $"{baseRel}/thumb.jpg";
+                string? ocrRel = null;
+                string? resultJson = null;
+                string? resultPlain = null;
+                var err = item.ErrorMessage;
+                var status = MapBatchItemStatus(item.Status);
+
+                try
+                {
+                    var raw = item.PreparedImageBytes ?? item.ImageBytes;
+                    var thumbBytes = raw is { Length: > 0 } ? raw : GetPlaceholderJpeg();
+                    await HistoryImageEncoding.WriteJpegMaxEdgeAsync(
+                        thumbBytes,
+                        AppDataSession.AbsolutePathFromRelative(thumbRel),
+                        ThumbMaxEdge,
+                        70).ConfigureAwait(false);
+
+                    if (item.Status == BatchItemStatus.Succeeded && item.Result is { } r && raw is { Length: > 0 })
+                    {
+                        ocrRel = $"{baseRel}/ocr.jpg";
+                        await HistoryImageEncoding.WriteJpegMaxEdgeAsync(
+                            raw,
+                            AppDataSession.AbsolutePathFromRelative(ocrRel),
+                            OcrJpegMaxEdge,
+                            88).ConfigureAwait(false);
+                        resultJson = OcrPersistMapper.ToResultJson(r);
+
+                        // 用 JSON 记录字段值，恢复时可直接回填（比纯文本更可靠）
+                        resultPlain = System.Text.Json.JsonSerializer.Serialize(
+                            item.Fields.Select(f => new
+                            {
+                                f.FieldKey,
+                                f.DisplayName,
+                                f.Value,
+                                f.IsEdited,
+                                f.Confidence,
+                            }));
+                    }
+
+                    string? sourceStoredRelative = null;
+                    var srcPath = item.SourceFile?.Path;
+                    if (copySourceFiles && !string.IsNullOrEmpty(srcPath) && File.Exists(srcPath))
+                    {
+                        var ext = Path.GetExtension(srcPath);
+                        if (string.IsNullOrEmpty(ext))
+                        {
+                            ext = ".bin";
+                        }
+
+                        var destName = "source" + ext;
+                        File.Copy(srcPath, Path.Combine(baseAbs, destName), overwrite: true);
+                        sourceStoredRelative = $"{baseRel}/{destName}";
+                    }
+
+                    files.Add(new OcrOperationFileInsert
+                    {
+                        Id = fileId,
+                        OperationId = opId,
+                        SortOrder = order++,
+                        DisplayName = item.DisplayName,
+                        Status = status,
+                        ErrorMessage = err,
+                        ResultPlain = resultPlain,
+                        ResultJson = resultJson,
+                        ThumbRelativePath = thumbRel,
+                        OcrImageRelativePath = ocrRel,
+                        SourceOriginalPath = srcPath,
+                        SourceStoredRelativePath = sourceStoredRelative,
+                    });
+                }
+                catch
+                {
+                    files.Add(new OcrOperationFileInsert
+                    {
+                        Id = fileId,
+                        OperationId = opId,
+                        SortOrder = order++,
+                        DisplayName = item.DisplayName,
+                        Status = status,
+                        ErrorMessage = err,
+                        ResultPlain = resultPlain,
+                        ResultJson = resultJson,
+                        ThumbRelativePath = thumbRel,
+                        OcrImageRelativePath = ocrRel,
+                        SourceOriginalPath = item.SourceFile?.Path,
+                        SourceStoredRelativePath = null,
+                    });
+                }
+            }
+
+            await repo.InsertOperationWithFilesAsync(op, files, cancellationToken).ConfigureAwait(false);
+        }
+        catch
+        {
+            // ignore
+        }
+    }
+
     private static string MapBatchItemStatus(BatchItemStatus s) =>
         s switch
         {

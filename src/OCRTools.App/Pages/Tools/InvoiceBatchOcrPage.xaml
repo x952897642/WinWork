@@ -130,14 +130,20 @@
                             MinHeight="220"
                             Background="{ThemeResource ControlFillColorSecondaryBrush}"
                             CornerRadius="10">
-                            <Grid>
-                                <Image
-                                    x:Name="PreviewImage"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Stretch="Uniform" />
-                                <Canvas x:Name="RoiCanvas" IsHitTestVisible="False" />
-                            </Grid>
+                            <ScrollViewer
+                                x:Name="PreviewScroll"
+                                HorizontalScrollBarVisibility="Auto"
+                                VerticalScrollBarVisibility="Auto"
+                                ZoomMode="Enabled"
+                                MinZoomFactor="0.25"
+                                MaxZoomFactor="6.0"
+                                ViewChanged="PreviewScroll_ViewChanged">
+                                <Grid x:Name="PreviewGrid" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <!-- 预览坐标系=像素坐标；缩放由 ScrollViewer.ZoomFactor 控制（与模板页一致） -->
+                                    <Image x:Name="PreviewImage" Stretch="None" SizeChanged="PreviewImage_SizeChanged" />
+                                    <Canvas x:Name="RoiCanvas" IsHitTestVisible="False" />
+                                </Grid>
+                            </ScrollViewer>
                         </Border>
 
                         <ListView

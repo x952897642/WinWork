@@ -19,8 +19,6 @@
   <data name="NavBatch.Content" xml:space="preserve"><value>Batch</value></data>
   <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
   <data name="NavAi.Content" xml:space="preserve"><value>AI models</value></data>
-  <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
-  <data name="NavLegal.Content" xml:space="preserve"><value>Legal</value></data>
   <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
   <data name="TopBarSubtitle.Text" xml:space="preserve"><value>Offline all-in-one office assistant</value></data>
   <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
@@ -70,6 +68,14 @@
   <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>Never</value></data>
   <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>Always</value></data>
   <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>Ask each time</value></data>
+  <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="SettingsAboutPrivacy.Content" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="SettingsAboutThirdParty.Content" xml:space="preserve"><value>Third-party software</value></data>
+  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve"><value>Third-party software</value></data>
+  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve"><value>Read this app’s privacy statement</value></data>
+  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve"><value>View source links and license information</value></data>
   <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI and models</value></data>
   <data name="SettingsAiEp.Header" xml:space="preserve"><value>Inference acceleration</value></data>
   <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>CPU only</value></data>
@@ -79,8 +85,29 @@
   <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>Catalog models</value></data>
   <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>Remove local data</value></data>
 
-  <!-- AboutPage -->
-  <data name="AboutTitle.Text" xml:space="preserve"><value>About</value></data>
+  <!-- PrivacyPage -->
+  <data name="PrivacyTitle.Text" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="PrivacyIntro.Text" xml:space="preserve"><value>This app prioritizes offline processing. This policy applies to the current version. If an online provider is introduced in the future, we will clearly inform you and obtain consent before enabling it.</value></data>
+  <data name="PrivacyOfflineHeader.Text" xml:space="preserve"><value>Offline processing</value></data>
+  <data name="PrivacyOfflineBody.Text" xml:space="preserve"><value>- By default, images and recognized text are processed locally
+- The app does not upload images or recognized text</value></data>
+  <data name="PrivacyHistoryHeader.Text" xml:space="preserve"><value>History and local data</value></data>
+  <data name="PrivacyHistoryBody.Text" xml:space="preserve"><value>- You can toggle “Save OCR history automatically” in Settings
+- History and cache are stored only in local app data</value></data>
+  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve"><value>Third-party components</value></data>
+  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve"><value>This app uses third-party open-source software. See Settings → About → Third-party software for source and license links.</value></data>
+
+  <!-- ThirdPartyNoticesPage -->
+  <data name="ThirdPartyTitle.Text" xml:space="preserve"><value>Third-party software</value></data>
+  <data name="ThirdPartySubtitle.Text" xml:space="preserve"><value>Below is a list of third-party components used by this app and links to their source and license.</value></data>
+  <data name="ThirdPartyLoadError.Title" xml:space="preserve"><value>Load failed</value></data>
+  <data name="ThirdPartyLoadError.Message" xml:space="preserve"><value>Could not load third-party notices: {0}</value></data>
+
+  <!-- Code strings -->
+  <data name="Code_Settings_VersionFmt" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Code_Settings_VersionUnknown" xml:space="preserve"><value>Version unknown</value></data>
+  <data name="Code_Settings_ToggleOn" xml:space="preserve"><value>On</value></data>
+  <data name="Code_Settings_ToggleOff" xml:space="preserve"><value>Off</value></data>
 
   <!-- ImageOcrToolPage (x:Uid) -->
   <data name="ImageOcrTitle.Text" xml:space="preserve"><value>Single image OCR</value></data>

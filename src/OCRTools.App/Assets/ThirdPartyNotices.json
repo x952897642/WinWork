@@ -1,0 +1,98 @@
+{
+  "generatedAtUtc": "2026-04-15T00:00:00Z",
+  "app": "WinWork",
+  "items": [
+    {
+      "id": "umi-ocr",
+      "name": "Umi-OCR",
+      "type": "bundled-tool",
+      "summary": "Offline OCR engine shipped with the app (portable build).",
+      "sourceUrl": "https://github.com/hiroi-sora/Umi-OCR",
+      "homepageUrl": "https://github.com/hiroi-sora/Umi-OCR",
+      "licenseName": "See upstream project license",
+      "licenseUrl": "https://github.com/hiroi-sora/Umi-OCR"
+    },
+    {
+      "id": "onnxruntime-directml",
+      "name": "Microsoft.ML.OnnxRuntime.DirectML",
+      "type": "nuget",
+      "summary": "ONNX Runtime with DirectML execution provider.",
+      "sourceUrl": "https://github.com/microsoft/onnxruntime",
+      "homepageUrl": "https://github.com/microsoft/onnxruntime",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE"
+    },
+    {
+      "id": "open-xml-sdk",
+      "name": "DocumentFormat.OpenXml",
+      "type": "nuget",
+      "summary": "Open XML SDK for manipulating Office documents.",
+      "sourceUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "homepageUrl": "https://github.com/dotnet/Open-XML-SDK",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/dotnet/Open-XML-SDK/blob/main/LICENSE"
+    },
+    {
+      "id": "pdfiumcore",
+      "name": "PDFiumCore",
+      "type": "nuget",
+      "summary": "PDFium bindings/wrapper for .NET.",
+      "sourceUrl": "https://github.com/Dtronix/PDFiumCore",
+      "homepageUrl": "https://github.com/Dtronix/PDFiumCore",
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://github.com/Dtronix/PDFiumCore/blob/master/LICENSE"
+    },
+    {
+      "id": "pdfsharp",
+      "name": "PDFsharp",
+      "type": "nuget",
+      "summary": "Create and process PDF documents in .NET.",
+      "sourceUrl": "https://github.com/empira/PDFsharp",
+      "homepageUrl": "https://github.com/empira/PDFsharp",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/empira/PDFsharp/blob/master/LICENSE"
+    },
+    {
+      "id": "imageSharp",
+      "name": "SixLabors.ImageSharp",
+      "type": "nuget",
+      "summary": "Cross-platform 2D graphics library used for image processing.",
+      "sourceUrl": "https://github.com/SixLabors/ImageSharp",
+      "homepageUrl": "https://github.com/SixLabors/ImageSharp",
+      "licenseName": "Six Labors Split License (see terms)",
+      "licenseUrl": "https://github.com/SixLabors/ImageSharp/blob/main/LICENSE",
+      "notice": "ImageSharp uses the Six Labors Split License. Depending on your usage and annual revenue, you may need a commercial license. See: https://sixlabors.com/posts/license-changes/"
+    },
+    {
+      "id": "microsoft-data-sqlite",
+      "name": "Microsoft.Data.Sqlite",
+      "type": "nuget",
+      "summary": "SQLite provider for .NET (used for local data storage).",
+      "sourceUrl": "https://github.com/dotnet/efcore",
+      "homepageUrl": "https://learn.microsoft.com/dotnet/standard/data/sqlite/",
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://github.com/dotnet/efcore/blob/main/LICENSE.txt"
+    },
+    {
+      "id": "windowsappsdk",
+      "name": "Microsoft.WindowsAppSDK",
+      "type": "nuget",
+      "summary": "Windows App SDK (WinUI 3) runtime and APIs.",
+      "sourceUrl": "https://github.com/microsoft/WindowsAppSDK",
+      "homepageUrl": "https://learn.microsoft.com/windows/apps/windows-app-sdk/",
+      "licenseName": "See NuGet package license",
+      "licenseUrl": "https://www.nuget.org/packages/Microsoft.WindowsAppSDK"
+    },
+    {
+      "id": "aspnet-openapi",
+      "name": "Microsoft.AspNetCore.OpenApi",
+      "type": "nuget",
+      "summary": "OpenAPI support for ASP.NET Core (local API project).",
+      "sourceUrl": "https://github.com/dotnet/aspnetcore",
+      "homepageUrl": "https://github.com/dotnet/aspnetcore",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt"
+    }
+  ]
+}
+

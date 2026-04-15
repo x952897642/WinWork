@@ -105,6 +105,7 @@ public sealed class InvoiceBatchItem : INotifyPropertyChanged
     private string? _errorMessage;
     private BitmapImage? _thumbnail;
     private OcrResult? _result;
+    private byte[]? _preparedImageBytes;
 
     private InvoiceBatchItem()
     {
@@ -123,6 +124,16 @@ public sealed class InvoiceBatchItem : INotifyPropertyChanged
     public int PageIndex { get; private init; } = -1;
 
     public byte[]? ImageBytes { get; private init; }
+
+    /// <summary>
+    /// 按当前模板样例图尺寸重采样后的图片（PNG bytes）。
+    /// 识别与 ROI 坐标都应基于这份 bytes，保证与模板像素坐标一致。
+    /// </summary>
+    public byte[]? PreparedImageBytes
+    {
+        get => _preparedImageBytes;
+        set => SetField(ref _preparedImageBytes, value);
+    }
 
     public ObservableCollection<InvoiceFieldValue> Fields { get; } = new();
 
@@ -241,6 +252,22 @@ public sealed class InvoiceBatchItem : INotifyPropertyChanged
             SourceFile = pdfFile,
             DisplayName = name,
             PageIndex = pageIndex,
+            ImageBytes = imageBytes,
+            IsPdfPlaceholder = false,
+        };
+
+        item.Fields.Add(new InvoiceFieldValue { FieldKey = "_fulltext", DisplayName = "全文", Value = string.Empty });
+        return item;
+    }
+
+    public static InvoiceBatchItem FromHistoryImageBytes(string displayName, byte[] imageBytes)
+    {
+        var item = new InvoiceBatchItem
+        {
+            SourceType = InvoiceSourceType.ImageFile,
+            SourceFile = null,
+            DisplayName = displayName ?? "历史图片",
+            PageIndex = -1,
             ImageBytes = imageBytes,
             IsPdfPlaceholder = false,
         };

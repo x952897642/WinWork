@@ -19,8 +19,6 @@
   <data name="NavBatch.Content" xml:space="preserve"><value>批量</value></data>
   <data name="NavHistory.Content" xml:space="preserve"><value>历史</value></data>
   <data name="NavAi.Content" xml:space="preserve"><value>AI 模型</value></data>
-  <data name="NavAbout.Content" xml:space="preserve"><value>关于</value></data>
-  <data name="NavLegal.Content" xml:space="preserve"><value>法律</value></data>
   <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
   <data name="TopBarSubtitle.Text" xml:space="preserve"><value>离线全能办公助手</value></data>
   <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
@@ -70,6 +68,14 @@
   <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>不保存</value></data>
   <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>始终保存到应用数据目录</value></data>
   <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>每次询问</value></data>
+  <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>关于</value></data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve"><value>WinWork</value></data>
+  <data name="SettingsAboutPrivacy.Content" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="SettingsAboutThirdParty.Content" xml:space="preserve"><value>第三方开源软件</value></data>
+  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve"><value>第三方开源软件</value></data>
+  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve"><value>查看本应用的隐私说明</value></data>
+  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve"><value>查看源码链接与许可证信息</value></data>
   <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI 与模型</value></data>
   <data name="SettingsAiEp.Header" xml:space="preserve"><value>推理加速</value></data>
   <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>仅 CPU</value></data>
@@ -79,8 +85,29 @@
   <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>已登记模型</value></data>
   <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>删除本地数据</value></data>
 
-  <!-- AboutPage -->
-  <data name="AboutTitle.Text" xml:space="preserve"><value>关于</value></data>
+  <!-- PrivacyPage -->
+  <data name="PrivacyTitle.Text" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="PrivacyIntro.Text" xml:space="preserve"><value>本应用以离线处理为优先。以下说明适用于当前版本。未来若引入需要联网的 Provider，将在启用前明确告知并征得同意。</value></data>
+  <data name="PrivacyOfflineHeader.Text" xml:space="preserve"><value>离线处理</value></data>
+  <data name="PrivacyOfflineBody.Text" xml:space="preserve"><value>- 默认情况下，图片与识别文本仅在本机处理
+- 不会主动上传图片或识别文本到服务器</value></data>
+  <data name="PrivacyHistoryHeader.Text" xml:space="preserve"><value>历史记录与本地数据</value></data>
+  <data name="PrivacyHistoryBody.Text" xml:space="preserve"><value>- 可在设置中开关“自动保存识别历史”
+- 历史记录与缓存仅存储在本机应用数据中</value></data>
+  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve"><value>第三方组件</value></data>
+  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve"><value>本应用使用了部分第三方开源软件。你可以在“设置 → 关于 → 第三方开源软件”查看源码链接与许可证信息。</value></data>
+
+  <!-- ThirdPartyNoticesPage -->
+  <data name="ThirdPartyTitle.Text" xml:space="preserve"><value>第三方开源软件</value></data>
+  <data name="ThirdPartySubtitle.Text" xml:space="preserve"><value>以下列出本软件使用到的第三方组件及其源码与许可证链接。</value></data>
+  <data name="ThirdPartyLoadError.Title" xml:space="preserve"><value>加载失败</value></data>
+  <data name="ThirdPartyLoadError.Message" xml:space="preserve"><value>无法加载第三方清单：{0}</value></data>
+
+  <!-- Code strings -->
+  <data name="Code_Settings_VersionFmt" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="Code_Settings_VersionUnknown" xml:space="preserve"><value>版本未知</value></data>
+  <data name="Code_Settings_ToggleOn" xml:space="preserve"><value>开</value></data>
+  <data name="Code_Settings_ToggleOff" xml:space="preserve"><value>关</value></data>
 
   <!-- ImageOcrToolPage (x:Uid) -->
   <data name="ImageOcrTitle.Text" xml:space="preserve"><value>单图 OCR</value></data>

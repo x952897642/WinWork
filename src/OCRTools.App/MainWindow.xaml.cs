@@ -85,12 +85,6 @@ public sealed partial class MainWindow : Window
                 case "ai-demo":
                     NavFrame.Navigate(typeof(AiModelsDemoPage));
                     break;
-                case "about":
-                    NavFrame.Navigate(typeof(AboutPage));
-                    break;
-                case "legal":
-                    NavFrame.Navigate(typeof(LegalPage));
-                    break;
                 default:
                     throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");
             }

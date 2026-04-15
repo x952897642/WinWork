@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -11,7 +12,6 @@ using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
 using OCRTools_App.Services;
-using Windows.Data.Pdf;
 using Windows.Graphics.Imaging;
 using Windows.Storage;
 using Windows.Storage.Pickers;
@@ -24,11 +24,13 @@ public sealed partial class InvoiceBatchOcrPage : Page
 {
     private readonly ObservableCollection<InvoiceBatchItem> _items = new();
     private readonly System.Collections.Generic.List<InvoiceTemplate> _templates = new();
+    private readonly PdfToImageService _pdfToImage = new();
     private InvoiceTemplate? _currentTemplate;
     private CancellationTokenSource? _runCts;
     private bool _running;
     private InvoiceBatchItem? _currentItem;
     private (uint Width, uint Height)? _currentImageSize;
+    private (uint Width, uint Height)? _currentTemplateImageSize;
     private string _lastProviderSettingsId = string.Empty;
     private string _lastProviderDisplayName = string.Empty;
 
@@ -39,6 +41,15 @@ public sealed partial class InvoiceBatchOcrPage : Page
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
         PreviewHost.SizeChanged += (_, _) => RedrawRois();
         _ = LoadTemplatesAsync();
+    }
+
+    protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        if (e.Parameter is HistoryBatchRestoreArgs hb)
+        {
+            _ = RestoreFromHistoryAsync(hb.OperationId);
+        }
     }
 
     private async Task LoadTemplatesAsync()
@@ -95,6 +106,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         }
 
         ApplyCurrentTemplate();
+        _ = PrepareAllItemsForCurrentTemplateAsync();
         RedrawRois();
     }
 
@@ -103,6 +115,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         if (_currentTemplate is null)
         {
             TemplateHintTextBlock.Text = "模板：未选择";
+            _currentTemplateImageSize = null;
             return;
         }
 
@@ -216,57 +229,61 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var imgItem = InvoiceBatchItem.FromImageFile(file, bytes);
         _items.Add(imgItem);
         await LoadThumbnailAsync(imgItem);
+
+        // 若已选择带样例图的模板，导入时立即按模板尺寸预处理，保证预览与 ROI 坐标一致
+        if (_currentTemplateImageSize is { } target)
+        {
+            try
+            {
+                imgItem.PreparedImageBytes = await ResizeToPngAsync(bytes, target.Width, target.Height).ConfigureAwait(true);
+            }
+            catch
+            {
+                imgItem.PreparedImageBytes = null;
+            }
+        }
     }
 
     private async Task AddPdfAsItemsAsync(StorageFile file)
     {
-        PdfDocument pdf;
         try
         {
-            pdf = await PdfDocument.LoadFromFileAsync(file);
+            // 临时策略：只取第一页，先转成图片 bytes，让后续 OCR 流程复用图片路径。
+            var options = new ConversionOptions
+            {
+                Dpi = 300,
+                Format = ImageOutputFormat.Png,
+                ColorMode = ColorMode.Rgb,
+                PageMode = PageConversionMode.SeparatePages,
+                JpegQuality = 90,
+                FileNameTemplate = "{name}_page{page}",
+            };
+
+            var (pngBytes, _, _) = await _pdfToImage.RenderPageEncodedAsync(file.Path, 0, options);
+            var displayName = $"{file.Name} - p1";
+            var item = InvoiceBatchItem.FromPdfPage(file, 0, pngBytes, displayName);
+            _items.Add(item);
+            await LoadThumbnailAsync(item);
+
+            if (_currentTemplateImageSize is { } target)
+            {
+                try
+                {
+                    item.PreparedImageBytes = await ResizeToPngAsync(pngBytes, target.Width, target.Height).ConfigureAwait(true);
+                }
+                catch
+                {
+                    item.PreparedImageBytes = null;
+                }
+            }
         }
         catch (Exception ex)
         {
             var item = InvoiceBatchItem.FromPdfPlaceholder(file);
             item.Status = BatchItemStatus.Failed;
-            item.ErrorMessage = "PDF 打开失败：" + ex.Message;
+            item.ErrorMessage = "PDF 转图片失败：" + ex.Message;
             _items.Add(item);
-            return;
         }
-
-        if (pdf.PageCount == 0)
-        {
-            var item = InvoiceBatchItem.FromPdfPlaceholder(file);
-            item.Status = BatchItemStatus.Failed;
-            item.ErrorMessage = "PDF 没有页面";
-            _items.Add(item);
-            return;
-        }
-
-        // 逐页渲染为 PNG 字节入队
-        for (uint i = 0; i < pdf.PageCount; i++)
-        {
-            using var page = pdf.GetPage(i);
-            var stream = new InMemoryRandomAccessStream();
-            await page.RenderToStreamAsync(stream);
-            var bytes = await ReadAllBytesAsync(stream);
-
-            var displayName = $"{file.Name} - p{(i + 1)}";
-            var item = InvoiceBatchItem.FromPdfPage(file, (int)i, bytes, displayName);
-            _items.Add(item);
-            await LoadThumbnailAsync(item);
-        }
-    }
-
-    private static async Task<byte[]> ReadAllBytesAsync(IRandomAccessStream stream)
-    {
-        stream.Seek(0);
-        using var reader = new DataReader(stream.GetInputStreamAt(0));
-        var size = (uint)stream.Size;
-        await reader.LoadAsync(size);
-        var bytes = new byte[size];
-        reader.ReadBytes(bytes);
-        return bytes;
     }
 
     private static async Task LoadThumbnailAsync(InvoiceBatchItem item)
@@ -347,13 +364,15 @@ public sealed partial class InvoiceBatchOcrPage : Page
 
         var success = 0;
         var failed = 0;
+        var wasCancelled = false;
         try
         {
             foreach (var item in _items)
             {
                 ct.ThrowIfCancellationRequested();
 
-                if (item.ImageBytes is not { Length: > 0 } bytes)
+                var bytes = item.PreparedImageBytes ?? item.ImageBytes;
+                if (bytes is not { Length: > 0 })
                 {
                     item.Status = BatchItemStatus.Failed;
                     item.ErrorMessage = "图片数据为空";
@@ -393,13 +412,180 @@ public sealed partial class InvoiceBatchOcrPage : Page
         catch (OperationCanceledException)
         {
             StatusTextBlock.Text = "已取消。";
+            wasCancelled = true;
         }
         finally
         {
             SetRunningState(false);
             StatusTextBlock.Text = $"完成：成功 {success}，失败 {failed}，总计 {_items.Count}";
             UpdateExportButtonState();
+
+            // 写入历史记录（不影响主流程）
+            if (AppSettings.Current.HistoryEnabled && XamlRoot is not null)
+            {
+                var copy = AppSettings.Current.HistorySourceFilePolicy switch
+                {
+                    HistorySourceFilePolicy.Always => true,
+                    HistorySourceFilePolicy.Never => false,
+                    _ => await HistoryDialogs.AskSaveSourceCopyAsync(XamlRoot),
+                };
+
+                await OcrHistoryRecorder.TryRecordInvoiceBatchAsync(
+                    _items.ToList(),
+                    _lastProviderSettingsId.Length > 0 ? _lastProviderSettingsId : AppSettings.Current.DefaultOcrProviderId,
+                    _lastProviderDisplayName.Length > 0 ? _lastProviderDisplayName : provider.DisplayName,
+                    _currentTemplate?.Id,
+                    _currentTemplate?.Name,
+                    copy,
+                    wasCancelled,
+                    engineDetailJson: null,
+                    cancellationToken: default).ConfigureAwait(true);
+            }
         }
+    }
+
+    private static string? PickExistingAbsolutePath(OCRTools.Data.Ocr.OcrOperationFileRow f)
+    {
+        foreach (var rel in new[] { f.OcrImageRelativePath, f.SourceStoredRelativePath })
+        {
+            if (string.IsNullOrWhiteSpace(rel))
+            {
+                continue;
+            }
+
+            var abs = AppDataSession.AbsolutePathFromRelative(rel);
+            if (File.Exists(abs))
+            {
+                return abs;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(f.SourceOriginalPath) && File.Exists(f.SourceOriginalPath))
+        {
+            return f.SourceOriginalPath;
+        }
+
+        return null;
+    }
+
+    private async Task RestoreFromHistoryAsync(string operationId)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null)
+        {
+            return;
+        }
+
+        OCRTools.Data.Ocr.OcrOperationDetail? detail;
+        try
+        {
+            detail = await repo.GetOperationWithFilesAsync(operationId).ConfigureAwait(true);
+        }
+        catch
+        {
+            return;
+        }
+
+        if (detail is null)
+        {
+            return;
+        }
+
+        _items.Clear();
+        _currentItem = null;
+        _currentImageSize = null;
+        PreviewImage.Source = null;
+        RoiCanvas.Children.Clear();
+
+        // 恢复模板下拉框（尽量按历史时的默认模板回填；若找不到也不阻塞恢复）
+        if (!string.IsNullOrWhiteSpace(AppSettings.Current.InvoiceDefaultTemplateId))
+        {
+            var idx = _templates.FindIndex(t => t.Id == AppSettings.Current.InvoiceDefaultTemplateId);
+            if (idx >= 0)
+            {
+                TemplateComboBox.SelectedIndex = idx;
+            }
+        }
+
+        foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
+        {
+            var abs = PickExistingAbsolutePath(f);
+            if (abs is null)
+            {
+                continue;
+            }
+
+            byte[] bytes;
+            try
+            {
+                bytes = await File.ReadAllBytesAsync(abs).ConfigureAwait(true);
+            }
+            catch
+            {
+                continue;
+            }
+
+            var item = InvoiceBatchItem.FromHistoryImageBytes(f.DisplayName, bytes);
+            item.Status = f.Status switch
+            {
+                OcrFileStatus.Succeeded => BatchItemStatus.Succeeded,
+                OcrFileStatus.Failed => BatchItemStatus.Failed,
+                OcrFileStatus.Cancelled => BatchItemStatus.Cancelled,
+                _ => BatchItemStatus.Pending,
+            };
+            item.ErrorMessage = f.ErrorMessage;
+
+            // OCR 结果
+            if (!string.IsNullOrWhiteSpace(f.ResultJson))
+            {
+                var pid = OcrProviderIds.Parse(detail.Operation.ProviderId);
+                item.Result = OcrPersistMapper.FromResultJson(f.ResultJson, pid);
+            }
+
+            // 字段值（ResultPlain 里存的是 JSON）
+            if (!string.IsNullOrWhiteSpace(f.ResultPlain))
+            {
+                try
+                {
+                    var dtos = System.Text.Json.JsonSerializer.Deserialize<List<HistoryInvoiceFieldDto>>(f.ResultPlain);
+                    if (dtos is { Count: > 0 })
+                    {
+                        item.Fields.Clear();
+                        foreach (var d in dtos)
+                        {
+                            item.Fields.Add(new InvoiceFieldValue
+                            {
+                                FieldKey = d.FieldKey ?? string.Empty,
+                                DisplayName = d.DisplayName ?? string.Empty,
+                                Value = d.Value ?? string.Empty,
+                                IsEdited = d.IsEdited,
+                                Confidence = d.Confidence,
+                            });
+                        }
+                    }
+                }
+                catch
+                {
+                    // ignore
+                }
+            }
+
+            _items.Add(item);
+        }
+
+        if (_items.Count > 0)
+        {
+            ItemList.SelectedIndex = 0;
+        }
+    }
+
+    private sealed class HistoryInvoiceFieldDto
+    {
+        public string? FieldKey { get; set; }
+        public string? DisplayName { get; set; }
+        public string? Value { get; set; }
+        public bool IsEdited { get; set; }
+        public double? Confidence { get; set; }
     }
 
     private void CancelButton_Click(object sender, RoutedEventArgs e)
@@ -510,7 +696,8 @@ public sealed partial class InvoiceBatchOcrPage : Page
         try
         {
             _currentItem = item;
-            if (item.ImageBytes is not { Length: > 0 } bytes)
+            var bytes = item.PreparedImageBytes ?? item.ImageBytes;
+            if (bytes is not { Length: > 0 })
             {
                 PreviewImage.Source = null;
                 RoiCanvas.Children.Clear();
@@ -519,11 +706,30 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 return;
             }
 
-            _currentImageSize = await TryGetImageSizeAsync(bytes);
             await using var ms = new MemoryStream(bytes);
             var bmp = new BitmapImage();
             await bmp.SetSourceAsync(ms.AsRandomAccessStream());
             PreviewImage.Source = bmp;
+
+            // ROI 映射必须以「实际显示的位图像素尺寸」为基准，而不是 BitmapDecoder 的 PixelWidth/Height。
+            // 否则在某些图片（例如带 EXIF 方向信息）上，decoder 尺寸与显示尺寸不一致，会导致 ROI 反显整体错位。
+            _currentImageSize = bmp.PixelWidth > 0 && bmp.PixelHeight > 0
+                ? ((uint)bmp.PixelWidth, (uint)bmp.PixelHeight)
+                : await TryGetImageSizeAsync(bytes);
+
+            // 预览坐标系=像素坐标（与模板页一致）
+            if (_currentImageSize is { } size)
+            {
+                PreviewGrid.Width = size.Width;
+                PreviewGrid.Height = size.Height;
+                PreviewImage.Width = size.Width;
+                PreviewImage.Height = size.Height;
+                RoiCanvas.Width = size.Width;
+                RoiCanvas.Height = size.Height;
+            }
+
+            await Task.Yield();
+            FitPreviewToHost();
             ApplyCurrentTemplate();
             FieldList.SelectedIndex = item.Fields.Count > 0 ? 0 : -1;
             RedrawRois();
@@ -537,6 +743,27 @@ public sealed partial class InvoiceBatchOcrPage : Page
     private void FieldList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         RedrawRois();
+    }
+
+    private void PreviewScroll_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e) => RedrawRois();
+
+    private void PreviewImage_SizeChanged(object sender, SizeChangedEventArgs e) => RedrawRois();
+
+    private void FitPreviewToHost()
+    {
+        if (_currentImageSize is not { } size)
+        {
+            PreviewScroll.ChangeView(null, null, 1.0f);
+            return;
+        }
+
+        var vw = Math.Max(1.0, PreviewHost.ActualWidth);
+        var vh = Math.Max(1.0, PreviewHost.ActualHeight);
+        var iw = Math.Max(1.0, (double)size.Width);
+        var ih = Math.Max(1.0, (double)size.Height);
+        var fit = Math.Min(vw / iw, vh / ih);
+        fit = Math.Clamp(fit, PreviewScroll.MinZoomFactor, PreviewScroll.MaxZoomFactor);
+        PreviewScroll.ChangeView(null, null, (float)fit);
     }
 
     private void RedrawRois()
@@ -555,55 +782,31 @@ public sealed partial class InvoiceBatchOcrPage : Page
         }
 
         var selectedKey = (FieldList.SelectedItem as InvoiceFieldValue)?.FieldKey;
-        var imageRect = GetImageRenderedRect(size.Width, size.Height);
-        if (imageRect.Width <= 1 || imageRect.Height <= 1)
-        {
-            return;
-        }
-
-        RoiCanvas.Width = PreviewHost.ActualWidth;
-        RoiCanvas.Height = PreviewHost.ActualHeight;
+        RoiCanvas.Width = size.Width;
+        RoiCanvas.Height = size.Height;
 
         if (_currentTemplate is { Fields.Count: > 0 })
         {
             foreach (var def in _currentTemplate.Fields)
             {
-                DrawRoi(imageRect, def.Rect, label: def.DisplayName, isSelected: selectedKey == def.FieldKey);
+                DrawRoi(def.Rect, label: def.DisplayName, isSelected: selectedKey == def.FieldKey);
             }
         }
         else
         {
             var roi = new global::Windows.Foundation.Rect(0, 0, size.Width, size.Height);
-            DrawRoi(imageRect, roi, label: fields[0].DisplayName, isSelected: selectedKey == fields[0].FieldKey);
+            DrawRoi(roi, label: fields[0].DisplayName, isSelected: selectedKey == fields[0].FieldKey);
         }
     }
 
-    private global::Windows.Foundation.Rect GetImageRenderedRect(uint pixelWidth, uint pixelHeight)
+    private void DrawRoi(global::Windows.Foundation.Rect roiPixels, string label, bool isSelected)
     {
-        var hostW = PreviewHost.ActualWidth;
-        var hostH = PreviewHost.ActualHeight;
-        if (hostW <= 1 || hostH <= 1 || pixelWidth == 0 || pixelHeight == 0)
-        {
-            return default;
-        }
+        var x = roiPixels.X;
+        var y = roiPixels.Y;
+        var w = roiPixels.Width;
+        var h = roiPixels.Height;
 
-        var scale = System.Math.Min(hostW / pixelWidth, hostH / pixelHeight);
-        var w = pixelWidth * scale;
-        var h = pixelHeight * scale;
-        var x = (hostW - w) / 2.0;
-        var y = (hostH - h) / 2.0;
-        return new global::Windows.Foundation.Rect(x, y, w, h);
-    }
-
-    private void DrawRoi(global::Windows.Foundation.Rect imageRect, global::Windows.Foundation.Rect roiPixels, string label, bool isSelected)
-    {
-        var scaleX = imageRect.Width / _currentImageSize!.Value.Width;
-        var scaleY = imageRect.Height / _currentImageSize!.Value.Height;
-        var x = imageRect.X + roiPixels.X * scaleX;
-        var y = imageRect.Y + roiPixels.Y * scaleY;
-        var w = roiPixels.Width * scaleX;
-        var h = roiPixels.Height * scaleY;
-
+        // 与模板页一致：未选中弱化显示，选中更醒目
         var border = new Border
         {
             Width = w,
@@ -612,9 +815,11 @@ public sealed partial class InvoiceBatchOcrPage : Page
             CornerRadius = new CornerRadius(6),
             BorderBrush = isSelected
                 ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorCautionBrush"]
-                : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorAttentionBrush"],
-            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ControlFillColorSecondaryBrush"],
-            Opacity = 0.28,
+                : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorSuccessBrush"],
+            Background = isSelected
+                ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorCautionBrush"]
+                : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorSuccessBrush"],
+            Opacity = isSelected ? 0.18 : 0.10,
         };
         Canvas.SetLeft(border, x);
         Canvas.SetTop(border, y);
@@ -627,7 +832,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
             Opacity = 0.9,
         };
         Canvas.SetLeft(tag, x + 6);
-        Canvas.SetTop(tag, System.Math.Max(imageRect.Y, y - 18));
+        Canvas.SetTop(tag, System.Math.Max(0, y - 18));
         RoiCanvas.Children.Add(tag);
     }
 
@@ -644,6 +849,99 @@ public sealed partial class InvoiceBatchOcrPage : Page
         {
             return null;
         }
+    }
+
+    private async Task PrepareAllItemsForCurrentTemplateAsync()
+    {
+        var target = await TryGetTemplateImageSizeAsync().ConfigureAwait(true);
+        _currentTemplateImageSize = target;
+        if (target is null)
+        {
+            foreach (var it in _items)
+            {
+                it.PreparedImageBytes = null;
+            }
+
+            if (_currentItem is not null)
+            {
+                _ = ShowItemAsync(_currentItem);
+            }
+            return;
+        }
+
+        foreach (var it in _items)
+        {
+            if (it.ImageBytes is not { Length: > 0 } src)
+            {
+                it.PreparedImageBytes = null;
+                continue;
+            }
+
+            try
+            {
+                it.PreparedImageBytes = await ResizeToPngAsync(src, target.Value.Width, target.Value.Height).ConfigureAwait(true);
+            }
+            catch
+            {
+                it.PreparedImageBytes = null;
+            }
+        }
+
+        if (_currentItem is not null)
+        {
+            _ = ShowItemAsync(_currentItem);
+        }
+    }
+
+    private async Task<(uint Width, uint Height)?> TryGetTemplateImageSizeAsync()
+    {
+        if (_currentTemplate?.SampleImageBytes is not { Length: > 0 } bytes)
+        {
+            return null;
+        }
+
+        return await TryGetImageSizeAsync(bytes).ConfigureAwait(true);
+    }
+
+    private static async Task<byte[]> ResizeToPngAsync(byte[] srcBytes, uint targetW, uint targetH)
+    {
+        await using var ms = new MemoryStream(srcBytes);
+        var ras = ms.AsRandomAccessStream();
+        var decoder = await BitmapDecoder.CreateAsync(ras);
+
+        var transform = new BitmapTransform
+        {
+            ScaledWidth = targetW,
+            ScaledHeight = targetH,
+            InterpolationMode = BitmapInterpolationMode.Fant,
+        };
+
+        var pixelData = await decoder.GetPixelDataAsync(
+            BitmapPixelFormat.Bgra8,
+            BitmapAlphaMode.Premultiplied,
+            transform,
+            ExifOrientationMode.RespectExifOrientation,
+            ColorManagementMode.DoNotColorManage);
+
+        var outStream = new InMemoryRandomAccessStream();
+        var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, outStream);
+        encoder.SetPixelData(
+            BitmapPixelFormat.Bgra8,
+            BitmapAlphaMode.Premultiplied,
+            targetW,
+            targetH,
+            decoder.DpiX,
+            decoder.DpiY,
+            pixelData.DetachPixelData());
+        await encoder.FlushAsync();
+
+        outStream.Seek(0);
+        using var reader = new DataReader(outStream);
+        var size = (uint)outStream.Size;
+        await reader.LoadAsync(size);
+        var bytes = new byte[size];
+        reader.ReadBytes(bytes);
+        return bytes;
     }
 
     private async Task TryPersistOperationAsync()

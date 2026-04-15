@@ -32,6 +32,12 @@
       <Link>Assets\ai-models\pp_slanet_mobile_v2.onnx</Link>
       <PackagePath>Assets\ai-models\</PackagePath>
     </Content>
+    <Content Include="Assets\ThirdPartyNotices.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Link>Assets\ThirdPartyNotices.json</Link>
+      <PackagePath>Assets\</PackagePath>
+    </Content>
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />

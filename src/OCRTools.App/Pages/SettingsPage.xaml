@@ -73,7 +73,26 @@
                             <TextBlock x:Uid="SettingsScreenshotHotkeyToggleLabel" Text="启用全局快捷键" />
                             <TextBlock x:Uid="SettingsScreenshotHint" FontSize="12" Opacity="0.6" Text="使用快捷键快速启动截图识别" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="ScreenshotHotkeyEnabledToggle" Grid.Column="2" Toggled="ScreenshotHotkeyEnabledToggle_Toggled" />
+                        <StackPanel
+                            Grid.Column="2"
+                            Orientation="Horizontal"
+                            Spacing="10"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+                            <TextBlock
+                                x:Name="ScreenshotHotkeyStateText"
+                                Opacity="0.7"
+                                Text=""
+                                MinWidth="28"
+                                TextAlignment="Right"
+                                VerticalAlignment="Center" />
+                            <ToggleSwitch
+                                x:Name="ScreenshotHotkeyEnabledToggle"
+                                MinWidth="0"
+                                OnContent=""
+                                OffContent=""
+                                Toggled="ScreenshotHotkeyEnabledToggle_Toggled"/>
+                        </StackPanel>
                     </Grid>
                     <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
                     <!-- 快捷键 -->
@@ -110,7 +129,26 @@
                             <TextBlock x:Uid="SettingsHistoryEnabledToggleLabel" Text="自动保存识别历史" />
                             <TextBlock FontSize="12" Opacity="0.6" Text="保存所有识别结果以便后续查看" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="HistoryEnabledToggle" Grid.Column="2" Toggled="HistoryEnabledToggle_Toggled" />
+                        <StackPanel
+                            Grid.Column="2"
+                            Orientation="Horizontal"
+                            Spacing="10"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+                            <TextBlock
+                                x:Name="HistoryEnabledStateText"
+                                Opacity="0.7"
+                                Text=""
+                                MinWidth="28"
+                                TextAlignment="Right"
+                                VerticalAlignment="Center" />
+                            <ToggleSwitch
+                                x:Name="HistoryEnabledToggle"
+                                MinWidth="0"
+                                OnContent=""
+                                OffContent=""
+                                Toggled="HistoryEnabledToggle_Toggled" />
+                        </StackPanel>
                     </Grid>
                     <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
                     <!-- 保存原始文件副本 -->
@@ -168,6 +206,73 @@
                 Severity="Informational"
                 x:Uid="SettingsOcrTip"
                 Margin="0,8,0,0" />
+
+            <!-- 关于 -->
+            <TextBlock x:Uid="SettingsAboutHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="关于" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <Expander x:Name="AboutExpander" HorizontalAlignment="Stretch">
+                        <Expander.Header>
+                            <Grid Padding="16,12" ColumnSpacing="12" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon Grid.Column="0" Glyph="&#xE897;" FontSize="20" VerticalAlignment="Center" />
+                                <TextBlock x:Uid="SettingsAboutTitle" Grid.Column="1" Text="WinWork" VerticalAlignment="Center" />
+                                <TextBlock x:Name="AboutVersionText" Grid.Column="2" Opacity="0.6" Text="Version" VerticalAlignment="Center" />
+                            </Grid>
+                        </Expander.Header>
+                        <StackPanel>
+                            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                            <Button
+                                x:Uid="SettingsAboutPrivacy"
+                                Click="AboutPrivacy_Click"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Padding="0"
+                                Style="{StaticResource SettingsRowButtonStyle}">
+                                <Grid Padding="16,12" ColumnSpacing="12" HorizontalAlignment="Stretch">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Grid.Column="0" Glyph="&#xE72E;" FontSize="20" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock x:Uid="SettingsAboutPrivacyLabel" Text="隐私政策" />
+                                        <TextBlock x:Uid="SettingsAboutPrivacyDesc" FontSize="12" Opacity="0.6" Text="查看本应用的隐私说明" />
+                                    </StackPanel>
+                                    <FontIcon Grid.Column="2" Glyph="&#xE72A;" FontSize="14" Opacity="0.7" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                            <Button
+                                x:Uid="SettingsAboutThirdParty"
+                                Click="AboutThirdParty_Click"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Padding="0"
+                                Style="{StaticResource SettingsRowButtonStyle}">
+                                <Grid Padding="16,12" ColumnSpacing="12" HorizontalAlignment="Stretch">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Grid.Column="0" Glyph="&#xE74C;" FontSize="20" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Spacing="2">
+                                        <TextBlock x:Uid="SettingsAboutThirdPartyLabel" Text="第三方开源软件" />
+                                        <TextBlock x:Uid="SettingsAboutThirdPartyDesc" FontSize="12" Opacity="0.6" Text="查看源码链接与许可证信息" />
+                                    </StackPanel>
+                                    <FontIcon Grid.Column="2" Glyph="&#xE72A;" FontSize="14" Opacity="0.7" VerticalAlignment="Center" />
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
 
         </StackPanel>
     </ScrollViewer>
