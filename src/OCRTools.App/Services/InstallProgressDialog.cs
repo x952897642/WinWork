@@ -22,7 +22,6 @@ public sealed class InstallProgressDialog
     private Button? _skipButton;
 
     private CancellationTokenSource? _cts;
-    private bool _skipped;
     private string? _modelId;
 
     public InstallProgressDialog(XamlRoot xamlRoot)
@@ -37,7 +36,6 @@ public sealed class InstallProgressDialog
     public async Task ShowAndInstallAsync(string modelId)
     {
         _cts = new CancellationTokenSource();
-        _skipped = false;
         _modelId = modelId;
 
         BuildDialog();
@@ -224,7 +222,6 @@ public sealed class InstallProgressDialog
 
     private void OnSkipClicked(object sender, RoutedEventArgs e)
     {
-        _skipped = true;
         StartupChecker.OcrUnavailableForSession = true;
         _cts?.Cancel();
         _dialog?.Hide();
