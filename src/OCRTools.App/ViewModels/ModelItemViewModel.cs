@@ -1,8 +1,10 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Dispatching;
 using OCRTools.Ai;
 using OCRTools_App.Services;
 
@@ -12,6 +14,7 @@ public sealed partial class ModelItemViewModel : ObservableObject
 {
     private readonly ModelManager _modelManager;
     private readonly Func<Task<bool>> _confirmDeleteAsync;
+    private readonly DispatcherQueue? _dispatcherQueue;
 
     public string Id { get; }
     public string DisplayName { get; }
@@ -80,6 +83,7 @@ public sealed partial class ModelItemViewModel : ObservableObject
         Description = ResolveDescription(row.Id);
         _modelManager = modelManager;
         _confirmDeleteAsync = confirmDeleteAsync;
+        _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
 
         DownloadCommand = new AsyncRelayCommand(ExecuteDownloadAsync);
         DeleteCommand = new AsyncRelayCommand(ExecuteDeleteAsync);
@@ -87,57 +91,84 @@ public sealed partial class ModelItemViewModel : ObservableObject
 
     private async Task ExecuteDownloadAsync()
     {
-        IsDownloading = true;
-        DownloadProgress = 0;
+        RunOnUi(() =>
+        {
+            IsDownloading = true;
+            DownloadProgress = 0;
+            DownloadProgressInt = 0;
+        });
         try
         {
             var progress = new Progress<ModelDownloadProgress>(p =>
             {
-                if (p.TotalBytes is > 0)
+                RunOnUi(() =>
                 {
-                    DownloadProgress = Math.Clamp((double)p.BytesTransferred / p.TotalBytes.Value * 100.0, 0, 100);
-                    DownloadProgressInt = (int)DownloadProgress;
-                }
-                else if (p.Phase == ModelInstallPhase.Complete)
-                {
-                    DownloadProgress = 100;
-                    DownloadProgressInt = 100;
-                }
+                    if (p.TotalBytes is > 0)
+                    {
+                        DownloadProgress = Math.Clamp((double)p.BytesTransferred / p.TotalBytes.Value * 100.0, 0, 100);
+                        DownloadProgressInt = (int)DownloadProgress;
+                    }
+                    else if (p.Phase == ModelInstallPhase.Complete)
+                    {
+                        DownloadProgress = 100;
+                        DownloadProgressInt = 100;
+                    }
+                });
             });
 
-            await _modelManager.EnsureModelAsync(Id, progress, CancellationToken.None).ConfigureAwait(false);
-            await RefreshStatusAsync().ConfigureAwait(false);
+            // 不要 ConfigureAwait(false)：后续会更新可绑定属性，必须回到 UI 线程
+            await _modelManager.EnsureModelAsync(Id, progress, CancellationToken.None);
+            await RefreshStatusAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // 保持静默：用户取消或任务被取消
+        }
+        catch (Exception ex)
+        {
+            // 避免异常冒泡导致 UI 崩溃；状态刷新后会显示“损坏/缺失”
+            Trace.TraceWarning($"[ModelItemViewModel] 下载/安装失败 (modelId={Id}): {ex}");
+            RunOnUi(() => Readiness = ModelReadinessKind.Corrupt);
         }
         finally
         {
-            IsDownloading = false;
+            RunOnUi(() => IsDownloading = false);
         }
     }
 
     private async Task ExecuteDeleteAsync()
     {
-        var confirmed = await _confirmDeleteAsync().ConfigureAwait(false);
+        // 确认对话框发生在 UI 线程
+        var confirmed = await _confirmDeleteAsync();
         if (!confirmed)
             return;
 
-        await _modelManager.DeleteUserInstalledAsync(Id, CancellationToken.None).ConfigureAwait(false);
-        await RefreshStatusAsync().ConfigureAwait(false);
+        await _modelManager.DeleteUserInstalledAsync(Id, CancellationToken.None);
+        await RefreshStatusAsync();
     }
 
     private async Task RefreshStatusAsync()
     {
-        var readiness = await _modelManager.GetReadinessAsync(Id, CancellationToken.None).ConfigureAwait(false);
-        Readiness = readiness.Kind;
+        var readiness = await _modelManager.GetReadinessAsync(Id, CancellationToken.None);
+        RunOnUi(() => Readiness = readiness.Kind);
 
         var rows = _modelManager.ListModelStorageRows();
         foreach (var r in rows)
         {
             if (r.Id == Id)
             {
-                SizeBytes = r.SizeBytes;
+                RunOnUi(() => SizeBytes = r.SizeBytes);
                 break;
             }
         }
+    }
+
+    private void RunOnUi(Action action)
+    {
+        if (_dispatcherQueue is { } dq && !dq.HasThreadAccess)
+            dq.TryEnqueue(() => action());
+        else
+            action();
     }
 
     private static string FormatBytes(long bytes)

@@ -30,9 +30,14 @@ public sealed partial class RichTextEditorWindow : Window
         SetTitleBar(AppTitleBar);
 
         _documentTitle = args.Title;
-        AppTitleBar.Title = string.IsNullOrWhiteSpace(args.Title)
-            ? AppResources.Get("RichEditor_WindowTitle")
-            : $"{AppResources.Get("RichEditor_WindowTitle")} — {args.Title}";
+        var baseTitle = AppResources.Get("RichEditor_WindowTitle");
+        var fullTitle = string.IsNullOrWhiteSpace(args.Title)
+            ? baseTitle
+            : $"{baseTitle} — {args.Title}";
+
+        // Window.Title 不适合用 x:Uid 本地化（会触发 XamlParseException），改为代码设置
+        Title = fullTitle;
+        AppTitleBar.Title = fullTitle;
 
         AppWindow.Resize(new SizeInt32(900, 680));
         CenterWindow();

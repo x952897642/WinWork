@@ -23,6 +23,7 @@ public sealed class InstallProgressDialog
 
     private CancellationTokenSource? _cts;
     private bool _skipped;
+    private string? _modelId;
 
     public InstallProgressDialog(XamlRoot xamlRoot)
     {
@@ -37,6 +38,7 @@ public sealed class InstallProgressDialog
     {
         _cts = new CancellationTokenSource();
         _skipped = false;
+        _modelId = modelId;
 
         BuildDialog();
 
@@ -217,7 +219,7 @@ public sealed class InstallProgressDialog
         _cts?.Cancel();
         _cts = new CancellationTokenSource();
 
-        _ = RunInstallAsync("umi-ocr", _cts.Token);
+        _ = RunInstallAsync(_modelId ?? "umi-ocr", _cts.Token);
     }
 
     private void OnSkipClicked(object sender, RoutedEventArgs e)
@@ -232,7 +234,9 @@ public sealed class InstallProgressDialog
     {
         ModelInstallPhase.CopyingBundled => "正在复制内置文件...",
         ModelInstallPhase.Downloading => "正在下载...",
+        ModelInstallPhase.Extracting => "正在解压...",
         ModelInstallPhase.Verifying => "正在校验...",
+        ModelInstallPhase.Failed => "安装失败。",
         _ => "正在准备...",
     };
 

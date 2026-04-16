@@ -45,6 +45,8 @@ public sealed partial class ScreenshotRegionWindow : Window
         InitializeComponent();
         _fullPng = fullScreenPng;
         _completion = completion;
+        // Window.Title 不适合用 x:Uid 本地化（会触发 XamlParseException），改为代码设置
+        Title = AppResources.Get("ScreenshotRegionTitle");
         Closed += (_, _) => TryComplete(null);
         RootGrid.Loaded += Window_Loaded;
         TryEnsurePositionAndTopmost();

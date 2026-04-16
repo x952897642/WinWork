@@ -49,7 +49,7 @@
         "kind": "remote",
         "installKind": "self-extract-exe",
         "url": "https://github.com/hiroi-sora/Umi-OCR/releases/download/v2.1.4/Umi-OCR_Paddle_v2.1.4.7z.exe",
-        "urlCn": "https://developer2.lanrar.com/file/?BGICPFtqUmNTWgszUWQFaVdoUmpfVQtkUjwHLFJBVBZQAgUNXFFQZVVnAzFXbwFlAwYGdQNuAS1RZ1B4UjsALwQzAi9bKFJjU30LOFEjBWJXZFI7X2ULVlI8B2VSM1RnUGIFa1w0UDBVMgNlVzsBOAN/BmUDLwE+UWdQZVI6ADMEPQJmWzFSNFMwC3tRdQV0VzBSZV8wCztSYAcuUj5UZlB/BWBcN1ArVTQDYldiATUDPQZmA28BNVFlUGJSbQBgBDUCZFs3Uj9TZwtpUWcFPVdsUmBfNAtvUjEHY1I9VGFQYQUxXDJQZlUtAzBXewFlA38GdgMvAWZRJFA/UmoAPAQ2AmBbPlI+Uz0La1EzBSJXeVI+X20LbFIzBzxSP1RiUGcFZFwyUDZVNANjVzUBOAN3Bi0DegFlUTpQIVIzADAEMwJiWzBSNVM3C2tRMAUyVzxScV91C3lSIgc8Uj9UYlBkBWBcOFA2VTMDY1cwATYDfwZ2AzUBc1FrUGRSPAAwBCoCZ1s1UjRTKwtsUTEFNVcjUmZfMQs9UnsHJ1JqVDpQJwU8XF5QZ1VoA2hXMwEuA38GdwMlAXNRM1AJUnsAYAQ5AmU=&toolsdown",
+        "urlCn": "https://sourceforge.net/projects/umi-ocr/files/v2.1.4/Umi-OCR_Paddle_v2.1.4.7z.exe/download",
         "postInstallCopyFiles": {
           ".settings": "UmiOCR-data/.settings"
         }
@@ -73,7 +73,7 @@
         "kind": "remote",
         "installKind": "self-extract-exe",
         "url": "https://github.com/hiroi-sora/Umi-OCR/releases/download/v2.1.4/Umi-OCR_Rapid_v2.1.4.7z.exe",
-        "urlCn": "https://developer2.lanrar.com/file/?BmBXaQ4/BDUACQQ8VmNSPlFuADhXXQJtUD5acVRHAUMBU1tTWlVSZ1ZwBjkGNlQKUHwEM1AhUGMHLlRnViQDNQZ8Vy4ONgQoADMEdFZkUjpRZwBgV1cCaVAzWmFUOgEyAThbOVozUjdWMAZhBmFUc1BsBHJQMlBjBzBUYVY5AzQGP1c0DmEEYgBwBCJWclJuUTkANVc6AjVQeFpsVDsBLwEzWzpaKFJkVjcGNAY2VDNQPAQ2UDtQYwdmVGJWPQM2BmdXMg5nBGYAYwQ0VmRSZ1E9AGZXMQJkUDZaPlQwAWYBMVs6Wj9SKFZlBigGN1RzUH8EclBqUCAHaVQ2VjcDMAYzVzgOawRoAGAEZFYkUidRYgBoV20CZlBqWm1UPwE3ATdbP1o1UjFWNwZgBmRUe1AkBCdQaVA+B3dUb1Y7AzUGMVc2DmAEYgBgBGZWNVJkUS0AcFd4AndQalptVD8BNAEzWzVaNVI2VjUGYQZnVHNQfwRoUH9QbwcyVGBWOwMsBjRXMw5hBH4AZwRmVjNSfVE6ADRXPAIuUHFaOFRnAXcBb1tTWmRSbVY9BmAGfFRzUH4EeFB/UDcHX1QnVmsDPwY2&toolsdown",
+        "urlCn": "https://sourceforge.net/projects/umi-ocr/files/v2.1.4/Umi-OCR_Rapid_v2.1.4.7z.exe/download",
         "postInstallCopyFiles": {
           ".settings": "UmiOCR-data/.settings"
         }

@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 using SharpCompress.Archives;
 using SharpCompress.Archives.SevenZip;
 using SharpCompress.Common;
@@ -209,10 +210,6 @@ public sealed class ModelManager
         foreach (var f in entry.Files)
         {
             ct.ThrowIfCancellationRequested();
-            var urlStr = f.Url ?? PickUrl(entry.Source)
-                ?? throw new InvalidOperationException($"远程文件缺少 URL: {f.RelativePath}");
-
-            var uri = new Uri(urlStr, UriKind.Absolute);
             var destPath = Path.Combine(destDir, NormalizeRel(f.RelativePath));
             Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
 
@@ -223,7 +220,30 @@ public sealed class ModelManager
             var writtenProgress = new Progress<long>(n =>
                 progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Downloading, n, f.SizeBytes, f.RelativePath)));
 
-            await _downloader!.DownloadToFileAsync(uri, tmp, writtenProgress, ct).ConfigureAwait(false);
+            var urls = GetUrlCandidates(entry.Source, f.Url);
+            Exception? last = null;
+            foreach (var urlStr in urls)
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    var uri = new Uri(urlStr, UriKind.Absolute);
+                    Trace.TraceInformation($"[ModelManager] 开始下载: {uri}");
+                    TryDelete(tmp);
+                    await _downloader!.DownloadToFileAsync(uri, tmp, writtenProgress, ct).ConfigureAwait(false);
+                    last = null;
+                    break;
+                }
+                catch (OperationCanceledException) { throw; }
+                catch (Exception ex)
+                {
+                    last = ex;
+                    Trace.TraceWarning($"[ModelManager] 下载失败，将尝试下一个地址（{urlStr}）：{ex.Message}");
+                }
+            }
+
+            if (last is not null)
+                throw new InvalidOperationException($"下载失败：{f.RelativePath}", last);
 
             if (File.Exists(destPath)) File.Delete(destPath);
             File.Move(tmp, destPath);
@@ -251,6 +271,7 @@ public sealed class ModelManager
         var exePath = Path.Combine(destDir, f.RelativePath);
         var failedMarker = exePath + ".extract.failed";
         var tmpExe = Path.Combine(destDir, f.RelativePath + ".download.tmp");
+        var primaryPath = Path.Combine(destDir, NormalizeRel(catalogEntry.PrimaryFileRelativePath));
 
         // 检查是否已有下载的包（之前解压失败的残留）
         if (File.Exists(exePath))
@@ -259,20 +280,40 @@ public sealed class ModelManager
         }
         else
         {
-            var urlStr = f.Url ?? PickUrl(catalogEntry.Source)
-                ?? throw new InvalidOperationException("self-extract-exe 条目缺少下载 URL。");
-
-            var uri = new Uri(urlStr, UriKind.Absolute);
             TryDelete(tmpExe);
 
             // 1. 下载（不校验 SHA-256）
             progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Downloading, 0, f.SizeBytes, f.RelativePath));
             var writtenProgress = new Progress<long>(n =>
                 progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Downloading, n, f.SizeBytes, f.RelativePath)));
-            await _downloader!.DownloadToFileAsync(uri, tmpExe, writtenProgress, ct).ConfigureAwait(false);
+
+            var urls = GetUrlCandidates(catalogEntry.Source, f.Url);
+            Exception? last = null;
+            foreach (var urlStr in urls)
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    var uri = new Uri(urlStr, UriKind.Absolute);
+                    Trace.TraceInformation($"[ModelManager] 开始下载: {uri}");
+                    TryDelete(tmpExe);
+                    await _downloader!.DownloadToFileAsync(uri, tmpExe, writtenProgress, ct).ConfigureAwait(false);
+                    last = null;
+                    break;
+                }
+                catch (OperationCanceledException) { throw; }
+                catch (Exception ex)
+                {
+                    last = ex;
+                    Trace.TraceWarning($"[ModelManager] 下载失败，将尝试下一个地址（{urlStr}）：{ex.Message}");
+                }
+            }
+
+            if (last is not null)
+                throw new InvalidOperationException("self-extract-exe 下载失败。", last);
 
             // 下载完成，移动到目标文件名
-            File.Move(tmpExe, exePath);
+            File.Move(tmpExe, exePath, overwrite: true);
         }
 
         // 检查是否有解压失败标记，避免重复尝试解压
@@ -282,40 +323,192 @@ public sealed class ModelManager
             return;
         }
 
-        // 2. 使用 SharpCompress 直接解压 7z 文件（不运行自解压 exe）
+        // 2. 优先运行自解压包本身进行静默解压（更兼容且更省内存）
         progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Extracting, 0, null, f.RelativePath));
 
         try
         {
-            Trace.TraceInformation($"[ModelManager] 开始解压 7z 文件: {exePath} -> {destDir}");
+            Trace.TraceInformation($"[ModelManager] 开始静默解压: {exePath} -> {destDir}");
 
-            // 直接打开 .7z.exe 文件（7z SFX 本质就是 7z 压缩包）
-            using var fileStream = File.OpenRead(exePath);
-            using var archive = SevenZipArchive.OpenArchive(fileStream);
+            // 部分 SFX 会解压到子目录，稍后会尝试自动“提升”到根目录
+            await TryExtractByRunningSfxAsync(exePath, destDir, ct).ConfigureAwait(false);
 
-            // 一次性解压所有文件到目标目录
-            archive.WriteToDirectory(destDir, new ExtractionOptions
+            // 若解压到了子目录，自动搬运到目标目录根
+            TryPromoteNestedInstallToRoot(destDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
+
+            // 仍未就绪则回退 SharpCompress（SFX 运行失败/不支持参数时）
+            if (!File.Exists(primaryPath))
             {
-                Overwrite = true,
-                ExtractFullPath = true,
-            });
+                Trace.TraceWarning("[ModelManager] SFX 静默解压后未找到主文件，回退使用 SharpCompress 解压（可能较慢）。");
+                TryExtractBySharpCompress(exePath, destDir);
+                TryPromoteNestedInstallToRoot(destDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
+            }
 
-            Trace.TraceInformation("[ModelManager] 7z 解压完成。");
+            if (!File.Exists(primaryPath))
+                throw new InvalidOperationException("解压完成但未找到主程序文件，可能是安装包结构发生变化。");
+
+            Trace.TraceInformation("[ModelManager] 解压完成。");
         }
         catch (OperationCanceledException) { throw; }
         catch (Exception ex)
         {
             Trace.TraceWarning($"[ModelManager] 解压失败（{ex.Message}），已保留安装包：{exePath}");
-            try { File.WriteAllText(failedMarker, $"解压失败: {ex.Message}\n时间: {DateTime.Now:yyyy-MM-dd HH:mm:ss}"); } catch { }
+            progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Failed, 0, null, f.RelativePath));
+            try { File.WriteAllText(failedMarker, $"解压失败: {ex}\n时间: {DateTime.Now:yyyy-MM-dd HH:mm:ss}"); } catch { }
         }
         finally
         {
             // 主文件已存在说明解压成功，清理安装包和失败标记
-            if (File.Exists(Path.Combine(destDir, catalogEntry.PrimaryFileRelativePath)))
+            if (File.Exists(primaryPath))
             {
                 TryDelete(exePath);
                 TryDelete(failedMarker);
             }
+        }
+    }
+
+    private static async Task TryExtractByRunningSfxAsync(string exePath, string destDir, CancellationToken ct)
+    {
+        Directory.CreateDirectory(destDir);
+
+        // 常见 7z SFX 参数：-y 自动同意；-o 指定输出目录
+        // 不同 SFX 构建可能对参数兼容性略有差异，所以这里做多种尝试。
+        var attempts = new[]
+        {
+            $"-y -o\"{destDir}\"",
+            $"-y -o\"{destDir}\" -aoa",
+            $"-y -o\"{destDir}\" -bb0",
+        };
+
+        Exception? lastError = null;
+        foreach (var args in attempts)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                var (code, stdout, stderr) = await RunProcessAsync(exePath, args, destDir, ct).ConfigureAwait(false);
+                if (code == 0)
+                    return;
+
+                lastError = new InvalidOperationException(
+                    $"SFX 返回非 0 退出码: {code}\n参数: {args}\nstdout:\n{stdout}\nstderr:\n{stderr}");
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex)
+            {
+                lastError = ex;
+            }
+        }
+
+        if (lastError is not null)
+            throw lastError;
+    }
+
+    private static async Task<(int exitCode, string stdout, string stderr)> RunProcessAsync(
+        string fileName,
+        string arguments,
+        string workingDirectory,
+        CancellationToken ct)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = fileName,
+            Arguments = arguments,
+            WorkingDirectory = workingDirectory,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+
+        using var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
+        var stdout = new StringBuilder();
+        var stderr = new StringBuilder();
+
+        p.OutputDataReceived += (_, e) => { if (e.Data is not null) stdout.AppendLine(e.Data); };
+        p.ErrorDataReceived += (_, e) => { if (e.Data is not null) stderr.AppendLine(e.Data); };
+
+        if (!p.Start())
+            throw new InvalidOperationException("无法启动解压程序。");
+
+        p.BeginOutputReadLine();
+        p.BeginErrorReadLine();
+
+        try
+        {
+            await p.WaitForExitAsync(ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            try { if (!p.HasExited) p.Kill(entireProcessTree: true); } catch { }
+            throw;
+        }
+
+        return (p.ExitCode, stdout.ToString(), stderr.ToString());
+    }
+
+    private static void TryExtractBySharpCompress(string exePath, string destDir)
+    {
+        // 直接打开 .7z.exe（7z SFX 本质上携带 7z 数据；SharpCompress 可能不总能识别，但作为回退尝试）
+        using var fileStream = new FileStream(exePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        using var archive = SevenZipArchive.OpenArchive(fileStream);
+        archive.WriteToDirectory(destDir, new ExtractionOptions
+        {
+            Overwrite = true,
+            ExtractFullPath = true,
+        });
+    }
+
+    private static void TryPromoteNestedInstallToRoot(string destDir, string primaryFileName)
+    {
+        if (string.IsNullOrWhiteSpace(primaryFileName)) return;
+
+        // 已在根目录，直接返回
+        if (File.Exists(Path.Combine(destDir, primaryFileName)))
+            return;
+
+        string? found = null;
+        try
+        {
+            found = Directory.EnumerateFiles(destDir, primaryFileName, SearchOption.AllDirectories)
+                .FirstOrDefault();
+        }
+        catch
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(found)) return;
+
+        var nestedRoot = Path.GetDirectoryName(found);
+        if (string.IsNullOrWhiteSpace(nestedRoot)) return;
+
+        // 避免把根目录当成“子目录”
+        if (Path.GetFullPath(nestedRoot).TrimEnd(Path.DirectorySeparatorChar)
+            .Equals(Path.GetFullPath(destDir).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase))
+            return;
+
+        try
+        {
+            foreach (var dirPath in Directory.EnumerateDirectories(nestedRoot, "*", SearchOption.AllDirectories)
+                         .OrderByDescending(p => p.Length))
+            {
+                // 先创建目录结构（后面搬文件会用到）
+                var rel = Path.GetRelativePath(nestedRoot, dirPath);
+                Directory.CreateDirectory(Path.Combine(destDir, rel));
+            }
+
+            foreach (var filePath in Directory.EnumerateFiles(nestedRoot, "*", SearchOption.AllDirectories))
+            {
+                var rel = Path.GetRelativePath(nestedRoot, filePath);
+                var target = Path.Combine(destDir, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(filePath, target, overwrite: true);
+            }
+        }
+        catch
+        {
+            // 提升失败不阻断；后续由主文件检查决定是否成功
         }
     }
 
@@ -351,15 +544,32 @@ public sealed class ModelManager
         }
     }
 
-    private static string? PickUrl(AiModelSource source)
+    private static IReadOnlyList<string> GetUrlCandidates(AiModelSource source, string? fileUrlOverride)
     {
-        if (!string.IsNullOrWhiteSpace(source.UrlCn))
+        // fileUrlOverride（files[].url）优先级最高，若存在则仅使用它
+        if (!string.IsNullOrWhiteSpace(fileUrlOverride))
+            return [fileUrlOverride];
+
+        var url = source.Url?.Trim();
+        var urlCn = source.UrlCn?.Trim();
+
+        var list = new List<string>(capacity: 2);
+        var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var zh = string.Equals(lang, "zh", StringComparison.OrdinalIgnoreCase);
+
+        if (zh)
         {
-            var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            if (string.Equals(lang, "zh", StringComparison.OrdinalIgnoreCase))
-                return source.UrlCn;
+            if (!string.IsNullOrWhiteSpace(urlCn)) list.Add(urlCn);
+            if (!string.IsNullOrWhiteSpace(url)) list.Add(url);
         }
-        return source.Url;
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(url)) list.Add(url);
+            if (!string.IsNullOrWhiteSpace(urlCn)) list.Add(urlCn);
+        }
+
+        // 去重
+        return list.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
     private static async Task CopyFileAsync(string source, string dest, CancellationToken ct)
