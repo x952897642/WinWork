@@ -1,5 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -12,472 +117,1287 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- MainWindow -->
-  <data name="NavHome.Content" xml:space="preserve"><value>主页</value></data>
-  <data name="NavCapture.Content" xml:space="preserve"><value>截屏</value></data>
-  <data name="NavBatch.Content" xml:space="preserve"><value>批量</value></data>
-  <data name="NavHistory.Content" xml:space="preserve"><value>历史</value></data>
-  <data name="NavAi.Content" xml:space="preserve"><value>AI 模型</value></data>
-  <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>离线全能办公助手</value></data>
-  <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="PaneBrandSubtitle.Text" xml:space="preserve"><value>离线全能办公助手</value></data>
-
-  <!-- HomePage -->
-  <data name="HomeTitle.Text" xml:space="preserve"><value>工具</value></data>
-  <data name="HomeSearch.PlaceholderText" xml:space="preserve"><value>搜索工具</value></data>
-
-  <!-- SettingsPage -->
-  <data name="SettingsTitle.Text" xml:space="preserve"><value>设置</value></data>
-  <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>外观</value></data>
-  <data name="SettingsTheme.Header" xml:space="preserve"><value>主题</value></data>
-  <data name="SettingsOcrHeader.Text" xml:space="preserve"><value>OCR 引擎</value></data>
-  <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>默认识别引擎</value></data>
-  <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>语言</value></data>
-  <data name="SettingsLanguage.Header" xml:space="preserve"><value>界面语言</value></data>
-  <data name="SettingsThemeLabel.Text" xml:space="preserve"><value>主题</value></data>
-  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve"><value>默认识别引擎</value></data>
-  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve"><value>启用全局快捷键</value></data>
-  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve"><value>快捷键</value></data>
-  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve"><value>自动保存识别历史</value></data>
-  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve"><value>保存原始文件副本</value></data>
-  <data name="SettingsLanguageLabel.Text" xml:space="preserve"><value>界面语言</value></data>
-  <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>提示</value></data>
-  <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>切换语言通常需要重启应用才能完全生效。</value></data>
-  <data name="SettingsLanguageTip.Title" xml:space="preserve"><value>提示</value></data>
-  <data name="SettingsLanguageTip.Message" xml:space="preserve"><value>切换语言通常需要重启应用后才能完全生效。</value></data>
-  <data name="SettingsOcrTip.Title" xml:space="preserve"><value>提示</value></data>
-  <data name="SettingsOcrTip.Message" xml:space="preserve"><value>推荐默认使用 umi-ocr：坐标与分行以其实现为基准。Windows 系统 OCR 仅作兜底兼容，识别效果通常较差。</value></data>
-  <data name="SettingsThemeSystem.Content" xml:space="preserve"><value>跟随系统</value></data>
-  <data name="SettingsThemeLight.Content" xml:space="preserve"><value>明亮</value></data>
-  <data name="SettingsThemeDark.Content" xml:space="preserve"><value>暗黑</value></data>
-  <data name="SettingsScreenshotHeader.Text" xml:space="preserve"><value>截图识别</value></data>
-  <data name="SettingsScreenshotHotkeyToggle.Header" xml:space="preserve"><value>启用全局快捷键</value></data>
-  <data name="SettingsScreenshotPreset.Header" xml:space="preserve"><value>快捷键</value></data>
-  <data name="SettingsScreenshotHint.Text" xml:space="preserve"><value>全局热键在任意界面生效；将打开单图 OCR 并开始框选截图（与其它软件冲突时可能注册失败）。</value></data>
-  <data name="SettingsOcrItemUmi.Content" xml:space="preserve"><value>umi-ocr（推荐，本机离线）</value></data>
-  <data name="SettingsOcrItemTencent.Content" xml:space="preserve"><value>腾讯 OCR（占位）</value></data>
-  <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve"><value>Windows 系统 OCR（兼容，效果较差）</value></data>
-  <data name="SettingsLangSystem.Content" xml:space="preserve"><value>跟随系统</value></data>
-  <data name="SettingsLangZhCn.Content" xml:space="preserve"><value>中文（简体）</value></data>
-  <data name="SettingsLangEnUs.Content" xml:space="preserve"><value>English (US)</value></data>
-  <data name="SettingsHistoryHeader.Text" xml:space="preserve"><value>历史记录</value></data>
-  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve"><value>自动保存识别历史</value></data>
-  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve"><value>保存原始文件副本</value></data>
-  <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>不保存</value></data>
-  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>始终保存到应用数据目录</value></data>
-  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>每次询问</value></data>
-  <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>关于</value></data>
-  <data name="SettingsAboutTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="SettingsAboutPrivacy.Content" xml:space="preserve"><value>隐私政策</value></data>
-  <data name="SettingsAboutThirdParty.Content" xml:space="preserve"><value>第三方开源软件</value></data>
-  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve"><value>隐私政策</value></data>
-  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve"><value>第三方开源软件</value></data>
-  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve"><value>查看本应用的隐私说明</value></data>
-  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve"><value>查看源码链接与许可证信息</value></data>
-  <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI 与模型</value></data>
-  <data name="SettingsAiEp.Header" xml:space="preserve"><value>推理加速</value></data>
-  <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>仅 CPU</value></data>
-  <data name="SettingsAiEpAuto.Content" xml:space="preserve"><value>自动（优先 GPU）</value></data>
-  <data name="SettingsAiEpGpu.Content" xml:space="preserve"><value>优先 GPU（DirectML）</value></data>
-  <data name="SettingsAiGpuHint.Text" xml:space="preserve"><value>GPU 使用 DirectML，依赖显卡驱动；失败时会自动回退 CPU。虚拟机或无兼容 GPU 时属正常现象。</value></data>
-  <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>已登记模型</value></data>
-  <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>删除本地数据</value></data>
-
-  <!-- PrivacyPage -->
-  <data name="PrivacyTitle.Text" xml:space="preserve"><value>隐私政策</value></data>
-  <data name="PrivacyIntro.Text" xml:space="preserve"><value>本应用以离线处理为优先。以下说明适用于当前版本。未来若引入需要联网的 Provider，将在启用前明确告知并征得同意。</value></data>
-  <data name="PrivacyOfflineHeader.Text" xml:space="preserve"><value>离线处理</value></data>
-  <data name="PrivacyOfflineBody.Text" xml:space="preserve"><value>- 默认情况下，图片与识别文本仅在本机处理
-- 不会主动上传图片或识别文本到服务器</value></data>
-  <data name="PrivacyHistoryHeader.Text" xml:space="preserve"><value>历史记录与本地数据</value></data>
-  <data name="PrivacyHistoryBody.Text" xml:space="preserve"><value>- 可在设置中开关“自动保存识别历史”
-- 历史记录与缓存仅存储在本机应用数据中</value></data>
-  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve"><value>第三方组件</value></data>
-  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve"><value>本应用使用了部分第三方开源软件。你可以在“设置 → 关于 → 第三方开源软件”查看源码链接与许可证信息。</value></data>
-
-  <!-- ThirdPartyNoticesPage -->
-  <data name="ThirdPartyTitle.Text" xml:space="preserve"><value>第三方开源软件</value></data>
-  <data name="ThirdPartySubtitle.Text" xml:space="preserve"><value>以下列出本软件使用到的第三方组件及其源码与许可证链接。</value></data>
-  <data name="ThirdPartyLoadError.Title" xml:space="preserve"><value>加载失败</value></data>
-  <data name="ThirdPartyLoadError.Message" xml:space="preserve"><value>无法加载第三方清单：{0}</value></data>
-
-  <!-- Code strings -->
-  <data name="Code_Settings_VersionFmt" xml:space="preserve"><value>版本 {0}</value></data>
-  <data name="Code_Settings_VersionUnknown" xml:space="preserve"><value>版本未知</value></data>
-  <data name="Code_Settings_ToggleOn" xml:space="preserve"><value>开</value></data>
-  <data name="Code_Settings_ToggleOff" xml:space="preserve"><value>关</value></data>
-
-  <!-- ImageOcrToolPage (x:Uid) -->
-  <data name="ImageOcrTitle.Text" xml:space="preserve"><value>单图 OCR</value></data>
-  <data name="ImageOcrSubtitle.Text" xml:space="preserve"><value>OCR 试验场：从图片提取文字；可叠加预处理与引擎对比，支持拖拽、粘贴与导出</value></data>
-  <data name="ImageOcrPreviewHeader.Text" xml:space="preserve"><value>图片预览</value></data>
-  <data name="ImageOcrPreviewZoomHint.Text" xml:space="preserve"><value>按住 Ctrl 并滚动滚轮可缩放预览</value></data>
-  <data name="ImageOcrEmptyDrop.Text" xml:space="preserve"><value>拖拽图片到此处</value></data>
-  <data name="ImageOcrEmptyFormats.Text" xml:space="preserve"><value>支持 PNG、JPG、BMP、WebP 等格式</value></data>
-  <data name="ImageOcrEmptyPickLabel.Text" xml:space="preserve"><value>选择文件</value></data>
-  <data name="ImageOcrEmptyPickButton.Content" xml:space="preserve"><value>选择文件</value></data>
-  <data name="ImageOcrLoadingLabel.Text" xml:space="preserve"><value>正在识别...</value></data>
-  <data name="ImageOcrSourceHeader.Text" xml:space="preserve"><value>图片来源</value></data>
-  <data name="ImageOcrToolbarOpenLabel.Text" xml:space="preserve"><value>打开</value></data>
-  <data name="ImageOcrToolbarPasteLabel.Text" xml:space="preserve"><value>粘贴</value></data>
-  <data name="ImageOcrToolbarCaptureLabel.Text" xml:space="preserve"><value>截图</value></data>
-  <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve"><value>文字识别</value></data>
-  <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>选择识别引擎</value></data>
-  <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>开始识别</value></data>
-  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>发票版面结构化</value></data>
-  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>需使用 umi-ocr 且识别结果含行级坐标；与下方「表格结构还原」共用同一套图像字节（含预处理）。其它引擎可切换后重新识别。</value></data>
-  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve"><value>表格结构还原</value></data>
-  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve"><value>表格 HTML（PP-SLANet）</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>正在运行 PP-CDLA 版面模型并关联 OCR 行…</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>版面结构化完成（JSON 见下方）。</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>版面结构化失败：{0}</value></data>
-  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve"><value>正在运行 PP-SLANet 表格结构模型并匹配 OCR 行…</value></data>
-  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve"><value>表格结构还原完成（HTML 见下方）。</value></data>
-  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve"><value>表格结构还原失败：{0}</value></data>
-  <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>识别文本</value></data>
-  <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>纯文本</value></data>
-  <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
-  <data name="ImageOcrResultActionsHeader.Text" xml:space="preserve"><value>结果操作</value></data>
-  <data name="ImageOcrCopyLabel.Text" xml:space="preserve"><value>复制文本</value></data>
-  <data name="ImageOcrSaveLabel.Text" xml:space="preserve"><value>保存文件</value></data>
-  <data name="ImageOcrStatusIdle.Text" xml:space="preserve"><value>等待识别...</value></data>
-  <data name="ImageOcrResultBox.PlaceholderText" xml:space="preserve"><value>识别结果将在此处显示，可直接编辑</value></data>
-
-  <!-- ImageOcr code-behind / tooltips (ResourceLoader keys) -->
-  <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve"><value>支持 Markdown；可将标题、列表等写入此处，保存为 .md 文件</value></data>
-  <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve"><value>识别结果将在此处显示，可直接编辑</value></data>
-  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>预处理（试验场）</value></data>
-  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>单图页为显式步骤：仅执行已勾选项，不做智能分析与自适应增强。选项写入本机设置；批量 OCR 仍使用智能预处理。</value></data>
-  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve"><value>与批量页的智能预处理（ImageSmartPreprocess）分离；此处便于逐项对照效果。</value></data>
-  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>执行顺序：裁白边 → 长边缩放 → 纠偏 →（若勾选对比/去噪/二值化则转灰度）分位对比拉伸 → 轻度高斯去噪 → Otsu 二值化。仅勾选几何项时不会跑灰度增强。透视拉平仍为占位。深度 OCR 通常不必开二值化。</value></data>
-  <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve"><value>预处理关闭</value></data>
-  <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve"><value>预处理开启</value></data>
-  <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve"><value>裁切白边（内容区域）</value></data>
-  <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve"><value>长边缩放到 720–2048 px（推荐）</value></data>
-  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>灰度分位对比拉伸（2%–98%）</value></data>
-  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>轻度高斯去噪（二值化前）</value></data>
-  <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve"><value>自动纠偏（倾斜校正）</value></data>
-  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>强制 Otsu 二值化（浅色稿；深度模型可关）</value></data>
-  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve"><value>透视拉平（占位：当前版本不执行）</value></data>
-  <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve"><value>预览已随预处理更新 · 请点击「开始识别」刷新文字与框线</value></data>
-  <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve"><value>放置图片以加载</value></data>
-  <data name="Code_Format_Error" xml:space="preserve"><value>错误：{0}</value></data>
-  <data name="Code_ImageOcr_DisplayName_Clipboard" xml:space="preserve"><value>剪贴板图片</value></data>
-  <data name="Code_ImageOcr_ClipboardEmpty" xml:space="preserve"><value>剪贴板中没有图片或文件</value></data>
-  <data name="Code_ImageOcr_ScreenshotWorking" xml:space="preserve"><value>正在截取屏幕…</value></data>
-  <data name="Code_ImageOcr_ScreenshotSelectRegion" xml:space="preserve"><value>拖动鼠标框选识别区域</value></data>
-  <data name="Code_ImageOcr_DisplayName_Region" xml:space="preserve"><value>框选截图</value></data>
-  <data name="Code_ImageOcr_LoadedRegionClipboard" xml:space="preserve"><value>已加载：{0} · 已复制到剪贴板 · 点击「开始识别」，或在右侧重新打开图片</value></data>
-  <data name="Code_ImageOcr_ScreenshotCancelled" xml:space="preserve"><value>已取消截图</value></data>
-  <data name="Code_Format_ScreenshotFailed" xml:space="preserve"><value>截图失败：{0}</value></data>
-  <data name="Code_Format_LoadedHint" xml:space="preserve"><value>已加载：{0} · 点击「开始识别」，或在右侧重新打开图片</value></data>
-  <data name="Code_ImageOcr_PickImageFirst" xml:space="preserve"><value>请先选择图片</value></data>
-  <data name="Code_ImageOcr_Recognizing" xml:space="preserve"><value>正在识别...</value></data>
-  <data name="Code_ImageOcr_ProviderNotRegistered" xml:space="preserve"><value>所选 OCR 引擎未注册</value></data>
-  <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve"><value>无法准备识别图像</value></data>
-  <data name="Code_Format_RecognizeDone" xml:space="preserve"><value>识别完成，耗时：{0:F2} 秒，共 {1} 行</value></data>
-  <data name="Code_Format_RecognizeError" xml:space="preserve"><value>识别错误：{0}</value></data>
-  <data name="Code_ImageOcr_Copied" xml:space="preserve"><value>结果已复制到剪贴板</value></data>
-  <data name="Code_FileType_Markdown" xml:space="preserve"><value>Markdown</value></data>
-  <data name="Code_FileType_PlainText" xml:space="preserve"><value>纯文本</value></data>
-  <data name="Code_Format_SavedTo" xml:space="preserve"><value>结果已保存到：{0}</value></data>
-  <data name="Code_Format_SaveError" xml:space="preserve"><value>保存错误：{0}</value></data>
-  <data name="Code_ImageOcr_ResultCleared" xml:space="preserve"><value>结果已清空</value></data>
-  <data name="Code_ImageOcr_WordEditHint" xml:space="preserve"><value>修改识别文字（关闭浮层后自动保存）</value></data>
-  <data name="Code_Format_WordTooltip" xml:space="preserve"><value>点击修改「{0}」</value></data>
-  <data name="Code_ImageOcrTt_SourceSection" xml:space="preserve"><value>从文件、剪贴板或截图载入</value></data>
-  <data name="Code_ImageOcrTt_OpenFile" xml:space="preserve"><value>打开图片文件</value></data>
-  <data name="Code_ImageOcrTt_Paste" xml:space="preserve"><value>从剪贴板粘贴图片</value></data>
-  <data name="Code_ImageOcrTt_Capture" xml:space="preserve"><value>先最小化本窗口，再框选区域；完成后复制到剪贴板</value></data>
-  <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve"><value>开始识别</value></data>
-  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve"><value>使用百度 PP-Structure SLANet ONNX 预测表格 HTML，并把 umi 行框按单元格几何填入 &lt;td&gt;</value></data>
-  <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve"><value>同一次识别结果下切换展示：纯文本为引擎拼接的整段文字；Markdown 为按行段落化（空行分段）。坐标框选始终来自同一份结构化结果（如 Umi 的 dict），不因切换格式重复识别。</value></data>
-  <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve"><value>清空结果</value></data>
-  <data name="Code_ImageOcrTt_Copy" xml:space="preserve"><value>复制到剪贴板</value></data>
-  <data name="Code_ImageOcrTt_Save" xml:space="preserve"><value>按上方所选格式保存（默认 .txt 或 .md），内容为当前文本框</value></data>
-  <data name="Code_ImageOcrTt_EngineSection" xml:space="preserve"><value>选择本机 OCR 引擎并执行识别</value></data>
-
-  <data name="OcrProvider_UmiLabel" xml:space="preserve"><value>umi-ocr（推荐，本机离线）</value></data>
-  <data name="OcrProvider_TencentLabel" xml:space="preserve"><value>腾讯 OCR（占位）</value></data>
-  <data name="OcrProvider_MicrosoftLabel" xml:space="preserve"><value>Windows 系统 OCR（兼容，效果较差）</value></data>
-
-  <data name="BatchStatus_Pending" xml:space="preserve"><value>待处理</value></data>
-  <data name="BatchStatus_Running" xml:space="preserve"><value>识别中</value></data>
-  <data name="BatchStatus_Succeeded" xml:space="preserve"><value>成功</value></data>
-  <data name="BatchStatus_Failed" xml:space="preserve"><value>失败</value></data>
-  <data name="BatchStatus_Cancelled" xml:space="preserve"><value>已取消</value></data>
-  <data name="Code_Batch_QualityUnknown" xml:space="preserve"><value>置信度未知</value></data>
-  <data name="Code_Batch_QualityHint" xml:space="preserve"><value>低置信词 {0}% · 最低 {1}</value></data>
-  <data name="Code_Batch_AddedN" xml:space="preserve"><value>已添加 {0} 个文件</value></data>
-  <data name="Code_Format_BatchAddFailed" xml:space="preserve"><value>添加失败：{0}</value></data>
-  <data name="Code_Format_BatchRemovedN" xml:space="preserve"><value>已移除 {0} 项</value></data>
-  <data name="Code_Batch_SelectToRemove" xml:space="preserve"><value>请先选择要移除的项</value></data>
-  <data name="Code_Batch_ListCleared" xml:space="preserve"><value>已清空列表</value></data>
-  <data name="Code_Batch_AddImagesFirst" xml:space="preserve"><value>请先添加图片</value></data>
-  <data name="Code_Batch_NoPendingTasks" xml:space="preserve"><value>没有待处理任务（仅处理「待处理」项）</value></data>
-  <data name="Code_Batch_RecognizingN" xml:space="preserve"><value>识别中…（{0} 张）</value></data>
-  <data name="Code_Batch_DoneOrCancelled" xml:space="preserve"><value>批量识别完成</value></data>
-  <data name="Code_Batch_Cancelled" xml:space="preserve"><value>已取消</value></data>
-  <data name="Code_Batch_Cancelling" xml:space="preserve"><value>正在取消…</value></data>
-  <data name="Code_Batch_NoExportable" xml:space="preserve"><value>没有可导出的识别结果</value></data>
-  <data name="Code_FileType_Word" xml:space="preserve"><value>Word 文档</value></data>
-  <data name="Code_Format_BatchExported" xml:space="preserve"><value>已导出：{0}</value></data>
-  <data name="Code_Format_BatchExportFailed" xml:space="preserve"><value>导出失败：{0}</value></data>
-  <data name="Code_BatchDetail_Pending" xml:space="preserve"><value>尚未识别</value></data>
-  <data name="Code_BatchDetail_Running" xml:space="preserve"><value>识别中…</value></data>
-  <data name="Code_BatchDetail_Failed" xml:space="preserve"><value>识别失败（见下方错误）</value></data>
-  <data name="Code_BatchDetail_Cancelled" xml:space="preserve"><value>已取消</value></data>
-  <data name="History_BatchTitleFmt" xml:space="preserve"><value>批量 OCR · {0} 张 · 成功 {1}</value></data>
-  <data name="History_UntitledImage" xml:space="preserve"><value>未命名图片</value></data>
-  <data name="History_AskSaveSourceTitle" xml:space="preserve"><value>保存原始文件？</value></data>
-  <data name="History_AskSaveSourceBody" xml:space="preserve"><value>将原始文件复制到应用数据目录，便于日后恢复（占用磁盘空间）。</value></data>
-  <data name="History_AskSaveSourceYes" xml:space="preserve"><value>保存</value></data>
-  <data name="History_AskSaveSourceNo" xml:space="preserve"><value>不保存</value></data>
-  <data name="HistoryPageTitle.Text" xml:space="preserve"><value>历史</value></data>
-  <data name="HistorySearch.PlaceholderText" xml:space="preserve"><value>搜索标题或正文…</value></data>
-  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve"><value>搜索</value></data>
-  <data name="HistoryFilterToolLabel.Text" xml:space="preserve"><value>模块</value></data>
-  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve"><value>引擎</value></data>
-  <data name="HistoryFilterToolAll.Content" xml:space="preserve"><value>全部</value></data>
-  <data name="HistoryFilterToolImage.Content" xml:space="preserve"><value>单图 OCR</value></data>
-  <data name="HistoryFilterToolBatch.Content" xml:space="preserve"><value>批量 OCR</value></data>
-  <data name="HistoryFilterProviderAll.Content" xml:space="preserve"><value>全部</value></data>
-  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve"><value>umi-ocr（推荐，本机离线）</value></data>
-  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve"><value>Windows 系统 OCR（兼容，效果较差）</value></data>
-  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve"><value>腾讯 OCR（占位）</value></data>
-  <data name="HistoryRefresh.Content" xml:space="preserve"><value>刷新</value></data>
-  <data name="HistoryDetailHeader.Text" xml:space="preserve"><value>详情</value></data>
-  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve"><value>在单图 OCR 打开</value></data>
-  <data name="HistoryExportWord.Label" xml:space="preserve"><value>导出 Word</value></data>
-  <data name="HistoryCopyText.Label" xml:space="preserve"><value>复制全文</value></data>
-  <data name="HistoryDelete.Label" xml:space="preserve"><value>删除记录</value></data>
-  <data name="HistoryDialogCancel" xml:space="preserve"><value>取消</value></data>
-  <data name="HistoryEmpty.Text" xml:space="preserve"><value>暂无历史记录</value></data>
-  <data name="History_LoadFailed" xml:space="preserve"><value>加载失败：{0}</value></data>
-  <data name="History_RestoreFailed" xml:space="preserve"><value>无法恢复图像文件</value></data>
-  <data name="History_FromHistoryHint" xml:space="preserve"><value>已从历史恢复</value></data>
-  <data name="History_FilesExpanderFmt" xml:space="preserve"><value>文件列表（{0}）</value></data>
-  <data name="History_ListRowSubtitleFmt" xml:space="preserve"><value>{0} · {1} · 成功 {2} / {3}</value></data>
-  <data name="History_ExportSuggestedFileName" xml:space="preserve"><value>OCR-历史-{0}.docx</value></data>
-  <data name="History_DialogOk" xml:space="preserve"><value>确定</value></data>
-  <data name="History_DeleteDialogTitle" xml:space="preserve"><value>删除历史记录？</value></data>
-  <data name="History_DeleteDialogBody" xml:space="preserve"><value>将删除「{0}」及其关联文件。此操作不可撤销。</value></data>
-  <data name="History_DeleteDialogPrimary" xml:space="preserve"><value>删除</value></data>
-  <data name="HistoryPreviewHeader.Text" xml:space="preserve"><value>全文摘要</value></data>
-  <data name="History_OpenToolBatch" xml:space="preserve"><value>在批量 OCR 打开</value></data>
-  <data name="History_OpenToolSingle" xml:space="preserve"><value>在单图 OCR 打开</value></data>
-  <data name="History_BatchRestoredFmt" xml:space="preserve"><value>已从历史恢复 {0} / {1} 项（仅含本地仍可访问的文件）</value></data>
-  <data name="History_BatchRestoreFailed" xml:space="preserve"><value>无法加载该批量历史</value></data>
-  <data name="History_BatchRestoreZeroFiles" xml:space="preserve"><value>记录中的文件在本地已不可用，无法恢复列表</value></data>
-
-  <!-- BatchImageOcrPage -->
-  <data name="BatchOcrTitle.Text" xml:space="preserve"><value>批量 OCR</value></data>
-  <data name="BatchOcrDescription.Text" xml:space="preserve"><value>多图识别后合并导出 Word，低置信内容在列表与文档中标示。每张图在识别前会自动做适合 OCR 的预处理（长边缩放、对比度、去噪、纠偏）；「单图 OCR」页的勾选项仅用于自己试验，不影响批量。</value></data>
-  <data name="BatchOcrAddImages.Content" xml:space="preserve"><value>添加图片</value></data>
-  <data name="BatchOcrRemoveSelected.Content" xml:space="preserve"><value>移除选中</value></data>
-  <data name="BatchOcrClearAll.Content" xml:space="preserve"><value>清空</value></data>
-  <data name="BatchOcrStart.Content" xml:space="preserve"><value>开始识别</value></data>
-  <data name="BatchOcrCancel.Content" xml:space="preserve"><value>取消</value></data>
-  <data name="BatchOcrExportWord.Content" xml:space="preserve"><value>导出 Word</value></data>
-  <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>任务列表</value></data>
-  <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>详情</value></data>
-
-  <!-- RichTextEditorWindow -->
-  <data name="RichEditor_WindowTitle" xml:space="preserve"><value>富文本编辑器</value></data>
-  <data name="RichEditor_Bold" xml:space="preserve"><value>粗体</value></data>
-  <data name="RichEditor_Italic" xml:space="preserve"><value>斜体</value></data>
-  <data name="RichEditor_Underline" xml:space="preserve"><value>下划线</value></data>
-  <data name="RichEditor_AlignLeft" xml:space="preserve"><value>左对齐</value></data>
-  <data name="RichEditor_AlignCenter" xml:space="preserve"><value>居中</value></data>
-  <data name="RichEditor_AlignRight" xml:space="preserve"><value>右对齐</value></data>
-  <data name="RichEditor_Undo" xml:space="preserve"><value>撤销</value></data>
-  <data name="RichEditor_Redo" xml:space="preserve"><value>重做</value></data>
-  <data name="RichEditor_CopyAll" xml:space="preserve"><value>复制全文</value></data>
-  <data name="RichEditor_Copied" xml:space="preserve"><value>已复制！</value></data>
-  <data name="RichEditor_ExportTxt" xml:space="preserve"><value>导出 TXT</value></data>
-  <data name="RichEditor_ExportAsTxt" xml:space="preserve"><value>导出为 TXT</value></data>
-  <data name="RichEditor_ExportAsWord" xml:space="preserve"><value>导出为 Word (.docx)</value></data>
-  <data name="RichEditor_ExportAsMd" xml:space="preserve"><value>导出为 Markdown (.md)</value></data>
-  <data name="RichEditor_ExportFailed" xml:space="preserve"><value>导出失败</value></data>
-  <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} 字符</value></data>
-  <data name="RichEditor_OpenEditor" xml:space="preserve"><value>在编辑器中打开</value></data>
-  <data name="RichEditor_SavedTo" xml:space="preserve"><value>已保存：{0}</value></data>
-
-  <!-- AiModelsDemoPage -->
-  <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI 模型</value></data>
-  <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>与单图 OCR 共用 PP-Structure CDLA 版面 ONNX（RapidLayout 分发，内置）。正式发票字段抽取可在下方 JSON 结果上继续对接。</value></data>
-  <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>模型已就绪</value></data>
-  <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>可以接入发票结构化等后续能力。</value></data>
-  <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>测试 ONNX 会话</value></data>
-
-  <!-- InvoiceBatchOcrPage -->
-  <data name="InvoiceBatchTitle.Text" xml:space="preserve"><value>发票批量识别</value></data>
-  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve"><value>导入图片或 PDF，按模板字段批量识别并导出 Excel。OCR 引擎将使用设置页的默认项。</value></data>
-  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve"><value>导入文件</value></data>
-  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve"><value>移除选中</value></data>
-  <data name="InvoiceBatchClearAll.Content" xml:space="preserve"><value>清空</value></data>
-  <data name="InvoiceBatchStart.Content" xml:space="preserve"><value>开始识别</value></data>
-  <data name="InvoiceBatchCancel.Content" xml:space="preserve"><value>取消</value></data>
-  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve"><value>导出 Excel</value></data>
-  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve"><value>模板</value></data>
-  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve"><value>模板设置</value></data>
-  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve"><value>文件队列</value></data>
-  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve"><value>预览与字段</value></data>
-  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve"><value>模板：未选择（先用默认占位）</value></data>
-  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve"><value>字段</value></data>
-  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve"><value>识别值（可编辑）</value></data>
-  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve"><value>置信</value></data>
-  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve"><value>字段名称</value></data>
-  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve"><value>移除</value></data>
-  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve"><value>保存模板</value></data>
-  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve"><value>模板：模板库未初始化</value></data>
-  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve"><value>模板：未选择</value></data>
-  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve"><value>模板：{0}</value></data>
-  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve"><value>全文</value></data>
-  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve"><value>正在识别…</value></data>
-  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve"><value>图片数据为空</value></data>
-  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve"><value>已取消。</value></data>
-  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve"><value>完成：成功 {0}，失败 {1}，总计 {2}</value></data>
-  <data name="Code_InvoiceBatch_Exported" xml:space="preserve"><value>已导出 Excel。</value></data>
-  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve"><value>PDF 转图片失败：</value></data>
-
-  <!-- InvoiceTemplateConfigPage -->
-  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve"><value>模板配置</value></data>
-  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve"><value>在左侧图片上拖拽画框定义字段区域；右侧管理模板与字段。</value></data>
-  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve"><value>-</value></data>
-  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve"><value>+</value></data>
-  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve"><value>适配</value></data>
-  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve"><value>选择样例图片</value></data>
-  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve"><value>截图取样</value></data>
-  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve"><value>模板</value></data>
-  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve"><value>新建</value></data>
-  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve"><value>重命名</value></data>
-  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve"><value>删除</value></data>
-  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve"><value>字段</value></data>
-  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve"><value>新增字段（先点这里，再去左侧画框）</value></data>
-  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve"><value>字段名称</value></data>
-  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve"><value>移除</value></data>
-  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve"><value>保存模板</value></data>
-  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve"><value>模板库未初始化。</value></data>
-  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve"><value>默认模板</value></data>
-  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve"><value>请选择样例图片。</value></data>
-  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve"><value></value></data>
-  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve"><value>选择图片失败：</value></data>
-  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve"><value>截图失败：</value></data>
-  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve"><value>请先选择或新建模板。</value></data>
-  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve"><value>框太小，请重新画。</value></data>
-  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve"><value>字段已添加。</value></data>
-  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve"><value>请先选择或新建模板。</value></data>
-  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve"><value>已保存。</value></data>
-  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve"><value>保存失败：</value></data>
-  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve"><value>新建模板</value></data>
-  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve"><value>模板名称</value></data>
-  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve"><value>新模板</value></data>
-  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve"><value>已创建模板（请点保存写入数据库）。</value></data>
-  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve"><value>重命名模板</value></data>
-  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve"><value>已重命名（请点保存写入数据库）。</value></data>
-  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve"><value>字段 {0}</value></data>
-  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve"><value>新增字段</value></data>
-  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve"><value>字段名称</value></data>
-  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve"><value>请在左侧拖拽画框以完成字段 ROI。</value></data>
-  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve"><value>确定</value></data>
-  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve"><value>取消</value></data>
-  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve"><value>确定</value></data>
-  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve"><value>取消</value></data>
-
-  <!-- PdfMergePage -->
-  <data name="PdfMergeTitle.Text" xml:space="preserve"><value>PDF 合并</value></data>
-  <data name="PdfMergeSubtitle.Text" xml:space="preserve"><value>批量选择多个 PDF 文件，拖拽调整合并顺序，一键合并为单个 PDF 文件。</value></data>
-  <data name="PdfMergeAddFiles.Content" xml:space="preserve"><value>添加文件</value></data>
-  <data name="PdfMergeClearAll.Content" xml:space="preserve"><value>清空</value></data>
-  <data name="PdfMergeMerge.Content" xml:space="preserve"><value>合并</value></data>
-  <data name="PdfMergeFileListHeader.Text" xml:space="preserve"><value>文件列表</value></data>
-  <data name="PdfMergePlaceholder.Text" xml:space="preserve"><value>点击「添加文件」选择 PDF 文件</value></data>
-  <data name="PdfMergeRemoveTooltip" xml:space="preserve"><value>移除</value></data>
-  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>移除</value></data>
-  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve"><value>共 {0} 个文件，{1} 页</value></data>
-  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve"><value>无法读取页数</value></data>
-  <data name="Code_PdfMerge_Merging" xml:space="preserve"><value>正在合并…</value></data>
-  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve"><value>正在合并… ({0}/{1})</value></data>
-  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve"><value>合并失败：</value></data>
-  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve"><value>已合并 {0} 个文件，共 {1} 页，已保存至 {2}</value></data>
-  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve"><value>历史记录加载失败</value></data>
-  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve"><value>所有历史文件均已无法找到</value></data>
-  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve"><value>{0} 个文件已无法找到，已跳过</value></data>
-  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve"><value>PDF 文件</value></data>
-
-  <!-- PdfToImagePage -->
-  <data name="PdfToImageTitle.Text" xml:space="preserve"><value>PDF 转图片</value></data>
-  <data name="PdfToImageSubtitle.Text" xml:space="preserve"><value>批量选择多个 PDF 文件，配置输出格式、分辨率和色彩模式，一键转换为图片文件。</value></data>
-  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve"><value>输出格式</value></data>
-  <data name="PdfToImageDpiLabel.Text" xml:space="preserve"><value>分辨率 (DPI)</value></data>
-  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve"><value>色彩模式</value></data>
-  <data name="PdfToImageSeparatePages.Content" xml:space="preserve"><value>每页独立图片</value></data>
-  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve"><value>合并为长图</value></data>
-  <data name="PdfToImageAddFiles.Content" xml:space="preserve"><value>添加文件</value></data>
-  <data name="PdfToImageClearAll.Content" xml:space="preserve"><value>清空</value></data>
-  <data name="PdfToImageConvert.Content" xml:space="preserve"><value>开始转换</value></data>
-  <data name="PdfToImageCancel.Content" xml:space="preserve"><value>取消</value></data>
-  <data name="PdfToImageFileListHeader.Text" xml:space="preserve"><value>文件列表</value></data>
-  <data name="PdfToImagePlaceholder.Text" xml:space="preserve"><value>点击「添加文件」或将 PDF 拖入此处</value></data>
-  <data name="PdfToImageRemoveTooltip" xml:space="preserve"><value>移除</value></data>
-  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>移除</value></data>
-  <data name="PdfToImageFormatJpg.Content" xml:space="preserve"><value>JPG</value></data>
-  <data name="PdfToImageFormatPng.Content" xml:space="preserve"><value>PNG</value></data>
-  <data name="PdfToImageFormatBmp.Content" xml:space="preserve"><value>BMP</value></data>
-  <data name="PdfToImageColorRgb.Content" xml:space="preserve"><value>RGB</value></data>
-  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve"><value>灰度</value></data>
-  <data name="PdfToImageColorCmyk.Content" xml:space="preserve"><value>CMYK</value></data>
-  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve"><value>共 {0} 个文件，{1} 页</value></data>
-  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve"><value>无法读取页数</value></data>
-  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve"><value>添加 PDF 文件</value></data>
-  <data name="Code_PdfToImage_Converting" xml:space="preserve"><value>正在转换 {0}/{1}，预计剩余 {2:D2}:{3:D2}</value></data>
-  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve"><value>已取消：已完成 {0} 个，已取消 {1} 个</value></data>
-  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve"><value>转换完成：成功 {0} 个，失败 {1} 个，输出目录：{2}</value></data>
-  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve"><value>输出目录无写入权限：</value></data>
-  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve"><value>磁盘写入失败（可能磁盘空间不足）：</value></data>
-  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve"><value>所有历史文件均已无法找到</value></data>
-  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve"><value>{0} 个文件已无法找到，已跳过</value></data>
-
-  <!-- ModelManagerPage -->
-  <data name="ModelManagerTitle.Text" xml:space="preserve"><value>模型管理</value></data>
-  <data name="ModelManagerRefresh.Content" xml:space="preserve"><value>刷新</value></data>
-  <data name="ModelManagerDownload.Content" xml:space="preserve"><value>下载</value></data>
-  <data name="ModelManagerDelete.Content" xml:space="preserve"><value>删除</value></data>
-  <data name="Code_ModelManager_BundledGroup" xml:space="preserve"><value>内置模型</value></data>
-  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve"><value>可下载模型</value></data>
-  <data name="Code_ModelManager_StatusReady" xml:space="preserve"><value>已安装</value></data>
-  <data name="Code_ModelManager_StatusMissing" xml:space="preserve"><value>未安装</value></data>
-  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve"><value>损坏</value></data>
-  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve"><value>未知</value></data>
-
-  <!-- ScreenshotRegionWindow -->
-  <data name="ScreenshotRegionTitle" xml:space="preserve"><value>框选截图</value></data>
-  <data name="ScreenshotRegionHint.Text" xml:space="preserve"><value>拖动框选区域，松开完成；Esc / 右键 取消</value></data>
-
-  <!-- RichTextEditorWindow -->
-  <data name="RichEditorWindowTitle.Title" xml:space="preserve"><value>富文本编辑器</value></data>
-  <data name="RichEditorTitle.Title" xml:space="preserve"><value>富文本编辑器</value></data>
-  <data name="RichEditorBold.Label" xml:space="preserve"><value>粗体</value></data>
-  <data name="RichEditorItalic.Label" xml:space="preserve"><value>斜体</value></data>
-  <data name="RichEditorUnderline.Label" xml:space="preserve"><value>下划线</value></data>
-  <data name="RichEditorAlignLeft.Label" xml:space="preserve"><value>左对齐</value></data>
-  <data name="RichEditorAlignCenter.Label" xml:space="preserve"><value>居中</value></data>
-  <data name="RichEditorAlignRight.Label" xml:space="preserve"><value>右对齐</value></data>
-  <data name="RichEditorUndo.Label" xml:space="preserve"><value>撤销</value></data>
-  <data name="RichEditorRedo.Label" xml:space="preserve"><value>重做</value></data>
-  <data name="RichEditorCopyAll.Text" xml:space="preserve"><value>复制全文</value></data>
-  <data name="RichEditorExportTxt.Text" xml:space="preserve"><value>导出 TXT</value></data>
-  <data name="RichEditorExportTxtItem.Text" xml:space="preserve"><value>导出为 TXT</value></data>
-  <data name="RichEditorExportWordItem.Text" xml:space="preserve"><value>导出为 Word (.docx)</value></data>
-  <data name="RichEditorExportMdItem.Text" xml:space="preserve"><value>导出为 Markdown (.md)</value></data>
-  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve"><value>{0} 字符</value></data>
-  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve"><value>纯文本</value></data>
-  <data name="RichEditor_WordFileType" xml:space="preserve"><value>Word 文档</value></data>
-
-  <!-- SampleToolPage -->
-  <data name="SampleToolTitle.Text" xml:space="preserve"><value>示例工具</value></data>
-  <data name="SampleToolSubtitle.Text" xml:space="preserve"><value>用于验证工具系统与导航，后续会被真正的 OCR 工具替换/扩展。</value></data>
+  <data name="NavHome.Content" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="NavCapture.Content" xml:space="preserve">
+    <value>截屏</value>
+  </data>
+  <data name="NavBatch.Content" xml:space="preserve">
+    <value>批量</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>历史</value>
+  </data>
+  <data name="NavAi.Content" xml:space="preserve">
+    <value>AI 模型</value>
+  </data>
+  <data name="TopBarTitle.Text" xml:space="preserve">
+    <value>WinWork</value>
+  </data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve">
+    <value>离线全能办公助手</value>
+  </data>
+  <data name="PaneBrandTitle.Text" xml:space="preserve">
+    <value>WinWork</value>
+  </data>
+  <data name="PaneBrandSubtitle.Text" xml:space="preserve">
+    <value>离线全能办公助手</value>
+  </data>
+  <data name="HomeTitle.Text" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="HomeSearch.PlaceholderText" xml:space="preserve">
+    <value>搜索工具</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsAppearanceHeader.Text" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="SettingsTheme.Header" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="SettingsOcrHeader.Text" xml:space="preserve">
+    <value>OCR 引擎</value>
+  </data>
+  <data name="SettingsOcrDefault.Header" xml:space="preserve">
+    <value>默认识别引擎</value>
+  </data>
+  <data name="SettingsLanguageHeader.Text" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="SettingsLanguage.Header" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="SettingsThemeLabel.Text" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve">
+    <value>默认识别引擎</value>
+  </data>
+  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve">
+    <value>启用全局快捷键</value>
+  </data>
+  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve">
+    <value>自动保存识别历史</value>
+  </data>
+  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve">
+    <value>保存原始文件副本</value>
+  </data>
+  <data name="SettingsLanguageLabel.Text" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="SettingsRestartInfo.Title" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="SettingsRestartInfo.Message" xml:space="preserve">
+    <value>切换语言通常需要重启应用才能完全生效。</value>
+  </data>
+  <data name="SettingsLanguageTip.Title" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="SettingsLanguageTip.Message" xml:space="preserve">
+    <value>切换语言通常需要重启应用后才能完全生效。</value>
+  </data>
+  <data name="SettingsOcrTip.Title" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="SettingsOcrTip.Message" xml:space="preserve">
+    <value>推荐默认使用 umi-ocr：坐标与分行以其实现为基准。Windows 系统 OCR 仅作兜底兼容，识别效果通常较差。</value>
+  </data>
+  <data name="SettingsThemeSystem.Content" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="SettingsThemeLight.Content" xml:space="preserve">
+    <value>明亮</value>
+  </data>
+  <data name="SettingsThemeDark.Content" xml:space="preserve">
+    <value>暗黑</value>
+  </data>
+  <data name="SettingsScreenshotHeader.Text" xml:space="preserve">
+    <value>截图识别</value>
+  </data>
+  <data name="SettingsScreenshotHotkeyToggle.Header" xml:space="preserve">
+    <value>启用全局快捷键</value>
+  </data>
+  <data name="SettingsScreenshotPreset.Header" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="SettingsScreenshotHint.Text" xml:space="preserve">
+    <value>全局热键在任意界面生效；将打开单图 OCR 并开始框选截图（与其它软件冲突时可能注册失败）。</value>
+  </data>
+  <data name="SettingsOcrItemUmi.Content" xml:space="preserve">
+    <value>umi-ocr（推荐，本机离线）</value>
+  </data>
+  <data name="SettingsOcrItemTencent.Content" xml:space="preserve">
+    <value>腾讯 OCR（占位）</value>
+  </data>
+  <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve">
+    <value>Windows 系统 OCR（兼容，效果较差）</value>
+  </data>
+  <data name="SettingsLangSystem.Content" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="SettingsLangZhCn.Content" xml:space="preserve">
+    <value>中文（简体）</value>
+  </data>
+  <data name="SettingsLangEnUs.Content" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="SettingsHistoryHeader.Text" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve">
+    <value>自动保存识别历史</value>
+  </data>
+  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve">
+    <value>保存原始文件副本</value>
+  </data>
+  <data name="SettingsHistorySourceNever.Content" xml:space="preserve">
+    <value>不保存</value>
+  </data>
+  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve">
+    <value>始终保存到应用数据目录</value>
+  </data>
+  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve">
+    <value>每次询问</value>
+  </data>
+  <data name="SettingsAboutHeader.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>WinWork</value>
+  </data>
+  <data name="SettingsAboutPrivacy.Content" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="SettingsAboutThirdParty.Content" xml:space="preserve">
+    <value>第三方开源软件</value>
+  </data>
+  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve">
+    <value>第三方开源软件</value>
+  </data>
+  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve">
+    <value>查看本应用的隐私说明</value>
+  </data>
+  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve">
+    <value>查看源码链接与许可证信息</value>
+  </data>
+  <data name="SettingsAiHeader.Text" xml:space="preserve">
+    <value>AI 与模型</value>
+  </data>
+  <data name="SettingsAiEp.Header" xml:space="preserve">
+    <value>推理加速</value>
+  </data>
+  <data name="SettingsAiEpCpu.Content" xml:space="preserve">
+    <value>仅 CPU</value>
+  </data>
+  <data name="SettingsAiEpAuto.Content" xml:space="preserve">
+    <value>自动（优先 GPU）</value>
+  </data>
+  <data name="SettingsAiEpGpu.Content" xml:space="preserve">
+    <value>优先 GPU（DirectML）</value>
+  </data>
+  <data name="SettingsAiGpuHint.Text" xml:space="preserve">
+    <value>GPU 使用 DirectML，依赖显卡驱动；失败时会自动回退 CPU。虚拟机或无兼容 GPU 时属正常现象。</value>
+  </data>
+  <data name="SettingsAiModelsHeader.Text" xml:space="preserve">
+    <value>已登记模型</value>
+  </data>
+  <data name="SettingsAiModelRemove.Content" xml:space="preserve">
+    <value>删除本地数据</value>
+  </data>
+  <data name="PrivacyTitle.Text" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="PrivacyIntro.Text" xml:space="preserve">
+    <value>本应用以离线处理为优先。以下说明适用于当前版本。未来若引入需要联网的 Provider，将在启用前明确告知并征得同意。</value>
+  </data>
+  <data name="PrivacyOfflineHeader.Text" xml:space="preserve">
+    <value>离线处理</value>
+  </data>
+  <data name="PrivacyOfflineBody.Text" xml:space="preserve">
+    <value>- 默认情况下，图片与识别文本仅在本机处理
+- 不会主动上传图片或识别文本到服务器</value>
+  </data>
+  <data name="PrivacyHistoryHeader.Text" xml:space="preserve">
+    <value>历史记录与本地数据</value>
+  </data>
+  <data name="PrivacyHistoryBody.Text" xml:space="preserve">
+    <value>- 可在设置中开关“自动保存识别历史”
+- 历史记录与缓存仅存储在本机应用数据中</value>
+  </data>
+  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve">
+    <value>第三方组件</value>
+  </data>
+  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve">
+    <value>本应用使用了部分第三方开源软件。你可以在“设置 → 关于 → 第三方开源软件”查看源码链接与许可证信息。</value>
+  </data>
+  <data name="ThirdPartyTitle.Text" xml:space="preserve">
+    <value>第三方开源软件</value>
+  </data>
+  <data name="ThirdPartySubtitle.Text" xml:space="preserve">
+    <value>以下列出本软件使用到的第三方组件及其源码与许可证链接。</value>
+  </data>
+  <data name="ThirdPartyLoadError.Title" xml:space="preserve">
+    <value>加载失败</value>
+  </data>
+  <data name="ThirdPartyLoadError.Message" xml:space="preserve">
+    <value>无法加载第三方清单：{0}</value>
+  </data>
+  <data name="Code_Settings_VersionFmt" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Code_Settings_VersionUnknown" xml:space="preserve">
+    <value>版本未知</value>
+  </data>
+  <data name="Code_Settings_ToggleOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Code_Settings_ToggleOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="ImageOcrTitle.Text" xml:space="preserve">
+    <value>单图 OCR</value>
+  </data>
+  <data name="ImageOcrSubtitle.Text" xml:space="preserve">
+    <value>OCR 试验场：从图片提取文字；可叠加预处理与引擎对比，支持拖拽、粘贴与导出</value>
+  </data>
+  <data name="ImageOcrPreviewHeader.Text" xml:space="preserve">
+    <value>图片预览</value>
+  </data>
+  <data name="ImageOcrPreviewZoomHint.Text" xml:space="preserve">
+    <value>按住 Ctrl 并滚动滚轮可缩放预览</value>
+  </data>
+  <data name="ImageOcrEmptyDrop.Text" xml:space="preserve">
+    <value>拖拽图片到此处</value>
+  </data>
+  <data name="ImageOcrEmptyFormats.Text" xml:space="preserve">
+    <value>支持 PNG、JPG、BMP、WebP 等格式</value>
+  </data>
+  <data name="ImageOcrEmptyPickLabel.Text" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="ImageOcrEmptyPickButton.Content" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="ImageOcrLoadingLabel.Text" xml:space="preserve">
+    <value>正在识别...</value>
+  </data>
+  <data name="ImageOcrSourceHeader.Text" xml:space="preserve">
+    <value>图片来源</value>
+  </data>
+  <data name="ImageOcrToolbarOpenLabel.Text" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="ImageOcrToolbarPasteLabel.Text" xml:space="preserve">
+    <value>粘贴</value>
+  </data>
+  <data name="ImageOcrToolbarCaptureLabel.Text" xml:space="preserve">
+    <value>截图</value>
+  </data>
+  <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve">
+    <value>文字识别</value>
+  </data>
+  <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve">
+    <value>选择识别引擎</value>
+  </data>
+  <data name="ImageOcrRunLabel.Text" xml:space="preserve">
+    <value>开始识别</value>
+  </data>
+  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve">
+    <value>发票版面结构化</value>
+  </data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve">
+    <value>需使用 umi-ocr 且识别结果含行级坐标；与下方「表格结构还原」共用同一套图像字节（含预处理）。其它引擎可切换后重新识别。</value>
+  </data>
+  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve">
+    <value>表格结构还原</value>
+  </data>
+  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve">
+    <value>表格 HTML（PP-SLANet）</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve">
+    <value>正在运行 PP-CDLA 版面模型并关联 OCR 行…</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve">
+    <value>版面结构化完成（JSON 见下方）。</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve">
+    <value>版面结构化失败：{0}</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve">
+    <value>正在运行 PP-SLANet 表格结构模型并匹配 OCR 行…</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve">
+    <value>表格结构还原完成（HTML 见下方）。</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve">
+    <value>表格结构还原失败：{0}</value>
+  </data>
+  <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve">
+    <value>识别文本</value>
+  </data>
+  <data name="ImageOcrFormatPlain.Content" xml:space="preserve">
+    <value>纯文本</value>
+  </data>
+  <data name="ImageOcrFormatMd.Content" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="ImageOcrResultActionsHeader.Text" xml:space="preserve">
+    <value>结果操作</value>
+  </data>
+  <data name="ImageOcrCopyLabel.Text" xml:space="preserve">
+    <value>复制文本</value>
+  </data>
+  <data name="ImageOcrSaveLabel.Text" xml:space="preserve">
+    <value>保存文件</value>
+  </data>
+  <data name="ImageOcrStatusIdle.Text" xml:space="preserve">
+    <value>等待识别...</value>
+  </data>
+  <data name="ImageOcrResultBox.PlaceholderText" xml:space="preserve">
+    <value>识别结果将在此处显示，可直接编辑</value>
+  </data>
+  <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve">
+    <value>支持 Markdown；可将标题、列表等写入此处，保存为 .md 文件</value>
+  </data>
+  <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve">
+    <value>识别结果将在此处显示，可直接编辑</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve">
+    <value>预处理（试验场）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve">
+    <value>单图页为显式步骤：仅执行已勾选项，不做智能分析与自适应增强。选项写入本机设置；批量 OCR 仍使用智能预处理。</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve">
+    <value>与批量页的智能预处理（ImageSmartPreprocess）分离；此处便于逐项对照效果。</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve">
+    <value>执行顺序：裁白边 → 长边缩放 → 纠偏 →（若勾选对比/去噪/二值化则转灰度）分位对比拉伸 → 轻度高斯去噪 → Otsu 二值化。仅勾选几何项时不会跑灰度增强。透视拉平仍为占位。深度 OCR 通常不必开二值化。</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve">
+    <value>预处理关闭</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve">
+    <value>预处理开启</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve">
+    <value>裁切白边（内容区域）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve">
+    <value>长边缩放到 720–2048 px（推荐）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve">
+    <value>灰度分位对比拉伸（2%–98%）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve">
+    <value>轻度高斯去噪（二值化前）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve">
+    <value>自动纠偏（倾斜校正）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve">
+    <value>强制 Otsu 二值化（浅色稿；深度模型可关）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve">
+    <value>透视拉平（占位：当前版本不执行）</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve">
+    <value>预览已随预处理更新 · 请点击「开始识别」刷新文字与框线</value>
+  </data>
+  <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve">
+    <value>放置图片以加载</value>
+  </data>
+  <data name="Code_Format_Error" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="Code_ImageOcr_DisplayName_Clipboard" xml:space="preserve">
+    <value>剪贴板图片</value>
+  </data>
+  <data name="Code_ImageOcr_ClipboardEmpty" xml:space="preserve">
+    <value>剪贴板中没有图片或文件</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotWorking" xml:space="preserve">
+    <value>正在截取屏幕…</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotSelectRegion" xml:space="preserve">
+    <value>拖动鼠标框选识别区域</value>
+  </data>
+  <data name="Code_ImageOcr_DisplayName_Region" xml:space="preserve">
+    <value>框选截图</value>
+  </data>
+  <data name="Code_ImageOcr_LoadedRegionClipboard" xml:space="preserve">
+    <value>已加载：{0} · 已复制到剪贴板 · 点击「开始识别」，或在右侧重新打开图片</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotCancelled" xml:space="preserve">
+    <value>已取消截图</value>
+  </data>
+  <data name="Code_Format_ScreenshotFailed" xml:space="preserve">
+    <value>截图失败：{0}</value>
+  </data>
+  <data name="Code_Format_LoadedHint" xml:space="preserve">
+    <value>已加载：{0} · 点击「开始识别」，或在右侧重新打开图片</value>
+  </data>
+  <data name="Code_ImageOcr_PickImageFirst" xml:space="preserve">
+    <value>请先选择图片</value>
+  </data>
+  <data name="Code_ImageOcr_Recognizing" xml:space="preserve">
+    <value>正在识别...</value>
+  </data>
+  <data name="Code_ImageOcr_ProviderNotRegistered" xml:space="preserve">
+    <value>所选 OCR 引擎未注册</value>
+  </data>
+  <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve">
+    <value>无法准备识别图像</value>
+  </data>
+  <data name="Code_Format_RecognizeDone" xml:space="preserve">
+    <value>识别完成，耗时：{0:F2} 秒，共 {1} 行</value>
+  </data>
+  <data name="Code_Format_RecognizeError" xml:space="preserve">
+    <value>识别错误：{0}</value>
+  </data>
+  <data name="Code_ImageOcr_Copied" xml:space="preserve">
+    <value>结果已复制到剪贴板</value>
+  </data>
+  <data name="Code_FileType_Markdown" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="Code_FileType_PlainText" xml:space="preserve">
+    <value>纯文本</value>
+  </data>
+  <data name="Code_Format_SavedTo" xml:space="preserve">
+    <value>结果已保存到：{0}</value>
+  </data>
+  <data name="Code_Format_SaveError" xml:space="preserve">
+    <value>保存错误：{0}</value>
+  </data>
+  <data name="Code_ImageOcr_ResultCleared" xml:space="preserve">
+    <value>结果已清空</value>
+  </data>
+  <data name="Code_ImageOcr_WordEditHint" xml:space="preserve">
+    <value>修改识别文字（关闭浮层后自动保存）</value>
+  </data>
+  <data name="Code_Format_WordTooltip" xml:space="preserve">
+    <value>点击修改「{0}」</value>
+  </data>
+  <data name="Code_ImageOcrTt_SourceSection" xml:space="preserve">
+    <value>从文件、剪贴板或截图载入</value>
+  </data>
+  <data name="Code_ImageOcrTt_OpenFile" xml:space="preserve">
+    <value>打开图片文件</value>
+  </data>
+  <data name="Code_ImageOcrTt_Paste" xml:space="preserve">
+    <value>从剪贴板粘贴图片</value>
+  </data>
+  <data name="Code_ImageOcrTt_Capture" xml:space="preserve">
+    <value>先最小化本窗口，再框选区域；完成后复制到剪贴板</value>
+  </data>
+  <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve">
+    <value>开始识别</value>
+  </data>
+  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve">
+    <value>使用百度 PP-Structure SLANet ONNX 预测表格 HTML，并把 umi 行框按单元格几何填入 &lt;td&gt;</value>
+  </data>
+  <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve">
+    <value>同一次识别结果下切换展示：纯文本为引擎拼接的整段文字；Markdown 为按行段落化（空行分段）。坐标框选始终来自同一份结构化结果（如 Umi 的 dict），不因切换格式重复识别。</value>
+  </data>
+  <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve">
+    <value>清空结果</value>
+  </data>
+  <data name="Code_ImageOcrTt_Copy" xml:space="preserve">
+    <value>复制到剪贴板</value>
+  </data>
+  <data name="Code_ImageOcrTt_Save" xml:space="preserve">
+    <value>按上方所选格式保存（默认 .txt 或 .md），内容为当前文本框</value>
+  </data>
+  <data name="Code_ImageOcrTt_EngineSection" xml:space="preserve">
+    <value>选择本机 OCR 引擎并执行识别</value>
+  </data>
+  <data name="OcrProvider_UmiLabel" xml:space="preserve">
+    <value>umi-ocr（推荐，本机离线）</value>
+  </data>
+  <data name="OcrProvider_TencentLabel" xml:space="preserve">
+    <value>腾讯 OCR（占位）</value>
+  </data>
+  <data name="OcrProvider_MicrosoftLabel" xml:space="preserve">
+    <value>Windows 系统 OCR（兼容，效果较差）</value>
+  </data>
+  <data name="BatchStatus_Pending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="BatchStatus_Running" xml:space="preserve">
+    <value>识别中</value>
+  </data>
+  <data name="BatchStatus_Succeeded" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="BatchStatus_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="BatchStatus_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_Batch_QualityUnknown" xml:space="preserve">
+    <value>置信度未知</value>
+  </data>
+  <data name="Code_Batch_QualityHint" xml:space="preserve">
+    <value>低置信词 {0}% · 最低 {1}</value>
+  </data>
+  <data name="Code_Batch_AddedN" xml:space="preserve">
+    <value>已添加 {0} 个文件</value>
+  </data>
+  <data name="Code_Format_BatchAddFailed" xml:space="preserve">
+    <value>添加失败：{0}</value>
+  </data>
+  <data name="Code_Format_BatchRemovedN" xml:space="preserve">
+    <value>已移除 {0} 项</value>
+  </data>
+  <data name="Code_Batch_SelectToRemove" xml:space="preserve">
+    <value>请先选择要移除的项</value>
+  </data>
+  <data name="Code_Batch_ListCleared" xml:space="preserve">
+    <value>已清空列表</value>
+  </data>
+  <data name="Code_Batch_AddImagesFirst" xml:space="preserve">
+    <value>请先添加图片</value>
+  </data>
+  <data name="Code_Batch_NoPendingTasks" xml:space="preserve">
+    <value>没有待处理任务（仅处理「待处理」项）</value>
+  </data>
+  <data name="Code_Batch_RecognizingN" xml:space="preserve">
+    <value>识别中…（{0} 张）</value>
+  </data>
+  <data name="Code_Batch_DoneOrCancelled" xml:space="preserve">
+    <value>批量识别完成</value>
+  </data>
+  <data name="Code_Batch_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_Batch_Cancelling" xml:space="preserve">
+    <value>正在取消…</value>
+  </data>
+  <data name="Code_Batch_NoExportable" xml:space="preserve">
+    <value>没有可导出的识别结果</value>
+  </data>
+  <data name="Code_FileType_Word" xml:space="preserve">
+    <value>Word 文档</value>
+  </data>
+  <data name="Code_Format_BatchExported" xml:space="preserve">
+    <value>已导出：{0}</value>
+  </data>
+  <data name="Code_Format_BatchExportFailed" xml:space="preserve">
+    <value>导出失败：{0}</value>
+  </data>
+  <data name="Code_BatchDetail_Pending" xml:space="preserve">
+    <value>尚未识别</value>
+  </data>
+  <data name="Code_BatchDetail_Running" xml:space="preserve">
+    <value>识别中…</value>
+  </data>
+  <data name="Code_BatchDetail_Failed" xml:space="preserve">
+    <value>识别失败（见下方错误）</value>
+  </data>
+  <data name="Code_BatchDetail_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="History_BatchTitleFmt" xml:space="preserve">
+    <value>批量 OCR · {0} 张 · 成功 {1}</value>
+  </data>
+  <data name="History_UntitledImage" xml:space="preserve">
+    <value>未命名图片</value>
+  </data>
+  <data name="History_AskSaveSourceTitle" xml:space="preserve">
+    <value>保存原始文件？</value>
+  </data>
+  <data name="History_AskSaveSourceBody" xml:space="preserve">
+    <value>将原始文件复制到应用数据目录，便于日后恢复（占用磁盘空间）。</value>
+  </data>
+  <data name="History_AskSaveSourceYes" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="History_AskSaveSourceNo" xml:space="preserve">
+    <value>不保存</value>
+  </data>
+  <data name="HistoryPageTitle.Text" xml:space="preserve">
+    <value>历史</value>
+  </data>
+  <data name="HistorySearch.PlaceholderText" xml:space="preserve">
+    <value>搜索标题或正文…</value>
+  </data>
+  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="HistoryFilterToolLabel.Text" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve">
+    <value>引擎</value>
+  </data>
+  <data name="HistoryFilterToolAll.Content" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="HistoryFilterToolImage.Content" xml:space="preserve">
+    <value>单图 OCR</value>
+  </data>
+  <data name="HistoryFilterToolBatch.Content" xml:space="preserve">
+    <value>批量 OCR</value>
+  </data>
+  <data name="HistoryFilterProviderAll.Content" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve">
+    <value>umi-ocr（推荐，本机离线）</value>
+  </data>
+  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve">
+    <value>Windows 系统 OCR（兼容，效果较差）</value>
+  </data>
+  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve">
+    <value>腾讯 OCR（占位）</value>
+  </data>
+  <data name="HistoryRefresh.Content" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="HistoryDetailHeader.Text" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve">
+    <value>在单图 OCR 打开</value>
+  </data>
+  <data name="HistoryExportWord.Label" xml:space="preserve">
+    <value>导出 Word</value>
+  </data>
+  <data name="HistoryCopyText.Label" xml:space="preserve">
+    <value>复制全文</value>
+  </data>
+  <data name="HistoryDelete.Label" xml:space="preserve">
+    <value>删除记录</value>
+  </data>
+  <data name="HistoryDialogCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="HistoryEmpty.Text" xml:space="preserve">
+    <value>暂无历史记录</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>加载失败：{0}</value>
+  </data>
+  <data name="History_RestoreFailed" xml:space="preserve">
+    <value>无法恢复图像文件</value>
+  </data>
+  <data name="History_FromHistoryHint" xml:space="preserve">
+    <value>已从历史恢复</value>
+  </data>
+  <data name="History_FilesExpanderFmt" xml:space="preserve">
+    <value>文件列表（{0}）</value>
+  </data>
+  <data name="History_ListRowSubtitleFmt" xml:space="preserve">
+    <value>{0} · {1} · 成功 {2} / {3}</value>
+  </data>
+  <data name="History_ExportSuggestedFileName" xml:space="preserve">
+    <value>OCR-历史-{0}.docx</value>
+  </data>
+  <data name="History_DialogOk" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="History_DeleteDialogTitle" xml:space="preserve">
+    <value>删除历史记录？</value>
+  </data>
+  <data name="History_DeleteDialogBody" xml:space="preserve">
+    <value>将删除「{0}」及其关联文件。此操作不可撤销。</value>
+  </data>
+  <data name="History_DeleteDialogPrimary" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="HistoryPreviewHeader.Text" xml:space="preserve">
+    <value>全文摘要</value>
+  </data>
+  <data name="History_OpenToolBatch" xml:space="preserve">
+    <value>在批量 OCR 打开</value>
+  </data>
+  <data name="History_OpenToolSingle" xml:space="preserve">
+    <value>在单图 OCR 打开</value>
+  </data>
+  <data name="History_BatchRestoredFmt" xml:space="preserve">
+    <value>已从历史恢复 {0} / {1} 项（仅含本地仍可访问的文件）</value>
+  </data>
+  <data name="History_BatchRestoreFailed" xml:space="preserve">
+    <value>无法加载该批量历史</value>
+  </data>
+  <data name="History_BatchRestoreZeroFiles" xml:space="preserve">
+    <value>记录中的文件在本地已不可用，无法恢复列表</value>
+  </data>
+  <data name="BatchOcrTitle.Text" xml:space="preserve">
+    <value>批量 OCR</value>
+  </data>
+  <data name="BatchOcrDescription.Text" xml:space="preserve">
+    <value>多图识别后合并导出 Word，低置信内容在列表与文档中标示。每张图在识别前会自动做适合 OCR 的预处理（长边缩放、对比度、去噪、纠偏）；「单图 OCR」页的勾选项仅用于自己试验，不影响批量。</value>
+  </data>
+  <data name="BatchOcrAddImages.Content" xml:space="preserve">
+    <value>添加图片</value>
+  </data>
+  <data name="BatchOcrRemoveSelected.Content" xml:space="preserve">
+    <value>移除选中</value>
+  </data>
+  <data name="BatchOcrClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="BatchOcrStart.Content" xml:space="preserve">
+    <value>PdfMergeFileListHeader</value>
+  </data>
+  <data name="BatchOcrCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="BatchOcrExportWord.Content" xml:space="preserve">
+    <value>导出 Word</value>
+  </data>
+  <data name="BatchOcrTaskListHeader.Text" xml:space="preserve">
+    <value>任务列表</value>
+  </data>
+  <data name="BatchOcrDetailHeader.Text" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="RichEditor_WindowTitle" xml:space="preserve">
+    <value>富文本编辑器</value>
+  </data>
+  <data name="RichEditor_Bold" xml:space="preserve">
+    <value>粗体</value>
+  </data>
+  <data name="RichEditor_Italic" xml:space="preserve">
+    <value>斜体</value>
+  </data>
+  <data name="RichEditor_Underline" xml:space="preserve">
+    <value>下划线</value>
+  </data>
+  <data name="RichEditor_AlignLeft" xml:space="preserve">
+    <value>左对齐</value>
+  </data>
+  <data name="RichEditor_AlignCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="RichEditor_AlignRight" xml:space="preserve">
+    <value>右对齐</value>
+  </data>
+  <data name="RichEditor_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="RichEditor_Redo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="RichEditor_CopyAll" xml:space="preserve">
+    <value>复制全文</value>
+  </data>
+  <data name="RichEditor_Copied" xml:space="preserve">
+    <value>已复制！</value>
+  </data>
+  <data name="RichEditor_ExportTxt" xml:space="preserve">
+    <value>导出 TXT</value>
+  </data>
+  <data name="RichEditor_ExportAsTxt" xml:space="preserve">
+    <value>导出为 TXT</value>
+  </data>
+  <data name="RichEditor_ExportAsWord" xml:space="preserve">
+    <value>导出为 Word (.docx)</value>
+  </data>
+  <data name="RichEditor_ExportAsMd" xml:space="preserve">
+    <value>导出为 Markdown (.md)</value>
+  </data>
+  <data name="RichEditor_ExportFailed" xml:space="preserve">
+    <value>导出失败</value>
+  </data>
+  <data name="RichEditor_CharCount" xml:space="preserve">
+    <value>{0} 字符</value>
+  </data>
+  <data name="RichEditor_OpenEditor" xml:space="preserve">
+    <value>在编辑器中打开</value>
+  </data>
+  <data name="RichEditor_SavedTo" xml:space="preserve">
+    <value>已保存：{0}</value>
+  </data>
+  <data name="AiDemoTitle.Text" xml:space="preserve">
+    <value>AI 模型</value>
+  </data>
+  <data name="AiDemoSubtitle.Text" xml:space="preserve">
+    <value>与单图 OCR 共用 PP-Structure CDLA 版面 ONNX（RapidLayout 分发，内置）。正式发票字段抽取可在下方 JSON 结果上继续对接。</value>
+  </data>
+  <data name="AiDemoReadyInfo.Title" xml:space="preserve">
+    <value>模型已就绪</value>
+  </data>
+  <data name="AiDemoReadyInfo.Message" xml:space="preserve">
+    <value>可以接入发票结构化等后续能力。</value>
+  </data>
+  <data name="AiDemoWarmupButton.Content" xml:space="preserve">
+    <value>测试 ONNX 会话</value>
+  </data>
+  <data name="InvoiceBatchTitle.Text" xml:space="preserve">
+    <value>发票批量识别</value>
+  </data>
+  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve">
+    <value>导入图片或 PDF，按模板字段批量识别并导出 Excel。OCR 引擎将使用设置页的默认项。</value>
+  </data>
+  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve">
+    <value>导入文件</value>
+  </data>
+  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve">
+    <value>移除选中</value>
+  </data>
+  <data name="InvoiceBatchClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="InvoiceBatchStart.Content" xml:space="preserve">
+    <value>开始识别</value>
+  </data>
+  <data name="InvoiceBatchCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve">
+    <value>导出 Excel</value>
+  </data>
+  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve">
+    <value>模板设置</value>
+  </data>
+  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve">
+    <value>文件队列</value>
+  </data>
+  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve">
+    <value>预览与字段</value>
+  </data>
+  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve">
+    <value>模板：未选择（先用默认占位）</value>
+  </data>
+  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve">
+    <value>识别值（可编辑）</value>
+  </data>
+  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve">
+    <value>置信</value>
+  </data>
+  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve">
+    <value>字段名称</value>
+  </data>
+  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve">
+    <value>保存模板</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve">
+    <value>模板：模板库未初始化</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve">
+    <value>模板：未选择</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve">
+    <value>模板：{0}</value>
+  </data>
+  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve">
+    <value>全文</value>
+  </data>
+  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve">
+    <value>正在识别…</value>
+  </data>
+  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve">
+    <value>图片数据为空</value>
+  </data>
+  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve">
+    <value>已取消。</value>
+  </data>
+  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve">
+    <value>完成：成功 {0}，失败 {1}，总计 {2}</value>
+  </data>
+  <data name="Code_InvoiceBatch_Exported" xml:space="preserve">
+    <value>已导出 Excel。</value>
+  </data>
+  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve">
+    <value>PDF 转图片失败：</value>
+  </data>
+  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve">
+    <value>模板配置</value>
+  </data>
+  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve">
+    <value>在左侧图片上拖拽画框定义字段区域；右侧管理模板与字段。</value>
+  </data>
+  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve">
+    <value>适配</value>
+  </data>
+  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve">
+    <value>选择样例图片</value>
+  </data>
+  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve">
+    <value>截图取样</value>
+  </data>
+  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve">
+    <value>新增字段（先点这里，再去左侧画框）</value>
+  </data>
+  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>字段名称</value>
+  </data>
+  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve">
+    <value>保存模板</value>
+  </data>
+  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve">
+    <value>模板库未初始化。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve">
+    <value>默认模板</value>
+  </data>
+  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve">
+    <value>请选择样例图片。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve">
+    <value>选择图片失败：</value>
+  </data>
+  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve">
+    <value>截图失败：</value>
+  </data>
+  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve">
+    <value>请先选择或新建模板。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve">
+    <value>框太小，请重新画。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve">
+    <value>字段已添加。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve">
+    <value>请先选择或新建模板。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve">
+    <value>已保存。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve">
+    <value>保存失败：</value>
+  </data>
+  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve">
+    <value>新建模板</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve">
+    <value>模板名称</value>
+  </data>
+  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve">
+    <value>新模板</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve">
+    <value>已创建模板（请点保存写入数据库）。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve">
+    <value>重命名模板</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve">
+    <value>已重命名（请点保存写入数据库）。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve">
+    <value>字段 {0}</value>
+  </data>
+  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve">
+    <value>新增字段</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve">
+    <value>字段名称</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve">
+    <value>请在左侧拖拽画框以完成字段 ROI。</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PdfMergeTitle.Text" xml:space="preserve">
+    <value>PDF 合并</value>
+  </data>
+  <data name="PdfMergeSubtitle.Text" xml:space="preserve">
+    <value>批量选择多个 PDF 文件，拖拽调整合并顺序，一键合并为单个 PDF 文件。</value>
+  </data>
+  <data name="PdfMergeAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PdfMergeClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="PdfMergeMerge.Content" xml:space="preserve">
+    <value>合并</value>
+  </data>
+  <data name="PdfMergeFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PdfMergePlaceholder.Text" xml:space="preserve">
+    <value>点击「添加文件」选择 PDF 文件</value>
+  </data>
+  <data name="PdfMergeRemoveTooltip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Code_PdfMerge_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve">
+    <value>共 {0} 个文件，{1} 页</value>
+  </data>
+  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve">
+    <value>无法读取页数</value>
+  </data>
+  <data name="Code_PdfMerge_Merging" xml:space="preserve">
+    <value>正在合并…</value>
+  </data>
+  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve">
+    <value>正在合并… ({0}/{1})</value>
+  </data>
+  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve">
+    <value>合并失败：</value>
+  </data>
+  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve">
+    <value>已合并 {0} 个文件，共 {1} 页，已保存至 {2}</value>
+  </data>
+  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve">
+    <value>历史记录加载失败</value>
+  </data>
+  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve">
+    <value>所有历史文件均已无法找到</value>
+  </data>
+  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve">
+    <value>{0} 个文件已无法找到，已跳过</value>
+  </data>
+  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve">
+    <value>PDF 文件</value>
+  </data>
+  <data name="PdfToImageTitle.Text" xml:space="preserve">
+    <value>PDF 转图片</value>
+  </data>
+  <data name="PdfToImageSubtitle.Text" xml:space="preserve">
+    <value>批量选择多个 PDF 文件，配置输出格式、分辨率和色彩模式，一键转换为图片文件。</value>
+  </data>
+  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve">
+    <value>输出格式</value>
+  </data>
+  <data name="PdfToImageDpiLabel.Text" xml:space="preserve">
+    <value>分辨率 (DPI)</value>
+  </data>
+  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve">
+    <value>色彩模式</value>
+  </data>
+  <data name="PdfToImageSeparatePages.Content" xml:space="preserve">
+    <value>每页独立图片</value>
+  </data>
+  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve">
+    <value>合并为长图</value>
+  </data>
+  <data name="PdfToImageAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PdfToImageClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="PdfToImageConvert.Content" xml:space="preserve">
+    <value>开始转换</value>
+  </data>
+  <data name="PdfToImageCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PdfToImageFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PdfToImagePlaceholder.Text" xml:space="preserve">
+    <value>点击「添加文件」或将 PDF 拖入此处</value>
+  </data>
+  <data name="PdfToImageRemoveTooltip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="PdfToImageFormatJpg.Content" xml:space="preserve">
+    <value>JPG</value>
+  </data>
+  <data name="PdfToImageFormatPng.Content" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="PdfToImageFormatBmp.Content" xml:space="preserve">
+    <value>BMP</value>
+  </data>
+  <data name="PdfToImageColorRgb.Content" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve">
+    <value>灰度</value>
+  </data>
+  <data name="PdfToImageColorCmyk.Content" xml:space="preserve">
+    <value>CMYK</value>
+  </data>
+  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve">
+    <value>共 {0} 个文件，{1} 页</value>
+  </data>
+  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve">
+    <value>无法读取页数</value>
+  </data>
+  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve">
+    <value>添加 PDF 文件</value>
+  </data>
+  <data name="Code_PdfToImage_Converting" xml:space="preserve">
+    <value>正在转换 {0}/{1}，预计剩余 {2:D2}:{3:D2}</value>
+  </data>
+  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve">
+    <value>已取消：已完成 {0} 个，已取消 {1} 个</value>
+  </data>
+  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve">
+    <value>转换完成：成功 {0} 个，失败 {1} 个，输出目录：{2}</value>
+  </data>
+  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve">
+    <value>输出目录无写入权限：</value>
+  </data>
+  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve">
+    <value>磁盘写入失败（可能磁盘空间不足）：</value>
+  </data>
+  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve">
+    <value>所有历史文件均已无法找到</value>
+  </data>
+  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve">
+    <value>{0} 个文件已无法找到，已跳过</value>
+  </data>
+  <data name="ModelManagerTitle.Text" xml:space="preserve">
+    <value>模型管理</value>
+  </data>
+  <data name="ModelManagerRefresh.Content" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="ModelManagerDownload.Content" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="ModelManagerDelete.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Code_ModelManager_BundledGroup" xml:space="preserve">
+    <value>内置模型</value>
+  </data>
+  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve">
+    <value>可下载模型</value>
+  </data>
+  <data name="Code_ModelManager_StatusReady" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="Code_ModelManager_StatusMissing" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve">
+    <value>损坏</value>
+  </data>
+  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="ScreenshotRegionTitle" xml:space="preserve">
+    <value>框选截图</value>
+  </data>
+  <data name="ScreenshotRegionHint.Text" xml:space="preserve">
+    <value>拖动框选区域，松开完成；Esc / 右键 取消</value>
+  </data>
+  <data name="RichEditorWindowTitle.Title" xml:space="preserve">
+    <value>富文本编辑器</value>
+  </data>
+  <data name="RichEditorTitle.Title" xml:space="preserve">
+    <value>富文本编辑器</value>
+  </data>
+  <data name="RichEditorBold.Label" xml:space="preserve">
+    <value>粗体</value>
+  </data>
+  <data name="RichEditorItalic.Label" xml:space="preserve">
+    <value>斜体</value>
+  </data>
+  <data name="RichEditorUnderline.Label" xml:space="preserve">
+    <value>下划线</value>
+  </data>
+  <data name="RichEditorAlignLeft.Label" xml:space="preserve">
+    <value>左对齐</value>
+  </data>
+  <data name="RichEditorAlignCenter.Label" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="RichEditorAlignRight.Label" xml:space="preserve">
+    <value>右对齐</value>
+  </data>
+  <data name="RichEditorUndo.Label" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="RichEditorRedo.Label" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="RichEditorCopyAll.Text" xml:space="preserve">
+    <value>复制全文</value>
+  </data>
+  <data name="RichEditorExportTxt.Text" xml:space="preserve">
+    <value>导出 TXT</value>
+  </data>
+  <data name="RichEditorExportTxtItem.Text" xml:space="preserve">
+    <value>导出为 TXT</value>
+  </data>
+  <data name="RichEditorExportWordItem.Text" xml:space="preserve">
+    <value>导出为 Word (.docx)</value>
+  </data>
+  <data name="RichEditorExportMdItem.Text" xml:space="preserve">
+    <value>导出为 Markdown (.md)</value>
+  </data>
+  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve">
+    <value>{0} 字符</value>
+  </data>
+  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve">
+    <value>纯文本</value>
+  </data>
+  <data name="RichEditor_WordFileType" xml:space="preserve">
+    <value>Word 文档</value>
+  </data>
+  <data name="SampleToolTitle.Text" xml:space="preserve">
+    <value>示例工具</value>
+  </data>
+  <data name="SampleToolSubtitle.Text" xml:space="preserve">
+    <value>用于验证工具系统与导航，后续会被真正的 OCR 工具替换/扩展。</value>
+  </data>
 </root>

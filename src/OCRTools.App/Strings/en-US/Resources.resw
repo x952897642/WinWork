@@ -396,6 +396,7 @@
   <data name="PdfMergePlaceholder.Text" xml:space="preserve"><value>Click "Add files" to select PDF files</value></data>
   <data name="PdfMergeRemoveTooltip" xml:space="preserve"><value>Remove</value></data>
   <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Remove</value></data>
+  <data name="Code_PdfMerge_FileListHeader" xml:space="preserve"><value>File list</value></data>
   <data name="Code_PdfMerge_StatsFmt" xml:space="preserve"><value>{0} files, {1} pages</value></data>
   <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve"><value>Cannot read page count</value></data>
   <data name="Code_PdfMerge_Merging" xml:space="preserve"><value>Merging…</value></data>

@@ -45,7 +45,7 @@ public sealed partial class PdfMergePage : Page
         var totalPages = _items.Where(i => !i.HasError && i.PageCount >= 0).Sum(i => i.PageCount);
 
         StatsTextBlock.Text = count == 0
-            ? AppResources.Get("PdfMergeFileListHeader.Text")
+            ? AppResources.Get("Code_PdfMerge_FileListHeader")
             : AppResources.Format("Code_PdfMerge_StatsFmt", count, totalPages);
 
         PlaceholderTextBlock.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
