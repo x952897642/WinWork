@@ -12,6 +12,7 @@ using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
 using OCRTools_App.Services;
+using OCRTools.ImageSmartPreprocess.RoiMasking;
 using Windows.Graphics.Imaging;
 using Windows.Storage;
 using Windows.Storage.Pickers;
@@ -386,6 +387,31 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 OcrResult result;
                 try
                 {
+                    // umi-ocr：当模板 ROI 仅覆盖值区时，先将 ROI 外区域涂白再识别，可显著减少“键:值”粘连导致的误回填。
+                    // 仍然保持“一图一次 OCR”，坐标不变，批量性能影响很小。
+                    if (providerId == OcrProviderId.UmiOcr && _currentTemplate is { Fields.Count: > 0 })
+                    {
+                        try
+                        {
+                            var rois = _currentTemplate.Fields
+                                .Select(f => (f.Rect.X, f.Rect.Y, f.Rect.Width, f.Rect.Height))
+                                .Where(r => r.Width > 1 && r.Height > 1)
+                                .ToList();
+
+                            // 外扩像素：避免框得太紧截断字符；数值不宜过大，以免相邻 ROI 融合带入标签文字。
+                            const int padPx = 6;
+                            var masked = RoiOutsideWhiteMasker.MaskOutsideToWhitePng(bytes, rois, paddingPx: padPx);
+                            if (masked is { Length: > 0 })
+                            {
+                                bytes = masked;
+                            }
+                        }
+                        catch
+                        {
+                            // 遮罩失败不阻断 OCR，回退原图
+                        }
+                    }
+
                     result = await provider.RecognizeAsync(new OcrRequest(bytes), ct).ConfigureAwait(true);
                 }
                 catch (OperationCanceledException)
