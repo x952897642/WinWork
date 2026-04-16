@@ -480,35 +480,82 @@ public sealed class ModelManager
 
         if (string.IsNullOrWhiteSpace(found)) return;
 
-        var nestedRoot = Path.GetDirectoryName(found);
+        // 目标：把“包含主文件的那个子目录”的内容提升到 destDir，且不产生重复文件
+        // 例如：destDir\Umi-OCR_Paddle_v2.1.4\Umi-OCR.exe 这种结构，需要提升 Umi-OCR_Paddle_v2.1.4 到根。
+        var nestedRoot = GetTopLevelChildUnder(destDir, Path.GetDirectoryName(found)!);
         if (string.IsNullOrWhiteSpace(nestedRoot)) return;
 
         // 避免把根目录当成“子目录”
-        if (Path.GetFullPath(nestedRoot).TrimEnd(Path.DirectorySeparatorChar)
-            .Equals(Path.GetFullPath(destDir).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase))
+        if (PathsEqual(nestedRoot, destDir))
             return;
 
         try
         {
-            foreach (var dirPath in Directory.EnumerateDirectories(nestedRoot, "*", SearchOption.AllDirectories)
-                         .OrderByDescending(p => p.Length))
-            {
-                // 先创建目录结构（后面搬文件会用到）
-                var rel = Path.GetRelativePath(nestedRoot, dirPath);
-                Directory.CreateDirectory(Path.Combine(destDir, rel));
-            }
-
-            foreach (var filePath in Directory.EnumerateFiles(nestedRoot, "*", SearchOption.AllDirectories))
-            {
-                var rel = Path.GetRelativePath(nestedRoot, filePath);
-                var target = Path.Combine(destDir, rel);
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                File.Copy(filePath, target, overwrite: true);
-            }
+            MoveDirectoryContents(nestedRoot, destDir);
+            try { Directory.Delete(nestedRoot, recursive: true); } catch { }
         }
         catch
         {
             // 提升失败不阻断；后续由主文件检查决定是否成功
+        }
+    }
+
+    private static bool PathsEqual(string a, string b) =>
+        Path.GetFullPath(a).TrimEnd(Path.DirectorySeparatorChar)
+            .Equals(Path.GetFullPath(b).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 将某个深层目录映射到 destDir 的“一级子目录”（若本身已是一级子目录则返回自身）。
+    /// </summary>
+    private static string? GetTopLevelChildUnder(string destDir, string deepDir)
+    {
+        try
+        {
+            var fullDest = Path.GetFullPath(destDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var fullDeep = Path.GetFullPath(deepDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if (!fullDeep.StartsWith(fullDest, StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            var rel = fullDeep.Substring(fullDest.Length).TrimEnd(Path.DirectorySeparatorChar);
+            if (string.IsNullOrWhiteSpace(rel))
+                return null;
+
+            var first = rel.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+            if (string.IsNullOrWhiteSpace(first))
+                return null;
+
+            return Path.Combine(destDir, first);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 将 sourceDir 下的所有文件/目录移动到 destDir（覆盖同名文件），避免复制导致重复占用空间。
+    /// </summary>
+    private static void MoveDirectoryContents(string sourceDir, string destDir)
+    {
+        // 先确保目标根存在
+        Directory.CreateDirectory(destDir);
+
+        // 先创建目录结构（保证后续 Move 文件时目录存在）
+        foreach (var dirPath in Directory.EnumerateDirectories(sourceDir, "*", SearchOption.AllDirectories)
+                     .OrderBy(p => p.Length))
+        {
+            var rel = Path.GetRelativePath(sourceDir, dirPath);
+            Directory.CreateDirectory(Path.Combine(destDir, rel));
+        }
+
+        // 逐文件移动（覆盖），然后再尝试清理空目录
+        foreach (var filePath in Directory.EnumerateFiles(sourceDir, "*", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(sourceDir, filePath);
+            var target = Path.Combine(destDir, rel);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            TryDelete(target);
+            File.Move(filePath, target, overwrite: true);
         }
     }
 
