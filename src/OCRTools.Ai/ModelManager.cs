@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 
 namespace OCRTools.Ai;
 
@@ -126,7 +127,8 @@ public sealed class ModelManager
             }
             else
             {
-                throw new InvalidOperationException($"不支持的 source.kind: {entry.Source.Kind}");
+                Trace.TraceWarning($"[ModelManager] 跳过不支持的 source.kind '{entry.Source.Kind}'（modelId={modelId}），不执行安装。");
+                return;
             }
 
             var verify = await GetReadinessAsync(modelId, ct).ConfigureAwait(false);

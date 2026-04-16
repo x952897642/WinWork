@@ -39,6 +39,25 @@
       ]
     },
     {
+      "id": "umi-ocr",
+      "displayName": "Umi-OCR 引擎",
+      "version": "2.1.4",
+      "featureTags": [ "ocr-engine", "umi-ocr" ],
+      "runtime": "native",
+      "primaryFileRelativePath": "Umi-OCR.exe",
+      "source": {
+        "kind": "remote",
+        "url": "https://placeholder.example.com/umi-ocr/2.1.4/Umi-OCR.zip"
+      },
+      "files": [
+        {
+          "relativePath": "Umi-OCR.exe",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "sizeBytes": 0
+        }
+      ]
+    },
+    {
       "id": "pp-slanet-mobile-v2",
       "displayName": "PP-Structure 表格结构 SLANet mobile v2（百度 Paddle ONNX）",
       "version": "2.0.0",

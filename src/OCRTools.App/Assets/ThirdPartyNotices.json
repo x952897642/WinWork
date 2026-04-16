@@ -3,16 +3,6 @@
   "app": "WinWork",
   "items": [
     {
-      "id": "umi-ocr",
-      "name": "Umi-OCR",
-      "type": "bundled-tool",
-      "summary": "Offline OCR engine shipped with the app (portable build).",
-      "sourceUrl": "https://github.com/hiroi-sora/Umi-OCR",
-      "homepageUrl": "https://github.com/hiroi-sora/Umi-OCR",
-      "licenseName": "See upstream project license",
-      "licenseUrl": "https://github.com/hiroi-sora/Umi-OCR"
-    },
-    {
       "id": "onnxruntime-directml",
       "name": "Microsoft.ML.OnnxRuntime.DirectML",
       "type": "nuget",
@@ -31,6 +21,16 @@
       "homepageUrl": "https://github.com/dotnet/Open-XML-SDK",
       "licenseName": "MIT License",
       "licenseUrl": "https://github.com/dotnet/Open-XML-SDK/blob/main/LICENSE"
+    },
+    {
+      "id": "umi-ocr",
+      "name": "Umi-OCR",
+      "type": "bundled-tool",
+      "summary": "Offline OCR engine shipped with the app (portable build).",
+      "sourceUrl": "https://github.com/hiroi-sora/Umi-OCR",
+      "homepageUrl": "https://github.com/hiroi-sora/Umi-OCR",
+      "licenseName": "See upstream project license",
+      "licenseUrl": "https://github.com/hiroi-sora/Umi-OCR"
     },
     {
       "id": "pdfiumcore",

@@ -83,7 +83,7 @@ public sealed partial class MainWindow : Window
                     NavFrame.Navigate(typeof(HistoryPage));
                     break;
                 case "ai-demo":
-                    NavFrame.Navigate(typeof(AiModelsDemoPage));
+                    NavFrame.Navigate(typeof(ModelManagerPage));
                     break;
                 default:
                     throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");

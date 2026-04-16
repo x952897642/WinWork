@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- ä¸Ž WinUI åº”ç”¨å¯¹é½ï¼šWindows App SDK çš„ AI OCRï¼ˆTextRecognizerï¼‰éœ€è¦è¾ƒæ–°çš„ Windows ç›®æ ‡ç‰ˆæœ¬ -->
+    <!-- Óë WinUI Ó¦ÓÃ¶ÔÆë£ºWindows App SDK µÄ AI OCR£¨TextRecognizer£©ÐèÒª½ÏÐÂµÄ Windows Ä¿±ê°æ±¾ -->
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -10,6 +10,10 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OCRTools.Ai\OCRTools.Ai.csproj" />
   </ItemGroup>
 
 </Project>

@@ -50,7 +50,7 @@ public partial class App : Application
         // 注册顺序无关；产品逻辑以 Umi 为权威，Microsoft 仅兜底（见各 Provider / OcrResult 注释）。
         _ocrProviders = new OcrProviderManager(new IOcrProvider[]
         {
-            new UmiOcrProvider(),
+            new UmiOcrProvider(AiServices.Models!),
             new MicrosoftOcrProvider(),
             // TODO: Tencent provider
         });
@@ -58,6 +58,8 @@ public partial class App : Application
         _window = new MainWindow();
         MainWindowInstance = _window;
         _window.Activate();
+
+        _ = StartupChecker.CheckAndPromptAsync(_window.Content.XamlRoot);
     }
 
     private void TryDisposeProviders()

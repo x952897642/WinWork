@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using OCRTools.Ai;
 using OCRTools.Ai.Layout;
@@ -9,6 +10,8 @@ namespace OCRTools_App.Services;
 public static class AiServices
 {
     private static AppModelHttpDownloader? _downloader;
+
+    public static CatalogRepository? Catalog { get; private set; }
 
     public static ModelManager? Models { get; private set; }
 
@@ -23,7 +26,24 @@ public static class AiServices
     public static void Initialize()
     {
         Shutdown();
-        var catalog = AiModelCatalog.LoadEmbedded();
+
+        var embeddedCatalog = AiModelCatalog.LoadEmbedded();
+        AiModelCatalog catalog;
+
+        try
+        {
+            Catalog = new CatalogRepository(AppDataSession.DatabasePath);
+            Catalog.SeedFromCatalog(embeddedCatalog);
+            catalog = Catalog.ToAiModelCatalog();
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError("AiServices: CatalogRepository 初始化失败，回退到嵌入式 catalog。{0}", ex);
+            try { Catalog?.Dispose(); } catch { }
+            Catalog = null;
+            catalog = embeddedCatalog;
+        }
+
         _downloader = new AppModelHttpDownloader();
         Models = new ModelManager(catalog, AppDataSession.ModelsDirectoryPath, InstallRootResolver.GetInstallRoot(), _downloader);
         Inference = new OnnxAiInferenceService(Models, () => AppSettings.Current.AiExecutionPreference);
@@ -54,6 +74,18 @@ public static class AiServices
         finally
         {
             _downloader = null;
+        }
+
+        try
+        {
+            Catalog?.Dispose();
+        }
+        catch
+        {
+        }
+        finally
+        {
+            Catalog = null;
         }
     }
 

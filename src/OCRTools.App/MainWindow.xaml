@@ -69,7 +69,7 @@
                         <FontIcon Glyph="&#xE80F;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem x:Uid="NavCapture" Content="Capture" Tag="capture">
+                <!--<NavigationViewItem x:Uid="NavCapture" Content="Capture" Tag="capture">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE722;" />
                     </NavigationViewItem.Icon>
@@ -78,7 +78,7 @@
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE762;" />
                     </NavigationViewItem.Icon>
-                </NavigationViewItem>
+                </NavigationViewItem>-->
                 <NavigationViewItem x:Uid="NavHistory" Content="History" Tag="history">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE81C;" />

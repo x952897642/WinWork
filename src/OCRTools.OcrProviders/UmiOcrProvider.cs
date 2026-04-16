@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
+using OCRTools.Ai;
 
 namespace OCRTools.OcrProviders;
 
@@ -27,38 +28,54 @@ public sealed class UmiOcrProvider : IOcrProvider
     private readonly HttpClient _http = new()
     {
         BaseAddress = BaseUri,
-        Timeout = TimeSpan.FromSeconds(5), // 健康检查短超时（参考 WPF-Feat）
+        Timeout = TimeSpan.FromSeconds(5), // 健康检查短超时
     };
 
+    private readonly ModelManager _modelManager;
     private Process? _process;
-    private string? _exePath;
-    private string? _writableExePath;
 
-    public UmiOcrProvider()
+    public UmiOcrProvider(ModelManager modelManager)
     {
-        ResolvePaths();
+        _modelManager = modelManager;
+    }
+
+    private string GetExePath()
+    {
+        var path = _modelManager.GetResolvedModelPath("umi-ocr");
+        if (path is null)
+            throw new InvalidOperationException(
+                "Umi-OCR 引擎未安装，请前往模型管理页面下载。");
+        return path;
     }
 
     public async Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
     {
-        ResolvePaths();
         if (await IsHealthyAsync(cancellationToken))
         {
             return true;
         }
 
-        return _exePath is not null && File.Exists(_exePath);
+        try
+        {
+            var exePath = GetExePath();
+            return File.Exists(exePath);
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
     }
 
     public async Task<OcrResult> RecognizeAsync(OcrRequest request, CancellationToken cancellationToken = default)
     {
-        ResolvePaths();
-        if (_exePath is null || !File.Exists(_exePath))
+        var exePath = GetExePath();
+
+        if (!File.Exists(exePath))
         {
             throw new InvalidOperationException("umi-ocr 不可用：未找到 Umi-OCR.exe。");
         }
 
-        if (!await EnsureOcrServiceStartedAsync(_exePath, cancellationToken))
+        if (!await EnsureOcrServiceStartedAsync(exePath, cancellationToken))
         {
             throw new InvalidOperationException("umi-ocr 不可用：Umi-OCR.exe 启动失败或超时。");
         }
@@ -347,16 +364,12 @@ public sealed class UmiOcrProvider : IOcrProvider
 
             var psi = new ProcessStartInfo
             {
-                //FileName = exePath,
-                //Arguments = "--hide",
-                //UseShellExecute = true,
-                //WindowStyle = ProcessWindowStyle.Minimized
                 FileName = exePath,
-                Arguments = "--hide", // 使用--server和--hide参数
+                Arguments = "--hide",
                 Verb = "runas",
-                UseShellExecute = false,       // 关键：设置为false以隐藏窗口
-                CreateNoWindow = true,         // 关键：不创建新窗口
-                WindowStyle = ProcessWindowStyle.Hidden // 关键：隐藏窗口样式
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WindowStyle = ProcessWindowStyle.Hidden
             };
             Process.Start(psi);
 
@@ -384,123 +397,5 @@ public sealed class UmiOcrProvider : IOcrProvider
         catch { return false; }
     }
 
-    private static string? ResolveExePath()
-    {
-        var baseDir = AppContext.BaseDirectory;
-
-        // 1) Output/package layout (WPF-Feat aligned)
-        var p1 = Path.Combine(baseDir, "ocr-engine", "Umi-OCR.exe");
-        if (File.Exists(p1)) return p1;
-
-        // 2) Legacy layout (older versions we used)
-        var p2 = Path.Combine(baseDir, "OcrEngine", "umi-ocr", "Umi-OCR.exe");
-        if (File.Exists(p2)) return p2;
-
-        // 3) Dev repo common layouts: repoRoot/ocr-engine/Umi-OCR.exe or repoRoot/ocr-engine/vendor/umi-ocr/Umi-OCR.exe
-        var repoRoot = FindRepoRoot(baseDir);
-        if (repoRoot is not null)
-        {
-            var p3 = Path.Combine(repoRoot, "OcrEngine", "umi-ocr", "Umi-OCR.exe");
-            if (File.Exists(p3)) return p3;
-
-            var p4 = Path.Combine(repoRoot, "ocr-engine", "vendor", "umi-ocr", "Umi-OCR.exe");
-            if (File.Exists(p4)) return p4;
-        }
-
-        return null;
-    }
-
     private sealed record UmiOcrResponse(int code, object? data);
-
-    private static string? PrepareWritableEngineIfPackaged(string? exePath)
-    {
-        if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath))
-        {
-            return null;
-        }
-
-        // If it's not under app base, assume dev mode already writable.
-        var baseDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        var normalizedExe = Path.GetFullPath(exePath);
-        if (!normalizedExe.StartsWith(baseDir, StringComparison.OrdinalIgnoreCase))
-        {
-            return null;
-        }
-
-        // Copy engine to LocalAppData (writable) to avoid issues with MSIX read-only package.
-        // Layout (WPF-Feat aligned): %LocalAppData%\OCRTools\ocr-engine\...
-        var localRoot = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "OCRTools",
-            "ocr-engine");
-
-        try
-        {
-            var sourceDir = Path.GetDirectoryName(normalizedExe);
-            if (string.IsNullOrWhiteSpace(sourceDir) || !Directory.Exists(sourceDir))
-            {
-                return null;
-            }
-
-            var destExe = Path.Combine(localRoot, Path.GetFileName(normalizedExe));
-
-            // Fast path: already copied.
-            if (File.Exists(destExe))
-            {
-                return destExe;
-            }
-
-            CopyDirectory(sourceDir, localRoot);
-            return File.Exists(destExe) ? destExe : null;
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
-    private static void CopyDirectory(string sourceDir, string destDir)
-    {
-        Directory.CreateDirectory(destDir);
-
-        foreach (var file in Directory.EnumerateFiles(sourceDir, "*", SearchOption.TopDirectoryOnly))
-        {
-            var dest = Path.Combine(destDir, Path.GetFileName(file));
-            File.Copy(file, dest, overwrite: true);
-        }
-
-        foreach (var dir in Directory.EnumerateDirectories(sourceDir, "*", SearchOption.TopDirectoryOnly))
-        {
-            var dest = Path.Combine(destDir, Path.GetFileName(dir));
-            CopyDirectory(dir, dest);
-        }
-    }
-
-    private void ResolvePaths()
-    {
-        _exePath = ResolveExePath();
-        _writableExePath = PrepareWritableEngineIfPackaged(_exePath);
-    }
-
-    private static string? FindRepoRoot(string startDir)
-    {
-        try
-        {
-            var dir = new DirectoryInfo(startDir);
-            for (var i = 0; i < 10 && dir is not null; i++)
-            {
-                var ocrEngineDir = Path.Combine(dir.FullName, "ocr-engine");
-                var sln = Path.Combine(dir.FullName, "OCRTools.sln");
-                if (Directory.Exists(ocrEngineDir) || File.Exists(sln))
-                {
-                    return dir.FullName;
-                }
-                dir = dir.Parent;
-            }
-        }
-        catch
-        {
-        }
-        return null;
-    }
 }
