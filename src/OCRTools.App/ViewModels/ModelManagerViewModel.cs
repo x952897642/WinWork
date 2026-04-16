@@ -14,7 +14,7 @@ namespace OCRTools_App.ViewModels;
 public sealed partial class ModelManagerViewModel : ObservableObject
 {
     private readonly Func<string, Task<bool>> _confirmDeleteAsync;
-    private DispatcherQueue? _dispatcherQueue;
+    private readonly DispatcherQueue? _dispatcherQueue;
 
     public ObservableCollection<ModelGroupViewModel> Groups { get; } = [];
 
@@ -31,7 +31,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject
 
     private async Task RefreshAsync()
     {
-        var (bundledGroup, remoteGroup) = await Task.Run(BuildGroups).ConfigureAwait(false);
+        var (bundledGroup, remoteGroup) = await BuildGroupsAsync().ConfigureAwait(false);
 
         void UpdateUi()
         {
@@ -48,17 +48,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject
             UpdateUi();
     }
 
-    public void Refresh()
-    {
-        var (bundledGroup, remoteGroup) = BuildGroups();
-        Groups.Clear();
-        if (bundledGroup.Items.Count > 0)
-            Groups.Add(bundledGroup);
-        if (remoteGroup.Items.Count > 0)
-            Groups.Add(remoteGroup);
-    }
-
-    private (ModelGroupViewModel bundled, ModelGroupViewModel remote) BuildGroups()
+    private async Task<(ModelGroupViewModel bundled, ModelGroupViewModel remote)> BuildGroupsAsync()
     {
         var bundledGroup = new ModelGroupViewModel("内置模型", "bundled");
         var remoteGroup = new ModelGroupViewModel("可下载模型", "remote");
@@ -73,8 +63,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject
         foreach (var row in rows)
         {
             var modelType = typeMap.TryGetValue(row.Id, out var t) ? t : "remote";
-            var readiness = modelManager.GetReadinessAsync(row.Id, CancellationToken.None)
-                .GetAwaiter().GetResult();
+            var readiness = await modelManager.GetReadinessAsync(row.Id, CancellationToken.None).ConfigureAwait(false);
 
             var capturedId = row.Id;
             Func<Task<bool>> confirmDelete = () => _confirmDeleteAsync(capturedId);

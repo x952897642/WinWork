@@ -57,7 +57,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var repo = AppDataSession.InvoiceTemplateRepository;
         if (repo is null)
         {
-            TemplateHintTextBlock.Text = "模板：模板库未初始化";
+            TemplateHintTextBlock.Text = AppResources.Get("Code_InvoiceBatch_TemplateRepoNotInitialized");
             return;
         }
 
@@ -114,12 +114,12 @@ public sealed partial class InvoiceBatchOcrPage : Page
     {
         if (_currentTemplate is null)
         {
-            TemplateHintTextBlock.Text = "模板：未选择";
+            TemplateHintTextBlock.Text = AppResources.Get("Code_InvoiceBatch_TemplateNotSelected");
             _currentTemplateImageSize = null;
             return;
         }
 
-        TemplateHintTextBlock.Text = $"模板：{_currentTemplate.Name}";
+        TemplateHintTextBlock.Text = AppResources.Format("Code_InvoiceBatch_TemplateName", _currentTemplate.Name);
 
         // 将当前条目的字段集合切换为模板字段（保留已有值时按 FieldKey 迁移）
         if (_currentItem is null)
@@ -151,7 +151,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         // 若模板为空，回退全文
         if (_currentItem.Fields.Count == 0)
         {
-            _currentItem.Fields.Add(new InvoiceFieldValue { FieldKey = "_fulltext", DisplayName = "全文", Value = _currentItem.Result?.Text ?? string.Empty });
+            _currentItem.Fields.Add(new InvoiceFieldValue { FieldKey = "_fulltext", DisplayName = AppResources.Get("Code_InvoiceBatch_FullTextField"), Value = _currentItem.Result?.Text ?? string.Empty });
         }
 
         FieldList.ItemsSource = _currentItem.Fields;
@@ -281,7 +281,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         {
             var item = InvoiceBatchItem.FromPdfPlaceholder(file);
             item.Status = BatchItemStatus.Failed;
-            item.ErrorMessage = "PDF 转图片失败：" + ex.Message;
+            item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_PdfToImageFailed") + ex.Message;
             _items.Add(item);
         }
     }
@@ -360,7 +360,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var ct = _runCts.Token;
 
         SetRunningState(true);
-        StatusTextBlock.Text = "正在识别…";
+        StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_OcrRunning");
 
         var success = 0;
         var failed = 0;
@@ -375,7 +375,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 if (bytes is not { Length: > 0 })
                 {
                     item.Status = BatchItemStatus.Failed;
-                    item.ErrorMessage = "图片数据为空";
+                    item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_ImageDataEmpty");
                     failed++;
                     continue;
                 }
@@ -411,13 +411,13 @@ public sealed partial class InvoiceBatchOcrPage : Page
         }
         catch (OperationCanceledException)
         {
-            StatusTextBlock.Text = "已取消。";
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_OcrCancelled");
             wasCancelled = true;
         }
         finally
         {
             SetRunningState(false);
-            StatusTextBlock.Text = $"完成：成功 {success}，失败 {failed}，总计 {_items.Count}";
+            StatusTextBlock.Text = AppResources.Format("Code_InvoiceBatch_OcrComplete", success, failed, _items.Count);
             UpdateExportButtonState();
 
             // 写入历史记录（不影响主流程）
@@ -663,7 +663,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
 
             InvoiceXlsxExporter.Export(_items.Where(x => x.Status == BatchItemStatus.Succeeded).ToList(), stream);
             await TryPersistOperationAsync().ConfigureAwait(true);
-            StatusTextBlock.Text = "已导出 Excel。";
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_ExcelExported");
         }
         catch (Exception ex)
         {
@@ -970,7 +970,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 TemplateId = null,
                 ProviderId = string.IsNullOrWhiteSpace(_lastProviderSettingsId) ? AppSettings.Current.DefaultOcrProviderId : _lastProviderSettingsId,
                 ProviderDisplayName = string.IsNullOrWhiteSpace(_lastProviderDisplayName) ? "-" : _lastProviderDisplayName,
-                Title = $"发票批量（{succeeded.Count}）",
+                Title = AppResources.Format("Code_InvoiceBatch_HistoryTitle", succeeded.Count),
                 Status = "exported",
                 FileCount = _items.Count,
                 SuccessCount = succeeded.Count,

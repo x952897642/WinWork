@@ -47,7 +47,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         var repo = AppDataSession.InvoiceTemplateRepository;
         if (repo is null)
         {
-            StatusTextBlock.Text = "模板库未初始化。";
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_RepoNotInitialized");
             return;
         }
 
@@ -129,7 +129,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         }
 
         var id = Guid.NewGuid().ToString("N");
-        var t = new InvoiceTemplate { Id = id, Name = "默认模板", Fields = new List<InvoiceFieldDefinition>() };
+        var t = new InvoiceTemplate { Id = id, Name = AppResources.Get("Code_InvoiceTemplate_DefaultTemplateName"), Fields = new List<InvoiceFieldDefinition>() };
         await repo.UpsertTemplateAsync(new InvoiceTemplateUpsert
         {
             Id = t.Id,
@@ -172,7 +172,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         {
             PreviewImage.Source = null;
             _sampleImageSize = null;
-            StatusTextBlock.Text = "请选择样例图片。";
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_PleaseSelectSample");
             return;
         }
 
@@ -265,7 +265,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         }
         catch (Exception ex)
         {
-            StatusTextBlock.Text = "选择图片失败：" + ex.Message;
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_PickImageFailed") + ex.Message;
         }
     }
 
@@ -289,7 +289,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         }
         catch (Exception ex)
         {
-            StatusTextBlock.Text = "截图失败：" + ex.Message;
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_CaptureFailed") + ex.Message;
         }
     }
 
@@ -430,7 +430,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
 
         if (w < 6 || h < 6)
         {
-            StatusTextBlock.Text = "框太小，请重新画。";
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_BoxTooSmall");
             return;
         }
 
@@ -455,7 +455,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         _pendingField.Rect = new global::Windows.Foundation.Rect(px, py, pw, ph);
         _fields.Add(_pendingField);
         _pendingField = null;
-        StatusTextBlock.Text = "字段已添加。";
+        StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_FieldAdded");
 
         RedrawRois();
     }
@@ -550,7 +550,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         }
         catch (Exception ex)
         {
-            StatusTextBlock.Text = "保存失败：" + ex.Message;
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_SaveFailed") + ex.Message;
         }
     }
 
@@ -563,7 +563,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
 
     private async Task CreateTemplateByDialogAsync()
     {
-        var name = await PromptAsync("新建模板", "模板名称", "新模板");
+        var name = await PromptAsync(AppResources.Get("Code_InvoiceTemplate_NewTemplateTitle"), AppResources.Get("Code_InvoiceTemplate_TemplateNameLabel"), AppResources.Get("Code_InvoiceTemplate_NewTemplateDefault"));
         if (string.IsNullOrWhiteSpace(name))
         {
             return;
@@ -583,7 +583,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
             return;
         }
 
-        var name = await PromptAsync("重命名模板", "模板名称", _currentTemplate.Name);
+        var name = await PromptAsync(AppResources.Get("Code_InvoiceTemplate_RenameTemplateTitle"), AppResources.Get("Code_InvoiceTemplate_TemplateNameLabel"), _currentTemplate.Name);
         if (string.IsNullOrWhiteSpace(name))
         {
             return;
@@ -598,7 +598,7 @@ public sealed partial class InvoiceTemplateConfigPage : Page
 
         _currentTemplate = renamed;
         RefreshTemplateCombo();
-        StatusTextBlock.Text = "已重命名（请点保存写入数据库）。";
+        StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_TemplateRenamed");
     }
 
     private async Task CreateFieldByDialogAsync()
@@ -608,8 +608,8 @@ public sealed partial class InvoiceTemplateConfigPage : Page
             return;
         }
 
-        var defaultName = $"字段 {_fields.Count + 1}";
-        var displayName = await PromptAsync("新增字段", "字段名称", defaultName);
+        var defaultName = AppResources.Format("Code_InvoiceTemplate_FieldDefaultName", _fields.Count + 1);
+        var displayName = await PromptAsync(AppResources.Get("Code_InvoiceTemplate_AddFieldTitle"), AppResources.Get("Code_InvoiceTemplate_FieldNameLabel"), defaultName);
         if (string.IsNullOrWhiteSpace(displayName))
         {
             return;
@@ -621,9 +621,10 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         {
             FieldKey = key,
             DisplayName = displayName.Trim(),
-            Rect = new global::Windows.Foundation.Rect(0, 0, 0, 0),
+            Rect = default,
         };
-        StatusTextBlock.Text = "请在左侧拖拽画框以完成字段 ROI。";
+
+        StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_DrawRoiHint");
     }
 
     private static string GenerateFieldKey(string displayName, IEnumerable<string> existingKeys)
@@ -669,8 +670,8 @@ public sealed partial class InvoiceTemplateConfigPage : Page
         {
             Title = title,
             Content = tb,
-            PrimaryButtonText = "确定",
-            CloseButtonText = "取消",
+            PrimaryButtonText = AppResources.Get("Code_InvoiceTemplate_Confirm"),
+            CloseButtonText = AppResources.Get("Code_InvoiceTemplate_Cancel"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = XamlRoot,
         };

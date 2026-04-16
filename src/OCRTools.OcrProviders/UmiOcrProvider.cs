@@ -41,11 +41,15 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     private string GetExePath()
     {
-        var path = _modelManager.GetResolvedModelPath("umi-ocr");
-        if (path is null)
-            throw new InvalidOperationException(
-                "Umi-OCR 引擎未安装，请前往模型管理页面下载。");
-        return path;
+        // 优先找已安装的版本（paddle 优先，其次 rapid）
+        foreach (var id in new[] { "umi-ocr-paddle", "umi-ocr-rapid" })
+        {
+            var path = _modelManager.GetResolvedModelPath(id);
+            if (path is not null)
+                return path;
+        }
+        throw new InvalidOperationException(
+            "Umi-OCR 引擎未安装，请前往模型管理页面下载。");
     }
 
     public async Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)

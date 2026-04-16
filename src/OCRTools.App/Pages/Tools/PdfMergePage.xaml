@@ -18,11 +18,11 @@
 
             <!-- 标题区 -->
             <StackPanel Spacing="4">
-                <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="PDF 合并" />
+                <TextBlock x:Uid="PdfMergeTitle" Style="{ThemeResource TitleTextBlockStyle}" />
                 <TextBlock
+                    x:Uid="PdfMergeSubtitle"
                     FontSize="13"
-                    Opacity="0.55"
-                    Text="批量选择多个 PDF 文件，拖拽调整合并顺序，一键合并为单个 PDF 文件。" />
+                    Opacity="0.55" />
             </StackPanel>
 
             <!-- 工具栏卡片 -->
@@ -31,20 +31,20 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button
                             x:Name="AddFilesButton"
+                            x:Uid="PdfMergeAddFiles"
                             MinHeight="34"
-                            Click="AddFilesButton_Click"
-                            Content="添加文件" />
+                            Click="AddFilesButton_Click" />
                         <Button
                             x:Name="ClearAllButton"
+                            x:Uid="PdfMergeClearAll"
                             MinHeight="34"
                             Click="ClearAllButton_Click"
-                            Content="清空"
                             IsEnabled="False" />
                         <Button
                             x:Name="MergeButton"
+                            x:Uid="PdfMergeMerge"
                             MinHeight="34"
                             Click="MergeButton_Click"
-                            Content="合并"
                             IsEnabled="False"
                             Style="{ThemeResource AccentButtonStyle}" />
                     </StackPanel>
@@ -66,7 +66,7 @@
                         Grid.Row="0"
                         FontWeight="SemiBold"
                         Style="{ThemeResource SubtitleTextBlockStyle}"
-                        Text="文件列表" />
+                        x:Uid="PdfMergeFileListHeader" />
 
                     <!-- 进度条（合并时显示） -->
                     <ProgressBar
@@ -83,7 +83,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Opacity="0.45"
-                            Text="点击「添加文件」选择 PDF 文件" />
+                            x:Uid="PdfMergePlaceholder" />
 
                         <ListView
                             x:Name="ItemList"
@@ -136,7 +136,7 @@
                                             VerticalAlignment="Center"
                                             Click="DeleteItemButton_Click"
                                             Tag="{x:Bind FilePath, Mode=OneTime}"
-                                            ToolTipService.ToolTip="移除">
+                                            x:Uid="PdfMergeRemoveButton">
                                             <FontIcon FontSize="12" Glyph="&#xE711;" />
                                         </Button>
                                     </Grid>

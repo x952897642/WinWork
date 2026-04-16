@@ -224,7 +224,7 @@ public sealed partial class RichTextEditorWindow : Window
             switch (format)
             {
                 case "docx":
-                    picker.FileTypeChoices.Add("Word 文档", new[] { ".docx" });
+                    picker.FileTypeChoices.Add(AppResources.Get("RichEditor_WordFileType"), new[] { ".docx" });
                     picker.DefaultFileExtension = ".docx";
                     break;
                 case "md":
@@ -232,7 +232,7 @@ public sealed partial class RichTextEditorWindow : Window
                     picker.DefaultFileExtension = ".md";
                     break;
                 default:
-                    picker.FileTypeChoices.Add("纯文本", new[] { ".txt" });
+                    picker.FileTypeChoices.Add(AppResources.Get("Code_RichEditor_PureTextFileType"), new[] { ".txt" });
                     picker.DefaultFileExtension = ".txt";
                     break;
             }

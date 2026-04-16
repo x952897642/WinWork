@@ -310,4 +310,173 @@
   <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>Model ready</value></data>
   <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>You can plug in invoice structuring and other tasks here.</value></data>
   <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>Test ONNX session</value></data>
+
+  <!-- InvoiceBatchOcrPage -->
+  <data name="InvoiceBatchTitle.Text" xml:space="preserve"><value>Invoice Batch OCR</value></data>
+  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve"><value>Import images or PDFs, recognize by template fields, and export to Excel. Uses the default OCR engine from Settings.</value></data>
+  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve"><value>Import files</value></data>
+  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve"><value>Remove selected</value></data>
+  <data name="InvoiceBatchClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
+  <data name="InvoiceBatchStart.Content" xml:space="preserve"><value>Start</value></data>
+  <data name="InvoiceBatchCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve"><value>Export Excel</value></data>
+  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve"><value>Template</value></data>
+  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve"><value>Template settings</value></data>
+  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve"><value>File queue</value></data>
+  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve"><value>Preview &amp; fields</value></data>
+  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve"><value>Template: not selected (using default)</value></data>
+  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve"><value>Field</value></data>
+  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve"><value>Value (editable)</value></data>
+  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve"><value>Conf.</value></data>
+  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve"><value>Field name</value></data>
+  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve"><value>Save template</value></data>
+  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve"><value>Template: repository not initialized</value></data>
+  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve"><value>Template: not selected</value></data>
+  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve"><value>Template: {0}</value></data>
+  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve"><value>Full text</value></data>
+  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve"><value>Recognizing…</value></data>
+  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve"><value>Image data is empty</value></data>
+  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve"><value>Done: {0} succeeded, {1} failed, {2} total</value></data>
+  <data name="Code_InvoiceBatch_Exported" xml:space="preserve"><value>Exported to Excel.</value></data>
+  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve"><value>PDF conversion failed: </value></data>
+
+  <!-- InvoiceTemplateConfigPage -->
+  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve"><value>Template Configuration</value></data>
+  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve"><value>Draw field regions on the left image; manage templates and fields on the right.</value></data>
+  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve"><value>-</value></data>
+  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve"><value>+</value></data>
+  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve"><value>Fit</value></data>
+  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve"><value>Pick sample image</value></data>
+  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve"><value>Capture sample</value></data>
+  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve"><value>Template</value></data>
+  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve"><value>New</value></data>
+  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve"><value>Rename</value></data>
+  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve"><value>Fields</value></data>
+  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve"><value>Add field (click here first, then draw on left)</value></data>
+  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve"><value>Field name</value></data>
+  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve"><value>Save template</value></data>
+  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve"><value>Template repository not initialized.</value></data>
+  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve"><value>Default Template</value></data>
+  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve"><value>Please select a sample image.</value></data>
+  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve"><value></value></data>
+  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve"><value>Failed to pick image: </value></data>
+  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve"><value>Capture failed: </value></data>
+  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve"><value>Please select or create a template first.</value></data>
+  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve"><value>Box too small, please redraw.</value></data>
+  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve"><value>Field added.</value></data>
+  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve"><value>Please select or create a template first.</value></data>
+  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve"><value>Save failed: </value></data>
+  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve"><value>New template</value></data>
+  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve"><value>Template name</value></data>
+  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve"><value>New template</value></data>
+  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve"><value>Template created (click save to write to database).</value></data>
+  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve"><value>Rename template</value></data>
+  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve"><value>Renamed (click save to write to database).</value></data>
+  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve"><value>Field {0}</value></data>
+  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve"><value>Add field</value></data>
+  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve"><value>Field name</value></data>
+  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve"><value>Please draw a box on the left to complete the field ROI.</value></data>
+  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve"><value>OK</value></data>
+  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve"><value>OK</value></data>
+  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <!-- PdfMergePage -->
+  <data name="PdfMergeTitle.Text" xml:space="preserve"><value>PDF Merge</value></data>
+  <data name="PdfMergeSubtitle.Text" xml:space="preserve"><value>Select multiple PDF files, drag to reorder, and merge into a single PDF.</value></data>
+  <data name="PdfMergeAddFiles.Content" xml:space="preserve"><value>Add files</value></data>
+  <data name="PdfMergeClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
+  <data name="PdfMergeMerge.Content" xml:space="preserve"><value>Merge</value></data>
+  <data name="PdfMergeFileListHeader.Text" xml:space="preserve"><value>File list</value></data>
+  <data name="PdfMergePlaceholder.Text" xml:space="preserve"><value>Click "Add files" to select PDF files</value></data>
+  <data name="PdfMergeRemoveTooltip" xml:space="preserve"><value>Remove</value></data>
+  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Remove</value></data>
+  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve"><value>{0} files, {1} pages</value></data>
+  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve"><value>Cannot read page count</value></data>
+  <data name="Code_PdfMerge_Merging" xml:space="preserve"><value>Merging…</value></data>
+  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve"><value>Merging… ({0}/{1})</value></data>
+  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve"><value>Merge failed: </value></data>
+  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve"><value>Merged {0} files, {1} pages, saved to {2}</value></data>
+  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve"><value>Failed to load history</value></data>
+  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve"><value>All history files are unavailable</value></data>
+  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve"><value>{0} files unavailable, skipped</value></data>
+  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve"><value>PDF files</value></data>
+
+  <!-- PdfToImagePage -->
+  <data name="PdfToImageTitle.Text" xml:space="preserve"><value>PDF to Image</value></data>
+  <data name="PdfToImageSubtitle.Text" xml:space="preserve"><value>Select multiple PDF files, configure output format/DPI/color mode, and convert to images.</value></data>
+  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve"><value>Output format</value></data>
+  <data name="PdfToImageDpiLabel.Text" xml:space="preserve"><value>Resolution (DPI)</value></data>
+  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve"><value>Color mode</value></data>
+  <data name="PdfToImageSeparatePages.Content" xml:space="preserve"><value>Separate pages</value></data>
+  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve"><value>Merged long image</value></data>
+  <data name="PdfToImageAddFiles.Content" xml:space="preserve"><value>Add files</value></data>
+  <data name="PdfToImageClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
+  <data name="PdfToImageConvert.Content" xml:space="preserve"><value>Convert</value></data>
+  <data name="PdfToImageCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PdfToImageFileListHeader.Text" xml:space="preserve"><value>File list</value></data>
+  <data name="PdfToImagePlaceholder.Text" xml:space="preserve"><value>Click "Add files" or drag PDFs here</value></data>
+  <data name="PdfToImageRemoveTooltip" xml:space="preserve"><value>Remove</value></data>
+  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Remove</value></data>
+  <data name="PdfToImageFormatJpg.Content" xml:space="preserve"><value>JPG</value></data>
+  <data name="PdfToImageFormatPng.Content" xml:space="preserve"><value>PNG</value></data>
+  <data name="PdfToImageFormatBmp.Content" xml:space="preserve"><value>BMP</value></data>
+  <data name="PdfToImageColorRgb.Content" xml:space="preserve"><value>RGB</value></data>
+  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve"><value>Grayscale</value></data>
+  <data name="PdfToImageColorCmyk.Content" xml:space="preserve"><value>CMYK</value></data>
+  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve"><value>{0} files, {1} pages</value></data>
+  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve"><value>Cannot read page count</value></data>
+  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve"><value>Add PDF files</value></data>
+  <data name="Code_PdfToImage_Converting" xml:space="preserve"><value>Converting {0}/{1}, ETA {2:D2}:{3:D2}</value></data>
+  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve"><value>Cancelled: {0} done, {1} cancelled</value></data>
+  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve"><value>Complete: {0} succeeded, {1} failed, output: {2}</value></data>
+  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve"><value>No write permission: </value></data>
+  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve"><value>Disk write failed (possibly out of space): </value></data>
+  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve"><value>All history files are unavailable</value></data>
+  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve"><value>{0} files unavailable, skipped</value></data>
+
+  <!-- ModelManagerPage -->
+  <data name="ModelManagerTitle.Text" xml:space="preserve"><value>Models</value></data>
+  <data name="ModelManagerRefresh.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="ModelManagerDownload.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="ModelManagerDelete.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="Code_ModelManager_BundledGroup" xml:space="preserve"><value>Built-in models</value></data>
+  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve"><value>Downloadable models</value></data>
+  <data name="Code_ModelManager_StatusReady" xml:space="preserve"><value>Installed</value></data>
+  <data name="Code_ModelManager_StatusMissing" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve"><value>Corrupt</value></data>
+  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve"><value>Unknown</value></data>
+
+  <!-- ScreenshotRegionWindow -->
+  <data name="ScreenshotRegionTitle" xml:space="preserve"><value>Region Screenshot</value></data>
+  <data name="ScreenshotRegionHint.Text" xml:space="preserve"><value>Drag to select region, release to finish; Esc / right-click to cancel</value></data>
+
+  <!-- RichTextEditorWindow -->
+  <data name="RichEditorWindowTitle.Title" xml:space="preserve"><value>Rich Text Editor</value></data>
+  <data name="RichEditorTitle.Title" xml:space="preserve"><value>Rich Text Editor</value></data>
+  <data name="RichEditorBold.Label" xml:space="preserve"><value>Bold</value></data>
+  <data name="RichEditorItalic.Label" xml:space="preserve"><value>Italic</value></data>
+  <data name="RichEditorUnderline.Label" xml:space="preserve"><value>Underline</value></data>
+  <data name="RichEditorAlignLeft.Label" xml:space="preserve"><value>Align left</value></data>
+  <data name="RichEditorAlignCenter.Label" xml:space="preserve"><value>Center</value></data>
+  <data name="RichEditorAlignRight.Label" xml:space="preserve"><value>Align right</value></data>
+  <data name="RichEditorUndo.Label" xml:space="preserve"><value>Undo</value></data>
+  <data name="RichEditorRedo.Label" xml:space="preserve"><value>Redo</value></data>
+  <data name="RichEditorCopyAll.Text" xml:space="preserve"><value>Copy all</value></data>
+  <data name="RichEditorExportTxt.Text" xml:space="preserve"><value>Export TXT</value></data>
+  <data name="RichEditorExportTxtItem.Text" xml:space="preserve"><value>Export as TXT</value></data>
+  <data name="RichEditorExportWordItem.Text" xml:space="preserve"><value>Export as Word (.docx)</value></data>
+  <data name="RichEditorExportMdItem.Text" xml:space="preserve"><value>Export as Markdown (.md)</value></data>
+  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve"><value>{0} characters</value></data>
+  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve"><value>Plain text</value></data>
+  <data name="RichEditor_WordFileType" xml:space="preserve"><value>Word document</value></data>
+
+  <!-- SampleToolPage -->
+  <data name="SampleToolTitle.Text" xml:space="preserve"><value>Sample Tool</value></data>
+  <data name="SampleToolSubtitle.Text" xml:space="preserve"><value>For validating the tool system and navigation. Will be replaced/extended by actual OCR tools.</value></data>
 </root>

@@ -311,4 +311,173 @@
   <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>模型已就绪</value></data>
   <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>可以接入发票结构化等后续能力。</value></data>
   <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>测试 ONNX 会话</value></data>
+
+  <!-- InvoiceBatchOcrPage -->
+  <data name="InvoiceBatchTitle.Text" xml:space="preserve"><value>发票批量识别</value></data>
+  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve"><value>导入图片或 PDF，按模板字段批量识别并导出 Excel。OCR 引擎将使用设置页的默认项。</value></data>
+  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve"><value>导入文件</value></data>
+  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve"><value>移除选中</value></data>
+  <data name="InvoiceBatchClearAll.Content" xml:space="preserve"><value>清空</value></data>
+  <data name="InvoiceBatchStart.Content" xml:space="preserve"><value>开始识别</value></data>
+  <data name="InvoiceBatchCancel.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve"><value>导出 Excel</value></data>
+  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve"><value>模板</value></data>
+  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve"><value>模板设置</value></data>
+  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve"><value>文件队列</value></data>
+  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve"><value>预览与字段</value></data>
+  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve"><value>模板：未选择（先用默认占位）</value></data>
+  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve"><value>字段</value></data>
+  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve"><value>识别值（可编辑）</value></data>
+  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve"><value>置信</value></data>
+  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve"><value>字段名称</value></data>
+  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve"><value>保存模板</value></data>
+  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve"><value>模板：模板库未初始化</value></data>
+  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve"><value>模板：未选择</value></data>
+  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve"><value>模板：{0}</value></data>
+  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve"><value>全文</value></data>
+  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve"><value>正在识别…</value></data>
+  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve"><value>图片数据为空</value></data>
+  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve"><value>已取消。</value></data>
+  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve"><value>完成：成功 {0}，失败 {1}，总计 {2}</value></data>
+  <data name="Code_InvoiceBatch_Exported" xml:space="preserve"><value>已导出 Excel。</value></data>
+  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve"><value>PDF 转图片失败：</value></data>
+
+  <!-- InvoiceTemplateConfigPage -->
+  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve"><value>模板配置</value></data>
+  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve"><value>在左侧图片上拖拽画框定义字段区域；右侧管理模板与字段。</value></data>
+  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve"><value>-</value></data>
+  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve"><value>+</value></data>
+  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve"><value>适配</value></data>
+  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve"><value>选择样例图片</value></data>
+  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve"><value>截图取样</value></data>
+  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve"><value>模板</value></data>
+  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve"><value>新建</value></data>
+  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve"><value>重命名</value></data>
+  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve"><value>字段</value></data>
+  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve"><value>新增字段（先点这里，再去左侧画框）</value></data>
+  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve"><value>字段名称</value></data>
+  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve"><value>保存模板</value></data>
+  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve"><value>模板库未初始化。</value></data>
+  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve"><value>默认模板</value></data>
+  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve"><value>请选择样例图片。</value></data>
+  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve"><value></value></data>
+  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve"><value>选择图片失败：</value></data>
+  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve"><value>截图失败：</value></data>
+  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve"><value>请先选择或新建模板。</value></data>
+  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve"><value>框太小，请重新画。</value></data>
+  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve"><value>字段已添加。</value></data>
+  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve"><value>请先选择或新建模板。</value></data>
+  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve"><value>已保存。</value></data>
+  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve"><value>保存失败：</value></data>
+  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve"><value>新建模板</value></data>
+  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve"><value>模板名称</value></data>
+  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve"><value>新模板</value></data>
+  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve"><value>已创建模板（请点保存写入数据库）。</value></data>
+  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve"><value>重命名模板</value></data>
+  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve"><value>已重命名（请点保存写入数据库）。</value></data>
+  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve"><value>字段 {0}</value></data>
+  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve"><value>新增字段</value></data>
+  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve"><value>字段名称</value></data>
+  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve"><value>请在左侧拖拽画框以完成字段 ROI。</value></data>
+  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve"><value>确定</value></data>
+  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve"><value>确定</value></data>
+  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve"><value>取消</value></data>
+
+  <!-- PdfMergePage -->
+  <data name="PdfMergeTitle.Text" xml:space="preserve"><value>PDF 合并</value></data>
+  <data name="PdfMergeSubtitle.Text" xml:space="preserve"><value>批量选择多个 PDF 文件，拖拽调整合并顺序，一键合并为单个 PDF 文件。</value></data>
+  <data name="PdfMergeAddFiles.Content" xml:space="preserve"><value>添加文件</value></data>
+  <data name="PdfMergeClearAll.Content" xml:space="preserve"><value>清空</value></data>
+  <data name="PdfMergeMerge.Content" xml:space="preserve"><value>合并</value></data>
+  <data name="PdfMergeFileListHeader.Text" xml:space="preserve"><value>文件列表</value></data>
+  <data name="PdfMergePlaceholder.Text" xml:space="preserve"><value>点击「添加文件」选择 PDF 文件</value></data>
+  <data name="PdfMergeRemoveTooltip" xml:space="preserve"><value>移除</value></data>
+  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>移除</value></data>
+  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve"><value>共 {0} 个文件，{1} 页</value></data>
+  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve"><value>无法读取页数</value></data>
+  <data name="Code_PdfMerge_Merging" xml:space="preserve"><value>正在合并…</value></data>
+  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve"><value>正在合并… ({0}/{1})</value></data>
+  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve"><value>合并失败：</value></data>
+  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve"><value>已合并 {0} 个文件，共 {1} 页，已保存至 {2}</value></data>
+  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve"><value>历史记录加载失败</value></data>
+  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve"><value>所有历史文件均已无法找到</value></data>
+  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve"><value>{0} 个文件已无法找到，已跳过</value></data>
+  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve"><value>PDF 文件</value></data>
+
+  <!-- PdfToImagePage -->
+  <data name="PdfToImageTitle.Text" xml:space="preserve"><value>PDF 转图片</value></data>
+  <data name="PdfToImageSubtitle.Text" xml:space="preserve"><value>批量选择多个 PDF 文件，配置输出格式、分辨率和色彩模式，一键转换为图片文件。</value></data>
+  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve"><value>输出格式</value></data>
+  <data name="PdfToImageDpiLabel.Text" xml:space="preserve"><value>分辨率 (DPI)</value></data>
+  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve"><value>色彩模式</value></data>
+  <data name="PdfToImageSeparatePages.Content" xml:space="preserve"><value>每页独立图片</value></data>
+  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve"><value>合并为长图</value></data>
+  <data name="PdfToImageAddFiles.Content" xml:space="preserve"><value>添加文件</value></data>
+  <data name="PdfToImageClearAll.Content" xml:space="preserve"><value>清空</value></data>
+  <data name="PdfToImageConvert.Content" xml:space="preserve"><value>开始转换</value></data>
+  <data name="PdfToImageCancel.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="PdfToImageFileListHeader.Text" xml:space="preserve"><value>文件列表</value></data>
+  <data name="PdfToImagePlaceholder.Text" xml:space="preserve"><value>点击「添加文件」或将 PDF 拖入此处</value></data>
+  <data name="PdfToImageRemoveTooltip" xml:space="preserve"><value>移除</value></data>
+  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>移除</value></data>
+  <data name="PdfToImageFormatJpg.Content" xml:space="preserve"><value>JPG</value></data>
+  <data name="PdfToImageFormatPng.Content" xml:space="preserve"><value>PNG</value></data>
+  <data name="PdfToImageFormatBmp.Content" xml:space="preserve"><value>BMP</value></data>
+  <data name="PdfToImageColorRgb.Content" xml:space="preserve"><value>RGB</value></data>
+  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve"><value>灰度</value></data>
+  <data name="PdfToImageColorCmyk.Content" xml:space="preserve"><value>CMYK</value></data>
+  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve"><value>共 {0} 个文件，{1} 页</value></data>
+  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve"><value>无法读取页数</value></data>
+  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve"><value>添加 PDF 文件</value></data>
+  <data name="Code_PdfToImage_Converting" xml:space="preserve"><value>正在转换 {0}/{1}，预计剩余 {2:D2}:{3:D2}</value></data>
+  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve"><value>已取消：已完成 {0} 个，已取消 {1} 个</value></data>
+  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve"><value>转换完成：成功 {0} 个，失败 {1} 个，输出目录：{2}</value></data>
+  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve"><value>输出目录无写入权限：</value></data>
+  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve"><value>磁盘写入失败（可能磁盘空间不足）：</value></data>
+  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve"><value>所有历史文件均已无法找到</value></data>
+  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve"><value>{0} 个文件已无法找到，已跳过</value></data>
+
+  <!-- ModelManagerPage -->
+  <data name="ModelManagerTitle.Text" xml:space="preserve"><value>模型管理</value></data>
+  <data name="ModelManagerRefresh.Content" xml:space="preserve"><value>刷新</value></data>
+  <data name="ModelManagerDownload.Content" xml:space="preserve"><value>下载</value></data>
+  <data name="ModelManagerDelete.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="Code_ModelManager_BundledGroup" xml:space="preserve"><value>内置模型</value></data>
+  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve"><value>可下载模型</value></data>
+  <data name="Code_ModelManager_StatusReady" xml:space="preserve"><value>已安装</value></data>
+  <data name="Code_ModelManager_StatusMissing" xml:space="preserve"><value>未安装</value></data>
+  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve"><value>损坏</value></data>
+  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve"><value>未知</value></data>
+
+  <!-- ScreenshotRegionWindow -->
+  <data name="ScreenshotRegionTitle" xml:space="preserve"><value>框选截图</value></data>
+  <data name="ScreenshotRegionHint.Text" xml:space="preserve"><value>拖动框选区域，松开完成；Esc / 右键 取消</value></data>
+
+  <!-- RichTextEditorWindow -->
+  <data name="RichEditorWindowTitle.Title" xml:space="preserve"><value>富文本编辑器</value></data>
+  <data name="RichEditorTitle.Title" xml:space="preserve"><value>富文本编辑器</value></data>
+  <data name="RichEditorBold.Label" xml:space="preserve"><value>粗体</value></data>
+  <data name="RichEditorItalic.Label" xml:space="preserve"><value>斜体</value></data>
+  <data name="RichEditorUnderline.Label" xml:space="preserve"><value>下划线</value></data>
+  <data name="RichEditorAlignLeft.Label" xml:space="preserve"><value>左对齐</value></data>
+  <data name="RichEditorAlignCenter.Label" xml:space="preserve"><value>居中</value></data>
+  <data name="RichEditorAlignRight.Label" xml:space="preserve"><value>右对齐</value></data>
+  <data name="RichEditorUndo.Label" xml:space="preserve"><value>撤销</value></data>
+  <data name="RichEditorRedo.Label" xml:space="preserve"><value>重做</value></data>
+  <data name="RichEditorCopyAll.Text" xml:space="preserve"><value>复制全文</value></data>
+  <data name="RichEditorExportTxt.Text" xml:space="preserve"><value>导出 TXT</value></data>
+  <data name="RichEditorExportTxtItem.Text" xml:space="preserve"><value>导出为 TXT</value></data>
+  <data name="RichEditorExportWordItem.Text" xml:space="preserve"><value>导出为 Word (.docx)</value></data>
+  <data name="RichEditorExportMdItem.Text" xml:space="preserve"><value>导出为 Markdown (.md)</value></data>
+  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve"><value>{0} 字符</value></data>
+  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve"><value>纯文本</value></data>
+  <data name="RichEditor_WordFileType" xml:space="preserve"><value>Word 文档</value></data>
+
+  <!-- SampleToolPage -->
+  <data name="SampleToolTitle.Text" xml:space="preserve"><value>示例工具</value></data>
+  <data name="SampleToolSubtitle.Text" xml:space="preserve"><value>用于验证工具系统与导航，后续会被真正的 OCR 工具替换/扩展。</value></data>
 </root>

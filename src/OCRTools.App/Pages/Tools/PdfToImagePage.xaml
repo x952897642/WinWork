@@ -18,11 +18,11 @@
 
             <!-- 标题区 -->
             <StackPanel Spacing="4">
-                <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="PDF 转图片" />
+                <TextBlock x:Uid="PdfToImageTitle" Style="{ThemeResource TitleTextBlockStyle}" />
                 <TextBlock
+                    x:Uid="PdfToImageSubtitle"
                     FontSize="13"
-                    Opacity="0.55"
-                    Text="批量选择多个 PDF 文件，配置输出格式、分辨率和色彩模式，一键转换为图片文件。" />
+                    Opacity="0.55" />
             </StackPanel>
 
             <!-- 转换选项卡片 -->
@@ -32,16 +32,16 @@
                     <!-- 第一行：格式、DPI、色彩模式 -->
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <StackPanel Spacing="4">
-                            <TextBlock FontSize="12" Opacity="0.7" Text="输出格式" />
+                            <TextBlock x:Uid="PdfToImageOutputFormatLabel" FontSize="12" Opacity="0.7" />
                             <ComboBox x:Name="FormatComboBox" MinWidth="120">
-                                <ComboBoxItem Content="JPG" Tag="Jpg" />
-                                <ComboBoxItem Content="PNG" Tag="Png" />
-                                <ComboBoxItem Content="BMP" Tag="Bmp" />
+                                <ComboBoxItem x:Uid="PdfToImageFormatJpg" Tag="Jpg" />
+                                <ComboBoxItem x:Uid="PdfToImageFormatPng" Tag="Png" />
+                                <ComboBoxItem x:Uid="PdfToImageFormatBmp" Tag="Bmp" />
                             </ComboBox>
                         </StackPanel>
 
                         <StackPanel Spacing="4">
-                            <TextBlock FontSize="12" Opacity="0.7" Text="分辨率 (DPI)" />
+                            <TextBlock x:Uid="PdfToImageDpiLabel" FontSize="12" Opacity="0.7" />
                             <NumberBox
                                 x:Name="DpiNumberBox"
                                 MinWidth="120"
@@ -53,11 +53,11 @@
                         </StackPanel>
 
                         <StackPanel Spacing="4">
-                            <TextBlock FontSize="12" Opacity="0.7" Text="色彩模式" />
+                            <TextBlock x:Uid="PdfToImageColorModeLabel" FontSize="12" Opacity="0.7" />
                             <ComboBox x:Name="ColorModeComboBox" MinWidth="120">
-                                <ComboBoxItem Content="RGB" Tag="Rgb" />
-                                <ComboBoxItem Content="灰度" Tag="Grayscale" />
-                                <ComboBoxItem Content="CMYK" Tag="Cmyk" />
+                                <ComboBoxItem x:Uid="PdfToImageColorRgb" Tag="Rgb" />
+                                <ComboBoxItem x:Uid="PdfToImageColorGrayscale" Tag="Grayscale" />
+                                <ComboBoxItem x:Uid="PdfToImageColorCmyk" Tag="Cmyk" />
                             </ComboBox>
                         </StackPanel>
                     </StackPanel>
@@ -66,12 +66,12 @@
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <RadioButton
                             x:Name="SeparatePagesRadio"
-                            Content="每页独立图片"
+                            x:Uid="PdfToImageSeparatePages"
                             GroupName="PageMode"
                             IsChecked="True" />
                         <RadioButton
                             x:Name="MergedLongImageRadio"
-                            Content="合并为长图"
+                            x:Uid="PdfToImageMergedLongImage"
                             GroupName="PageMode" />
                     </StackPanel>
 
@@ -84,27 +84,27 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button
                             x:Name="AddFilesButton"
+                            x:Uid="PdfToImageAddFiles"
                             MinHeight="34"
-                            Click="AddFilesButton_Click"
-                            Content="添加文件" />
+                            Click="AddFilesButton_Click" />
                         <Button
                             x:Name="ClearAllButton"
+                            x:Uid="PdfToImageClearAll"
                             MinHeight="34"
                             Click="ClearAllButton_Click"
-                            Content="清空"
                             IsEnabled="False" />
                         <Button
                             x:Name="ConvertButton"
+                            x:Uid="PdfToImageConvert"
                             MinHeight="34"
                             Click="ConvertButton_Click"
-                            Content="开始转换"
                             IsEnabled="False"
                             Style="{ThemeResource AccentButtonStyle}" />
                         <Button
                             x:Name="CancelButton"
+                            x:Uid="PdfToImageCancel"
                             MinHeight="34"
                             Click="CancelButton_Click"
-                            Content="取消"
                             Visibility="Collapsed" />
                     </StackPanel>
                 </ScrollViewer>
@@ -125,7 +125,7 @@
                         Grid.Row="0"
                         FontWeight="SemiBold"
                         Style="{ThemeResource SubtitleTextBlockStyle}"
-                        Text="文件列表" />
+                        x:Uid="PdfToImageFileListHeader" />
 
                     <!-- 进度条（转换时显示） -->
                     <ProgressBar
@@ -143,7 +143,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Opacity="0.45"
-                            Text="点击「添加文件」或将 PDF 拖入此处" />
+                            x:Uid="PdfToImagePlaceholder" />
 
                         <ListView
                             x:Name="ItemList"
@@ -204,7 +204,7 @@
                                             VerticalAlignment="Center"
                                             Click="DeleteItemButton_Click"
                                             Tag="{x:Bind FilePath, Mode=OneTime}"
-                                            ToolTipService.ToolTip="移除">
+                                            x:Uid="PdfToImageRemoveButton">
                                             <FontIcon FontSize="12" Glyph="&#xE711;" />
                                         </Button>
                                     </Grid>

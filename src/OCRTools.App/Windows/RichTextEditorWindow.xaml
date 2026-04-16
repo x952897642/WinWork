@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="富文本编辑器"
+    x:Uid="RichEditorWindowTitle"
     mc:Ignorable="d">
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -24,7 +24,7 @@
         <TitleBar
             x:Name="AppTitleBar"
             Grid.Row="0"
-            Title="富文本编辑器">
+            x:Uid="RichEditorTitle">
             <TitleBar.IconSource>
                 <FontIconSource Glyph="&#xE8A5;" />
             </TitleBar.IconSource>
@@ -39,17 +39,17 @@
             HorizontalAlignment="Left"
             Padding="8,0">
 
-            <AppBarButton x:Name="BoldButton" Icon="Bold" Label="粗体" Click="BoldButton_Click">
+            <AppBarButton x:Name="BoldButton" x:Uid="RichEditorBold" Icon="Bold" Click="BoldButton_Click">
                 <AppBarButton.KeyboardAccelerators>
                     <KeyboardAccelerator Modifiers="Control" Key="B" />
                 </AppBarButton.KeyboardAccelerators>
             </AppBarButton>
-            <AppBarButton x:Name="ItalicButton" Icon="Italic" Label="斜体" Click="ItalicButton_Click">
+            <AppBarButton x:Name="ItalicButton" x:Uid="RichEditorItalic" Icon="Italic" Click="ItalicButton_Click">
                 <AppBarButton.KeyboardAccelerators>
                     <KeyboardAccelerator Modifiers="Control" Key="I" />
                 </AppBarButton.KeyboardAccelerators>
             </AppBarButton>
-            <AppBarButton x:Name="UnderlineButton" Icon="Underline" Label="下划线" Click="UnderlineButton_Click">
+            <AppBarButton x:Name="UnderlineButton" x:Uid="RichEditorUnderline" Icon="Underline" Click="UnderlineButton_Click">
                 <AppBarButton.KeyboardAccelerators>
                     <KeyboardAccelerator Modifiers="Control" Key="U" />
                 </AppBarButton.KeyboardAccelerators>
@@ -82,17 +82,17 @@
             <AppBarSeparator />
 
             <!-- 对齐 -->
-            <AppBarButton x:Name="AlignLeftButton" Label="左对齐" Click="AlignLeftButton_Click">
+            <AppBarButton x:Name="AlignLeftButton" x:Uid="RichEditorAlignLeft" Click="AlignLeftButton_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE8E4;" />
                 </AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton x:Name="AlignCenterButton" Label="居中" Click="AlignCenterButton_Click">
+            <AppBarButton x:Name="AlignCenterButton" x:Uid="RichEditorAlignCenter" Click="AlignCenterButton_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE8E3;" />
                 </AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton x:Name="AlignRightButton" Label="右对齐" Click="AlignRightButton_Click">
+            <AppBarButton x:Name="AlignRightButton" x:Uid="RichEditorAlignRight" Click="AlignRightButton_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE8E2;" />
                 </AppBarButton.Icon>
@@ -101,12 +101,12 @@
             <AppBarSeparator />
 
             <!-- 撤销/重做 -->
-            <AppBarButton x:Name="UndoButton" Icon="Undo" Label="撤销" Click="UndoButton_Click">
+            <AppBarButton x:Name="UndoButton" x:Uid="RichEditorUndo" Icon="Undo" Click="UndoButton_Click">
                 <AppBarButton.KeyboardAccelerators>
                     <KeyboardAccelerator Modifiers="Control" Key="Z" />
                 </AppBarButton.KeyboardAccelerators>
             </AppBarButton>
-            <AppBarButton x:Name="RedoButton" Icon="Redo" Label="重做" Click="RedoButton_Click">
+            <AppBarButton x:Name="RedoButton" x:Uid="RichEditorRedo" Icon="Redo" Click="RedoButton_Click">
                 <AppBarButton.KeyboardAccelerators>
                     <KeyboardAccelerator Modifiers="Control" Key="Y" />
                 </AppBarButton.KeyboardAccelerators>
@@ -145,14 +145,14 @@
                 VerticalAlignment="Center"
                 Opacity="0.6"
                 FontSize="12"
-                Text="0 字符" />
+                x:Uid="RichEditorCharCount" />
 
             <!-- 操作按钮 -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                 <Button x:Name="CopyAllButton" Click="CopyAllButton_Click">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE8C8;" FontSize="14" />
-                        <TextBlock x:Name="CopyAllText" Text="复制全文" />
+                        <TextBlock x:Name="CopyAllText" x:Uid="RichEditorCopyAll" />
                     </StackPanel>
                 </Button>
 
@@ -160,22 +160,22 @@
                     <SplitButton.Content>
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE74E;" FontSize="14" />
-                            <TextBlock x:Name="ExportTxtText" Text="导出 TXT" />
+                            <TextBlock x:Name="ExportTxtText" x:Uid="RichEditorExportTxt" />
                         </StackPanel>
                     </SplitButton.Content>
                     <SplitButton.Flyout>
                         <MenuFlyout>
-                            <MenuFlyoutItem x:Name="ExportTxtItem" Text="导出为 TXT" Click="ExportTxt_Click">
+                            <MenuFlyoutItem x:Name="ExportTxtItem" x:Uid="RichEditorExportTxtItem" Click="ExportTxt_Click">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE8A5;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Name="ExportWordItem" Text="导出为 Word (.docx)" Click="ExportWord_Click">
+                            <MenuFlyoutItem x:Name="ExportWordItem" x:Uid="RichEditorExportWordItem" Click="ExportWord_Click">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE8A5;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Name="ExportMdItem" Text="导出为 Markdown (.md)" Click="ExportMarkdown_Click">
+                            <MenuFlyoutItem x:Name="ExportMdItem" x:Uid="RichEditorExportMdItem" Click="ExportMarkdown_Click">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE8A5;" />
                                 </MenuFlyoutItem.Icon>

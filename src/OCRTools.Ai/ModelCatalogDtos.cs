@@ -44,8 +44,27 @@ public sealed class AiModelSource
     [JsonPropertyName("bundledRelativePath")]
     public string? BundledRelativePath { get; set; }
 
+    /// <summary>全球下载地址（GitHub 等）。</summary>
     [JsonPropertyName("url")]
     public string? Url { get; set; }
+
+    /// <summary>国内下载地址（SourceForge / 蓝奏云等），系统语言为中文时优先使用。</summary>
+    [JsonPropertyName("urlCn")]
+    public string? UrlCn { get; set; }
+
+    /// <summary>
+    /// 安装方式。默认 "direct"（直接下载文件）；
+    /// "self-extract-exe" 表示下载后需运行 .exe 自解压，再从解压目录复制文件。
+    /// </summary>
+    [JsonPropertyName("installKind")]
+    public string InstallKind { get; set; } = "direct";
+
+    /// <summary>
+    /// 自解压安装完成后，需要覆盖到目标目录的额外配置文件列表。
+    /// key = 嵌入资源名后缀（如 ".settings"），value = 目标相对路径（如 "UmiOCR-data/.settings"）。
+    /// </summary>
+    [JsonPropertyName("postInstallCopyFiles")]
+    public Dictionary<string, string>? PostInstallCopyFiles { get; set; }
 }
 
 public sealed class AiModelFileSpec

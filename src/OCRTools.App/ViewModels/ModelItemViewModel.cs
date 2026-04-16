@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OCRTools.Ai;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.ViewModels;
 
@@ -16,6 +17,8 @@ public sealed partial class ModelItemViewModel : ObservableObject
     public string DisplayName { get; }
     public string Version { get; }
     public string ModelType { get; }
+    /// <summary>模型简短描述，用于 UI 展示（如 Paddle/Rapid 的适用场景说明）。</summary>
+    public string Description { get; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDownload))]
@@ -36,6 +39,10 @@ public sealed partial class ModelItemViewModel : ObservableObject
     [ObservableProperty]
     public partial double DownloadProgress { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(DownloadProgressInt))]
+    public partial int DownloadProgressInt { get; set; }
+
     public bool CanDownload =>
         ModelType == "remote" && Readiness != ModelReadinessKind.Ready && !IsDownloading;
 
@@ -44,10 +51,10 @@ public sealed partial class ModelItemViewModel : ObservableObject
 
     public string StatusText => Readiness switch
     {
-        ModelReadinessKind.Ready => "已安装",
-        ModelReadinessKind.Missing => "未安装",
-        ModelReadinessKind.Corrupt => "损坏",
-        _ => "未知",
+        ModelReadinessKind.Ready => AppResources.Get("Code_ModelManager_StatusReady"),
+        ModelReadinessKind.Missing => AppResources.Get("Code_ModelManager_StatusMissing"),
+        ModelReadinessKind.Corrupt => AppResources.Get("Code_ModelManager_StatusCorrupt"),
+        _ => AppResources.Get("Code_ModelManager_StatusUnknown"),
     };
 
     public string SizeText => Readiness == ModelReadinessKind.Ready
@@ -70,6 +77,7 @@ public sealed partial class ModelItemViewModel : ObservableObject
         SizeBytes = row.SizeBytes;
         Readiness = readiness;
         ModelType = modelType;
+        Description = ResolveDescription(row.Id);
         _modelManager = modelManager;
         _confirmDeleteAsync = confirmDeleteAsync;
 
@@ -86,9 +94,15 @@ public sealed partial class ModelItemViewModel : ObservableObject
             var progress = new Progress<ModelDownloadProgress>(p =>
             {
                 if (p.TotalBytes is > 0)
+                {
                     DownloadProgress = Math.Clamp((double)p.BytesTransferred / p.TotalBytes.Value * 100.0, 0, 100);
+                    DownloadProgressInt = (int)DownloadProgress;
+                }
                 else if (p.Phase == ModelInstallPhase.Complete)
+                {
                     DownloadProgress = 100;
+                    DownloadProgressInt = 100;
+                }
             });
 
             await _modelManager.EnsureModelAsync(Id, progress, CancellationToken.None).ConfigureAwait(false);
@@ -136,4 +150,11 @@ public sealed partial class ModelItemViewModel : ObservableObject
             return $"{bytes / 1_024.0:F1} KB";
         return $"{bytes} B";
     }
+
+    private static string ResolveDescription(string modelId) => modelId.ToLowerInvariant() switch
+    {
+        "umi-ocr-paddle" => "性能强、速度快，适合高配机器（不兼容奔腾/赛扬/凌动 CPU）",
+        "umi-ocr-rapid"  => "内存占用低、兼容性好，适合低配机器",
+        _ => string.Empty,
+    };
 }

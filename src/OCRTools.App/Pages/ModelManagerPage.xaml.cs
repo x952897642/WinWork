@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -19,7 +20,7 @@ public sealed partial class ModelManagerPage : Page
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        ViewModel.Refresh();
+        _ = ViewModel.RefreshCommand.ExecuteAsync(null);
     }
 
     private async Task<bool> ConfirmDeleteAsync(string modelId)

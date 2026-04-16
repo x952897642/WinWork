@@ -45,8 +45,8 @@ public sealed partial class PdfMergePage : Page
         var totalPages = _items.Where(i => !i.HasError && i.PageCount >= 0).Sum(i => i.PageCount);
 
         StatsTextBlock.Text = count == 0
-            ? "文件列表"
-            : $"共 {count} 个文件，{totalPages} 页";
+            ? AppResources.Get("PdfMergeFileListHeader.Text")
+            : AppResources.Format("Code_PdfMerge_StatsFmt", count, totalPages);
 
         PlaceholderTextBlock.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
         MergeButton.IsEnabled = count >= 2 && !_isMerging;
@@ -97,7 +97,7 @@ public sealed partial class PdfMergePage : Page
     {
         var picker = new FileSavePicker();
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
-        picker.FileTypeChoices.Add("PDF 文件", new List<string> { ".pdf" });
+        picker.FileTypeChoices.Add(AppResources.Get("Code_PdfMerge_PdfFileType"), new List<string> { ".pdf" });
         picker.SuggestedFileName = "merged";
         picker.DefaultFileExtension = ".pdf";
 
@@ -109,7 +109,7 @@ public sealed partial class PdfMergePage : Page
         ClearAllButton.IsEnabled = false;
         MergeButton.IsEnabled = false;
         MergeProgressBar.Visibility = Visibility.Visible;
-        StatusInfoTextBlock.Text = "正在合并…";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_Merging");
 
         var itemsSnapshot = _items.ToList();
         int totalPages;
@@ -117,14 +117,14 @@ public sealed partial class PdfMergePage : Page
         {
             var progress = new Progress<int>(processed =>
             {
-                StatusInfoTextBlock.Text = $"正在合并… ({processed}/{itemsSnapshot.Count})";
+                StatusInfoTextBlock.Text = AppResources.Format("Code_PdfMerge_MergingProgress", processed, itemsSnapshot.Count);
             });
 
             totalPages = await _mergerService.MergeAsync(itemsSnapshot, file.Path, progress);
         }
         catch (Exception ex)
         {
-            StatusInfoTextBlock.Text = $"合并失败：{ex.Message}";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_MergeFailed") + ex.Message;
             _isMerging = false;
             AddFilesButton.IsEnabled = true;
             UpdateStats();
@@ -132,7 +132,7 @@ public sealed partial class PdfMergePage : Page
             return;
         }
 
-        StatusInfoTextBlock.Text = $"已合并 {itemsSnapshot.Count} 个文件，共 {totalPages} 页，已保存至 {file.Name}";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_PdfMerge_MergeSuccess", itemsSnapshot.Count, totalPages, file.Name);
         _isMerging = false;
         AddFilesButton.IsEnabled = true;
         MergeProgressBar.Visibility = Visibility.Collapsed;
@@ -164,13 +164,13 @@ public sealed partial class PdfMergePage : Page
         }
         catch
         {
-            StatusInfoTextBlock.Text = "历史记录加载失败";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
             return;
         }
 
         if (detail is null)
         {
-            StatusInfoTextBlock.Text = "历史记录加载失败";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
             return;
         }
 
@@ -185,17 +185,17 @@ public sealed partial class PdfMergePage : Page
             }
 
             var pageCount = _mergerService.TryGetPageCount(abs);
-            string? errorMessage = pageCount < 0 ? "无法读取页数" : null;
+            string? errorMessage = pageCount < 0 ? AppResources.Get("Code_PdfMerge_CannotReadPageCount") : null;
             _items.Add(new PdfMergeItem(abs, pageCount, errorMessage));
         }
 
         if (_items.Count == 0)
         {
-            StatusInfoTextBlock.Text = "所有历史文件均已无法找到";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_AllFilesNotFound");
         }
         else if (skipped > 0)
         {
-            StatusInfoTextBlock.Text = $"{skipped} 个文件已无法找到，已跳过";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfMerge_SomeFilesNotFound", skipped);
         }
     }
 

@@ -168,7 +168,7 @@ public sealed partial class PdfToImagePage : Page
     private void ItemList_DragOver(object sender, DragEventArgs e)
     {
         e.AcceptedOperation = DataPackageOperation.Copy;
-        e.DragUIOverride.Caption = "添加 PDF 文件";
+        e.DragUIOverride.Caption = AppResources.Get("Code_PdfToImage_DragDropCaption");
         e.DragUIOverride.IsGlyphVisible = true;
         e.Handled = true;
     }
@@ -405,7 +405,7 @@ public sealed partial class PdfToImagePage : Page
         }
         else
         {
-            StatusInfoTextBlock.Text = $"转换完成：成功 {succeeded} 个，失败 {failed} 个，输出目录：{_outputDirectory}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfToImage_ConvertComplete", succeeded, failed, _outputDirectory);
         }
     }
 
@@ -483,12 +483,11 @@ public sealed partial class PdfToImagePage : Page
         if (_items.Count == 0)
         {
             // Requirement 9.14: all files unavailable
-            StatusInfoTextBlock.Text = "所有历史文件均已无法找到";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfToImage_AllFilesNotFound");
         }
         else if (skippedCount > 0)
         {
-            // Requirement 9.12: some files skipped
-            StatusInfoTextBlock.Text = $"{skippedCount} 个文件已无法找到，已跳过";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfToImage_SomeFilesNotFound", skippedCount);
         }
 
         // Step 7: Deserialize ConversionOptions from ResultJson (Requirement 9.13)

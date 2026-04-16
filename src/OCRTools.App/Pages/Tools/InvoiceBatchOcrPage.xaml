@@ -16,33 +16,33 @@
         VerticalScrollBarVisibility="Auto">
         <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
             <StackPanel Spacing="4">
-                <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="发票批量识别" />
+                <TextBlock x:Uid="InvoiceBatchTitle" Style="{ThemeResource TitleTextBlockStyle}" />
                 <TextBlock
+                    x:Uid="InvoiceBatchSubtitle"
                     FontSize="13"
-                    Opacity="0.55"
-                    Text="导入图片或 PDF，按模板字段批量识别并导出 Excel。OCR 引擎将使用设置页的默认项。" />
+                    Opacity="0.55" />
             </StackPanel>
 
             <Border Style="{StaticResource AppCardStyle}">
                 <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="AddFilesButton" MinHeight="34" Click="AddFilesButton_Click" Content="导入文件" />
-                        <Button x:Name="RemoveSelectedButton" MinHeight="34" Click="RemoveSelectedButton_Click" Content="移除选中" />
-                        <Button x:Name="ClearAllButton" MinHeight="34" Click="ClearAllButton_Click" Content="清空" />
+                        <Button x:Name="AddFilesButton" x:Uid="InvoiceBatchAddFiles" MinHeight="34" Click="AddFilesButton_Click" />
+                        <Button x:Name="RemoveSelectedButton" x:Uid="InvoiceBatchRemoveSelected" MinHeight="34" Click="RemoveSelectedButton_Click" />
+                        <Button x:Name="ClearAllButton" x:Uid="InvoiceBatchClearAll" MinHeight="34" Click="ClearAllButton_Click" />
                         <AppBarSeparator Margin="4,0" />
                         <Button
                             x:Name="StartButton"
+                            x:Uid="InvoiceBatchStart"
                             MinHeight="34"
                             Click="StartButton_Click"
-                            Content="开始识别"
                             Style="{ThemeResource AccentButtonStyle}" />
-                        <Button x:Name="CancelButton" MinHeight="34" Click="CancelButton_Click" Content="取消" IsEnabled="False" />
+                        <Button x:Name="CancelButton" x:Uid="InvoiceBatchCancel" MinHeight="34" Click="CancelButton_Click" IsEnabled="False" />
                         <AppBarSeparator Margin="4,0" />
-                        <Button x:Name="ExportXlsxButton" MinHeight="34" Click="ExportXlsxButton_Click" Content="导出 Excel" IsEnabled="False" />
+                        <Button x:Name="ExportXlsxButton" x:Uid="InvoiceBatchExportXlsx" MinHeight="34" Click="ExportXlsxButton_Click" IsEnabled="False" />
                         <AppBarSeparator Margin="4,0" />
-                        <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="模板" />
+                        <TextBlock x:Uid="InvoiceBatchTemplateLabel" VerticalAlignment="Center" Opacity="0.7" />
                         <ComboBox x:Name="TemplateComboBox" Width="190" MinHeight="32" SelectionChanged="TemplateComboBox_SelectionChanged" />
-                        <Button x:Name="TemplateButton" MinHeight="34" Click="TemplateButton_Click" Content="模板设置" />
+                        <Button x:Name="TemplateButton" x:Uid="InvoiceBatchTemplateButton" MinHeight="34" Click="TemplateButton_Click" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -64,7 +64,7 @@
                             Grid.Row="0"
                             FontWeight="SemiBold"
                             Style="{ThemeResource SubtitleTextBlockStyle}"
-                            Text="文件队列" />
+                            x:Uid="InvoiceBatchFileQueueHeader" />
                         <ListView
                             x:Name="ItemList"
                             Grid.Row="1"
@@ -120,8 +120,8 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0" Spacing="2">
-                            <TextBlock FontWeight="SemiBold" Style="{ThemeResource SubtitleTextBlockStyle}" Text="预览与字段" />
-                            <TextBlock x:Name="TemplateHintTextBlock" FontSize="12" Opacity="0.6" Text="模板：未选择（先用默认占位）" />
+                            <TextBlock x:Uid="InvoiceBatchPreviewHeader" FontWeight="SemiBold" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                            <TextBlock x:Name="TemplateHintTextBlock" x:Uid="InvoiceBatchTemplateHint" FontSize="12" Opacity="0.6" />
                         </StackPanel>
 
                         <Border
@@ -158,9 +158,9 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="72" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Opacity="0.6" Text="字段" />
-                                    <TextBlock Grid.Column="1" Opacity="0.6" Text="识别值（可编辑）" />
-                                    <TextBlock Grid.Column="2" Opacity="0.6" Text="置信" />
+                                    <TextBlock x:Uid="InvoiceBatchFieldHeader" Grid.Column="0" Opacity="0.6" />
+                                    <TextBlock x:Uid="InvoiceBatchValueHeader" Grid.Column="1" Opacity="0.6" />
+                                    <TextBlock x:Uid="InvoiceBatchConfidenceHeader" Grid.Column="2" Opacity="0.6" />
                                 </Grid>
                             </ListView.Header>
                             <ListView.ItemTemplate>
@@ -173,9 +173,10 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{x:Bind DisplayName, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
                                         <TextBox
-                                            Grid.Column="1"
+                                            FontWeight="SemiBold"
                                             MinHeight="32"
                                             Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            x:Uid="InvoiceBatchFieldPlaceholder"
                                             TextWrapping="NoWrap" />
                                         <TextBlock
                                             Grid.Column="2"

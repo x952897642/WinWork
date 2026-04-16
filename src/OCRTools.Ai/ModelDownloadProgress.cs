@@ -5,6 +5,7 @@ public enum ModelInstallPhase
     Idle,
     CopyingBundled,
     Downloading,
+    Extracting,
     Verifying,
     Complete,
     Failed,

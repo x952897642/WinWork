@@ -3,7 +3,7 @@
     x:Class="OCRTools_App.Windows.ScreenshotRegionWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="框选截图">
+    x:Uid="ScreenshotRegionTitle">
     <Grid
         x:Name="RootGrid"
         Background="#59000000"
@@ -57,6 +57,6 @@
             FontSize="14"
             Foreground="White"
             IsHitTestVisible="False"
-            Text="拖动框选区域，松开完成；Esc / 右键 取消" />
+            x:Uid="ScreenshotRegionHint" />
     </Grid>
 </Window>

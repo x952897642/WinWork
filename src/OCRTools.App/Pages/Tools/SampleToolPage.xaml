@@ -8,8 +8,8 @@
     mc:Ignorable="d">
 
     <StackPanel Spacing="12" Padding="24">
-        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="示例工具" />
-        <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Opacity="0.8" Text="用于验证工具系统与导航，后续会被真正的 OCR 工具替换/扩展。" />
+        <TextBlock x:Uid="SampleToolTitle" Style="{ThemeResource TitleTextBlockStyle}" />
+        <TextBlock x:Uid="SampleToolSubtitle" Style="{ThemeResource BodyTextBlockStyle}" Opacity="0.8" />
     </StackPanel>
 </Page>
 
