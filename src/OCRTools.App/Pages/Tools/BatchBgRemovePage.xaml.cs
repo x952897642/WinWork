@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Data.Ocr;
 using OCRTools_App.Models;
 using OCRTools_App.Services;
 using Windows.Storage;
@@ -60,10 +62,132 @@ public sealed partial class BatchBgRemovePage : Page
         }
     }
 
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        if (e.Parameter is HistoryBatchRestoreArgs hb)
+        {
+            _ = RestoreFromHistoryAsync(hb.OperationId);
+        }
+    }
+
+    private static string? PickExistingAbsolutePath(OcrOperationFileRow f)
+    {
+        if (!string.IsNullOrEmpty(f.SourceStoredRelativePath))
+        {
+            var abs = AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath);
+            if (File.Exists(abs)) return abs;
+        }
+
+        if (!string.IsNullOrEmpty(f.SourceOriginalPath) && File.Exists(f.SourceOriginalPath))
+        {
+            return f.SourceOriginalPath;
+        }
+
+        return null;
+    }
+
+    private static BgRemovalStatus MapHistoryToBgRemovalStatus(string s) =>
+        s switch
+        {
+            OcrFileStatus.Succeeded => BgRemovalStatus.Succeeded,
+            OcrFileStatus.Failed => BgRemovalStatus.Failed,
+            OcrFileStatus.Cancelled => BgRemovalStatus.Cancelled,
+            _ => BgRemovalStatus.Pending,
+        };
+
+    private async Task RestoreFromHistoryAsync(string operationId)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null)
+        {
+            return;
+        }
+
+        OcrOperationDetail? detail;
+        try
+        {
+            detail = await repo.GetOperationWithFilesAsync(operationId);
+        }
+        catch
+        {
+            StatusInfoTextBlock.Text = "历史记录加载失败";
+            return;
+        }
+
+        if (detail is null)
+        {
+            StatusInfoTextBlock.Text = "历史记录加载失败";
+            return;
+        }
+
+        _items.Clear();
+        _currentModelId = detail.Operation.ProviderId;
+        InitializeModelComboBox();
+        var loaded = 0;
+        foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
+        {
+            var abs = PickExistingAbsolutePath(f);
+            if (abs is null)
+            {
+                continue;
+            }
+
+            StorageFile sf;
+            try
+            {
+                sf = await StorageFile.GetFileFromPathAsync(abs);
+            }
+            catch
+            {
+                continue;
+            }
+
+            var item = new BgRemovalItem(sf, f.DisplayName);
+            item.Status = MapHistoryToBgRemovalStatus(f.Status);
+            item.ErrorMessage = f.ErrorMessage;
+
+            // 如果有结果图片，加载结果
+            if (f.Status == OcrFileStatus.Succeeded && !string.IsNullOrWhiteSpace(f.OcrImageRelativePath))
+            {
+                var resultPath = AppDataSession.AbsolutePathFromRelative(f.OcrImageRelativePath);
+                if (File.Exists(resultPath))
+                {
+                    try
+                    {
+                        item.ResultBytes = await File.ReadAllBytesAsync(resultPath);
+                        using var ms = new InMemoryRandomAccessStream();
+                        using var writer = new DataWriter(ms.GetOutputStreamAt(0));
+                        writer.WriteBytes(item.ResultBytes);
+                        await writer.StoreAsync();
+                        var bmp = new BitmapImage();
+                        await bmp.SetSourceAsync(ms);
+                        item.ResultPreview = bmp;
+                    }
+                    catch
+                    {
+                        // 忽略结果加载错误
+                    }
+                }
+            }
+
+            _items.Add(item);
+            _ = LoadThumbnailAsync(item);
+            loaded++;
+        }
+
+        StatusInfoTextBlock.Text = loaded > 0
+            ? $"已从历史记录恢复 {loaded} 张图片"
+            : "历史记录中没有可恢复的图片";
+        UpdateUiState();
+    }
+
     private void InitializeModelComboBox()
     {
         var mgr = AiServices.Models;
         if (mgr is null) return;
+
+        ModelComboBox.Items.Clear();
 
         // 获取所有支持 bg-removal 标签的模型
         var bgRemovalModels = mgr.Catalog.All
@@ -221,6 +345,7 @@ public sealed partial class BatchBgRemovePage : Page
         StatusInfoTextBlock.Text = $"正在处理 {pending.Count} 张图片...";
         var dq = DispatcherQueue;
         var sem = new SemaphoreSlim(1); // 抠图模型较重，串行处理防止 OOM
+        var pendingForHistory = pending.ToList();
 
         try
         {
@@ -242,6 +367,26 @@ public sealed partial class BatchBgRemovePage : Page
             CancelButton.IsEnabled = false;
             ProcessingProgressBar.Visibility = Visibility.Collapsed;
             UpdateUiState();
+
+            if (AppSettings.Current.HistoryEnabled && pendingForHistory.Count > 0 && XamlRoot is not null)
+            {
+                var copy = AppSettings.Current.HistorySourceFilePolicy switch
+                {
+                    HistorySourceFilePolicy.Always => true,
+                    HistorySourceFilePolicy.Never => false,
+                    _ => await HistoryDialogs.AskSaveSourceCopyAsync(XamlRoot),
+                };
+
+                var model = mgr?.Catalog.All.FirstOrDefault(m => m.Id == _currentModelId);
+                var modelDisplayName = model?.DisplayName ?? _currentModelId;
+
+                await BgRemovalHistoryRecorder.TryRecordBatchAsync(
+                    pendingForHistory,
+                    _currentModelId,
+                    modelDisplayName,
+                    copy,
+                    token.IsCancellationRequested);
+            }
         }
     }
 
