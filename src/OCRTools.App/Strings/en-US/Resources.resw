@@ -750,7 +750,7 @@
     <value>All</value>
   </data>
   <data name="HistoryFilterProviderUmi.Content" xml:space="preserve">
-    <value>umi-ocr (recommended, offline)</value>
+    <value>Offline ocr (recommended, offline)</value>
   </data>
   <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve">
     <value>Windows system OCR (compatibility, lower quality)</value>
