@@ -6,7 +6,7 @@ namespace OCRTools.Ai.BgRemoval;
 /// <summary>
 /// 运行 U2Netp ONNX 模型，输出去背景后的 RGBA PNG 字节数组。
 /// </summary>
-public sealed class U2NetRunner : IDisposable
+public sealed class U2NetRunner : IBgRemovalRunner, IDisposable
 {
     // 实测节点名（onnxruntime metadata）
     private const string InputName  = "input.1";

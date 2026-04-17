@@ -87,6 +87,27 @@
       ]
     },
     {
+      "id": "birefnet-lite",
+      "displayName": "BiRefNet-lite 精细抠图（需下载 ~224 MB）",
+      "version": "1.0.0",
+      "featureTags": [ "bg-removal", "birefnet", "matting" ],
+      "runtime": "onnx",
+      "primaryFileRelativePath": "birefnet-lite.onnx",
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx"
+      },
+      "files": [
+        {
+          "relativePath": "birefnet-lite.onnx",
+          "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+          "sizeBytes": 224005088,
+          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx"
+        }
+      ]
+    },
+    {
       "id": "u2netp-bg-removal",
       "displayName": "U2Netp 智能抠图（内置）",
       "version": "1.0.0",

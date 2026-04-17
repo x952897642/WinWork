@@ -27,6 +27,9 @@ public static class AiServices
     private static U2NetRunner? _u2NetRunner;
     private static string? _u2NetResolvedPath;
 
+    private static BiRefNetRunner? _biRefNetRunner;
+    private static string? _biRefNetResolvedPath;
+
     public static void Initialize()
     {
         Shutdown();
@@ -68,6 +71,7 @@ public static class AiServices
         InvalidateLayoutRunner();
         InvalidateSlanetRunner();
         InvalidateU2NetRunner();
+        InvalidateBiRefNetRunner();
 
         try
         {
@@ -100,6 +104,7 @@ public static class AiServices
         InvalidateLayoutRunner();
         InvalidateSlanetRunner();
         InvalidateU2NetRunner();
+        InvalidateBiRefNetRunner();
     }
 
     public static PpLayoutCdlaRunner GetOrCreateLayoutCdlaRunner()
@@ -201,5 +206,30 @@ public static class AiServices
         try { _u2NetRunner?.Dispose(); } catch { }
         _u2NetRunner = null;
         _u2NetResolvedPath = null;
+    }
+
+    public static BiRefNetRunner GetOrCreateBiRefNetRunner()
+    {
+        if (Models is null)
+            throw new InvalidOperationException("ModelManager 未初始化。");
+
+        var path = Models.GetResolvedModelPath("birefnet-lite");
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            throw new FileNotFoundException("未找到 birefnet-lite 模型文件，请先下载安装。");
+
+        if (_biRefNetRunner is not null && string.Equals(_biRefNetResolvedPath, path, StringComparison.OrdinalIgnoreCase))
+            return _biRefNetRunner;
+
+        InvalidateBiRefNetRunner();
+        _biRefNetResolvedPath = path;
+        _biRefNetRunner = new BiRefNetRunner(path, AppSettings.Current.AiExecutionPreference);
+        return _biRefNetRunner;
+    }
+
+    public static void InvalidateBiRefNetRunner()
+    {
+        try { _biRefNetRunner?.Dispose(); } catch { }
+        _biRefNetRunner = null;
+        _biRefNetResolvedPath = null;
     }
 }

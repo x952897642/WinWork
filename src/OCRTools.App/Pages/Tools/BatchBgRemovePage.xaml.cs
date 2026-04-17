@@ -253,6 +253,13 @@ public sealed partial class BatchBgRemovePage : Page
                     var bmp = new BitmapImage();
                     await bmp.SetSourceAsync(ms);
                     item.ResultPreview = bmp;
+
+                    // 如果当前选中的项就是刚刚处理完成的项，手动更新右侧预览
+                    if (ItemList.SelectedItem == item)
+                    {
+                        ResultImage.Source = bmp;
+                        SaveSelectedButton.IsEnabled = true;
+                    }
                 }
                 catch { /* 忽略预览加载错误 */ }
             });
