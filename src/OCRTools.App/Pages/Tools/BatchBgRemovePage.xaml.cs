@@ -18,7 +18,8 @@ namespace OCRTools_App.Pages.Tools;
 
 public sealed partial class BatchBgRemovePage : Page
 {
-    private const string ModelId = "u2netp-bg-removal";
+    private const string DefaultModelId = "u2netp-bg-removal";
+    private string _currentModelId = DefaultModelId;
 
     private readonly ObservableCollection<BgRemovalItem> _items = new();
     private CancellationTokenSource? _runCts;
@@ -35,6 +36,9 @@ public sealed partial class BatchBgRemovePage : Page
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        // 初始化模型选择下拉框
+        InitializeModelComboBox();
+
         // 页面打开时预先把内置模型从 Assets 复制到用户目录，避免首次点击才报错
         var mgr = AiServices.Models;
         if (mgr is null) return;
@@ -43,7 +47,7 @@ public sealed partial class BatchBgRemovePage : Page
         {
             StatusInfoTextBlock.Text = "正在准备抠图模型...";
             StartButton.IsEnabled = false;
-            await mgr.EnsureModelAsync(ModelId, null, CancellationToken.None);
+            await mgr.EnsureModelAsync(_currentModelId, null, CancellationToken.None);
             StatusInfoTextBlock.Text = "添加图片后点击「开始抠图」";
         }
         catch (Exception ex)
@@ -53,6 +57,41 @@ public sealed partial class BatchBgRemovePage : Page
         finally
         {
             UpdateUiState();
+        }
+    }
+
+    private void InitializeModelComboBox()
+    {
+        var mgr = AiServices.Models;
+        if (mgr is null) return;
+
+        // 获取所有支持 bg-removal 标签的模型
+        var bgRemovalModels = mgr.Catalog.All
+            .Where(m => m.FeatureTags?.Contains("bg-removal") == true)
+            .ToList();
+
+        foreach (var model in bgRemovalModels)
+        {
+            ModelComboBox.Items.Add(new ComboBoxItem
+            {
+                Content = model.DisplayName,
+                Tag = model.Id
+            });
+        }
+
+        // 默认选中第一个或当前 _currentModelId
+        if (ModelComboBox.Items.Count > 0)
+        {
+            var defaultIndex = bgRemovalModels.FindIndex(m => m.Id == _currentModelId);
+            ModelComboBox.SelectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
+        }
+    }
+
+    private void ModelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ModelComboBox.SelectedItem is ComboBoxItem item && item.Tag is string modelId)
+        {
+            _currentModelId = modelId;
         }
     }
 
@@ -165,7 +204,7 @@ public sealed partial class BatchBgRemovePage : Page
 
         try
         {
-            await mgr.EnsureModelAsync(ModelId, null, token);
+            await mgr.EnsureModelAsync(_currentModelId, null, token);
         }
         catch (Exception ex)
         {
