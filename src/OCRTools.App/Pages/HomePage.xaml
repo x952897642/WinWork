@@ -20,7 +20,6 @@
             <TextBox
                 x:Name="SearchBox"
                 x:Uid="HomeSearch"
-                PlaceholderText="搜索工具"
                 TextChanged="SearchBox_TextChanged" />
         </StackPanel>
 

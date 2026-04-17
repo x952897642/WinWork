@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml.Media;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.Models;
 
@@ -95,14 +96,14 @@ public sealed class PdfToImageItem : INotifyPropertyChanged
     {
         PdfToImageItemStatus.Pending => _pageCount switch
         {
-            > 0  => $"{_pageCount} 页",
-            -1   => "读取失败",
-            _    => "读取中...",
+            > 0 => AppResources.Format("Code_PdfToImageItem_PagesFmt", _pageCount),
+            -1 => AppResources.Get("Code_PdfToImageItem_ReadFailed"),
+            _ => AppResources.Get("Code_PdfToImageItem_Reading"),
         },
-        PdfToImageItemStatus.Converting => $"转换中 {_convertedPageCount}/{_pageCount}",
-        PdfToImageItemStatus.Succeeded  => $"已完成 {_pageCount} 页",
-        PdfToImageItemStatus.Failed     => "失败",
-        PdfToImageItemStatus.Cancelled  => "已取消",
+        PdfToImageItemStatus.Converting => AppResources.Format("Code_PdfToImageItem_ConvertingFmt", _convertedPageCount, _pageCount),
+        PdfToImageItemStatus.Succeeded => AppResources.Format("Code_PdfToImageItem_SucceededFmt", _pageCount),
+        PdfToImageItemStatus.Failed => AppResources.Get("Code_PdfToImageItem_Failed"),
+        PdfToImageItemStatus.Cancelled => AppResources.Get("Code_PdfToImageItem_Cancelled"),
         _                               => string.Empty,
     };
 

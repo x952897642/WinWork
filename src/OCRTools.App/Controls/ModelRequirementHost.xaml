@@ -26,6 +26,7 @@
                 <TextBlock x:Name="GateProgressLabel" FontSize="12" Opacity="0.65" TextWrapping="Wrap" />
                 <Button
                     x:Name="DownloadButton"
+                    x:Uid="ModelReqDownload"
                     HorizontalAlignment="Left"
                     Click="DownloadButton_Click"
                     Content="下载并安装模型" />

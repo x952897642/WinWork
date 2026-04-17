@@ -857,6 +857,18 @@
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve">
     <value>Details</value>
   </data>
+  <data name="BatchOcrEngineLabel.Text" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="BatchOcrDetailResultPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Select a task on the left to view recognition text</value>
+  </data>
+  <data name="BatchOcrOpenInEditor.Text" xml:space="preserve">
+    <value>Open in editor</value>
+  </data>
+  <data name="ImageOcrOpenInEditor.Text" xml:space="preserve">
+    <value>Open in editor</value>
+  </data>
   <data name="RichEditor_WindowTitle" xml:space="preserve">
     <value>Rich Text Editor</value>
   </data>
@@ -977,8 +989,8 @@
   <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve">
     <value>Conf.</value>
   </data>
-  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve">
-    <value>Field name</value>
+  <data name="InvoiceBatchFieldPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Edit OCR result</value>
   </data>
   <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
     <value>Remove</value>
@@ -1015,6 +1027,9 @@
   </data>
   <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve">
     <value>PDF conversion failed: </value>
+  </data>
+  <data name="Code_InvoiceBatch_HistoryTitle" xml:space="preserve">
+    <value>Invoice batch · {0} succeeded</value>
   </data>
   <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve">
     <value>Template Configuration</value>
@@ -1072,9 +1087,6 @@
   </data>
   <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve">
     <value>Please select a sample image.</value>
-  </data>
-  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve">
-    <value />
   </data>
   <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve">
     <value>Failed to pick image: </value>
@@ -1274,8 +1286,41 @@
   <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve">
     <value>Add PDF files</value>
   </data>
+  <data name="Code_PdfToImage_FileListHeader" xml:space="preserve">
+    <value>File list</value>
+  </data>
   <data name="Code_PdfToImage_Converting" xml:space="preserve">
     <value>Converting {0}/{1}, ETA {2:D2}:{3:D2}</value>
+  </data>
+  <data name="Code_PdfMergeItem_PagesFmt" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Code_PdfMergeItem_CannotRead" xml:space="preserve">
+    <value>Unreadable</value>
+  </data>
+  <data name="Code_PdfMergeItem_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="Code_PdfToImageItem_PagesFmt" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Code_PdfToImageItem_ReadFailed" xml:space="preserve">
+    <value>Read failed</value>
+  </data>
+  <data name="Code_PdfToImageItem_Reading" xml:space="preserve">
+    <value>Reading...</value>
+  </data>
+  <data name="Code_PdfToImageItem_ConvertingFmt" xml:space="preserve">
+    <value>Converting {0}/{1}</value>
+  </data>
+  <data name="Code_PdfToImageItem_SucceededFmt" xml:space="preserve">
+    <value>Done ({0} pages)</value>
+  </data>
+  <data name="Code_PdfToImageItem_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Code_PdfToImageItem_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
   </data>
   <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve">
     <value>Cancelled: {0} done, {1} cancelled</value>
@@ -1324,6 +1369,12 @@
   </data>
   <data name="Code_ModelManager_StatusUnknown" xml:space="preserve">
     <value>Unknown</value>
+  </data>
+  <data name="Code_ModelDesc_UmiPaddle" xml:space="preserve">
+    <value>High performance; best for powerful PCs (not for Pentium/Celeron/Atom CPUs).</value>
+  </data>
+  <data name="Code_ModelDesc_UmiRapid" xml:space="preserve">
+    <value>Lower memory use; good compatibility for lighter hardware.</value>
   </data>
   <data name="ScreenshotRegionTitle" xml:space="preserve">
     <value>Region Screenshot</value>
@@ -1390,5 +1441,248 @@
   </data>
   <data name="SampleToolSubtitle.Text" xml:space="preserve">
     <value>For validating the tool system and navigation. Will be replaced/extended by actual OCR tools.</value>
+  </data>
+  <data name="SettingsHistoryEnabledHint.Text" xml:space="preserve">
+    <value>Save all recognition results for later review</value>
+  </data>
+  <data name="HistoryFilterToolInvoice.Content" xml:space="preserve">
+    <value>Invoice batch</value>
+  </data>
+  <data name="HistoryFilterToolPdfMerge.Content" xml:space="preserve">
+    <value>PDF merge</value>
+  </data>
+  <data name="HistoryFilterToolPdfToImage.Content" xml:space="preserve">
+    <value>PDF to images</value>
+  </data>
+  <data name="HistoryFilterToolBgRemove.Content" xml:space="preserve">
+    <value>Background removal</value>
+  </data>
+  <data name="History_CannotReopenTitle" xml:space="preserve">
+    <value>Cannot reopen</value>
+  </data>
+  <data name="History_CannotReopenPdfMergeBody" xml:space="preserve">
+    <value>All files from this history entry are missing. Cannot reopen PDF Merge.</value>
+  </data>
+  <data name="History_CannotReopenPdfToImageBody" xml:space="preserve">
+    <value>All files from this history entry are missing. Cannot reopen PDF to images.</value>
+  </data>
+  <data name="History_CannotReopenBgRemoveBody" xml:space="preserve">
+    <value>All files from this history entry are missing. Cannot reopen background removal.</value>
+  </data>
+  <data name="History_ReopenLabel" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="ModelReqDownload.Content" xml:space="preserve">
+    <value>Download and install model</value>
+  </data>
+  <data name="Code_ModelReq_AiNotReadyTitle" xml:space="preserve">
+    <value>AI not ready</value>
+  </data>
+  <data name="Code_ModelReq_AiNotReadyDetail" xml:space="preserve">
+    <value>The app did not finish initializing. Please restart the app.</value>
+  </data>
+  <data name="Code_ModelReq_ModelManagerUnavailable" xml:space="preserve">
+    <value>Model manager is unavailable.</value>
+  </data>
+  <data name="Code_ModelReq_UnknownModelTitle" xml:space="preserve">
+    <value>Unknown model</value>
+  </data>
+  <data name="Code_ModelReq_ModelNotInCatalog" xml:space="preserve">
+    <value>This model id is not in the catalog.</value>
+  </data>
+  <data name="Code_ModelReq_CorruptHint" xml:space="preserve">
+    <value>Local files are corrupted or incomplete. Try deleting and downloading again.</value>
+  </data>
+  <data name="Code_ModelReq_PrepareHint" xml:space="preserve">
+    <value>Model files are required before using this feature. Bundled models will be copied automatically; remote models require a network download.</value>
+  </data>
+  <data name="Code_ModelReq_CheckStateError" xml:space="preserve">
+    <value>An error occurred while checking model status.</value>
+  </data>
+  <data name="Code_ModelReq_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_ModelReq_ProgressBytesFmt" xml:space="preserve">
+    <value>{0} / {1} bytes · {2}</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Idle" xml:space="preserve">
+    <value>Idle</value>
+  </data>
+  <data name="Code_ModelReq_Phase_CopyingBundled" xml:space="preserve">
+    <value>Copying bundled files</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Downloading" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Extracting" xml:space="preserve">
+    <value>Extracting</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Verifying" xml:space="preserve">
+    <value>Verifying</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="BgRemoveTitle.Text" xml:space="preserve">
+    <value>Batch background removal</value>
+  </data>
+  <data name="BgRemoveSubtitle.Text" xml:space="preserve">
+    <value>Runs offline locally. No sign-up or network required. Results are saved as transparent PNG.</value>
+  </data>
+  <data name="BgRemoveAddImages.Content" xml:space="preserve">
+    <value>Add images</value>
+  </data>
+  <data name="BgRemoveRemoveSelected.Content" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="BgRemoveClearAll.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BgRemoveModelLabel.Text" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="BgRemoveStart.Content" xml:space="preserve">
+    <value>Start removal</value>
+  </data>
+  <data name="BgRemoveCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BgRemoveSaveSelected.Content" xml:space="preserve">
+    <value>Save current</value>
+  </data>
+  <data name="BgRemoveSaveAll.Content" xml:space="preserve">
+    <value>Save all</value>
+  </data>
+  <data name="BgRemoveListHeader.Text" xml:space="preserve">
+    <value>No images yet. Add images to start.</value>
+  </data>
+  <data name="BgRemoveOriginalColumn.Text" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="BgRemoveResultColumn.Text" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="BgRemoveStatusHint.Text" xml:space="preserve">
+    <value>Add images, then click Start removal.</value>
+  </data>
+  <data name="Code_BgRemove_PreparingModel" xml:space="preserve">
+    <value>Preparing model...</value>
+  </data>
+  <data name="Code_BgRemove_StatusIdleHint" xml:space="preserve">
+    <value>Add images, then click Start removal.</value>
+  </data>
+  <data name="Code_BgRemove_ModelLoadFailedFmt" xml:space="preserve">
+    <value>Failed to load model: {0}</value>
+  </data>
+  <data name="Code_BgRemove_HistoryLoadFailed" xml:space="preserve">
+    <value>Failed to load history</value>
+  </data>
+  <data name="Code_BgRemove_RestoredFromHistoryFmt" xml:space="preserve">
+    <value>Restored {0} image(s) from history</value>
+  </data>
+  <data name="Code_BgRemove_NoImagesInHistory" xml:space="preserve">
+    <value>No images could be restored from history</value>
+  </data>
+  <data name="Code_BgRemove_ListHeaderEmpty" xml:space="preserve">
+    <value>No images yet. Add images to start.</value>
+  </data>
+  <data name="Code_BgRemove_ListHeaderCountFmt" xml:space="preserve">
+    <value>{0} image(s)</value>
+  </data>
+  <data name="Code_BgRemove_AddedNImages" xml:space="preserve">
+    <value>Added {0} image(s)</value>
+  </data>
+  <data name="Code_BgRemove_ListCleared" xml:space="preserve">
+    <value>List cleared</value>
+  </data>
+  <data name="Code_BgRemove_NoPendingImages" xml:space="preserve">
+    <value>No images waiting to process</value>
+  </data>
+  <data name="Code_BgRemove_AiNotInitialized" xml:space="preserve">
+    <value>AI service is not initialized. Please restart the app.</value>
+  </data>
+  <data name="Code_BgRemove_PreparingModelShort" xml:space="preserve">
+    <value>Preparing model...</value>
+  </data>
+  <data name="Code_BgRemove_ModelPrepareFailedFmt" xml:space="preserve">
+    <value>Failed to prepare model: {0}</value>
+  </data>
+  <data name="Code_BgRemove_ProcessingN" xml:space="preserve">
+    <value>Processing {0} image(s)...</value>
+  </data>
+  <data name="Code_BgRemove_StatusCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_BgRemove_CompleteAllSucceeded" xml:space="preserve">
+    <value>Done! {0} succeeded</value>
+  </data>
+  <data name="Code_BgRemove_CompleteWithFailuresFmt" xml:space="preserve">
+    <value>Done! {0} succeeded, {1} failed</value>
+  </data>
+  <data name="Code_BgRemove_Cancelling" xml:space="preserve">
+    <value>Cancelling...</value>
+  </data>
+  <data name="Code_BgRemove_SavedNToFolderFmt" xml:space="preserve">
+    <value>Saved {0} file(s) to: {1}</value>
+  </data>
+  <data name="Code_BgRemove_SavedSingleFmt" xml:space="preserve">
+    <value>Saved: {0}</value>
+  </data>
+  <data name="Code_FileType_PngImage" xml:space="preserve">
+    <value>PNG image</value>
+  </data>
+  <data name="Code_BgRemove_Status_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Code_BgRemove_Status_Running" xml:space="preserve">
+    <value>Processing...</value>
+  </data>
+  <data name="Code_BgRemove_Status_Succeeded" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Code_BgRemove_Status_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Code_BgRemove_Status_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Tool_basic_ocr_image_Name" xml:space="preserve">
+    <value>Single-image OCR</value>
+  </data>
+  <data name="Tool_basic_ocr_image_Desc" xml:space="preserve">
+    <value>Pick one image and run text recognition.</value>
+  </data>
+  <data name="Tool_basic_ocr_batch_Name" xml:space="preserve">
+    <value>Batch OCR</value>
+  </data>
+  <data name="Tool_basic_ocr_batch_Desc" xml:space="preserve">
+    <value>Recognize multiple images, flag low-confidence text, and merge export to Word.</value>
+  </data>
+  <data name="Tool_basic_invoice_batch_Name" xml:space="preserve">
+    <value>Invoice batch recognition</value>
+  </data>
+  <data name="Tool_basic_invoice_batch_Desc" xml:space="preserve">
+    <value>Import images or PDFs, recognize fields by template, and export to Excel.</value>
+  </data>
+  <data name="Tool_image_bg_remove_Name" xml:space="preserve">
+    <value>Batch background removal</value>
+  </data>
+  <data name="Tool_image_bg_remove_Desc" xml:space="preserve">
+    <value>Local offline background removal; save results as transparent PNG.</value>
+  </data>
+  <data name="Tool_pdf_merge_Name" xml:space="preserve">
+    <value>PDF merge</value>
+  </data>
+  <data name="Tool_pdf_merge_Desc" xml:space="preserve">
+    <value>Select multiple PDFs, reorder, and merge into a single PDF.</value>
+  </data>
+  <data name="Tool_pdf_to_image_Name" xml:space="preserve">
+    <value>PDF to images</value>
+  </data>
+  <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
+    <value>Convert PDFs to images with JPG/PNG/BMP and custom resolution.</value>
   </data>
 </root>

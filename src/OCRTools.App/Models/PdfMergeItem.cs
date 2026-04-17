@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.Models;
 
@@ -58,7 +59,11 @@ public sealed class PdfMergeItem : INotifyPropertyChanged
     }
 
     /// <summary>状态文字（用于 UI 绑定）：如 "3 页" 或 "无法读取"。</summary>
-    public string StatusText => HasError ? "无法读取" : (_pageCount >= 0 ? $"{_pageCount} 页" : "读取中…");
+    public string StatusText => HasError
+        ? AppResources.Get("Code_PdfMergeItem_CannotRead")
+        : _pageCount >= 0
+            ? AppResources.Format("Code_PdfMergeItem_PagesFmt", _pageCount)
+            : AppResources.Get("Code_PdfMergeItem_Reading");
 
     public PdfMergeItem(string filePath, int pageCount, string? errorMessage = null)
     {

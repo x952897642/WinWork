@@ -4,7 +4,6 @@ using System.Linq;
 using Microsoft.UI.Xaml.Controls;
 using OCRTools_App.Services;
 using OCRTools_App.ViewModels;
-using OCRTools.Tools.Basic;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -19,15 +18,7 @@ public sealed partial class HomePage : Page
     {
         InitializeComponent();
 
-        _allTools = ToolCatalog.GetTools()
-            .Select(t => new ToolCardViewModel(
-                Id: t.Id,
-                DisplayName: t.DisplayName,
-                Description: t.Description,
-                CategoryId: t.CategoryId,
-                IconGlyph: t.IconGlyph
-            ))
-            .ToList();
+        _allTools = ToolCatalogUi.GetLocalizedToolCards().ToList();
 
         ToolsGrid.ItemsSource = _allTools;
     }

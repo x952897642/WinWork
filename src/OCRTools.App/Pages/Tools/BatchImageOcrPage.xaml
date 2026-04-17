@@ -52,7 +52,7 @@
                                 Click="ClearAllButton_Click"
                                 Content="清空" />
                             <AppBarSeparator Margin="4,0" />
-                            <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="引擎" />
+                            <TextBlock x:Uid="BatchOcrEngineLabel" VerticalAlignment="Center" Opacity="0.7" Text="引擎" />
                             <ComboBox
                                 x:Name="OcrProviderComboBox"
                                 Width="180"
@@ -190,6 +190,7 @@
                         </Border>
                         <TextBox
                             x:Name="DetailResultTextBox"
+                            x:Uid="BatchOcrDetailResultPlaceholder"
                             Grid.Row="2"
                             Height="200"
                             AcceptsReturn="True"
@@ -207,7 +208,7 @@
                             IsEnabled="False">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <FontIcon FontSize="13" Glyph="&#xE8A5;" />
-                                <TextBlock x:Name="BatchOpenInEditorLabel" FontSize="13" Text="在编辑器中打开" />
+                                <TextBlock x:Name="BatchOpenInEditorLabel" x:Uid="BatchOcrOpenInEditor" FontSize="13" Text="在编辑器中打开" />
                             </StackPanel>
                         </Button>
                         <TextBlock

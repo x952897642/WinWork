@@ -7,7 +7,7 @@ namespace OCRTools_App.Services;
 /// 应用内可本地化字符串的统一入口。
 /// <list type="bullet">
 /// <item><description>XAML：在元素上设置 <c>x:Uid</c>，在 <c>Strings/&lt;语言&gt;/Resources.resw</c> 中维护 <c>Uid.属性名</c>。</description></item>
-/// <item><description>代码：使用 <see cref="Get"/> / <see cref="Format"/>，键名建议 <c>Code_模块_语义</c>，与 XAML 键分开避免混淆。</description></item>
+/// <item><description>代码：使用 <see cref="Get"/> / <see cref="Format"/>，键名建议 <c>Code_模块_语义</c>、首页工具卡片 <c>Tool_&lt;toolId.replace('.','_')&gt;_Name|Desc</c>，与 XAML 键分开避免混淆。</description></item>
 /// </list>
 /// 新增界面文案时请勿再硬编码用户可见字符串。
 /// </summary>

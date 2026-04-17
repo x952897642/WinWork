@@ -79,8 +79,8 @@ public sealed partial class PdfToImagePage : Page
         var totalPages = _items.Where(i => i.PageCount > 0).Sum(i => i.PageCount);
 
         StatsTextBlock.Text = count == 0
-            ? "文件列表"
-            : $"共 {count} 个文件，{totalPages} 页";
+            ? AppResources.Get("Code_PdfToImage_FileListHeader")
+            : AppResources.Format("Code_PdfToImage_StatsFmt", count, totalPages);
 
         PlaceholderText.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
         UpdateButtonStates();
@@ -130,7 +130,7 @@ public sealed partial class PdfToImagePage : Page
                     {
                         capturedItem.PageCount = -1;
                         capturedItem.Status = PdfToImageItemStatus.Failed;
-                        capturedItem.ErrorMessage = "无法读取页数";
+                        capturedItem.ErrorMessage = AppResources.Get("Code_PdfToImage_CannotReadPageCount");
                     }
                     else
                     {
@@ -337,7 +337,7 @@ public sealed partial class PdfToImagePage : Page
             }
             catch (UnauthorizedAccessException ex)
             {
-                earlyTerminationMessage = $"输出目录无写入权限：{ex.Message}";
+                earlyTerminationMessage = AppResources.Get("Code_PdfToImage_NoWritePermission") + ex.Message;
                 terminatedEarly = true;
                 item.Status = PdfToImageItemStatus.Failed;
                 item.ErrorMessage = earlyTerminationMessage;
@@ -348,7 +348,7 @@ public sealed partial class PdfToImagePage : Page
             }
             catch (IOException ex)
             {
-                earlyTerminationMessage = $"磁盘写入失败（可能磁盘空间不足）：{ex.Message}";
+                earlyTerminationMessage = AppResources.Get("Code_PdfToImage_DiskWriteFailed") + ex.Message;
                 terminatedEarly = true;
                 item.Status = PdfToImageItemStatus.Failed;
                 item.ErrorMessage = earlyTerminationMessage;
@@ -372,7 +372,7 @@ public sealed partial class PdfToImagePage : Page
 
                 int mm = (int)estimatedRemaining.TotalMinutes;
                 int ss = estimatedRemaining.Seconds;
-                StatusInfoTextBlock.Text = $"正在转换 {completed}/{total}，预计剩余 {mm:D2}:{ss:D2}";
+                StatusInfoTextBlock.Text = AppResources.Format("Code_PdfToImage_Converting", completed, total, mm, ss);
             }
         }
 
@@ -401,7 +401,7 @@ public sealed partial class PdfToImagePage : Page
         else if (token.IsCancellationRequested)
         {
             int cancelled = itemsSnapshot.Count(x => x.Status == PdfToImageItemStatus.Cancelled);
-            StatusInfoTextBlock.Text = $"已取消：已完成 {succeeded} 个，已取消 {cancelled} 个";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfToImage_ConvertCancelled", succeeded, cancelled);
         }
         else
         {
@@ -465,7 +465,7 @@ public sealed partial class PdfToImagePage : Page
                     {
                         capturedItem.PageCount = -1;
                         capturedItem.Status = PdfToImageItemStatus.Failed;
-                        capturedItem.ErrorMessage = "无法读取页数";
+                        capturedItem.ErrorMessage = AppResources.Get("Code_PdfToImage_CannotReadPageCount");
                     }
                     else
                     {

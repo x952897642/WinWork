@@ -227,7 +227,6 @@ public sealed partial class ImageOcrToolPage : Page
         ToolTipService.SetToolTip(CopyResultButton, AppResources.Get("Code_ImageOcrTt_Copy"));
         ToolTipService.SetToolTip(SaveResultButton, AppResources.Get("Code_ImageOcrTt_Save"));
         ToolTipService.SetToolTip(TableStructureButton, AppResources.Get("Code_ImageOcrTt_TableStructure"));
-        OpenInEditorLabel.Text = AppResources.Get("RichEditor_OpenEditor");
     }
 
     /// <summary>供全局快捷键调用，与「截图」按钮同一流程。</summary>

@@ -76,7 +76,10 @@
                 <ComboBoxItem x:Uid="HistoryFilterToolAll" Tag="" IsSelected="True" />
                 <ComboBoxItem x:Uid="HistoryFilterToolImage" Tag="basic.ocr.image" />
                 <ComboBoxItem x:Uid="HistoryFilterToolBatch" Tag="basic.ocr.batch" />
-                <ComboBoxItem Tag="basic.invoice.batch" Content="发票批量" />
+                <ComboBoxItem x:Uid="HistoryFilterToolInvoice" Tag="basic.invoice.batch" />
+                <ComboBoxItem x:Uid="HistoryFilterToolPdfMerge" Tag="pdf.merge" />
+                <ComboBoxItem x:Uid="HistoryFilterToolPdfToImage" Tag="pdf.to-image" />
+                <ComboBoxItem x:Uid="HistoryFilterToolBgRemove" Tag="ai.bg-removal" />
             </ComboBox>
             <ComboBox
                 x:Name="ProviderFilterCombo"

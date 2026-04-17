@@ -1,8 +1,10 @@
+using OCRTools.Ai;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
-using OCRTools.Ai;
 
 namespace OCRTools.OcrProviders;
 
@@ -83,6 +85,14 @@ public sealed class UmiOcrProvider : IOcrProvider
         {
             throw new InvalidOperationException("umi-ocr 不可用：Umi-OCR.exe 启动失败或超时。");
         }
+
+        //using (MemoryStream ms = new MemoryStream(request.ImageBytes))
+        //{
+        //    using (var image = Image.Load(ms))
+        //    {
+        //        image.Save("output_image.jpg"); // 默认保存为JPEG格式，也可以指定其他格式如Png, Bmp等。
+        //    }
+        //}
 
         var base64 = Convert.ToBase64String(request.ImageBytes);
         // 始终请求 dict：返回含 text/box/score/end 的 JSON 数组，供坐标叠加与按 Umi 规则拼接纯文本；

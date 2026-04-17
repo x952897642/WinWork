@@ -101,7 +101,7 @@ public sealed partial class HistoryPage : Page
         return AppResources.Format(
             "History_ListRowSubtitleFmt",
             dateStr,
-            r.ProviderDisplayName,
+            HistoryUiStrings.LocalizeProviderSubtitle(r),
             r.SuccessCount,
             r.FileCount);
     }
@@ -167,13 +167,13 @@ public sealed partial class HistoryPage : Page
             {
                 // PDF 合并：只要有文件记录就启用（实际可用性在点击时检查）
                 OpenInToolButton.IsEnabled = fvm.Count > 0;
-                OpenInToolButton.Label = "重新打开";
+                OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
             }
             else if (string.Equals(detail.Operation.ToolId, ToolIds.BgRemoval, StringComparison.Ordinal))
             {
                 // 智能抠图：批量操作
                 OpenInToolButton.IsEnabled = fvm.Count > 0;
-                OpenInToolButton.Label = "重新打开";
+                OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
             }
             else
             {
@@ -240,9 +240,9 @@ public sealed partial class HistoryPage : Page
             {
                 var dialog = new ContentDialog
                 {
-                    Title = "无法重新打开",
-                    Content = "所有历史文件均已无法找到，无法重新进入 PDF 合并页。",
-                    CloseButtonText = "确定",
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = AppResources.Get("History_CannotReopenPdfMergeBody"),
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
                     XamlRoot = XamlRoot!,
                 };
                 await dialog.ShowAsyncTask();
@@ -269,9 +269,9 @@ public sealed partial class HistoryPage : Page
             {
                 var dialog = new ContentDialog
                 {
-                    Title = "无法重新打开",
-                    Content = "所有历史文件均已无法找到，无法重新进入 PDF 转图片页。",
-                    CloseButtonText = "确定",
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = AppResources.Get("History_CannotReopenPdfToImageBody"),
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
                     XamlRoot = XamlRoot!,
                 };
                 await dialog.ShowAsyncTask();
@@ -298,9 +298,9 @@ public sealed partial class HistoryPage : Page
             {
                 var dialog = new ContentDialog
                 {
-                    Title = "无法重新打开",
-                    Content = "所有历史文件均已无法找到，无法重新进入智能抠图页。",
-                    CloseButtonText = "确定",
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = AppResources.Get("History_CannotReopenBgRemoveBody"),
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
                     XamlRoot = XamlRoot!,
                 };
                 await dialog.ShowAsyncTask();

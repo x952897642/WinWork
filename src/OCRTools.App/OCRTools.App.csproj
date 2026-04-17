@@ -39,14 +39,8 @@
       <Link>Assets\ThirdPartyNotices.json</Link>
       <PackagePath>Assets\</PackagePath>
     </Content>
-    <Content Include="Assets\SplashScreen.scale-200.png" />
-    <Content Include="Assets\LockScreenLogo.scale-200.png" />
-    <Content Include="Assets\Square150x150Logo.scale-200.png" />
-    <Content Include="Assets\Square44x44Logo.scale-200.png" />
-    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
-    <Content Include="Assets\StoreLogo.png" />
-    <Content Include="Assets\AppIcon.png" />
-    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <!-- 应用图标（含各 scale 的 Square*/StoreLogo*、MSIX 宽图/启动屏等）：统一纳入包内 -->
+    <Content Include="Assets\*.png" />
   </ItemGroup>
 
   <ItemGroup>

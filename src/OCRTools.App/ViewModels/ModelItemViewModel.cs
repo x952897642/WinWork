@@ -184,8 +184,8 @@ public sealed partial class ModelItemViewModel : ObservableObject
 
     private static string ResolveDescription(string modelId) => modelId.ToLowerInvariant() switch
     {
-        "umi-ocr-paddle" => "性能强、速度快，适合高配机器（不兼容奔腾/赛扬/凌动 CPU）",
-        "umi-ocr-rapid"  => "内存占用低、兼容性好，适合低配机器",
+        "umi-ocr-paddle" => AppResources.Get("Code_ModelDesc_UmiPaddle"),
+        "umi-ocr-rapid" => AppResources.Get("Code_ModelDesc_UmiRapid"),
         _ => string.Empty,
     };
 }

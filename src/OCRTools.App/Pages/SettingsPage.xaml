@@ -126,7 +126,7 @@
                         <FontIcon Grid.Column="0" Glyph="&#xE81C;" FontSize="20" VerticalAlignment="Center" />
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock x:Uid="SettingsHistoryEnabledToggleLabel" Text="自动保存识别历史" />
-                            <TextBlock FontSize="12" Opacity="0.6" Text="保存所有识别结果以便后续查看" />
+                            <TextBlock x:Uid="SettingsHistoryEnabledHint" FontSize="12" Opacity="0.6" Text="保存所有识别结果以便后续查看" />
                         </StackPanel>
                         <StackPanel
                             Grid.Column="2"

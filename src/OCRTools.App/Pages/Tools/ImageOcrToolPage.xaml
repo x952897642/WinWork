@@ -846,7 +846,7 @@
 
                                     <FontIcon FontSize="13" Glyph="&#xE8A5;" />
 
-                                    <TextBlock x:Name="OpenInEditorLabel" FontSize="13" Text="在编辑器中打开" />
+                                    <TextBlock x:Name="OpenInEditorLabel" x:Uid="ImageOcrOpenInEditor" FontSize="13" Text="在编辑器中打开" />
 
                                 </StackPanel>
 

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="OCRTools_App.Pages.Tools.BatchBgRemovePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -21,8 +21,9 @@
 
         <!-- 标题区 -->
         <StackPanel Grid.Row="0" Padding="{StaticResource PagePadding}" Spacing="4">
-            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="批量抠图" />
+            <TextBlock x:Uid="BgRemoveTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="批量抠图" />
             <TextBlock
+                x:Uid="BgRemoveSubtitle"
                 FontSize="13"
                 Opacity="0.55"
                 Text="本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。" />
@@ -37,22 +38,25 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button
                         x:Name="AddImagesButton"
+                        x:Uid="BgRemoveAddImages"
                         MinHeight="34"
                         Click="AddImagesButton_Click"
                         Content="添加图片" />
                     <Button
                         x:Name="RemoveSelectedButton"
+                        x:Uid="BgRemoveRemoveSelected"
                         MinHeight="34"
                         Click="RemoveSelectedButton_Click"
                         Content="移除选中" />
                     <Button
                         x:Name="ClearAllButton"
+                        x:Uid="BgRemoveClearAll"
                         MinHeight="34"
                         Click="ClearAllButton_Click"
                         Content="清空" />
                     <AppBarSeparator Margin="4,0" />
                     <!-- 模型选择 -->
-                    <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="模型" FontSize="13" />
+                    <TextBlock x:Uid="BgRemoveModelLabel" VerticalAlignment="Center" Opacity="0.7" Text="模型" FontSize="13" />
                     <ComboBox
                         x:Name="ModelComboBox"
                         MinHeight="34"
@@ -61,12 +65,14 @@
                     <AppBarSeparator Margin="4,0" />
                     <Button
                         x:Name="StartButton"
+                        x:Uid="BgRemoveStart"
                         MinHeight="34"
                         Click="StartButton_Click"
                         Content="开始抠图"
                         Style="{ThemeResource AccentButtonStyle}" />
                     <Button
                         x:Name="CancelButton"
+                        x:Uid="BgRemoveCancel"
                         MinHeight="34"
                         Click="CancelButton_Click"
                         Content="取消"
@@ -74,12 +80,14 @@
                     <AppBarSeparator Margin="4,0" />
                     <Button
                         x:Name="SaveSelectedButton"
+                        x:Uid="BgRemoveSaveSelected"
                         MinHeight="34"
                         Click="SaveSelectedButton_Click"
                         Content="保存当前"
                         IsEnabled="False" />
                     <Button
                         x:Name="SaveAllButton"
+                        x:Uid="BgRemoveSaveAll"
                         MinHeight="34"
                         Click="SaveAllButton_Click"
                         Content="保存全部"
@@ -112,11 +120,12 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock
+                        x:Name="ListHeaderText"
+                        x:Uid="BgRemoveListHeader"
                         Grid.Row="0"
                         Margin="12,10,12,6"
                         FontSize="12"
                         Opacity="0.6"
-                        x:Name="ListHeaderText"
                         Text="暂无图片，点击「添加图片」开始" />
 
                     <ListView
@@ -179,8 +188,8 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="原图" />
-                        <TextBlock Grid.Column="1" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="抠图结果" />
+                        <TextBlock x:Uid="BgRemoveOriginalColumn" Grid.Column="0" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="原图" />
+                        <TextBlock x:Uid="BgRemoveResultColumn" Grid.Column="1" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="抠图结果" />
                     </Grid>
 
                     <Grid Grid.Row="1">
@@ -205,7 +214,7 @@
                     </Grid>
 
                     <Border Grid.Row="2" Padding="12,8">
-                        <TextBlock x:Name="StatusInfoTextBlock" FontSize="12" Opacity="0.7" Text="添加图片后点击「开始抠图」" />
+                        <TextBlock x:Name="StatusInfoTextBlock" x:Uid="BgRemoveStatusHint" FontSize="12" Opacity="0.7" Text="添加图片后点击「开始抠图」" />
                     </Border>
                 </Grid>
             </Border>

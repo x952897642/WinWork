@@ -33,10 +33,6 @@ public sealed partial class BatchImageOcrPage : Page
         ItemList.ItemsSource = _items;
         OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
-        Loaded += (_, _) =>
-        {
-            BatchOpenInEditorLabel.Text = AppResources.Get("RichEditor_OpenEditor");
-        };
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

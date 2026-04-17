@@ -47,14 +47,14 @@ public sealed partial class BatchBgRemovePage : Page
 
         try
         {
-            StatusInfoTextBlock.Text = "正在准备抠图模型...";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_PreparingModel");
             StartButton.IsEnabled = false;
             await mgr.EnsureModelAsync(_currentModelId, null, CancellationToken.None);
-            StatusInfoTextBlock.Text = "添加图片后点击「开始抠图」";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_StatusIdleHint");
         }
         catch (Exception ex)
         {
-            StatusInfoTextBlock.Text = $"模型加载失败：{ex.Message}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ModelLoadFailedFmt", ex.Message);
         }
         finally
         {
@@ -111,13 +111,13 @@ public sealed partial class BatchBgRemovePage : Page
         }
         catch
         {
-            StatusInfoTextBlock.Text = "历史记录加载失败";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_HistoryLoadFailed");
             return;
         }
 
         if (detail is null)
         {
-            StatusInfoTextBlock.Text = "历史记录加载失败";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_HistoryLoadFailed");
             return;
         }
 
@@ -177,8 +177,8 @@ public sealed partial class BatchBgRemovePage : Page
         }
 
         StatusInfoTextBlock.Text = loaded > 0
-            ? $"已从历史记录恢复 {loaded} 张图片"
-            : "历史记录中没有可恢复的图片";
+            ? AppResources.Format("Code_BgRemove_RestoredFromHistoryFmt", loaded)
+            : AppResources.Get("Code_BgRemove_NoImagesInHistory");
         UpdateUiState();
     }
 
@@ -224,7 +224,9 @@ public sealed partial class BatchBgRemovePage : Page
     private void UpdateUiState()
     {
         var count = _items.Count;
-        ListHeaderText.Text = count == 0 ? "暂无图片，点击「添加图片」开始" : $"共 {count} 张图片";
+        ListHeaderText.Text = count == 0
+            ? AppResources.Get("Code_BgRemove_ListHeaderEmpty")
+            : AppResources.Format("Code_BgRemove_ListHeaderCountFmt", count);
         RemoveSelectedButton.IsEnabled = count > 0;
         ClearAllButton.IsEnabled = count > 0 && !_isRunning;
         StartButton.IsEnabled = count > 0 && !_isRunning;
@@ -257,7 +259,7 @@ public sealed partial class BatchBgRemovePage : Page
             _ = LoadThumbnailAsync(item);
         }
 
-        StatusInfoTextBlock.Text = $"已添加 {files.Count} 张图片";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_AddedNImages", files.Count);
         UpdateUiState();
     }
 
@@ -293,7 +295,7 @@ public sealed partial class BatchBgRemovePage : Page
         OriginalImage.Source = null;
         ResultImage.Source = null;
         SaveSelectedButton.IsEnabled = false;
-        StatusInfoTextBlock.Text = "列表已清空";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_ListCleared");
         UpdateUiState();
     }
 
@@ -306,7 +308,7 @@ public sealed partial class BatchBgRemovePage : Page
         var pending = _items.Where(i => i.Status == BgRemovalStatus.Pending).ToList();
         if (pending.Count == 0)
         {
-            StatusInfoTextBlock.Text = "没有等待处理的图片";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_NoPendingImages");
             return;
         }
 
@@ -314,7 +316,7 @@ public sealed partial class BatchBgRemovePage : Page
         var mgr = AiServices.Models;
         if (mgr is null)
         {
-            StatusInfoTextBlock.Text = "AI 服务未初始化，请重启应用";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_AiNotInitialized");
             return;
         }
 
@@ -324,7 +326,7 @@ public sealed partial class BatchBgRemovePage : Page
         StartButton.IsEnabled = false;
         CancelButton.IsEnabled = true;
         ProcessingProgressBar.Visibility = Visibility.Visible;
-        StatusInfoTextBlock.Text = "正在准备模型...";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_PreparingModelShort");
 
         try
         {
@@ -332,7 +334,7 @@ public sealed partial class BatchBgRemovePage : Page
         }
         catch (Exception ex)
         {
-            StatusInfoTextBlock.Text = $"模型准备失败：{ex.Message}";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ModelPrepareFailedFmt", ex.Message);
             _isRunning = false;
             _runCts?.Dispose();
             _runCts = null;
@@ -342,7 +344,7 @@ public sealed partial class BatchBgRemovePage : Page
             return;
         }
 
-        StatusInfoTextBlock.Text = $"正在处理 {pending.Count} 张图片...";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ProcessingN", pending.Count);
         var dq = DispatcherQueue;
         var sem = new SemaphoreSlim(1); // 抠图模型较重，串行处理防止 OOM
         var pendingForHistory = pending.ToList();
@@ -355,8 +357,10 @@ public sealed partial class BatchBgRemovePage : Page
             var doneCount = _items.Count(i => i.Status == BgRemovalStatus.Succeeded);
             var failCount = _items.Count(i => i.Status == BgRemovalStatus.Failed);
             StatusInfoTextBlock.Text = token.IsCancellationRequested
-                ? "已取消"
-                : $"完成！{doneCount} 张成功{(failCount > 0 ? $"，{failCount} 张失败" : "")}";
+                ? AppResources.Get("Code_BgRemove_StatusCancelled")
+                : failCount > 0
+                    ? AppResources.Format("Code_BgRemove_CompleteWithFailuresFmt", doneCount, failCount)
+                    : AppResources.Format("Code_BgRemove_CompleteAllSucceeded", doneCount);
         }
         finally
         {
@@ -471,7 +475,7 @@ public sealed partial class BatchBgRemovePage : Page
     private void CancelButton_Click(object sender, RoutedEventArgs e)
     {
         try { _runCts?.Cancel(); } catch { }
-        StatusInfoTextBlock.Text = "正在取消...";
+        StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_Cancelling");
     }
 
     // ── 列表选中：更新右侧预览 ───────────────────────────────────────────────
@@ -542,7 +546,7 @@ public sealed partial class BatchBgRemovePage : Page
             catch { /* 跳过单文件失败 */ }
         }
 
-        StatusInfoTextBlock.Text = $"已保存 {saved} 张到：{folder.Path}";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_SavedNToFolderFmt", saved, folder.Path);
     }
 
     private async Task SaveSingleAsync(BgRemovalItem item)
@@ -550,13 +554,13 @@ public sealed partial class BatchBgRemovePage : Page
         var picker = new FileSavePicker();
         picker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
         picker.SuggestedFileName = Path.GetFileNameWithoutExtension(item.DisplayName) + "_nobg";
-        picker.FileTypeChoices.Add("PNG 图片", [".png"]);
+        picker.FileTypeChoices.Add(AppResources.Get("Code_FileType_PngImage"), [".png"]);
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
 
         var file = await picker.PickSaveFileAsync();
         if (file is null) return;
 
         await FileIO.WriteBytesAsync(file, item.ResultBytes!);
-        StatusInfoTextBlock.Text = $"已保存：{file.Name}";
+        StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_SavedSingleFmt", file.Name);
     }
 }

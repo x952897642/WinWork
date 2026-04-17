@@ -68,7 +68,7 @@ public sealed partial class PdfMergePage : Page
         {
             if (existingPaths.Contains(file.Path)) continue;
             var pageCount = _mergerService.TryGetPageCount(file.Path);
-            string? errorMessage = pageCount < 0 ? "无法读取页数" : null;
+            string? errorMessage = pageCount < 0 ? AppResources.Get("Code_PdfMerge_CannotReadPageCount") : null;
             _items.Add(new PdfMergeItem(file.Path, pageCount, errorMessage));
             existingPaths.Add(file.Path);
         }

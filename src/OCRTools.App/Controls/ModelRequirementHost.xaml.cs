@@ -82,9 +82,9 @@ public sealed partial class ModelRequirementHost : UserControl
         var id = RequiredModelId;
         if (mgr is null || string.IsNullOrWhiteSpace(id))
         {
-            ShowGate("AI 未就绪", "应用未完成初始化，请重启应用。");
+            ShowGate(AppResources.Get("Code_ModelReq_AiNotReadyTitle"), AppResources.Get("Code_ModelReq_AiNotReadyDetail"));
             GateErrorBar.IsOpen = true;
-            GateErrorBar.Message = "ModelManager 不可用。";
+            GateErrorBar.Message = AppResources.Get("Code_ModelReq_ModelManagerUnavailable");
             DownloadButton.IsEnabled = false;
             return;
         }
@@ -92,9 +92,9 @@ public sealed partial class ModelRequirementHost : UserControl
         var entry = mgr.Catalog.TryGet(id);
         if (entry is null)
         {
-            ShowGate("未知模型", id);
+            ShowGate(AppResources.Get("Code_ModelReq_UnknownModelTitle"), id);
             GateErrorBar.IsOpen = true;
-            GateErrorBar.Message = "清单中不存在该模型 id。";
+            GateErrorBar.Message = AppResources.Get("Code_ModelReq_ModelNotInCatalog");
             DownloadButton.IsEnabled = false;
             return;
         }
@@ -110,8 +110,8 @@ public sealed partial class ModelRequirementHost : UserControl
 
             var hint = readiness.Kind switch
             {
-                ModelReadinessKind.Corrupt => "本地文件损坏或不完整，可尝试删除后重新下载。",
-                _ => "使用该功能前需要准备模型文件。内置模型将自动复制；远程模型需联网下载。",
+                ModelReadinessKind.Corrupt => AppResources.Get("Code_ModelReq_CorruptHint"),
+                _ => AppResources.Get("Code_ModelReq_PrepareHint"),
             };
 
             ShowGate(entry.DisplayName, hint);
@@ -124,12 +124,25 @@ public sealed partial class ModelRequirementHost : UserControl
         }
         catch (Exception ex)
         {
-            ShowGate(entry.DisplayName, "检查模型状态时出错。");
+            ShowGate(entry.DisplayName, AppResources.Get("Code_ModelReq_CheckStateError"));
             GateErrorBar.IsOpen = true;
             GateErrorBar.Message = ex.Message;
             DownloadButton.IsEnabled = true;
         }
     }
+
+    private static string LocalizePhase(ModelInstallPhase phase) =>
+        phase switch
+        {
+            ModelInstallPhase.Idle => AppResources.Get("Code_ModelReq_Phase_Idle"),
+            ModelInstallPhase.CopyingBundled => AppResources.Get("Code_ModelReq_Phase_CopyingBundled"),
+            ModelInstallPhase.Downloading => AppResources.Get("Code_ModelReq_Phase_Downloading"),
+            ModelInstallPhase.Extracting => AppResources.Get("Code_ModelReq_Phase_Extracting"),
+            ModelInstallPhase.Verifying => AppResources.Get("Code_ModelReq_Phase_Verifying"),
+            ModelInstallPhase.Complete => AppResources.Get("Code_ModelReq_Phase_Complete"),
+            ModelInstallPhase.Failed => AppResources.Get("Code_ModelReq_Phase_Failed"),
+            _ => phase.ToString(),
+        };
 
     private void ShowReady()
     {
@@ -177,12 +190,16 @@ public sealed partial class ModelRequirementHost : UserControl
                 {
                     GateProgressBar.IsIndeterminate = false;
                     GateProgressBar.Value = 100.0 * p.BytesTransferred / tot;
-                    GateProgressLabel.Text = $"{p.BytesTransferred} / {tot} 字节 · {p.Phase}";
+                    GateProgressLabel.Text = AppResources.Format(
+                        "Code_ModelReq_ProgressBytesFmt",
+                        p.BytesTransferred,
+                        tot,
+                        LocalizePhase(p.Phase));
                 }
                 else
                 {
                     GateProgressBar.IsIndeterminate = p.Phase is ModelInstallPhase.Downloading or ModelInstallPhase.CopyingBundled;
-                    GateProgressLabel.Text = p.Phase.ToString();
+                    GateProgressLabel.Text = LocalizePhase(p.Phase);
                 }
             });
         });
@@ -197,7 +214,7 @@ public sealed partial class ModelRequirementHost : UserControl
             dq.TryEnqueue(() =>
             {
                 DownloadButton.IsEnabled = true;
-                GateProgressLabel.Text = "已取消";
+                GateProgressLabel.Text = AppResources.Get("Code_ModelReq_Cancelled");
             });
         }
         catch (Exception ex)

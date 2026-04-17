@@ -58,7 +58,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var repo = AppDataSession.InvoiceTemplateRepository;
         if (repo is null)
         {
-            TemplateHintTextBlock.Text = AppResources.Get("Code_InvoiceBatch_TemplateRepoNotInitialized");
+            TemplateHintTextBlock.Text = AppResources.Get("Code_InvoiceBatch_TemplateNotInitialized");
             return;
         }
 
@@ -120,7 +120,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
             return;
         }
 
-        TemplateHintTextBlock.Text = AppResources.Format("Code_InvoiceBatch_TemplateName", _currentTemplate.Name);
+        TemplateHintTextBlock.Text = AppResources.Format("Code_InvoiceBatch_TemplateWithName", _currentTemplate.Name);
 
         // 将当前条目的字段集合切换为模板字段（保留已有值时按 FieldKey 迁移）
         if (_currentItem is null)
@@ -128,13 +128,28 @@ public sealed partial class InvoiceBatchOcrPage : Page
             return;
         }
 
-        var existing = _currentItem.Fields.ToDictionary(f => f.FieldKey, f => f);
-        _currentItem.Fields.Clear();
+        ApplyTemplateFieldsToItem(_currentItem);
+        FieldList.ItemsSource = _currentItem.Fields;
+    }
+
+    /// <summary>
+    /// 按当前模板重建 <paramref name="item"/> 的字段行（按 FieldKey 保留已有值）。
+    /// 若用户未在列表中选中过任何文件就点「开始识别」，也必须调用此方法，否则 <see cref="ApplyOcrResultToFields"/> 无法在首次识别时按模板键匹配。
+    /// </summary>
+    private void ApplyTemplateFieldsToItem(InvoiceBatchItem item)
+    {
+        if (_currentTemplate is null)
+        {
+            return;
+        }
+
+        var existing = item.Fields.ToDictionary(f => f.FieldKey, f => f);
+        item.Fields.Clear();
         foreach (var def in _currentTemplate.Fields)
         {
             if (existing.TryGetValue(def.FieldKey, out var old))
             {
-                _currentItem.Fields.Add(new InvoiceFieldValue
+                item.Fields.Add(new InvoiceFieldValue
                 {
                     FieldKey = def.FieldKey,
                     DisplayName = def.DisplayName,
@@ -145,17 +160,15 @@ public sealed partial class InvoiceBatchOcrPage : Page
             }
             else
             {
-                _currentItem.Fields.Add(new InvoiceFieldValue { FieldKey = def.FieldKey, DisplayName = def.DisplayName, Value = string.Empty });
+                item.Fields.Add(new InvoiceFieldValue { FieldKey = def.FieldKey, DisplayName = def.DisplayName, Value = string.Empty });
             }
         }
 
         // 若模板为空，回退全文
-        if (_currentItem.Fields.Count == 0)
+        if (item.Fields.Count == 0)
         {
-            _currentItem.Fields.Add(new InvoiceFieldValue { FieldKey = "_fulltext", DisplayName = AppResources.Get("Code_InvoiceBatch_FullTextField"), Value = _currentItem.Result?.Text ?? string.Empty });
+            item.Fields.Add(new InvoiceFieldValue { FieldKey = "_fulltext", DisplayName = AppResources.Get("Code_InvoiceBatch_FulltextField"), Value = item.Result?.Text ?? string.Empty });
         }
-
-        FieldList.ItemsSource = _currentItem.Fields;
     }
 
     private void UpdateExportButtonState()
@@ -282,7 +295,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         {
             var item = InvoiceBatchItem.FromPdfPlaceholder(file);
             item.Status = BatchItemStatus.Failed;
-            item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_PdfToImageFailed") + ex.Message;
+            item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_PdfConvertFailed") + ex.Message;
             _items.Add(item);
         }
     }
@@ -361,7 +374,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var ct = _runCts.Token;
 
         SetRunningState(true);
-        StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_OcrRunning");
+        StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_Recognizing");
 
         var success = 0;
         var failed = 0;
@@ -376,7 +389,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
                 if (bytes is not { Length: > 0 })
                 {
                     item.Status = BatchItemStatus.Failed;
-                    item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_ImageDataEmpty");
+                    item.ErrorMessage = AppResources.Get("Code_InvoiceBatch_ImageEmpty");
                     failed++;
                     continue;
                 }
@@ -399,7 +412,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
                                 .ToList();
 
                             // 外扩像素：避免框得太紧截断字符；数值不宜过大，以免相邻 ROI 融合带入标签文字。
-                            const int padPx = 6;
+                            const int padPx = 1;
                             var masked = RoiOutsideWhiteMasker.MaskOutsideToWhitePng(bytes, rois, paddingPx: padPx);
                             if (masked is { Length: > 0 })
                             {
@@ -437,13 +450,13 @@ public sealed partial class InvoiceBatchOcrPage : Page
         }
         catch (OperationCanceledException)
         {
-            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_OcrCancelled");
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_Cancelled");
             wasCancelled = true;
         }
         finally
         {
             SetRunningState(false);
-            StatusTextBlock.Text = AppResources.Format("Code_InvoiceBatch_OcrComplete", success, failed, _items.Count);
+            StatusTextBlock.Text = AppResources.Format("Code_InvoiceBatch_CompleteSummary", success, failed, _items.Count);
             UpdateExportButtonState();
 
             // 写入历史记录（不影响主流程）
@@ -624,6 +637,9 @@ public sealed partial class InvoiceBatchOcrPage : Page
         // 不覆盖用户手改字段
         if (_currentTemplate is { Fields.Count: > 0 } template)
         {
+            // 与列表选中项无关：每条队列项在回填前都必须具备与模板一致的 FieldKey，否则仅含初始 _fulltext 时无法匹配
+            ApplyTemplateFieldsToItem(item);
+
             foreach (var def in template.Fields)
             {
                 var fv = item.Fields.FirstOrDefault(x => string.Equals(x.FieldKey, def.FieldKey, StringComparison.Ordinal));
@@ -689,7 +705,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
 
             InvoiceXlsxExporter.Export(_items.Where(x => x.Status == BatchItemStatus.Succeeded).ToList(), stream);
             await TryPersistOperationAsync().ConfigureAwait(true);
-            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_ExcelExported");
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceBatch_Exported");
         }
         catch (Exception ex)
         {

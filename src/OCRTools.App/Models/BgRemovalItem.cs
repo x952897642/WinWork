@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml.Media.Imaging;
+using OCRTools_App.Services;
 using Windows.Storage;
 
 namespace OCRTools_App.Models;
@@ -57,11 +58,11 @@ public sealed class BgRemovalItem : INotifyPropertyChanged
 
     public string StatusText => Status switch
     {
-        BgRemovalStatus.Pending   => "等待中",
-        BgRemovalStatus.Running   => "处理中...",
-        BgRemovalStatus.Succeeded => "完成",
-        BgRemovalStatus.Failed    => "失败",
-        BgRemovalStatus.Cancelled => "已取消",
+        BgRemovalStatus.Pending   => AppResources.Get("Code_BgRemove_Status_Pending"),
+        BgRemovalStatus.Running   => AppResources.Get("Code_BgRemove_Status_Running"),
+        BgRemovalStatus.Succeeded => AppResources.Get("Code_BgRemove_Status_Succeeded"),
+        BgRemovalStatus.Failed    => AppResources.Get("Code_BgRemove_Status_Failed"),
+        BgRemovalStatus.Cancelled => AppResources.Get("Code_BgRemove_Status_Cancelled"),
         _                         => string.Empty,
     };
 

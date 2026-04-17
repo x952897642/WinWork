@@ -857,6 +857,18 @@
   <data name="BatchOcrDetailHeader.Text" xml:space="preserve">
     <value>详情</value>
   </data>
+  <data name="BatchOcrEngineLabel.Text" xml:space="preserve">
+    <value>引擎</value>
+  </data>
+  <data name="BatchOcrDetailResultPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>选择左侧任务查看识别文本</value>
+  </data>
+  <data name="BatchOcrOpenInEditor.Text" xml:space="preserve">
+    <value>在编辑器中打开</value>
+  </data>
+  <data name="ImageOcrOpenInEditor.Text" xml:space="preserve">
+    <value>在编辑器中打开</value>
+  </data>
   <data name="RichEditor_WindowTitle" xml:space="preserve">
     <value>富文本编辑器</value>
   </data>
@@ -977,8 +989,8 @@
   <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve">
     <value>置信</value>
   </data>
-  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve">
-    <value>字段名称</value>
+  <data name="InvoiceBatchFieldPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>可编辑识别结果</value>
   </data>
   <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
     <value>移除</value>
@@ -1015,6 +1027,9 @@
   </data>
   <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve">
     <value>PDF 转图片失败：</value>
+  </data>
+  <data name="Code_InvoiceBatch_HistoryTitle" xml:space="preserve">
+    <value>发票批量识别 · {0} 张成功</value>
   </data>
   <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve">
     <value>模板配置</value>
@@ -1072,9 +1087,6 @@
   </data>
   <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve">
     <value>请选择样例图片。</value>
-  </data>
-  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve">
-    <value />
   </data>
   <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve">
     <value>选择图片失败：</value>
@@ -1274,8 +1286,41 @@
   <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve">
     <value>添加 PDF 文件</value>
   </data>
+  <data name="Code_PdfToImage_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
   <data name="Code_PdfToImage_Converting" xml:space="preserve">
     <value>正在转换 {0}/{1}，预计剩余 {2:D2}:{3:D2}</value>
+  </data>
+  <data name="Code_PdfMergeItem_PagesFmt" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Code_PdfMergeItem_CannotRead" xml:space="preserve">
+    <value>无法读取</value>
+  </data>
+  <data name="Code_PdfMergeItem_Reading" xml:space="preserve">
+    <value>读取中…</value>
+  </data>
+  <data name="Code_PdfToImageItem_PagesFmt" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Code_PdfToImageItem_ReadFailed" xml:space="preserve">
+    <value>读取失败</value>
+  </data>
+  <data name="Code_PdfToImageItem_Reading" xml:space="preserve">
+    <value>读取中...</value>
+  </data>
+  <data name="Code_PdfToImageItem_ConvertingFmt" xml:space="preserve">
+    <value>转换中 {0}/{1}</value>
+  </data>
+  <data name="Code_PdfToImageItem_SucceededFmt" xml:space="preserve">
+    <value>已完成 {0} 页</value>
+  </data>
+  <data name="Code_PdfToImageItem_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Code_PdfToImageItem_Cancelled" xml:space="preserve">
+    <value>已取消</value>
   </data>
   <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve">
     <value>已取消：已完成 {0} 个，已取消 {1} 个</value>
@@ -1324,6 +1369,12 @@
   </data>
   <data name="Code_ModelManager_StatusUnknown" xml:space="preserve">
     <value>未知</value>
+  </data>
+  <data name="Code_ModelDesc_UmiPaddle" xml:space="preserve">
+    <value>性能强、速度快，适合高配机器（不兼容奔腾/赛扬/凌动 CPU）</value>
+  </data>
+  <data name="Code_ModelDesc_UmiRapid" xml:space="preserve">
+    <value>内存占用低、兼容性好，适合低配机器</value>
   </data>
   <data name="ScreenshotRegionTitle" xml:space="preserve">
     <value>框选截图</value>
@@ -1390,5 +1441,248 @@
   </data>
   <data name="SampleToolSubtitle.Text" xml:space="preserve">
     <value>用于验证工具系统与导航，后续会被真正的 OCR 工具替换/扩展。</value>
+  </data>
+  <data name="SettingsHistoryEnabledHint.Text" xml:space="preserve">
+    <value>保存所有识别结果以便后续查看</value>
+  </data>
+  <data name="HistoryFilterToolInvoice.Content" xml:space="preserve">
+    <value>发票批量</value>
+  </data>
+  <data name="HistoryFilterToolPdfMerge.Content" xml:space="preserve">
+    <value>PDF 合并</value>
+  </data>
+  <data name="HistoryFilterToolPdfToImage.Content" xml:space="preserve">
+    <value>PDF 转图片</value>
+  </data>
+  <data name="HistoryFilterToolBgRemove.Content" xml:space="preserve">
+    <value>批量抠图</value>
+  </data>
+  <data name="History_CannotReopenTitle" xml:space="preserve">
+    <value>无法重新打开</value>
+  </data>
+  <data name="History_CannotReopenPdfMergeBody" xml:space="preserve">
+    <value>所有历史文件均已无法找到，无法重新进入 PDF 合并页。</value>
+  </data>
+  <data name="History_CannotReopenPdfToImageBody" xml:space="preserve">
+    <value>所有历史文件均已无法找到，无法重新进入 PDF 转图片页。</value>
+  </data>
+  <data name="History_CannotReopenBgRemoveBody" xml:space="preserve">
+    <value>所有历史文件均已无法找到，无法重新进入智能抠图页。</value>
+  </data>
+  <data name="History_ReopenLabel" xml:space="preserve">
+    <value>重新打开</value>
+  </data>
+  <data name="ModelReqDownload.Content" xml:space="preserve">
+    <value>下载并安装模型</value>
+  </data>
+  <data name="Code_ModelReq_AiNotReadyTitle" xml:space="preserve">
+    <value>AI 未就绪</value>
+  </data>
+  <data name="Code_ModelReq_AiNotReadyDetail" xml:space="preserve">
+    <value>应用未完成初始化，请重启应用。</value>
+  </data>
+  <data name="Code_ModelReq_ModelManagerUnavailable" xml:space="preserve">
+    <value>ModelManager 不可用。</value>
+  </data>
+  <data name="Code_ModelReq_UnknownModelTitle" xml:space="preserve">
+    <value>未知模型</value>
+  </data>
+  <data name="Code_ModelReq_ModelNotInCatalog" xml:space="preserve">
+    <value>清单中不存在该模型 id。</value>
+  </data>
+  <data name="Code_ModelReq_CorruptHint" xml:space="preserve">
+    <value>本地文件损坏或不完整，可尝试删除后重新下载。</value>
+  </data>
+  <data name="Code_ModelReq_PrepareHint" xml:space="preserve">
+    <value>使用该功能前需要准备模型文件。内置模型将自动复制；远程模型需联网下载。</value>
+  </data>
+  <data name="Code_ModelReq_CheckStateError" xml:space="preserve">
+    <value>检查模型状态时出错。</value>
+  </data>
+  <data name="Code_ModelReq_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_ModelReq_ProgressBytesFmt" xml:space="preserve">
+    <value>{0} / {1} 字节 · {2}</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Idle" xml:space="preserve">
+    <value>空闲</value>
+  </data>
+  <data name="Code_ModelReq_Phase_CopyingBundled" xml:space="preserve">
+    <value>复制内置文件</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Downloading" xml:space="preserve">
+    <value>下载中</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Extracting" xml:space="preserve">
+    <value>解压中</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Verifying" xml:space="preserve">
+    <value>校验中</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Complete" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Code_ModelReq_Phase_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="BgRemoveTitle.Text" xml:space="preserve">
+    <value>批量抠图</value>
+  </data>
+  <data name="BgRemoveSubtitle.Text" xml:space="preserve">
+    <value>本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。</value>
+  </data>
+  <data name="BgRemoveAddImages.Content" xml:space="preserve">
+    <value>添加图片</value>
+  </data>
+  <data name="BgRemoveRemoveSelected.Content" xml:space="preserve">
+    <value>移除选中</value>
+  </data>
+  <data name="BgRemoveClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="BgRemoveModelLabel.Text" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="BgRemoveStart.Content" xml:space="preserve">
+    <value>开始抠图</value>
+  </data>
+  <data name="BgRemoveCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="BgRemoveSaveSelected.Content" xml:space="preserve">
+    <value>保存当前</value>
+  </data>
+  <data name="BgRemoveSaveAll.Content" xml:space="preserve">
+    <value>保存全部</value>
+  </data>
+  <data name="BgRemoveListHeader.Text" xml:space="preserve">
+    <value>暂无图片，点击「添加图片」开始</value>
+  </data>
+  <data name="BgRemoveOriginalColumn.Text" xml:space="preserve">
+    <value>原图</value>
+  </data>
+  <data name="BgRemoveResultColumn.Text" xml:space="preserve">
+    <value>抠图结果</value>
+  </data>
+  <data name="BgRemoveStatusHint.Text" xml:space="preserve">
+    <value>添加图片后点击「开始抠图」</value>
+  </data>
+  <data name="Code_BgRemove_PreparingModel" xml:space="preserve">
+    <value>正在准备抠图模型...</value>
+  </data>
+  <data name="Code_BgRemove_StatusIdleHint" xml:space="preserve">
+    <value>添加图片后点击「开始抠图」</value>
+  </data>
+  <data name="Code_BgRemove_ModelLoadFailedFmt" xml:space="preserve">
+    <value>模型加载失败：{0}</value>
+  </data>
+  <data name="Code_BgRemove_HistoryLoadFailed" xml:space="preserve">
+    <value>历史记录加载失败</value>
+  </data>
+  <data name="Code_BgRemove_RestoredFromHistoryFmt" xml:space="preserve">
+    <value>已从历史记录恢复 {0} 张图片</value>
+  </data>
+  <data name="Code_BgRemove_NoImagesInHistory" xml:space="preserve">
+    <value>历史记录中没有可恢复的图片</value>
+  </data>
+  <data name="Code_BgRemove_ListHeaderEmpty" xml:space="preserve">
+    <value>暂无图片，点击「添加图片」开始</value>
+  </data>
+  <data name="Code_BgRemove_ListHeaderCountFmt" xml:space="preserve">
+    <value>共 {0} 张图片</value>
+  </data>
+  <data name="Code_BgRemove_AddedNImages" xml:space="preserve">
+    <value>已添加 {0} 张图片</value>
+  </data>
+  <data name="Code_BgRemove_ListCleared" xml:space="preserve">
+    <value>列表已清空</value>
+  </data>
+  <data name="Code_BgRemove_NoPendingImages" xml:space="preserve">
+    <value>没有等待处理的图片</value>
+  </data>
+  <data name="Code_BgRemove_AiNotInitialized" xml:space="preserve">
+    <value>AI 服务未初始化，请重启应用</value>
+  </data>
+  <data name="Code_BgRemove_PreparingModelShort" xml:space="preserve">
+    <value>正在准备模型...</value>
+  </data>
+  <data name="Code_BgRemove_ModelPrepareFailedFmt" xml:space="preserve">
+    <value>模型准备失败：{0}</value>
+  </data>
+  <data name="Code_BgRemove_ProcessingN" xml:space="preserve">
+    <value>正在处理 {0} 张图片...</value>
+  </data>
+  <data name="Code_BgRemove_StatusCancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_BgRemove_CompleteAllSucceeded" xml:space="preserve">
+    <value>完成！{0} 张成功</value>
+  </data>
+  <data name="Code_BgRemove_CompleteWithFailuresFmt" xml:space="preserve">
+    <value>完成！{0} 张成功，{1} 张失败</value>
+  </data>
+  <data name="Code_BgRemove_Cancelling" xml:space="preserve">
+    <value>正在取消...</value>
+  </data>
+  <data name="Code_BgRemove_SavedNToFolderFmt" xml:space="preserve">
+    <value>已保存 {0} 张到：{1}</value>
+  </data>
+  <data name="Code_BgRemove_SavedSingleFmt" xml:space="preserve">
+    <value>已保存：{0}</value>
+  </data>
+  <data name="Code_FileType_PngImage" xml:space="preserve">
+    <value>PNG 图片</value>
+  </data>
+  <data name="Code_BgRemove_Status_Pending" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Code_BgRemove_Status_Running" xml:space="preserve">
+    <value>处理中...</value>
+  </data>
+  <data name="Code_BgRemove_Status_Succeeded" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Code_BgRemove_Status_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Code_BgRemove_Status_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Tool_basic_ocr_image_Name" xml:space="preserve">
+    <value>单图 OCR</value>
+  </data>
+  <data name="Tool_basic_ocr_image_Desc" xml:space="preserve">
+    <value>选择一张图片并进行文字识别。</value>
+  </data>
+  <data name="Tool_basic_ocr_batch_Name" xml:space="preserve">
+    <value>批量 OCR</value>
+  </data>
+  <data name="Tool_basic_ocr_batch_Desc" xml:space="preserve">
+    <value>多图批量识别，按置信度标示并合并导出 Word。</value>
+  </data>
+  <data name="Tool_basic_invoice_batch_Name" xml:space="preserve">
+    <value>发票批量识别</value>
+  </data>
+  <data name="Tool_basic_invoice_batch_Desc" xml:space="preserve">
+    <value>导入图片或 PDF，按模板字段批量识别并导出 Excel。</value>
+  </data>
+  <data name="Tool_image_bg_remove_Name" xml:space="preserve">
+    <value>批量抠图</value>
+  </data>
+  <data name="Tool_image_bg_remove_Desc" xml:space="preserve">
+    <value>本地离线抠图，无需注册、无需付费，结果保存为透明背景 PNG。</value>
+  </data>
+  <data name="Tool_pdf_merge_Name" xml:space="preserve">
+    <value>PDF 合并</value>
+  </data>
+  <data name="Tool_pdf_merge_Desc" xml:space="preserve">
+    <value>批量选择多个 PDF 文件，拖拽调整顺序后一键合并为单个 PDF。</value>
+  </data>
+  <data name="Tool_pdf_to_image_Name" xml:space="preserve">
+    <value>PDF 转图片</value>
+  </data>
+  <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
+    <value>批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。</value>
   </data>
 </root>
