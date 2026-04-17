@@ -43,6 +43,15 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "image.bg-remove",
+            DisplayName: "批量抠图",
+            Description: "基于 U2Netp 模型本地离线抠图，无需注册、无需付费，结果保存为透明背景 PNG。",
+            CategoryId: "image",
+            IconGlyph: "\uEB9F",
+            Order: 0
+        );
+
+        yield return new ToolDefinition(
             Id: "pdf.merge",
             DisplayName: "PDF 合并",
             Description: "批量选择多个 PDF 文件，拖拽调整顺序后一键合并为单个 PDF。",

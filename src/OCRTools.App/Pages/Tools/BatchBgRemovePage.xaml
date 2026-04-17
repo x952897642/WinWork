@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.Tools.BatchBgRemovePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:models="using:OCRTools_App.Models"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource CanvasBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 标题区 -->
+        <StackPanel Grid.Row="0" Padding="{StaticResource PagePadding}" Spacing="4">
+            <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="批量抠图" />
+            <TextBlock
+                FontSize="13"
+                Opacity="0.55"
+                Text="使用 U2Netp 模型本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。" />
+        </StackPanel>
+
+        <!-- 工具栏 -->
+        <Border Grid.Row="1" Margin="20,0,20,8" Style="{StaticResource AppCardStyle}">
+            <ScrollViewer
+                HorizontalScrollBarVisibility="Auto"
+                HorizontalScrollMode="Auto"
+                VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        x:Name="AddImagesButton"
+                        MinHeight="34"
+                        Click="AddImagesButton_Click"
+                        Content="添加图片" />
+                    <Button
+                        x:Name="RemoveSelectedButton"
+                        MinHeight="34"
+                        Click="RemoveSelectedButton_Click"
+                        Content="移除选中" />
+                    <Button
+                        x:Name="ClearAllButton"
+                        MinHeight="34"
+                        Click="ClearAllButton_Click"
+                        Content="清空" />
+                    <AppBarSeparator Margin="4,0" />
+                    <Button
+                        x:Name="StartButton"
+                        MinHeight="34"
+                        Click="StartButton_Click"
+                        Content="开始抠图"
+                        Style="{ThemeResource AccentButtonStyle}" />
+                    <Button
+                        x:Name="CancelButton"
+                        MinHeight="34"
+                        Click="CancelButton_Click"
+                        Content="取消"
+                        IsEnabled="False" />
+                    <AppBarSeparator Margin="4,0" />
+                    <Button
+                        x:Name="SaveSelectedButton"
+                        MinHeight="34"
+                        Click="SaveSelectedButton_Click"
+                        Content="保存当前"
+                        IsEnabled="False" />
+                    <Button
+                        x:Name="SaveAllButton"
+                        MinHeight="34"
+                        Click="SaveAllButton_Click"
+                        Content="批量保存全部"
+                        IsEnabled="False" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 主体：左侧列表 + 右侧对比预览 -->
+        <Grid Grid.Row="2" Margin="20,0,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" MinWidth="180" MaxWidth="380" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：文件列表 -->
+            <Border Grid.Column="0" Style="{StaticResource AppCardStyle}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Margin="12,10,12,6"
+                        FontSize="12"
+                        Opacity="0.6"
+                        x:Name="ListHeaderText"
+                        Text="暂无图片，点击「添加图片」开始" />
+
+                    <ListView
+                        x:Name="ItemList"
+                        Grid.Row="1"
+                        SelectionMode="Single"
+                        SelectionChanged="ItemList_SelectionChanged">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="8,4" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:BgRemovalItem">
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- 缩略图 -->
+                                    <Border
+                                        Grid.Column="0"
+                                        Width="36"
+                                        Height="36"
+                                        CornerRadius="4"
+                                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
+                                        <Image
+                                            Source="{x:Bind Thumbnail, Mode=OneWay}"
+                                            Stretch="UniformToFill" />
+                                    </Border>
+
+                                    <!-- 文件名 + 状态 -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Text="{x:Bind DisplayName}"
+                                            TextTrimming="CharacterEllipsis"
+                                            MaxLines="1" />
+                                        <TextBlock
+                                            FontSize="11"
+                                            Opacity="0.6"
+                                            Text="{x:Bind StatusText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- 右侧：原图 vs 抠图对比 -->
+            <Border Grid.Column="2" Style="{StaticResource AppCardStyle}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- 对比标签栏 -->
+                    <Grid Grid.Row="0" Padding="12,10,12,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Column="0"
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Opacity="0.7"
+                            Text="原图" />
+                        <TextBlock
+                            Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Opacity="0.7"
+                            Text="抠图结果" />
+                    </Grid>
+
+                    <!-- 原图 | 结果 对比区 -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 原图 -->
+                        <ScrollViewer
+                            Grid.Column="0"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Auto"
+                            ZoomMode="Enabled"
+                            MinZoomFactor="0.1"
+                            MaxZoomFactor="8">
+                            <Image
+                                x:Name="OriginalImage"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Stretch="Uniform" />
+                        </ScrollViewer>
+
+                        <!-- 分隔线 -->
+                        <Border
+                            Grid.Column="1"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"
+                            Width="1" />
+
+                        <!-- 抠图结果（透明底用棋盘格衬底） -->
+                        <ScrollViewer
+                            Grid.Column="2"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Auto"
+                            ZoomMode="Enabled"
+                            MinZoomFactor="0.1"
+                            MaxZoomFactor="8">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <!-- 浅灰底色模拟透明区域 -->
+                                <Rectangle
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Fill="{ThemeResource CardBackgroundFillColorSecondaryBrush}" />
+                                <Image
+                                    x:Name="ResultImage"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Stretch="Uniform" />
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- 状态栏 -->
+                    <Border Grid.Row="2" Padding="12,8">
+                        <TextBlock
+                            x:Name="StatusInfoTextBlock"
+                            FontSize="12"
+                            Opacity="0.7"
+                            Text="添加图片后点击「开始抠图」" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 底部进度条 -->
+        <ProgressBar
+            x:Name="ProcessingProgressBar"
+            Grid.Row="3"
+            Margin="20,8,20,12"
+            IsIndeterminate="True"
+            Visibility="Collapsed" />
+    </Grid>
+</Page>

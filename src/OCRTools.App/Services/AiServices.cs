@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using OCRTools.Ai;
+using OCRTools.Ai.BgRemoval;
 using OCRTools.Ai.Layout;
 using OCRTools.Ai.Table;
 
@@ -22,6 +23,9 @@ public static class AiServices
 
     private static PpSlanetTableRunner? _slanetRunner;
     private static string? _slanetResolvedPath;
+
+    private static U2NetRunner? _u2NetRunner;
+    private static string? _u2NetResolvedPath;
 
     public static void Initialize()
     {
@@ -63,6 +67,7 @@ public static class AiServices
         Models = null;
         InvalidateLayoutRunner();
         InvalidateSlanetRunner();
+        InvalidateU2NetRunner();
 
         try
         {
@@ -94,6 +99,7 @@ public static class AiServices
         Inference?.InvalidateSessions();
         InvalidateLayoutRunner();
         InvalidateSlanetRunner();
+        InvalidateU2NetRunner();
     }
 
     public static PpLayoutCdlaRunner GetOrCreateLayoutCdlaRunner()
@@ -170,5 +176,30 @@ public static class AiServices
 
         _slanetRunner = null;
         _slanetResolvedPath = null;
+    }
+
+    public static U2NetRunner GetOrCreateU2NetRunner()
+    {
+        if (Models is null)
+            throw new InvalidOperationException("ModelManager 未初始化。");
+
+        var path = Models.GetResolvedModelPath("u2netp-bg-removal");
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            throw new FileNotFoundException("未找到 u2netp-bg-removal 模型文件，请检查内置资源或重新安装应用。");
+
+        if (_u2NetRunner is not null && string.Equals(_u2NetResolvedPath, path, StringComparison.OrdinalIgnoreCase))
+            return _u2NetRunner;
+
+        InvalidateU2NetRunner();
+        _u2NetResolvedPath = path;
+        _u2NetRunner = new U2NetRunner(path, AppSettings.Current.AiExecutionPreference);
+        return _u2NetRunner;
+    }
+
+    public static void InvalidateU2NetRunner()
+    {
+        try { _u2NetRunner?.Dispose(); } catch { }
+        _u2NetRunner = null;
+        _u2NetResolvedPath = null;
     }
 }

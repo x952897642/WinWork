@@ -1,0 +1,371 @@
+using System;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
+using OCRTools_App.Models;
+using OCRTools_App.Services;
+using Windows.Storage;
+using Windows.Storage.Pickers;
+using Windows.Storage.Streams;
+using WinRT.Interop;
+
+namespace OCRTools_App.Pages.Tools;
+
+public sealed partial class BatchBgRemovePage : Page
+{
+    private const string ModelId = "u2netp-bg-removal";
+
+    private readonly ObservableCollection<BgRemovalItem> _items = new();
+    private CancellationTokenSource? _runCts;
+    private bool _isRunning;
+
+    public BatchBgRemovePage()
+    {
+        InitializeComponent();
+        ItemList.ItemsSource = _items;
+        _items.CollectionChanged += (_, _) => UpdateUiState();
+        UpdateUiState();
+        Loaded += OnLoaded;
+    }
+
+    private async void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        // 页面打开时预先把内置模型从 Assets 复制到用户目录，避免首次点击才报错
+        var mgr = AiServices.Models;
+        if (mgr is null) return;
+
+        try
+        {
+            StatusInfoTextBlock.Text = "正在准备抠图模型...";
+            StartButton.IsEnabled = false;
+            await mgr.EnsureModelAsync(ModelId, null, CancellationToken.None);
+            StatusInfoTextBlock.Text = "添加图片后点击「开始抠图」";
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = $"模型加载失败：{ex.Message}";
+        }
+        finally
+        {
+            UpdateUiState();
+        }
+    }
+
+    // ── UI 状态管理 ─────────────────────────────────────────────────────────
+
+    private void UpdateUiState()
+    {
+        var count = _items.Count;
+        ListHeaderText.Text = count == 0 ? "暂无图片，点击「添加图片」开始" : $"共 {count} 张图片";
+        RemoveSelectedButton.IsEnabled = count > 0;
+        ClearAllButton.IsEnabled = count > 0 && !_isRunning;
+        StartButton.IsEnabled = count > 0 && !_isRunning;
+        AddImagesButton.IsEnabled = !_isRunning;
+
+        var doneCount = _items.Count(i => i.Status == BgRemovalStatus.Succeeded && i.ResultBytes != null);
+        SaveAllButton.IsEnabled = doneCount > 0 && !_isRunning;
+    }
+
+    // ── 添加图片 ────────────────────────────────────────────────────────────
+
+    private async void AddImagesButton_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new FileOpenPicker();
+        picker.FileTypeFilter.Add(".png");
+        picker.FileTypeFilter.Add(".jpg");
+        picker.FileTypeFilter.Add(".jpeg");
+        picker.FileTypeFilter.Add(".bmp");
+        picker.FileTypeFilter.Add(".webp");
+        picker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
+
+        var files = await picker.PickMultipleFilesAsync();
+        if (files is null || files.Count == 0) return;
+
+        foreach (var file in files)
+        {
+            var item = new BgRemovalItem(file, file.Name);
+            _items.Add(item);
+            _ = LoadThumbnailAsync(item);
+        }
+
+        StatusInfoTextBlock.Text = $"已添加 {files.Count} 张图片";
+        UpdateUiState();
+    }
+
+    private static async Task LoadThumbnailAsync(BgRemovalItem item)
+    {
+        try
+        {
+            using var stream = await item.File.OpenReadAsync();
+            var bmp = new BitmapImage { DecodePixelWidth = 80 };
+            await bmp.SetSourceAsync(stream);
+            item.Thumbnail = bmp;
+        }
+        catch { /* 忽略缩略图错误 */ }
+    }
+
+    // ── 移除 / 清空 ──────────────────────────────────────────────────────────
+
+    private void RemoveSelectedButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ItemList.SelectedItem is BgRemovalItem item)
+        {
+            _items.Remove(item);
+            OriginalImage.Source = null;
+            ResultImage.Source = null;
+            SaveSelectedButton.IsEnabled = false;
+        }
+        UpdateUiState();
+    }
+
+    private void ClearAllButton_Click(object sender, RoutedEventArgs e)
+    {
+        _items.Clear();
+        OriginalImage.Source = null;
+        ResultImage.Source = null;
+        SaveSelectedButton.IsEnabled = false;
+        StatusInfoTextBlock.Text = "列表已清空";
+        UpdateUiState();
+    }
+
+    // ── 开始抠图 ────────────────────────────────────────────────────────────
+
+    private async void StartButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isRunning || _items.Count == 0) return;
+
+        var pending = _items.Where(i => i.Status == BgRemovalStatus.Pending).ToList();
+        if (pending.Count == 0)
+        {
+            StatusInfoTextBlock.Text = "没有等待处理的图片";
+            return;
+        }
+
+        // 确保模型已安装（首次或之前失败的情况）
+        var mgr = AiServices.Models;
+        if (mgr is null)
+        {
+            StatusInfoTextBlock.Text = "AI 服务未初始化，请重启应用";
+            return;
+        }
+
+        _runCts = new CancellationTokenSource();
+        var token = _runCts.Token;
+        _isRunning = true;
+        StartButton.IsEnabled = false;
+        CancelButton.IsEnabled = true;
+        ProcessingProgressBar.Visibility = Visibility.Visible;
+        StatusInfoTextBlock.Text = "正在准备模型...";
+
+        try
+        {
+            await mgr.EnsureModelAsync(ModelId, null, token);
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = $"模型准备失败：{ex.Message}";
+            _isRunning = false;
+            _runCts?.Dispose();
+            _runCts = null;
+            StartButton.IsEnabled = true;
+            CancelButton.IsEnabled = false;
+            ProcessingProgressBar.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        StatusInfoTextBlock.Text = $"正在处理 {pending.Count} 张图片...";
+        var dq = DispatcherQueue;
+        var sem = new SemaphoreSlim(1); // 抠图模型较重，串行处理防止 OOM
+
+        try
+        {
+            var tasks = pending.Select(item => ProcessOneAsync(item, sem, dq, token));
+            await Task.WhenAll(tasks);
+
+            var doneCount = _items.Count(i => i.Status == BgRemovalStatus.Succeeded);
+            var failCount = _items.Count(i => i.Status == BgRemovalStatus.Failed);
+            StatusInfoTextBlock.Text = token.IsCancellationRequested
+                ? "已取消"
+                : $"完成！{doneCount} 张成功{(failCount > 0 ? $"，{failCount} 张失败" : "")}";
+        }
+        finally
+        {
+            _isRunning = false;
+            _runCts?.Dispose();
+            _runCts = null;
+            StartButton.IsEnabled = true;
+            CancelButton.IsEnabled = false;
+            ProcessingProgressBar.Visibility = Visibility.Collapsed;
+            UpdateUiState();
+        }
+    }
+
+    private async Task ProcessOneAsync(
+        BgRemovalItem item,
+        SemaphoreSlim sem,
+        Microsoft.UI.Dispatching.DispatcherQueue dq,
+        CancellationToken token)
+    {
+        try
+        {
+            await sem.WaitAsync(token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            dq.TryEnqueue(() => { if (item.Status == BgRemovalStatus.Pending) item.Status = BgRemovalStatus.Cancelled; });
+            return;
+        }
+
+        try
+        {
+            if (token.IsCancellationRequested)
+            {
+                dq.TryEnqueue(() => item.Status = BgRemovalStatus.Cancelled);
+                return;
+            }
+
+            dq.TryEnqueue(() => item.Status = BgRemovalStatus.Running);
+
+            var bytes = await File.ReadAllBytesAsync(item.File.Path, token).ConfigureAwait(false);
+
+            // 在线程池执行 ONNX 推理（避免阻塞 UI 线程）
+            var runner = AiServices.GetOrCreateU2NetRunner();
+            var resultPng = await Task.Run(() => runner.RemoveBackground(bytes), token).ConfigureAwait(false);
+
+            dq.TryEnqueue(async () =>
+            {
+                item.ResultBytes = resultPng;
+                item.Status = BgRemovalStatus.Succeeded;
+
+                // 加载结果预览
+                try
+                {
+                    using var ms = new InMemoryRandomAccessStream();
+                    using var writer = new DataWriter(ms.GetOutputStreamAt(0));
+                    writer.WriteBytes(resultPng);
+                    await writer.StoreAsync();
+                    var bmp = new BitmapImage();
+                    await bmp.SetSourceAsync(ms);
+                    item.ResultPreview = bmp;
+                }
+                catch { /* 忽略预览加载错误 */ }
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            dq.TryEnqueue(() => { if (item.Status is BgRemovalStatus.Running or BgRemovalStatus.Pending) item.Status = BgRemovalStatus.Cancelled; });
+        }
+        catch (Exception ex)
+        {
+            dq.TryEnqueue(() =>
+            {
+                item.ErrorMessage = ex.Message;
+                item.Status = BgRemovalStatus.Failed;
+            });
+        }
+        finally
+        {
+            sem.Release();
+        }
+    }
+
+    // ── 取消 ────────────────────────────────────────────────────────────────
+
+    private void CancelButton_Click(object sender, RoutedEventArgs e)
+    {
+        try { _runCts?.Cancel(); } catch { }
+        StatusInfoTextBlock.Text = "正在取消...";
+    }
+
+    // ── 列表选中：更新右侧预览 ───────────────────────────────────────────────
+
+    private void ItemList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ItemList.SelectedItem is not BgRemovalItem item)
+        {
+            OriginalImage.Source = null;
+            ResultImage.Source = null;
+            SaveSelectedButton.IsEnabled = false;
+            return;
+        }
+
+        OriginalImage.Source = item.Thumbnail;
+        ResultImage.Source = item.ResultPreview;
+        SaveSelectedButton.IsEnabled = item.Status == BgRemovalStatus.Succeeded && item.ResultBytes != null;
+
+        // 如果有原图（高清），异步加载
+        _ = LoadFullOriginalAsync(item);
+    }
+
+    private async Task LoadFullOriginalAsync(BgRemovalItem item)
+    {
+        try
+        {
+            using var stream = await item.File.OpenReadAsync();
+            var bmp = new BitmapImage();
+            await bmp.SetSourceAsync(stream);
+            if (ItemList.SelectedItem == item)
+                OriginalImage.Source = bmp;
+        }
+        catch { /* 忽略 */ }
+    }
+
+    // ── 保存 ────────────────────────────────────────────────────────────────
+
+    private async void SaveSelectedButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ItemList.SelectedItem is not BgRemovalItem item || item.ResultBytes is null) return;
+        await SaveSingleAsync(item);
+    }
+
+    private async void SaveAllButton_Click(object sender, RoutedEventArgs e)
+    {
+        var done = _items.Where(i => i.Status == BgRemovalStatus.Succeeded && i.ResultBytes != null).ToList();
+        if (done.Count == 0) return;
+
+        // 选择输出目录
+        var picker = new FolderPicker();
+        picker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
+        picker.FileTypeFilter.Add("*");
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
+
+        var folder = await picker.PickSingleFolderAsync();
+        if (folder is null) return;
+
+        var saved = 0;
+        foreach (var item in done)
+        {
+            try
+            {
+                var outName = Path.GetFileNameWithoutExtension(item.DisplayName) + "_nobg.png";
+                var outFile = await folder.CreateFileAsync(outName, CreationCollisionOption.GenerateUniqueName);
+                await FileIO.WriteBytesAsync(outFile, item.ResultBytes!);
+                saved++;
+            }
+            catch { /* 跳过单文件失败 */ }
+        }
+
+        StatusInfoTextBlock.Text = $"已保存 {saved} 张到：{folder.Path}";
+    }
+
+    private async Task SaveSingleAsync(BgRemovalItem item)
+    {
+        var picker = new FileSavePicker();
+        picker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
+        picker.SuggestedFileName = Path.GetFileNameWithoutExtension(item.DisplayName) + "_nobg";
+        picker.FileTypeChoices.Add("PNG 图片", [".png"]);
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
+
+        var file = await picker.PickSaveFileAsync();
+        if (file is null) return;
+
+        await FileIO.WriteBytesAsync(file, item.ResultBytes!);
+        StatusInfoTextBlock.Text = $"已保存：{file.Name}";
+    }
+}

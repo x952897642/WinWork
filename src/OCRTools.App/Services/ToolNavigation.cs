@@ -25,6 +25,9 @@ public static class ToolNavigation
             case "basic.sample":
                 frame.Navigate(typeof(SampleToolPage));
                 return true;
+            case "image.bg-remove":
+                frame.Navigate(typeof(BatchBgRemovePage));
+                return true;
             case "pdf.merge":
                 frame.Navigate(typeof(PdfMergePage));
                 return true;

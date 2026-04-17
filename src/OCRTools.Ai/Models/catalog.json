@@ -87,6 +87,25 @@
       ]
     },
     {
+      "id": "u2netp-bg-removal",
+      "displayName": "U2Netp 智能抠图（内置）",
+      "version": "1.0.0",
+      "featureTags": [ "bg-removal", "u2net", "matting" ],
+      "runtime": "onnx",
+      "primaryFileRelativePath": "u2netp.onnx",
+      "source": {
+        "kind": "bundled",
+        "bundledRelativePath": "Assets/ai-models/u2netp.onnx"
+      },
+      "files": [
+        {
+          "relativePath": "u2netp.onnx",
+          "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+          "sizeBytes": 4574861
+        }
+      ]
+    },
+    {
       "id": "pp-slanet-mobile-v2",
       "displayName": "PP-Structure 表格结构 SLANet mobile v2（百度 Paddle ONNX）",
       "version": "2.0.0",
