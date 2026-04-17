@@ -10,7 +10,6 @@ public static class OcrProviderUiHelper
     {
         comboBox.Items.Clear();
         comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_UmiLabel"), Tag = "umi-ocr" });
-        comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_TencentLabel"), Tag = "tencent" });
         comboBox.Items.Add(new ComboBoxItem { Content = AppResources.Get("OcrProvider_MicrosoftLabel"), Tag = "microsoft" });
 
         var defaultProvider = AppSettings.Current.DefaultOcrProviderId;

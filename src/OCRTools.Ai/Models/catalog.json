@@ -19,25 +19,25 @@
         }
       ]
     },
-    {
-      "id": "pp-layout-cdla",
-      "displayName": "PP-Structure 版面分析 CDLA（百度 Paddle / RapidLayout ONNX）",
-      "version": "1.2.0",
-      "featureTags": [ "invoice", "layout", "pp-structure" ],
-      "runtime": "onnx",
-      "primaryFileRelativePath": "layout_cdla.onnx",
-      "source": {
-        "kind": "bundled",
-        "bundledRelativePath": "Assets/ai-models/layout_cdla.onnx"
-      },
-      "files": [
-        {
-          "relativePath": "layout_cdla.onnx",
-          "sha256": "25b1f27ec56aa932a48f30cbd6293c358a156280f4b20b0a973bab210c39f62c",
-          "sizeBytes": 7423528
-        }
-      ]
-    },
+    //{
+    //  "id": "pp-layout-cdla",
+    //  "displayName": "PP-Structure 版面分析 CDLA（百度 Paddle / RapidLayout ONNX）",
+    //  "version": "1.2.0",
+    //  "featureTags": [ "invoice", "layout", "pp-structure" ],
+    //  "runtime": "onnx",
+    //  "primaryFileRelativePath": "layout_cdla.onnx",
+    //  "source": {
+    //    "kind": "bundled",
+    //    "bundledRelativePath": "Assets/ai-models/layout_cdla.onnx"
+    //  },
+    //  "files": [
+    //    {
+    //      "relativePath": "layout_cdla.onnx",
+    //      "sha256": "25b1f27ec56aa932a48f30cbd6293c358a156280f4b20b0a973bab210c39f62c",
+    //      "sizeBytes": 7423528
+    //    }
+    //  ]
+    //},
     {
       "id": "umi-ocr-paddle",
       "displayName": "OCR引擎（Paddle 版）",
@@ -125,25 +125,25 @@
           "sizeBytes": 4574861
         }
       ]
-    },
-    {
-      "id": "pp-slanet-mobile-v2",
-      "displayName": "PP-Structure 表格结构 SLANet mobile v2（百度 Paddle ONNX）",
-      "version": "2.0.0",
-      "featureTags": [ "table", "pp-structure", "slanet" ],
-      "runtime": "onnx",
-      "primaryFileRelativePath": "pp_slanet_mobile_v2.onnx",
-      "source": {
-        "kind": "bundled",
-        "bundledRelativePath": "Assets/ai-models/pp_slanet_mobile_v2.onnx"
-      },
-      "files": [
-        {
-          "relativePath": "pp_slanet_mobile_v2.onnx",
-          "sha256": "ddfc6c97ee4db2a5e9de4de8b6a14508a39d42d228503219fdfebfac364885e3",
-          "sizeBytes": 7790807
-        }
-      ]
     }
+    //{
+    //  "id": "pp-slanet-mobile-v2",
+    //  "displayName": "PP-Structure 表格结构 SLANet mobile v2（百度 Paddle ONNX）",
+    //  "version": "2.0.0",
+    //  "featureTags": [ "table", "pp-structure", "slanet" ],
+    //  "runtime": "onnx",
+    //  "primaryFileRelativePath": "pp_slanet_mobile_v2.onnx",
+    //  "source": {
+    //    "kind": "bundled",
+    //    "bundledRelativePath": "Assets/ai-models/pp_slanet_mobile_v2.onnx"
+    //  },
+    //  "files": [
+    //    {
+    //      "relativePath": "pp_slanet_mobile_v2.onnx",
+    //      "sha256": "ddfc6c97ee4db2a5e9de4de8b6a14508a39d42d228503219fdfebfac364885e3",
+    //      "sizeBytes": 7790807
+    //    }
+    //  ]
+    //}
   ]
 }

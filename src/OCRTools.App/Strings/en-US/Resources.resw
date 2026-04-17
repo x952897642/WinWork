@@ -1,5 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -12,472 +117,1278 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- MainWindow -->
-  <data name="NavHome.Content" xml:space="preserve"><value>Home</value></data>
-  <data name="NavCapture.Content" xml:space="preserve"><value>Capture</value></data>
-  <data name="NavBatch.Content" xml:space="preserve"><value>Batch</value></data>
-  <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
-  <data name="NavAi.Content" xml:space="preserve"><value>AI models</value></data>
-  <data name="TopBarTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="TopBarSubtitle.Text" xml:space="preserve"><value>Offline all-in-one office assistant</value></data>
-  <data name="PaneBrandTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="PaneBrandSubtitle.Text" xml:space="preserve"><value>Offline all-in-one office assistant</value></data>
-
-  <!-- HomePage -->
-  <data name="HomeTitle.Text" xml:space="preserve"><value>Tools</value></data>
-  <data name="HomeSearch.PlaceholderText" xml:space="preserve"><value>Search tools</value></data>
-
-  <!-- SettingsPage -->
-  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
-  <data name="SettingsAppearanceHeader.Text" xml:space="preserve"><value>Appearance</value></data>
-  <data name="SettingsTheme.Header" xml:space="preserve"><value>Theme</value></data>
-  <data name="SettingsOcrHeader.Text" xml:space="preserve"><value>OCR Engine</value></data>
-  <data name="SettingsOcrDefault.Header" xml:space="preserve"><value>Default engine</value></data>
-  <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>Language</value></data>
-  <data name="SettingsLanguage.Header" xml:space="preserve"><value>App language</value></data>
-  <data name="SettingsThemeLabel.Text" xml:space="preserve"><value>Theme</value></data>
-  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve"><value>Default engine</value></data>
-  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve"><value>Enable global hotkey</value></data>
-  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve"><value>Hotkey</value></data>
-  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve"><value>Save OCR history automatically</value></data>
-  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve"><value>Copy original files into app data</value></data>
-  <data name="SettingsLanguageLabel.Text" xml:space="preserve"><value>App language</value></data>
-  <data name="SettingsRestartInfo.Title" xml:space="preserve"><value>Tip</value></data>
-  <data name="SettingsRestartInfo.Message" xml:space="preserve"><value>Changing language usually requires restarting the app.</value></data>
-  <data name="SettingsLanguageTip.Title" xml:space="preserve"><value>Tip</value></data>
-  <data name="SettingsLanguageTip.Message" xml:space="preserve"><value>Changing language usually requires restarting the app to take full effect.</value></data>
-  <data name="SettingsOcrTip.Title" xml:space="preserve"><value>Tip</value></data>
-  <data name="SettingsOcrTip.Message" xml:space="preserve"><value>umi-ocr is recommended for coordinates and line layout. Windows system OCR is fallback-only and often lower quality.</value></data>
-  <data name="SettingsThemeSystem.Content" xml:space="preserve"><value>System</value></data>
-  <data name="SettingsThemeLight.Content" xml:space="preserve"><value>Light</value></data>
-  <data name="SettingsThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
-  <data name="SettingsScreenshotHeader.Text" xml:space="preserve"><value>Screenshot OCR</value></data>
-  <data name="SettingsScreenshotHotkeyToggle.Header" xml:space="preserve"><value>Enable global hotkey</value></data>
-  <data name="SettingsScreenshotPreset.Header" xml:space="preserve"><value>Hotkey</value></data>
-  <data name="SettingsScreenshotHint.Text" xml:space="preserve"><value>The hotkey works from any UI; it opens single-image OCR and starts region capture (may fail if another app registers the same hotkey).</value></data>
-  <data name="SettingsOcrItemUmi.Content" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
-  <data name="SettingsOcrItemTencent.Content" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
-  <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
-  <data name="SettingsLangSystem.Content" xml:space="preserve"><value>System default</value></data>
-  <data name="SettingsLangZhCn.Content" xml:space="preserve"><value>Chinese (Simplified)</value></data>
-  <data name="SettingsLangEnUs.Content" xml:space="preserve"><value>English (US)</value></data>
-  <data name="SettingsHistoryHeader.Text" xml:space="preserve"><value>History</value></data>
-  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve"><value>Save OCR history automatically</value></data>
-  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve"><value>Copy original files into app data</value></data>
-  <data name="SettingsHistorySourceNever.Content" xml:space="preserve"><value>Never</value></data>
-  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve"><value>Always</value></data>
-  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve"><value>Ask each time</value></data>
-  <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>About</value></data>
-  <data name="SettingsAboutTitle.Text" xml:space="preserve"><value>WinWork</value></data>
-  <data name="SettingsAboutPrivacy.Content" xml:space="preserve"><value>Privacy policy</value></data>
-  <data name="SettingsAboutThirdParty.Content" xml:space="preserve"><value>Third-party software</value></data>
-  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve"><value>Privacy policy</value></data>
-  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve"><value>Third-party software</value></data>
-  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve"><value>Read this app’s privacy statement</value></data>
-  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve"><value>View source links and license information</value></data>
-  <data name="SettingsAiHeader.Text" xml:space="preserve"><value>AI and models</value></data>
-  <data name="SettingsAiEp.Header" xml:space="preserve"><value>Inference acceleration</value></data>
-  <data name="SettingsAiEpCpu.Content" xml:space="preserve"><value>CPU only</value></data>
-  <data name="SettingsAiEpAuto.Content" xml:space="preserve"><value>Auto (prefer GPU)</value></data>
-  <data name="SettingsAiEpGpu.Content" xml:space="preserve"><value>Prefer GPU (DirectML)</value></data>
-  <data name="SettingsAiGpuHint.Text" xml:space="preserve"><value>GPU uses DirectML and depends on drivers; the app falls back to CPU if unavailable. This is normal on VMs or without a compatible GPU.</value></data>
-  <data name="SettingsAiModelsHeader.Text" xml:space="preserve"><value>Catalog models</value></data>
-  <data name="SettingsAiModelRemove.Content" xml:space="preserve"><value>Remove local data</value></data>
-
-  <!-- PrivacyPage -->
-  <data name="PrivacyTitle.Text" xml:space="preserve"><value>Privacy policy</value></data>
-  <data name="PrivacyIntro.Text" xml:space="preserve"><value>This app prioritizes offline processing. This policy applies to the current version. If an online provider is introduced in the future, we will clearly inform you and obtain consent before enabling it.</value></data>
-  <data name="PrivacyOfflineHeader.Text" xml:space="preserve"><value>Offline processing</value></data>
-  <data name="PrivacyOfflineBody.Text" xml:space="preserve"><value>- By default, images and recognized text are processed locally
-- The app does not upload images or recognized text</value></data>
-  <data name="PrivacyHistoryHeader.Text" xml:space="preserve"><value>History and local data</value></data>
-  <data name="PrivacyHistoryBody.Text" xml:space="preserve"><value>- You can toggle “Save OCR history automatically” in Settings
-- History and cache are stored only in local app data</value></data>
-  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve"><value>Third-party components</value></data>
-  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve"><value>This app uses third-party open-source software. See Settings → About → Third-party software for source and license links.</value></data>
-
-  <!-- ThirdPartyNoticesPage -->
-  <data name="ThirdPartyTitle.Text" xml:space="preserve"><value>Third-party software</value></data>
-  <data name="ThirdPartySubtitle.Text" xml:space="preserve"><value>Below is a list of third-party components used by this app and links to their source and license.</value></data>
-  <data name="ThirdPartyLoadError.Title" xml:space="preserve"><value>Load failed</value></data>
-  <data name="ThirdPartyLoadError.Message" xml:space="preserve"><value>Could not load third-party notices: {0}</value></data>
-
-  <!-- Code strings -->
-  <data name="Code_Settings_VersionFmt" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Code_Settings_VersionUnknown" xml:space="preserve"><value>Version unknown</value></data>
-  <data name="Code_Settings_ToggleOn" xml:space="preserve"><value>On</value></data>
-  <data name="Code_Settings_ToggleOff" xml:space="preserve"><value>Off</value></data>
-
-  <!-- ImageOcrToolPage (x:Uid) -->
-  <data name="ImageOcrTitle.Text" xml:space="preserve"><value>Single image OCR</value></data>
-  <data name="ImageOcrSubtitle.Text" xml:space="preserve"><value>OCR lab: extract text; try preprocessing and engines; drag, paste, and export</value></data>
-  <data name="ImageOcrPreviewHeader.Text" xml:space="preserve"><value>Preview</value></data>
-  <data name="ImageOcrPreviewZoomHint.Text" xml:space="preserve"><value>Ctrl + mouse wheel to zoom preview</value></data>
-  <data name="ImageOcrEmptyDrop.Text" xml:space="preserve"><value>Drag an image here</value></data>
-  <data name="ImageOcrEmptyFormats.Text" xml:space="preserve"><value>PNG, JPG, BMP, WebP, …</value></data>
-  <data name="ImageOcrEmptyPickLabel.Text" xml:space="preserve"><value>Choose file</value></data>
-  <data name="ImageOcrEmptyPickButton.Content" xml:space="preserve"><value>Choose file</value></data>
-  <data name="ImageOcrLoadingLabel.Text" xml:space="preserve"><value>Recognizing…</value></data>
-  <data name="ImageOcrSourceHeader.Text" xml:space="preserve"><value>Image source</value></data>
-  <data name="ImageOcrToolbarOpenLabel.Text" xml:space="preserve"><value>Open</value></data>
-  <data name="ImageOcrToolbarPasteLabel.Text" xml:space="preserve"><value>Paste</value></data>
-  <data name="ImageOcrToolbarCaptureLabel.Text" xml:space="preserve"><value>Capture</value></data>
-  <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve"><value>Recognition</value></data>
-  <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve"><value>Select OCR engine</value></data>
-  <data name="ImageOcrRunLabel.Text" xml:space="preserve"><value>Run OCR</value></data>
-  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve"><value>Invoice layout structure</value></data>
-  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve"><value>Requires umi-ocr with line-level boxes. Shares the same image bytes as “Table structure” below (including preprocessing). Switch engine and run OCR again for other providers.</value></data>
-  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve"><value>Table structure recovery</value></data>
-  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve"><value>Table HTML (PP-SLANet)</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve"><value>Running PP-CDLA layout and linking OCR lines…</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve"><value>Layout structuring done (see JSON below).</value></data>
-  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve"><value>Layout structuring failed: {0}</value></data>
-  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve"><value>Running PP-SLANet table model and matching OCR lines…</value></data>
-  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve"><value>Table structure recovery done (see HTML below).</value></data>
-  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve"><value>Table structure recovery failed: {0}</value></data>
-  <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve"><value>Recognized text</value></data>
-  <data name="ImageOcrFormatPlain.Content" xml:space="preserve"><value>Plain text</value></data>
-  <data name="ImageOcrFormatMd.Content" xml:space="preserve"><value>Markdown</value></data>
-  <data name="ImageOcrResultActionsHeader.Text" xml:space="preserve"><value>Actions</value></data>
-  <data name="ImageOcrCopyLabel.Text" xml:space="preserve"><value>Copy text</value></data>
-  <data name="ImageOcrSaveLabel.Text" xml:space="preserve"><value>Save file</value></data>
-  <data name="ImageOcrStatusIdle.Text" xml:space="preserve"><value>Waiting…</value></data>
-  <data name="ImageOcrResultBox.PlaceholderText" xml:space="preserve"><value>Results appear here; you can edit</value></data>
-
-  <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve"><value>Markdown supported; headings, lists, etc. Save as .md</value></data>
-  <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve"><value>Results appear here; you can edit</value></data>
-  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve"><value>Preprocessing (lab)</value></data>
-  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve"><value>Single-image mode runs only the steps you check—no quality analysis or adaptive rules. Settings are saved locally; batch OCR still uses smart preprocessing.</value></data>
-  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve"><value>Separate from batch smart preprocessing (ImageSmartPreprocess); use this page to compare each step.</value></data>
-  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve"><value>Order: trim margins → long-edge scale → deskew → (if contrast/denoise/binarize) grayscale → histogram stretch → Gaussian denoise → Otsu. Geometry-only checks skip gray-domain steps. Perspective is still a no-op. Neural OCR often keeps binarize off.</value></data>
-  <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve"><value>Preprocessing off</value></data>
-  <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve"><value>Preprocessing on</value></data>
-  <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve"><value>Trim white margins</value></data>
-  <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve"><value>Scale long edge to 720–2048 px (recommended)</value></data>
-  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve"><value>Grayscale histogram stretch (2%–98%)</value></data>
-  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve"><value>Light Gaussian denoise (before binarize)</value></data>
-  <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve"><value>Auto deskew</value></data>
-  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve"><value>Force Otsu binarize (light scans; often off for neural OCR)</value></data>
-  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve"><value>Perspective flatten (not run in this build)</value></data>
-  <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve"><value>Preview updated · run OCR again to refresh text and boxes</value></data>
-  <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve"><value>Drop image to load</value></data>
-  <data name="Code_Format_Error" xml:space="preserve"><value>Error: {0}</value></data>
-  <data name="Code_ImageOcr_DisplayName_Clipboard" xml:space="preserve"><value>Clipboard image</value></data>
-  <data name="Code_ImageOcr_ClipboardEmpty" xml:space="preserve"><value>No image or file in clipboard</value></data>
-  <data name="Code_ImageOcr_ScreenshotWorking" xml:space="preserve"><value>Capturing screen…</value></data>
-  <data name="Code_ImageOcr_ScreenshotSelectRegion" xml:space="preserve"><value>Drag to select region</value></data>
-  <data name="Code_ImageOcr_DisplayName_Region" xml:space="preserve"><value>Region capture</value></data>
-  <data name="Code_ImageOcr_LoadedRegionClipboard" xml:space="preserve"><value>Loaded: {0} · copied to clipboard · run OCR or reopen on the right</value></data>
-  <data name="Code_ImageOcr_ScreenshotCancelled" xml:space="preserve"><value>Capture cancelled</value></data>
-  <data name="Code_Format_ScreenshotFailed" xml:space="preserve"><value>Capture failed: {0}</value></data>
-  <data name="Code_Format_LoadedHint" xml:space="preserve"><value>Loaded: {0} · run OCR or reopen on the right</value></data>
-  <data name="Code_ImageOcr_PickImageFirst" xml:space="preserve"><value>Choose an image first</value></data>
-  <data name="Code_ImageOcr_Recognizing" xml:space="preserve"><value>Recognizing…</value></data>
-  <data name="Code_ImageOcr_ProviderNotRegistered" xml:space="preserve"><value>Selected OCR engine is not registered</value></data>
-  <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve"><value>Could not prepare image for OCR</value></data>
-  <data name="Code_Format_RecognizeDone" xml:space="preserve"><value>Done in {0:F2} s, {1} line(s)</value></data>
-  <data name="Code_Format_RecognizeError" xml:space="preserve"><value>OCR error: {0}</value></data>
-  <data name="Code_ImageOcr_Copied" xml:space="preserve"><value>Copied to clipboard</value></data>
-  <data name="Code_FileType_Markdown" xml:space="preserve"><value>Markdown</value></data>
-  <data name="Code_FileType_PlainText" xml:space="preserve"><value>Plain text</value></data>
-  <data name="Code_Format_SavedTo" xml:space="preserve"><value>Saved to: {0}</value></data>
-  <data name="Code_Format_SaveError" xml:space="preserve"><value>Save error: {0}</value></data>
-  <data name="Code_ImageOcr_ResultCleared" xml:space="preserve"><value>Result cleared</value></data>
-  <data name="Code_ImageOcr_WordEditHint" xml:space="preserve"><value>Edit text (saved when flyout closes)</value></data>
-  <data name="Code_Format_WordTooltip" xml:space="preserve"><value>Click to edit “{0}”</value></data>
-  <data name="Code_ImageOcrTt_SourceSection" xml:space="preserve"><value>From file, clipboard, or screenshot</value></data>
-  <data name="Code_ImageOcrTt_OpenFile" xml:space="preserve"><value>Open image file</value></data>
-  <data name="Code_ImageOcrTt_Paste" xml:space="preserve"><value>Paste image from clipboard</value></data>
-  <data name="Code_ImageOcrTt_Capture" xml:space="preserve"><value>Minimize this window, then select region; copied to clipboard when done</value></data>
-  <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve"><value>Run OCR</value></data>
-  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve"><value>PP-Structure SLANet ONNX predicts table HTML; umi line boxes are matched into &lt;td&gt; cells by geometry</value></data>
-  <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve"><value>Switch display only; same OCR result. Plain = engine text; Markdown = line breaks. Boxes follow structured data (e.g. Umi dict).</value></data>
-  <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve"><value>Clear result</value></data>
-  <data name="Code_ImageOcrTt_Copy" xml:space="preserve"><value>Copy to clipboard</value></data>
-  <data name="Code_ImageOcrTt_Save" xml:space="preserve"><value>Save using format above (.txt / .md)</value></data>
-  <data name="Code_ImageOcrTt_EngineSection" xml:space="preserve"><value>Choose engine and run</value></data>
-
-  <data name="OcrProvider_UmiLabel" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
-  <data name="OcrProvider_TencentLabel" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
-  <data name="OcrProvider_MicrosoftLabel" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
-
-  <data name="BatchStatus_Pending" xml:space="preserve"><value>Pending</value></data>
-  <data name="BatchStatus_Running" xml:space="preserve"><value>Running</value></data>
-  <data name="BatchStatus_Succeeded" xml:space="preserve"><value>Done</value></data>
-  <data name="BatchStatus_Failed" xml:space="preserve"><value>Failed</value></data>
-  <data name="BatchStatus_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="Code_Batch_QualityUnknown" xml:space="preserve"><value>Confidence unknown</value></data>
-  <data name="Code_Batch_QualityHint" xml:space="preserve"><value>Low-confidence words {0}% · min {1}</value></data>
-  <data name="Code_Batch_AddedN" xml:space="preserve"><value>Added {0} file(s)</value></data>
-  <data name="Code_Format_BatchAddFailed" xml:space="preserve"><value>Add failed: {0}</value></data>
-  <data name="Code_Format_BatchRemovedN" xml:space="preserve"><value>Removed {0} item(s)</value></data>
-  <data name="Code_Batch_SelectToRemove" xml:space="preserve"><value>Select items to remove</value></data>
-  <data name="Code_Batch_ListCleared" xml:space="preserve"><value>List cleared</value></data>
-  <data name="Code_Batch_AddImagesFirst" xml:space="preserve"><value>Add images first</value></data>
-  <data name="Code_Batch_NoPendingTasks" xml:space="preserve"><value>No pending tasks (only “pending” items run)</value></data>
-  <data name="Code_Batch_RecognizingN" xml:space="preserve"><value>Recognizing… ({0} image(s))</value></data>
-  <data name="Code_Batch_DoneOrCancelled" xml:space="preserve"><value>Batch finished</value></data>
-  <data name="Code_Batch_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="Code_Batch_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
-  <data name="Code_Batch_NoExportable" xml:space="preserve"><value>No successful results to export</value></data>
-  <data name="Code_FileType_Word" xml:space="preserve"><value>Word document</value></data>
-  <data name="Code_Format_BatchExported" xml:space="preserve"><value>Exported: {0}</value></data>
-  <data name="Code_Format_BatchExportFailed" xml:space="preserve"><value>Export failed: {0}</value></data>
-  <data name="Code_BatchDetail_Pending" xml:space="preserve"><value>Not started</value></data>
-  <data name="Code_BatchDetail_Running" xml:space="preserve"><value>Running…</value></data>
-  <data name="Code_BatchDetail_Failed" xml:space="preserve"><value>Failed (see error below)</value></data>
-  <data name="Code_BatchDetail_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="History_BatchTitleFmt" xml:space="preserve"><value>Batch OCR · {0} file(s) · {1} succeeded</value></data>
-  <data name="History_UntitledImage" xml:space="preserve"><value>Untitled image</value></data>
-  <data name="History_AskSaveSourceTitle" xml:space="preserve"><value>Save original files?</value></data>
-  <data name="History_AskSaveSourceBody" xml:space="preserve"><value>Copy originals into app data for easier restore (uses disk space).</value></data>
-  <data name="History_AskSaveSourceYes" xml:space="preserve"><value>Save</value></data>
-  <data name="History_AskSaveSourceNo" xml:space="preserve"><value>Don’t save</value></data>
-  <data name="HistoryPageTitle.Text" xml:space="preserve"><value>History</value></data>
-  <data name="HistorySearch.PlaceholderText" xml:space="preserve"><value>Search title or text…</value></data>
-  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve"><value>Search</value></data>
-  <data name="HistoryFilterToolLabel.Text" xml:space="preserve"><value>Tool</value></data>
-  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve"><value>Engine</value></data>
-  <data name="HistoryFilterToolAll.Content" xml:space="preserve"><value>All</value></data>
-  <data name="HistoryFilterToolImage.Content" xml:space="preserve"><value>Single image OCR</value></data>
-  <data name="HistoryFilterToolBatch.Content" xml:space="preserve"><value>Batch OCR</value></data>
-  <data name="HistoryFilterProviderAll.Content" xml:space="preserve"><value>All</value></data>
-  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve"><value>umi-ocr (recommended, offline)</value></data>
-  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve"><value>Windows system OCR (compatibility, lower quality)</value></data>
-  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve"><value>Tencent OCR (placeholder)</value></data>
-  <data name="HistoryRefresh.Content" xml:space="preserve"><value>Refresh</value></data>
-  <data name="HistoryDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
-  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve"><value>Open in single-image OCR</value></data>
-  <data name="HistoryExportWord.Label" xml:space="preserve"><value>Export Word</value></data>
-  <data name="HistoryCopyText.Label" xml:space="preserve"><value>Copy all text</value></data>
-  <data name="HistoryDelete.Label" xml:space="preserve"><value>Delete record</value></data>
-  <data name="HistoryDialogCancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="HistoryEmpty.Text" xml:space="preserve"><value>No history yet</value></data>
-  <data name="History_LoadFailed" xml:space="preserve"><value>Load failed: {0}</value></data>
-  <data name="History_RestoreFailed" xml:space="preserve"><value>Could not restore image data</value></data>
-  <data name="History_FromHistoryHint" xml:space="preserve"><value>Restored from history</value></data>
-  <data name="History_FilesExpanderFmt" xml:space="preserve"><value>Files ({0})</value></data>
-  <data name="History_ListRowSubtitleFmt" xml:space="preserve"><value>{0} · {1} · {2} of {3} succeeded</value></data>
-  <data name="History_ExportSuggestedFileName" xml:space="preserve"><value>OCR-History-{0}.docx</value></data>
-  <data name="History_DialogOk" xml:space="preserve"><value>OK</value></data>
-  <data name="History_DeleteDialogTitle" xml:space="preserve"><value>Delete this history record?</value></data>
-  <data name="History_DeleteDialogBody" xml:space="preserve"><value>Delete “{0}” and its linked file entries? This cannot be undone.</value></data>
-  <data name="History_DeleteDialogPrimary" xml:space="preserve"><value>Delete</value></data>
-  <data name="HistoryPreviewHeader.Text" xml:space="preserve"><value>Summary text</value></data>
-  <data name="History_OpenToolBatch" xml:space="preserve"><value>Open in batch OCR</value></data>
-  <data name="History_OpenToolSingle" xml:space="preserve"><value>Open in single-image OCR</value></data>
-  <data name="History_BatchRestoredFmt" xml:space="preserve"><value>Restored {0} / {1} items (files still on disk)</value></data>
-  <data name="History_BatchRestoreFailed" xml:space="preserve"><value>Could not load this batch history</value></data>
-  <data name="History_BatchRestoreZeroFiles" xml:space="preserve"><value>No files from this record are available locally</value></data>
-
-  <!-- BatchImageOcrPage -->
-  <data name="BatchOcrTitle.Text" xml:space="preserve"><value>Batch OCR</value></data>
-  <data name="BatchOcrDescription.Text" xml:space="preserve"><value>Recognize multiple images and export one Word document; low-confidence text is highlighted. Each image is auto preprocessed for OCR (long-edge scale, contrast, denoise, deskew). Single image OCR toggles are for experiments only and do not affect batch.</value></data>
-  <data name="BatchOcrAddImages.Content" xml:space="preserve"><value>Add images</value></data>
-  <data name="BatchOcrRemoveSelected.Content" xml:space="preserve"><value>Remove selected</value></data>
-  <data name="BatchOcrClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
-  <data name="BatchOcrStart.Content" xml:space="preserve"><value>Start</value></data>
-  <data name="BatchOcrCancel.Content" xml:space="preserve"><value>Cancel</value></data>
-  <data name="BatchOcrExportWord.Content" xml:space="preserve"><value>Export Word</value></data>
-  <data name="BatchOcrTaskListHeader.Text" xml:space="preserve"><value>Tasks</value></data>
-  <data name="BatchOcrDetailHeader.Text" xml:space="preserve"><value>Details</value></data>
-
-  <!-- RichTextEditorWindow -->
-  <data name="RichEditor_WindowTitle" xml:space="preserve"><value>Rich Text Editor</value></data>
-  <data name="RichEditor_Bold" xml:space="preserve"><value>Bold</value></data>
-  <data name="RichEditor_Italic" xml:space="preserve"><value>Italic</value></data>
-  <data name="RichEditor_Underline" xml:space="preserve"><value>Underline</value></data>
-  <data name="RichEditor_AlignLeft" xml:space="preserve"><value>Align left</value></data>
-  <data name="RichEditor_AlignCenter" xml:space="preserve"><value>Center</value></data>
-  <data name="RichEditor_AlignRight" xml:space="preserve"><value>Align right</value></data>
-  <data name="RichEditor_Undo" xml:space="preserve"><value>Undo</value></data>
-  <data name="RichEditor_Redo" xml:space="preserve"><value>Redo</value></data>
-  <data name="RichEditor_CopyAll" xml:space="preserve"><value>Copy all</value></data>
-  <data name="RichEditor_Copied" xml:space="preserve"><value>Copied!</value></data>
-  <data name="RichEditor_ExportTxt" xml:space="preserve"><value>Export TXT</value></data>
-  <data name="RichEditor_ExportAsTxt" xml:space="preserve"><value>Export as TXT</value></data>
-  <data name="RichEditor_ExportAsWord" xml:space="preserve"><value>Export as Word (.docx)</value></data>
-  <data name="RichEditor_ExportAsMd" xml:space="preserve"><value>Export as Markdown (.md)</value></data>
-  <data name="RichEditor_ExportFailed" xml:space="preserve"><value>Export failed</value></data>
-  <data name="RichEditor_CharCount" xml:space="preserve"><value>{0} characters</value></data>
-  <data name="RichEditor_OpenEditor" xml:space="preserve"><value>Open in editor</value></data>
-  <data name="RichEditor_SavedTo" xml:space="preserve"><value>Saved: {0}</value></data>
-
-  <!-- AiModelsDemoPage -->
-  <data name="AiDemoTitle.Text" xml:space="preserve"><value>AI models</value></data>
-  <data name="AiDemoSubtitle.Text" xml:space="preserve"><value>Shares the built-in PP-Structure CDLA layout ONNX (RapidLayout) with single-image OCR. Plug in invoice field extraction on top of the JSON output.</value></data>
-  <data name="AiDemoReadyInfo.Title" xml:space="preserve"><value>Model ready</value></data>
-  <data name="AiDemoReadyInfo.Message" xml:space="preserve"><value>You can plug in invoice structuring and other tasks here.</value></data>
-  <data name="AiDemoWarmupButton.Content" xml:space="preserve"><value>Test ONNX session</value></data>
-
-  <!-- InvoiceBatchOcrPage -->
-  <data name="InvoiceBatchTitle.Text" xml:space="preserve"><value>Invoice Batch OCR</value></data>
-  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve"><value>Import images or PDFs, recognize by template fields, and export to Excel. Uses the default OCR engine from Settings.</value></data>
-  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve"><value>Import files</value></data>
-  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve"><value>Remove selected</value></data>
-  <data name="InvoiceBatchClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
-  <data name="InvoiceBatchStart.Content" xml:space="preserve"><value>Start</value></data>
-  <data name="InvoiceBatchCancel.Content" xml:space="preserve"><value>Cancel</value></data>
-  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve"><value>Export Excel</value></data>
-  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve"><value>Template</value></data>
-  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve"><value>Template settings</value></data>
-  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve"><value>File queue</value></data>
-  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve"><value>Preview &amp; fields</value></data>
-  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve"><value>Template: not selected (using default)</value></data>
-  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve"><value>Field</value></data>
-  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve"><value>Value (editable)</value></data>
-  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve"><value>Conf.</value></data>
-  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve"><value>Field name</value></data>
-  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve"><value>Remove</value></data>
-  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve"><value>Save template</value></data>
-  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve"><value>Template: repository not initialized</value></data>
-  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve"><value>Template: not selected</value></data>
-  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve"><value>Template: {0}</value></data>
-  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve"><value>Full text</value></data>
-  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve"><value>Recognizing…</value></data>
-  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve"><value>Image data is empty</value></data>
-  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
-  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve"><value>Done: {0} succeeded, {1} failed, {2} total</value></data>
-  <data name="Code_InvoiceBatch_Exported" xml:space="preserve"><value>Exported to Excel.</value></data>
-  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve"><value>PDF conversion failed: </value></data>
-
-  <!-- InvoiceTemplateConfigPage -->
-  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve"><value>Template Configuration</value></data>
-  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve"><value>Draw field regions on the left image; manage templates and fields on the right.</value></data>
-  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve"><value>-</value></data>
-  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve"><value>+</value></data>
-  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve"><value>Fit</value></data>
-  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve"><value>Pick sample image</value></data>
-  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve"><value>Capture sample</value></data>
-  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve"><value>Template</value></data>
-  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve"><value>New</value></data>
-  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve"><value>Rename</value></data>
-  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve"><value>Delete</value></data>
-  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve"><value>Fields</value></data>
-  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve"><value>Add field (click here first, then draw on left)</value></data>
-  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve"><value>Field name</value></data>
-  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve"><value>Remove</value></data>
-  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve"><value>Save template</value></data>
-  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve"><value>Template repository not initialized.</value></data>
-  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve"><value>Default Template</value></data>
-  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve"><value>Please select a sample image.</value></data>
-  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve"><value></value></data>
-  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve"><value>Failed to pick image: </value></data>
-  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve"><value>Capture failed: </value></data>
-  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve"><value>Please select or create a template first.</value></data>
-  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve"><value>Box too small, please redraw.</value></data>
-  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve"><value>Field added.</value></data>
-  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve"><value>Please select or create a template first.</value></data>
-  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve"><value>Saved.</value></data>
-  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve"><value>Save failed: </value></data>
-  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve"><value>New template</value></data>
-  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve"><value>Template name</value></data>
-  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve"><value>New template</value></data>
-  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve"><value>Template created (click save to write to database).</value></data>
-  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve"><value>Rename template</value></data>
-  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve"><value>Renamed (click save to write to database).</value></data>
-  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve"><value>Field {0}</value></data>
-  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve"><value>Add field</value></data>
-  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve"><value>Field name</value></data>
-  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve"><value>Please draw a box on the left to complete the field ROI.</value></data>
-  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve"><value>OK</value></data>
-  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve"><value>OK</value></data>
-  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve"><value>Cancel</value></data>
-
-  <!-- PdfMergePage -->
-  <data name="PdfMergeTitle.Text" xml:space="preserve"><value>PDF Merge</value></data>
-  <data name="PdfMergeSubtitle.Text" xml:space="preserve"><value>Select multiple PDF files, drag to reorder, and merge into a single PDF.</value></data>
-  <data name="PdfMergeAddFiles.Content" xml:space="preserve"><value>Add files</value></data>
-  <data name="PdfMergeClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
-  <data name="PdfMergeMerge.Content" xml:space="preserve"><value>Merge</value></data>
-  <data name="PdfMergeFileListHeader.Text" xml:space="preserve"><value>File list</value></data>
-  <data name="PdfMergePlaceholder.Text" xml:space="preserve"><value>Click "Add files" to select PDF files</value></data>
-  <data name="PdfMergeRemoveTooltip" xml:space="preserve"><value>Remove</value></data>
-  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Remove</value></data>
-  <data name="Code_PdfMerge_FileListHeader" xml:space="preserve"><value>File list</value></data>
-  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve"><value>{0} files, {1} pages</value></data>
-  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve"><value>Cannot read page count</value></data>
-  <data name="Code_PdfMerge_Merging" xml:space="preserve"><value>Merging…</value></data>
-  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve"><value>Merging… ({0}/{1})</value></data>
-  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve"><value>Merge failed: </value></data>
-  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve"><value>Merged {0} files, {1} pages, saved to {2}</value></data>
-  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve"><value>Failed to load history</value></data>
-  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve"><value>All history files are unavailable</value></data>
-  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve"><value>{0} files unavailable, skipped</value></data>
-  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve"><value>PDF files</value></data>
-
-  <!-- PdfToImagePage -->
-  <data name="PdfToImageTitle.Text" xml:space="preserve"><value>PDF to Image</value></data>
-  <data name="PdfToImageSubtitle.Text" xml:space="preserve"><value>Select multiple PDF files, configure output format/DPI/color mode, and convert to images.</value></data>
-  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve"><value>Output format</value></data>
-  <data name="PdfToImageDpiLabel.Text" xml:space="preserve"><value>Resolution (DPI)</value></data>
-  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve"><value>Color mode</value></data>
-  <data name="PdfToImageSeparatePages.Content" xml:space="preserve"><value>Separate pages</value></data>
-  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve"><value>Merged long image</value></data>
-  <data name="PdfToImageAddFiles.Content" xml:space="preserve"><value>Add files</value></data>
-  <data name="PdfToImageClearAll.Content" xml:space="preserve"><value>Clear all</value></data>
-  <data name="PdfToImageConvert.Content" xml:space="preserve"><value>Convert</value></data>
-  <data name="PdfToImageCancel.Content" xml:space="preserve"><value>Cancel</value></data>
-  <data name="PdfToImageFileListHeader.Text" xml:space="preserve"><value>File list</value></data>
-  <data name="PdfToImagePlaceholder.Text" xml:space="preserve"><value>Click "Add files" or drag PDFs here</value></data>
-  <data name="PdfToImageRemoveTooltip" xml:space="preserve"><value>Remove</value></data>
-  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve"><value>Remove</value></data>
-  <data name="PdfToImageFormatJpg.Content" xml:space="preserve"><value>JPG</value></data>
-  <data name="PdfToImageFormatPng.Content" xml:space="preserve"><value>PNG</value></data>
-  <data name="PdfToImageFormatBmp.Content" xml:space="preserve"><value>BMP</value></data>
-  <data name="PdfToImageColorRgb.Content" xml:space="preserve"><value>RGB</value></data>
-  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve"><value>Grayscale</value></data>
-  <data name="PdfToImageColorCmyk.Content" xml:space="preserve"><value>CMYK</value></data>
-  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve"><value>{0} files, {1} pages</value></data>
-  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve"><value>Cannot read page count</value></data>
-  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve"><value>Add PDF files</value></data>
-  <data name="Code_PdfToImage_Converting" xml:space="preserve"><value>Converting {0}/{1}, ETA {2:D2}:{3:D2}</value></data>
-  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve"><value>Cancelled: {0} done, {1} cancelled</value></data>
-  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve"><value>Complete: {0} succeeded, {1} failed, output: {2}</value></data>
-  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve"><value>No write permission: </value></data>
-  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve"><value>Disk write failed (possibly out of space): </value></data>
-  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve"><value>All history files are unavailable</value></data>
-  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve"><value>{0} files unavailable, skipped</value></data>
-
-  <!-- ModelManagerPage -->
-  <data name="ModelManagerTitle.Text" xml:space="preserve"><value>Models</value></data>
-  <data name="ModelManagerRefresh.Content" xml:space="preserve"><value>Refresh</value></data>
-  <data name="ModelManagerDownload.Content" xml:space="preserve"><value>Download</value></data>
-  <data name="ModelManagerDelete.Content" xml:space="preserve"><value>Delete</value></data>
-  <data name="Code_ModelManager_BundledGroup" xml:space="preserve"><value>Built-in models</value></data>
-  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve"><value>Downloadable models</value></data>
-  <data name="Code_ModelManager_StatusReady" xml:space="preserve"><value>Installed</value></data>
-  <data name="Code_ModelManager_StatusMissing" xml:space="preserve"><value>Not installed</value></data>
-  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve"><value>Corrupt</value></data>
-  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve"><value>Unknown</value></data>
-
-  <!-- ScreenshotRegionWindow -->
-  <data name="ScreenshotRegionTitle" xml:space="preserve"><value>Region Screenshot</value></data>
-  <data name="ScreenshotRegionHint.Text" xml:space="preserve"><value>Drag to select region, release to finish; Esc / right-click to cancel</value></data>
-
-  <!-- RichTextEditorWindow -->
-  <data name="RichEditorWindowTitle.Title" xml:space="preserve"><value>Rich Text Editor</value></data>
-  <data name="RichEditorTitle.Title" xml:space="preserve"><value>Rich Text Editor</value></data>
-  <data name="RichEditorBold.Label" xml:space="preserve"><value>Bold</value></data>
-  <data name="RichEditorItalic.Label" xml:space="preserve"><value>Italic</value></data>
-  <data name="RichEditorUnderline.Label" xml:space="preserve"><value>Underline</value></data>
-  <data name="RichEditorAlignLeft.Label" xml:space="preserve"><value>Align left</value></data>
-  <data name="RichEditorAlignCenter.Label" xml:space="preserve"><value>Center</value></data>
-  <data name="RichEditorAlignRight.Label" xml:space="preserve"><value>Align right</value></data>
-  <data name="RichEditorUndo.Label" xml:space="preserve"><value>Undo</value></data>
-  <data name="RichEditorRedo.Label" xml:space="preserve"><value>Redo</value></data>
-  <data name="RichEditorCopyAll.Text" xml:space="preserve"><value>Copy all</value></data>
-  <data name="RichEditorExportTxt.Text" xml:space="preserve"><value>Export TXT</value></data>
-  <data name="RichEditorExportTxtItem.Text" xml:space="preserve"><value>Export as TXT</value></data>
-  <data name="RichEditorExportWordItem.Text" xml:space="preserve"><value>Export as Word (.docx)</value></data>
-  <data name="RichEditorExportMdItem.Text" xml:space="preserve"><value>Export as Markdown (.md)</value></data>
-  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve"><value>{0} characters</value></data>
-  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve"><value>Plain text</value></data>
-  <data name="RichEditor_WordFileType" xml:space="preserve"><value>Word document</value></data>
-
-  <!-- SampleToolPage -->
-  <data name="SampleToolTitle.Text" xml:space="preserve"><value>Sample Tool</value></data>
-  <data name="SampleToolSubtitle.Text" xml:space="preserve"><value>For validating the tool system and navigation. Will be replaced/extended by actual OCR tools.</value></data>
+  <data name="NavHome.Content" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavCapture.Content" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="NavBatch.Content" xml:space="preserve">
+    <value>Batch</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="NavAi.Content" xml:space="preserve">
+    <value>AI models</value>
+  </data>
+  <data name="TopBarTitle.Text" xml:space="preserve">
+    <value>Offline OCR&amp;AI Toolkit</value>
+  </data>
+  <data name="TopBarSubtitle.Text" xml:space="preserve">
+    <value>Offline all-in-one office assistant</value>
+  </data>
+  <data name="PaneBrandTitle.Text" xml:space="preserve">
+    <value>WinWork</value>
+  </data>
+  <data name="PaneBrandSubtitle.Text" xml:space="preserve">
+    <value>Offline all-in-one office assistant</value>
+  </data>
+  <data name="HomeTitle.Text" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="HomeSearch.PlaceholderText" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsAppearanceHeader.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="SettingsTheme.Header" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="SettingsOcrHeader.Text" xml:space="preserve">
+    <value>OCR Engine</value>
+  </data>
+  <data name="SettingsOcrDefault.Header" xml:space="preserve">
+    <value>Default engine</value>
+  </data>
+  <data name="SettingsLanguageHeader.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="SettingsLanguage.Header" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="SettingsThemeLabel.Text" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="SettingsOcrDefaultLabel.Text" xml:space="preserve">
+    <value>Default engine</value>
+  </data>
+  <data name="SettingsScreenshotHotkeyToggleLabel.Text" xml:space="preserve">
+    <value>Enable global hotkey</value>
+  </data>
+  <data name="SettingsScreenshotPresetLabel.Text" xml:space="preserve">
+    <value>Hotkey</value>
+  </data>
+  <data name="SettingsHistoryEnabledToggleLabel.Text" xml:space="preserve">
+    <value>Save OCR history automatically</value>
+  </data>
+  <data name="SettingsHistorySourcePolicyLabel.Text" xml:space="preserve">
+    <value>Copy original files into app data</value>
+  </data>
+  <data name="SettingsLanguageLabel.Text" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="SettingsRestartInfo.Title" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="SettingsRestartInfo.Message" xml:space="preserve">
+    <value>Changing language usually requires restarting the app.</value>
+  </data>
+  <data name="SettingsLanguageTip.Title" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="SettingsLanguageTip.Message" xml:space="preserve">
+    <value>Changing language usually requires restarting the app to take full effect.</value>
+  </data>
+  <data name="SettingsOcrTip.Title" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="SettingsOcrTip.Message" xml:space="preserve">
+    <value>umi-ocr is recommended for coordinates and line layout. Windows system OCR is fallback-only and often lower quality.</value>
+  </data>
+  <data name="SettingsThemeSystem.Content" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsThemeLight.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="SettingsThemeDark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="SettingsScreenshotHeader.Text" xml:space="preserve">
+    <value>Screenshot OCR</value>
+  </data>
+  <data name="SettingsScreenshotHotkeyToggle.Header" xml:space="preserve">
+    <value>Enable global hotkey</value>
+  </data>
+  <data name="SettingsScreenshotPreset.Header" xml:space="preserve">
+    <value>Hotkey</value>
+  </data>
+  <data name="SettingsScreenshotHint.Text" xml:space="preserve">
+    <value>The hotkey works from any UI; it opens single-image OCR and starts region capture (may fail if another app registers the same hotkey).</value>
+  </data>
+  <data name="SettingsOcrItemUmi.Content" xml:space="preserve">
+    <value>umi-ocr (recommended, offline)</value>
+  </data>
+  <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve">
+    <value>Windows system OCR (compatibility, lower quality)</value>
+  </data>
+  <data name="SettingsLangSystem.Content" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="SettingsLangZhCn.Content" xml:space="preserve">
+    <value>Chinese (Simplified)</value>
+  </data>
+  <data name="SettingsLangEnUs.Content" xml:space="preserve">
+    <value>English (US)</value>
+  </data>
+  <data name="SettingsHistoryHeader.Text" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="SettingsHistoryEnabledToggle.Header" xml:space="preserve">
+    <value>Save OCR history automatically</value>
+  </data>
+  <data name="SettingsHistorySourcePolicy.Header" xml:space="preserve">
+    <value>Copy original files into app data</value>
+  </data>
+  <data name="SettingsHistorySourceNever.Content" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="SettingsHistorySourceAlways.Content" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="SettingsHistorySourceAsk.Content" xml:space="preserve">
+    <value>Ask each time</value>
+  </data>
+  <data name="SettingsAboutHeader.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>WinWork</value>
+  </data>
+  <data name="SettingsAboutPrivacy.Content" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="SettingsAboutThirdParty.Content" xml:space="preserve">
+    <value>Third-party software</value>
+  </data>
+  <data name="SettingsAboutPrivacyLabel.Text" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="SettingsAboutThirdPartyLabel.Text" xml:space="preserve">
+    <value>Third-party software</value>
+  </data>
+  <data name="SettingsAboutPrivacyDesc.Text" xml:space="preserve">
+    <value>Read this app’s privacy statement</value>
+  </data>
+  <data name="SettingsAboutThirdPartyDesc.Text" xml:space="preserve">
+    <value>View source links and license information</value>
+  </data>
+  <data name="SettingsAiHeader.Text" xml:space="preserve">
+    <value>AI and models</value>
+  </data>
+  <data name="SettingsAiEp.Header" xml:space="preserve">
+    <value>Inference acceleration</value>
+  </data>
+  <data name="SettingsAiEpCpu.Content" xml:space="preserve">
+    <value>CPU only</value>
+  </data>
+  <data name="SettingsAiEpAuto.Content" xml:space="preserve">
+    <value>Auto (prefer GPU)</value>
+  </data>
+  <data name="SettingsAiEpGpu.Content" xml:space="preserve">
+    <value>Prefer GPU (DirectML)</value>
+  </data>
+  <data name="SettingsAiGpuHint.Text" xml:space="preserve">
+    <value>GPU uses DirectML and depends on drivers; the app falls back to CPU if unavailable. This is normal on VMs or without a compatible GPU.</value>
+  </data>
+  <data name="SettingsAiModelsHeader.Text" xml:space="preserve">
+    <value>Catalog models</value>
+  </data>
+  <data name="SettingsAiModelRemove.Content" xml:space="preserve">
+    <value>Remove local data</value>
+  </data>
+  <data name="PrivacyTitle.Text" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="PrivacyIntro.Text" xml:space="preserve">
+    <value>This app prioritizes offline processing. This policy applies to the current version. If an online provider is introduced in the future, we will clearly inform you and obtain consent before enabling it.</value>
+  </data>
+  <data name="PrivacyOfflineHeader.Text" xml:space="preserve">
+    <value>Offline processing</value>
+  </data>
+  <data name="PrivacyOfflineBody.Text" xml:space="preserve">
+    <value>- By default, images and recognized text are processed locally
+- The app does not upload images or recognized text</value>
+  </data>
+  <data name="PrivacyHistoryHeader.Text" xml:space="preserve">
+    <value>History and local data</value>
+  </data>
+  <data name="PrivacyHistoryBody.Text" xml:space="preserve">
+    <value>- You can toggle “Save OCR history automatically” in Settings
+- History and cache are stored only in local app data</value>
+  </data>
+  <data name="PrivacyThirdPartyHeader.Text" xml:space="preserve">
+    <value>Third-party components</value>
+  </data>
+  <data name="PrivacyThirdPartyBody.Text" xml:space="preserve">
+    <value>This app uses third-party open-source software. See Settings → About → Third-party software for source and license links.</value>
+  </data>
+  <data name="ThirdPartyTitle.Text" xml:space="preserve">
+    <value>Third-party software</value>
+  </data>
+  <data name="ThirdPartySubtitle.Text" xml:space="preserve">
+    <value>Below is a list of third-party components used by this app and links to their source and license.</value>
+  </data>
+  <data name="ThirdPartyLoadError.Title" xml:space="preserve">
+    <value>Load failed</value>
+  </data>
+  <data name="ThirdPartyLoadError.Message" xml:space="preserve">
+    <value>Could not load third-party notices: {0}</value>
+  </data>
+  <data name="Code_Settings_VersionFmt" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Code_Settings_VersionUnknown" xml:space="preserve">
+    <value>Version unknown</value>
+  </data>
+  <data name="Code_Settings_ToggleOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Code_Settings_ToggleOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="ImageOcrTitle.Text" xml:space="preserve">
+    <value>Single image OCR</value>
+  </data>
+  <data name="ImageOcrSubtitle.Text" xml:space="preserve">
+    <value>OCR lab: extract text; try preprocessing and engines; drag, paste, and export</value>
+  </data>
+  <data name="ImageOcrPreviewHeader.Text" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="ImageOcrPreviewZoomHint.Text" xml:space="preserve">
+    <value>Ctrl + mouse wheel to zoom preview</value>
+  </data>
+  <data name="ImageOcrEmptyDrop.Text" xml:space="preserve">
+    <value>Drag an image here</value>
+  </data>
+  <data name="ImageOcrEmptyFormats.Text" xml:space="preserve">
+    <value>PNG, JPG, BMP, WebP, …</value>
+  </data>
+  <data name="ImageOcrEmptyPickLabel.Text" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="ImageOcrEmptyPickButton.Content" xml:space="preserve">
+    <value>Choose file</value>
+  </data>
+  <data name="ImageOcrLoadingLabel.Text" xml:space="preserve">
+    <value>Recognizing…</value>
+  </data>
+  <data name="ImageOcrSourceHeader.Text" xml:space="preserve">
+    <value>Image source</value>
+  </data>
+  <data name="ImageOcrToolbarOpenLabel.Text" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ImageOcrToolbarPasteLabel.Text" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="ImageOcrToolbarCaptureLabel.Text" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="ImageOcrRecognizeSectionHeader.Text" xml:space="preserve">
+    <value>Recognition</value>
+  </data>
+  <data name="ImageOcrProviderCombo.PlaceholderText" xml:space="preserve">
+    <value>Select OCR engine</value>
+  </data>
+  <data name="ImageOcrRunLabel.Text" xml:space="preserve">
+    <value>Run OCR</value>
+  </data>
+  <data name="ImageOcrInvoiceStructureLabel.Text" xml:space="preserve">
+    <value>Invoice layout structure</value>
+  </data>
+  <data name="ImageOcrInvoiceStructureHint.Text" xml:space="preserve">
+    <value>Requires umi-ocr with line-level boxes. Shares the same image bytes as “Table structure” below (including preprocessing). Switch engine and run OCR again for other providers.</value>
+  </data>
+  <data name="ImageOcrTableStructureLabel.Text" xml:space="preserve">
+    <value>Table structure recovery</value>
+  </data>
+  <data name="ImageOcrTableStructureExpanderHeader.Text" xml:space="preserve">
+    <value>Table HTML (PP-SLANet)</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureRunning" xml:space="preserve">
+    <value>Running PP-CDLA layout and linking OCR lines…</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureDone" xml:space="preserve">
+    <value>Layout structuring done (see JSON below).</value>
+  </data>
+  <data name="Code_ImageOcr_InvoiceStructureError" xml:space="preserve">
+    <value>Layout structuring failed: {0}</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureRunning" xml:space="preserve">
+    <value>Running PP-SLANet table model and matching OCR lines…</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureDone" xml:space="preserve">
+    <value>Table structure recovery done (see HTML below).</value>
+  </data>
+  <data name="Code_ImageOcr_TableStructureError" xml:space="preserve">
+    <value>Table structure recovery failed: {0}</value>
+  </data>
+  <data name="ImageOcrResultSectionHeader.Text" xml:space="preserve">
+    <value>Recognized text</value>
+  </data>
+  <data name="ImageOcrFormatPlain.Content" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="ImageOcrFormatMd.Content" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="ImageOcrResultActionsHeader.Text" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="ImageOcrCopyLabel.Text" xml:space="preserve">
+    <value>Copy text</value>
+  </data>
+  <data name="ImageOcrSaveLabel.Text" xml:space="preserve">
+    <value>Save file</value>
+  </data>
+  <data name="ImageOcrStatusIdle.Text" xml:space="preserve">
+    <value>Waiting…</value>
+  </data>
+  <data name="ImageOcrResultBox.PlaceholderText" xml:space="preserve">
+    <value>Results appear here; you can edit</value>
+  </data>
+  <data name="Code_ImageOcr_ResultPlaceholderMd" xml:space="preserve">
+    <value>Markdown supported; headings, lists, etc. Save as .md</value>
+  </data>
+  <data name="Code_ImageOcr_ResultPlaceholderPlain" xml:space="preserve">
+    <value>Results appear here; you can edit</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve">
+    <value>Preprocessing (lab)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve">
+    <value>Single-image mode runs only the steps you check—no quality analysis or adaptive rules. Settings are saved locally; batch OCR still uses smart preprocessing.</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessSmartLine" xml:space="preserve">
+    <value>Separate from batch smart preprocessing (ImageSmartPreprocess); use this page to compare each step.</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOrderHint" xml:space="preserve">
+    <value>Order: trim margins → long-edge scale → deskew → (if contrast/denoise/binarize) grayscale → histogram stretch → Gaussian denoise → Otsu. Geometry-only checks skip gray-domain steps. Perspective is still a no-op. Neural OCR often keeps binarize off.</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOff" xml:space="preserve">
+    <value>Preprocessing off</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessOn" xml:space="preserve">
+    <value>Preprocessing on</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessTrim" xml:space="preserve">
+    <value>Trim white margins</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessLongEdge" xml:space="preserve">
+    <value>Scale long edge to 720–2048 px (recommended)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessClahe" xml:space="preserve">
+    <value>Grayscale histogram stretch (2%–98%)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessDenoise" xml:space="preserve">
+    <value>Light Gaussian denoise (before binarize)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessDeskew" xml:space="preserve">
+    <value>Auto deskew</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessBinarize" xml:space="preserve">
+    <value>Force Otsu binarize (light scans; often off for neural OCR)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessPerspective" xml:space="preserve">
+    <value>Perspective flatten (not run in this build)</value>
+  </data>
+  <data name="Code_ImageOcr_PreprocessPreviewStale" xml:space="preserve">
+    <value>Preview updated · run OCR again to refresh text and boxes</value>
+  </data>
+  <data name="Code_ImageOcr_DragDropCaption" xml:space="preserve">
+    <value>Drop image to load</value>
+  </data>
+  <data name="Code_Format_Error" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Code_ImageOcr_DisplayName_Clipboard" xml:space="preserve">
+    <value>Clipboard image</value>
+  </data>
+  <data name="Code_ImageOcr_ClipboardEmpty" xml:space="preserve">
+    <value>No image or file in clipboard</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotWorking" xml:space="preserve">
+    <value>Capturing screen…</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotSelectRegion" xml:space="preserve">
+    <value>Drag to select region</value>
+  </data>
+  <data name="Code_ImageOcr_DisplayName_Region" xml:space="preserve">
+    <value>Region capture</value>
+  </data>
+  <data name="Code_ImageOcr_LoadedRegionClipboard" xml:space="preserve">
+    <value>Loaded: {0} · copied to clipboard · run OCR or reopen on the right</value>
+  </data>
+  <data name="Code_ImageOcr_ScreenshotCancelled" xml:space="preserve">
+    <value>Capture cancelled</value>
+  </data>
+  <data name="Code_Format_ScreenshotFailed" xml:space="preserve">
+    <value>Capture failed: {0}</value>
+  </data>
+  <data name="Code_Format_LoadedHint" xml:space="preserve">
+    <value>Loaded: {0} · run OCR or reopen on the right</value>
+  </data>
+  <data name="Code_ImageOcr_PickImageFirst" xml:space="preserve">
+    <value>Choose an image first</value>
+  </data>
+  <data name="Code_ImageOcr_Recognizing" xml:space="preserve">
+    <value>Recognizing…</value>
+  </data>
+  <data name="Code_ImageOcr_ProviderNotRegistered" xml:space="preserve">
+    <value>Selected OCR engine is not registered</value>
+  </data>
+  <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve">
+    <value>Could not prepare image for OCR</value>
+  </data>
+  <data name="Code_Format_RecognizeDone" xml:space="preserve">
+    <value>Done in {0:F2} s, {1} line(s)</value>
+  </data>
+  <data name="Code_Format_RecognizeError" xml:space="preserve">
+    <value>OCR error: {0}</value>
+  </data>
+  <data name="Code_ImageOcr_Copied" xml:space="preserve">
+    <value>Copied to clipboard</value>
+  </data>
+  <data name="Code_FileType_Markdown" xml:space="preserve">
+    <value>Markdown</value>
+  </data>
+  <data name="Code_FileType_PlainText" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="Code_Format_SavedTo" xml:space="preserve">
+    <value>Saved to: {0}</value>
+  </data>
+  <data name="Code_Format_SaveError" xml:space="preserve">
+    <value>Save error: {0}</value>
+  </data>
+  <data name="Code_ImageOcr_ResultCleared" xml:space="preserve">
+    <value>Result cleared</value>
+  </data>
+  <data name="Code_ImageOcr_WordEditHint" xml:space="preserve">
+    <value>Edit text (saved when flyout closes)</value>
+  </data>
+  <data name="Code_Format_WordTooltip" xml:space="preserve">
+    <value>Click to edit “{0}”</value>
+  </data>
+  <data name="Code_ImageOcrTt_SourceSection" xml:space="preserve">
+    <value>From file, clipboard, or screenshot</value>
+  </data>
+  <data name="Code_ImageOcrTt_OpenFile" xml:space="preserve">
+    <value>Open image file</value>
+  </data>
+  <data name="Code_ImageOcrTt_Paste" xml:space="preserve">
+    <value>Paste image from clipboard</value>
+  </data>
+  <data name="Code_ImageOcrTt_Capture" xml:space="preserve">
+    <value>Minimize this window, then select region; copied to clipboard when done</value>
+  </data>
+  <data name="Code_ImageOcrTt_RunOcr" xml:space="preserve">
+    <value>Run OCR</value>
+  </data>
+  <data name="Code_ImageOcrTt_TableStructure" xml:space="preserve">
+    <value>PP-Structure SLANet ONNX predicts table HTML; umi line boxes are matched into &lt;td&gt; cells by geometry</value>
+  </data>
+  <data name="Code_ImageOcrTt_ResultFormat" xml:space="preserve">
+    <value>Switch display only; same OCR result. Plain = engine text; Markdown = line breaks. Boxes follow structured data (e.g. Umi dict).</value>
+  </data>
+  <data name="Code_ImageOcrTt_ClearResult" xml:space="preserve">
+    <value>Clear result</value>
+  </data>
+  <data name="Code_ImageOcrTt_Copy" xml:space="preserve">
+    <value>Copy to clipboard</value>
+  </data>
+  <data name="Code_ImageOcrTt_Save" xml:space="preserve">
+    <value>Save using format above (.txt / .md)</value>
+  </data>
+  <data name="Code_ImageOcrTt_EngineSection" xml:space="preserve">
+    <value>Choose engine and run</value>
+  </data>
+  <data name="OcrProvider_UmiLabel" xml:space="preserve">
+    <value>umi-ocr (recommended, offline)</value>
+  </data>
+  <data name="OcrProvider_MicrosoftLabel" xml:space="preserve">
+    <value>Windows system OCR (compatibility, lower quality)</value>
+  </data>
+  <data name="BatchStatus_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="BatchStatus_Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="BatchStatus_Succeeded" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="BatchStatus_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="BatchStatus_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_Batch_QualityUnknown" xml:space="preserve">
+    <value>Confidence unknown</value>
+  </data>
+  <data name="Code_Batch_QualityHint" xml:space="preserve">
+    <value>Low-confidence words {0}% · min {1}</value>
+  </data>
+  <data name="Code_Batch_AddedN" xml:space="preserve">
+    <value>Added {0} file(s)</value>
+  </data>
+  <data name="Code_Format_BatchAddFailed" xml:space="preserve">
+    <value>Add failed: {0}</value>
+  </data>
+  <data name="Code_Format_BatchRemovedN" xml:space="preserve">
+    <value>Removed {0} item(s)</value>
+  </data>
+  <data name="Code_Batch_SelectToRemove" xml:space="preserve">
+    <value>Select items to remove</value>
+  </data>
+  <data name="Code_Batch_ListCleared" xml:space="preserve">
+    <value>List cleared</value>
+  </data>
+  <data name="Code_Batch_AddImagesFirst" xml:space="preserve">
+    <value>Add images first</value>
+  </data>
+  <data name="Code_Batch_NoPendingTasks" xml:space="preserve">
+    <value>No pending tasks (only “pending” items run)</value>
+  </data>
+  <data name="Code_Batch_RecognizingN" xml:space="preserve">
+    <value>Recognizing… ({0} image(s))</value>
+  </data>
+  <data name="Code_Batch_DoneOrCancelled" xml:space="preserve">
+    <value>Batch finished</value>
+  </data>
+  <data name="Code_Batch_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_Batch_Cancelling" xml:space="preserve">
+    <value>Cancelling…</value>
+  </data>
+  <data name="Code_Batch_NoExportable" xml:space="preserve">
+    <value>No successful results to export</value>
+  </data>
+  <data name="Code_FileType_Word" xml:space="preserve">
+    <value>Word document</value>
+  </data>
+  <data name="Code_Format_BatchExported" xml:space="preserve">
+    <value>Exported: {0}</value>
+  </data>
+  <data name="Code_Format_BatchExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="Code_BatchDetail_Pending" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="Code_BatchDetail_Running" xml:space="preserve">
+    <value>Running…</value>
+  </data>
+  <data name="Code_BatchDetail_Failed" xml:space="preserve">
+    <value>Failed (see error below)</value>
+  </data>
+  <data name="Code_BatchDetail_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="History_BatchTitleFmt" xml:space="preserve">
+    <value>Batch OCR · {0} file(s) · {1} succeeded</value>
+  </data>
+  <data name="History_UntitledImage" xml:space="preserve">
+    <value>Untitled image</value>
+  </data>
+  <data name="History_AskSaveSourceTitle" xml:space="preserve">
+    <value>Save original files?</value>
+  </data>
+  <data name="History_AskSaveSourceBody" xml:space="preserve">
+    <value>Copy originals into app data for easier restore (uses disk space).</value>
+  </data>
+  <data name="History_AskSaveSourceYes" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="History_AskSaveSourceNo" xml:space="preserve">
+    <value>Don’t save</value>
+  </data>
+  <data name="HistoryPageTitle.Text" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HistorySearch.PlaceholderText" xml:space="preserve">
+    <value>Search title or text…</value>
+  </data>
+  <data name="HistoryToolbarSearchLabel.Text" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="HistoryFilterToolLabel.Text" xml:space="preserve">
+    <value>Tool</value>
+  </data>
+  <data name="HistoryFilterProviderLabel.Text" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="HistoryFilterToolAll.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HistoryFilterToolImage.Content" xml:space="preserve">
+    <value>Single image OCR</value>
+  </data>
+  <data name="HistoryFilterToolBatch.Content" xml:space="preserve">
+    <value>Batch OCR</value>
+  </data>
+  <data name="HistoryFilterProviderAll.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HistoryFilterProviderUmi.Content" xml:space="preserve">
+    <value>umi-ocr (recommended, offline)</value>
+  </data>
+  <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve">
+    <value>Windows system OCR (compatibility, lower quality)</value>
+  </data>
+  <data name="HistoryRefresh.Content" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="HistoryDetailHeader.Text" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="HistoryOpenInImageOcr.Content" xml:space="preserve">
+    <value>Open in single-image OCR</value>
+  </data>
+  <data name="HistoryExportWord.Label" xml:space="preserve">
+    <value>Export Word</value>
+  </data>
+  <data name="HistoryCopyText.Label" xml:space="preserve">
+    <value>Copy all text</value>
+  </data>
+  <data name="HistoryDelete.Label" xml:space="preserve">
+    <value>Delete record</value>
+  </data>
+  <data name="HistoryDialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="HistoryEmpty.Text" xml:space="preserve">
+    <value>No history yet</value>
+  </data>
+  <data name="History_LoadFailed" xml:space="preserve">
+    <value>Load failed: {0}</value>
+  </data>
+  <data name="History_RestoreFailed" xml:space="preserve">
+    <value>Could not restore image data</value>
+  </data>
+  <data name="History_FromHistoryHint" xml:space="preserve">
+    <value>Restored from history</value>
+  </data>
+  <data name="History_FilesExpanderFmt" xml:space="preserve">
+    <value>Files ({0})</value>
+  </data>
+  <data name="History_ListRowSubtitleFmt" xml:space="preserve">
+    <value>{0} · {1} · {2} of {3} succeeded</value>
+  </data>
+  <data name="History_ExportSuggestedFileName" xml:space="preserve">
+    <value>OCR-History-{0}.docx</value>
+  </data>
+  <data name="History_DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="History_DeleteDialogTitle" xml:space="preserve">
+    <value>Delete this history record?</value>
+  </data>
+  <data name="History_DeleteDialogBody" xml:space="preserve">
+    <value>Delete “{0}” and its linked file entries? This cannot be undone.</value>
+  </data>
+  <data name="History_DeleteDialogPrimary" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="HistoryPreviewHeader.Text" xml:space="preserve">
+    <value>Summary text</value>
+  </data>
+  <data name="History_OpenToolBatch" xml:space="preserve">
+    <value>Open in batch OCR</value>
+  </data>
+  <data name="History_OpenToolSingle" xml:space="preserve">
+    <value>Open in single-image OCR</value>
+  </data>
+  <data name="History_BatchRestoredFmt" xml:space="preserve">
+    <value>Restored {0} / {1} items (files still on disk)</value>
+  </data>
+  <data name="History_BatchRestoreFailed" xml:space="preserve">
+    <value>Could not load this batch history</value>
+  </data>
+  <data name="History_BatchRestoreZeroFiles" xml:space="preserve">
+    <value>No files from this record are available locally</value>
+  </data>
+  <data name="BatchOcrTitle.Text" xml:space="preserve">
+    <value>Batch OCR</value>
+  </data>
+  <data name="BatchOcrDescription.Text" xml:space="preserve">
+    <value>Recognize multiple images and export one Word document; low-confidence text is highlighted. Each image is auto preprocessed for OCR (long-edge scale, contrast, denoise, deskew). Single image OCR toggles are for experiments only and do not affect batch.</value>
+  </data>
+  <data name="BatchOcrAddImages.Content" xml:space="preserve">
+    <value>Add images</value>
+  </data>
+  <data name="BatchOcrRemoveSelected.Content" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="BatchOcrClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="BatchOcrStart.Content" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="BatchOcrCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BatchOcrExportWord.Content" xml:space="preserve">
+    <value>Export Word</value>
+  </data>
+  <data name="BatchOcrTaskListHeader.Text" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="BatchOcrDetailHeader.Text" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="RichEditor_WindowTitle" xml:space="preserve">
+    <value>Rich Text Editor</value>
+  </data>
+  <data name="RichEditor_Bold" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="RichEditor_Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="RichEditor_Underline" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="RichEditor_AlignLeft" xml:space="preserve">
+    <value>Align left</value>
+  </data>
+  <data name="RichEditor_AlignCenter" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="RichEditor_AlignRight" xml:space="preserve">
+    <value>Align right</value>
+  </data>
+  <data name="RichEditor_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="RichEditor_Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="RichEditor_CopyAll" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="RichEditor_Copied" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
+  <data name="RichEditor_ExportTxt" xml:space="preserve">
+    <value>Export TXT</value>
+  </data>
+  <data name="RichEditor_ExportAsTxt" xml:space="preserve">
+    <value>Export as TXT</value>
+  </data>
+  <data name="RichEditor_ExportAsWord" xml:space="preserve">
+    <value>Export as Word (.docx)</value>
+  </data>
+  <data name="RichEditor_ExportAsMd" xml:space="preserve">
+    <value>Export as Markdown (.md)</value>
+  </data>
+  <data name="RichEditor_ExportFailed" xml:space="preserve">
+    <value>Export failed</value>
+  </data>
+  <data name="RichEditor_CharCount" xml:space="preserve">
+    <value>{0} characters</value>
+  </data>
+  <data name="RichEditor_OpenEditor" xml:space="preserve">
+    <value>Open in editor</value>
+  </data>
+  <data name="RichEditor_SavedTo" xml:space="preserve">
+    <value>Saved: {0}</value>
+  </data>
+  <data name="AiDemoTitle.Text" xml:space="preserve">
+    <value>AI models</value>
+  </data>
+  <data name="AiDemoSubtitle.Text" xml:space="preserve">
+    <value>Shares the built-in PP-Structure CDLA layout ONNX (RapidLayout) with single-image OCR. Plug in invoice field extraction on top of the JSON output.</value>
+  </data>
+  <data name="AiDemoReadyInfo.Title" xml:space="preserve">
+    <value>Model ready</value>
+  </data>
+  <data name="AiDemoReadyInfo.Message" xml:space="preserve">
+    <value>You can plug in invoice structuring and other tasks here.</value>
+  </data>
+  <data name="AiDemoWarmupButton.Content" xml:space="preserve">
+    <value>Test ONNX session</value>
+  </data>
+  <data name="InvoiceBatchTitle.Text" xml:space="preserve">
+    <value>Invoice Batch OCR</value>
+  </data>
+  <data name="InvoiceBatchSubtitle.Text" xml:space="preserve">
+    <value>Import images or PDFs, recognize by template fields, and export to Excel. Uses the default OCR engine from Settings.</value>
+  </data>
+  <data name="InvoiceBatchAddFiles.Content" xml:space="preserve">
+    <value>Import files</value>
+  </data>
+  <data name="InvoiceBatchRemoveSelected.Content" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="InvoiceBatchClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="InvoiceBatchStart.Content" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="InvoiceBatchCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="InvoiceBatchExportXlsx.Content" xml:space="preserve">
+    <value>Export Excel</value>
+  </data>
+  <data name="InvoiceBatchTemplateLabel.Text" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="InvoiceBatchTemplateButton.Content" xml:space="preserve">
+    <value>Template settings</value>
+  </data>
+  <data name="InvoiceBatchFileQueueHeader.Text" xml:space="preserve">
+    <value>File queue</value>
+  </data>
+  <data name="InvoiceBatchPreviewHeader.Text" xml:space="preserve">
+    <value>Preview &amp; fields</value>
+  </data>
+  <data name="InvoiceBatchTemplateHint.Text" xml:space="preserve">
+    <value>Template: not selected (using default)</value>
+  </data>
+  <data name="InvoiceBatchFieldHeader.Text" xml:space="preserve">
+    <value>Field</value>
+  </data>
+  <data name="InvoiceBatchValueHeader.Text" xml:space="preserve">
+    <value>Value (editable)</value>
+  </data>
+  <data name="InvoiceBatchConfidenceHeader.Text" xml:space="preserve">
+    <value>Conf.</value>
+  </data>
+  <data name="InvoiceBatchFieldPlaceholder.Text" xml:space="preserve">
+    <value>Field name</value>
+  </data>
+  <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="InvoiceBatchSaveTemplate.Content" xml:space="preserve">
+    <value>Save template</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateNotInitialized" xml:space="preserve">
+    <value>Template: repository not initialized</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateNotSelected" xml:space="preserve">
+    <value>Template: not selected</value>
+  </data>
+  <data name="Code_InvoiceBatch_TemplateWithName" xml:space="preserve">
+    <value>Template: {0}</value>
+  </data>
+  <data name="Code_InvoiceBatch_FulltextField" xml:space="preserve">
+    <value>Full text</value>
+  </data>
+  <data name="Code_InvoiceBatch_Recognizing" xml:space="preserve">
+    <value>Recognizing…</value>
+  </data>
+  <data name="Code_InvoiceBatch_ImageEmpty" xml:space="preserve">
+    <value>Image data is empty</value>
+  </data>
+  <data name="Code_InvoiceBatch_Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="Code_InvoiceBatch_CompleteSummary" xml:space="preserve">
+    <value>Done: {0} succeeded, {1} failed, {2} total</value>
+  </data>
+  <data name="Code_InvoiceBatch_Exported" xml:space="preserve">
+    <value>Exported to Excel.</value>
+  </data>
+  <data name="Code_InvoiceBatch_PdfConvertFailed" xml:space="preserve">
+    <value>PDF conversion failed: </value>
+  </data>
+  <data name="InvoiceTemplateConfigTitle.Text" xml:space="preserve">
+    <value>Template Configuration</value>
+  </data>
+  <data name="InvoiceTemplateConfigSubtitle.Text" xml:space="preserve">
+    <value>Draw field regions on the left image; manage templates and fields on the right.</value>
+  </data>
+  <data name="InvoiceTemplateConfigZoomOut.Content" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="InvoiceTemplateConfigZoomIn.Content" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="InvoiceTemplateConfigFit.Content" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="InvoiceTemplateConfigPickSample.Content" xml:space="preserve">
+    <value>Pick sample image</value>
+  </data>
+  <data name="InvoiceTemplateConfigCaptureSample.Content" xml:space="preserve">
+    <value>Capture sample</value>
+  </data>
+  <data name="InvoiceTemplateConfigTemplateHeader.Text" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="InvoiceTemplateConfigNew.Content" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="InvoiceTemplateConfigRename.Content" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="InvoiceTemplateConfigDelete.Content" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="InvoiceTemplateConfigFieldHeader.Text" xml:space="preserve">
+    <value>Fields</value>
+  </data>
+  <data name="InvoiceTemplateConfigAddField.Content" xml:space="preserve">
+    <value>Add field (click here first, then draw on left)</value>
+  </data>
+  <data name="InvoiceTemplateConfigFieldPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Field name</value>
+  </data>
+  <data name="InvoiceTemplateConfigRemoveField.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="InvoiceTemplateConfigSave.Content" xml:space="preserve">
+    <value>Save template</value>
+  </data>
+  <data name="Code_InvoiceTemplate_RepoNotInitialized" xml:space="preserve">
+    <value>Template repository not initialized.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DefaultTemplateName" xml:space="preserve">
+    <value>Default Template</value>
+  </data>
+  <data name="Code_InvoiceTemplate_PleaseSelectSample" xml:space="preserve">
+    <value>Please select a sample image.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_StatusCleared" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Code_InvoiceTemplate_PickImageFailed" xml:space="preserve">
+    <value>Failed to pick image: </value>
+  </data>
+  <data name="Code_InvoiceTemplate_CaptureFailed" xml:space="preserve">
+    <value>Capture failed: </value>
+  </data>
+  <data name="Code_InvoiceTemplate_SelectTemplateFirst" xml:space="preserve">
+    <value>Please select or create a template first.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_BoxTooSmall" xml:space="preserve">
+    <value>Box too small, please redraw.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldAdded" xml:space="preserve">
+    <value>Field added.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_SelectTemplateToSave" xml:space="preserve">
+    <value>Please select or create a template first.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Saved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_SaveFailed" xml:space="preserve">
+    <value>Save failed: </value>
+  </data>
+  <data name="Code_InvoiceTemplate_NewTemplateTitle" xml:space="preserve">
+    <value>New template</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateNameLabel" xml:space="preserve">
+    <value>Template name</value>
+  </data>
+  <data name="Code_InvoiceTemplate_NewTemplateDefault" xml:space="preserve">
+    <value>New template</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateCreated" xml:space="preserve">
+    <value>Template created (click save to write to database).</value>
+  </data>
+  <data name="Code_InvoiceTemplate_RenameTemplateTitle" xml:space="preserve">
+    <value>Rename template</value>
+  </data>
+  <data name="Code_InvoiceTemplate_TemplateRenamed" xml:space="preserve">
+    <value>Renamed (click save to write to database).</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldDefaultName" xml:space="preserve">
+    <value>Field {0}</value>
+  </data>
+  <data name="Code_InvoiceTemplate_AddFieldTitle" xml:space="preserve">
+    <value>Add field</value>
+  </data>
+  <data name="Code_InvoiceTemplate_FieldNameLabel" xml:space="preserve">
+    <value>Field name</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DrawRoiHint" xml:space="preserve">
+    <value>Please draw a box on the left to complete the field ROI.</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Confirm" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Code_InvoiceTemplate_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DialogOk" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Code_InvoiceTemplate_DialogCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="PdfMergeTitle.Text" xml:space="preserve">
+    <value>PDF Merge</value>
+  </data>
+  <data name="PdfMergeSubtitle.Text" xml:space="preserve">
+    <value>Select multiple PDF files, drag to reorder, and merge into a single PDF.</value>
+  </data>
+  <data name="PdfMergeAddFiles.Content" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="PdfMergeClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="PdfMergeMerge.Content" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="PdfMergeFileListHeader.Text" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="PdfMergePlaceholder.Text" xml:space="preserve">
+    <value>Click "Add files" to select PDF files</value>
+  </data>
+  <data name="PdfMergeRemoveTooltip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PdfMergeRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Code_PdfMerge_FileListHeader" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="Code_PdfMerge_StatsFmt" xml:space="preserve">
+    <value>{0} files, {1} pages</value>
+  </data>
+  <data name="Code_PdfMerge_CannotReadPageCount" xml:space="preserve">
+    <value>Cannot read page count</value>
+  </data>
+  <data name="Code_PdfMerge_Merging" xml:space="preserve">
+    <value>Merging…</value>
+  </data>
+  <data name="Code_PdfMerge_MergingProgress" xml:space="preserve">
+    <value>Merging… ({0}/{1})</value>
+  </data>
+  <data name="Code_PdfMerge_MergeFailed" xml:space="preserve">
+    <value>Merge failed: </value>
+  </data>
+  <data name="Code_PdfMerge_MergeSuccess" xml:space="preserve">
+    <value>Merged {0} files, {1} pages, saved to {2}</value>
+  </data>
+  <data name="Code_PdfMerge_HistoryLoadFailed" xml:space="preserve">
+    <value>Failed to load history</value>
+  </data>
+  <data name="Code_PdfMerge_AllFilesNotFound" xml:space="preserve">
+    <value>All history files are unavailable</value>
+  </data>
+  <data name="Code_PdfMerge_SomeFilesNotFound" xml:space="preserve">
+    <value>{0} files unavailable, skipped</value>
+  </data>
+  <data name="Code_PdfMerge_PdfFileType" xml:space="preserve">
+    <value>PDF files</value>
+  </data>
+  <data name="PdfToImageTitle.Text" xml:space="preserve">
+    <value>PDF to Image</value>
+  </data>
+  <data name="PdfToImageSubtitle.Text" xml:space="preserve">
+    <value>Select multiple PDF files, configure output format/DPI/color mode, and convert to images.</value>
+  </data>
+  <data name="PdfToImageOutputFormatLabel.Text" xml:space="preserve">
+    <value>Output format</value>
+  </data>
+  <data name="PdfToImageDpiLabel.Text" xml:space="preserve">
+    <value>Resolution (DPI)</value>
+  </data>
+  <data name="PdfToImageColorModeLabel.Text" xml:space="preserve">
+    <value>Color mode</value>
+  </data>
+  <data name="PdfToImageSeparatePages.Content" xml:space="preserve">
+    <value>Separate pages</value>
+  </data>
+  <data name="PdfToImageMergedLongImage.Content" xml:space="preserve">
+    <value>Merged long image</value>
+  </data>
+  <data name="PdfToImageAddFiles.Content" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="PdfToImageClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="PdfToImageConvert.Content" xml:space="preserve">
+    <value>Convert</value>
+  </data>
+  <data name="PdfToImageCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="PdfToImageFileListHeader.Text" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="PdfToImagePlaceholder.Text" xml:space="preserve">
+    <value>Click "Add files" or drag PDFs here</value>
+  </data>
+  <data name="PdfToImageRemoveTooltip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PdfToImageRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PdfToImageFormatJpg.Content" xml:space="preserve">
+    <value>JPG</value>
+  </data>
+  <data name="PdfToImageFormatPng.Content" xml:space="preserve">
+    <value>PNG</value>
+  </data>
+  <data name="PdfToImageFormatBmp.Content" xml:space="preserve">
+    <value>BMP</value>
+  </data>
+  <data name="PdfToImageColorRgb.Content" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="PdfToImageColorGrayscale.Content" xml:space="preserve">
+    <value>Grayscale</value>
+  </data>
+  <data name="PdfToImageColorCmyk.Content" xml:space="preserve">
+    <value>CMYK</value>
+  </data>
+  <data name="Code_PdfToImage_StatsFmt" xml:space="preserve">
+    <value>{0} files, {1} pages</value>
+  </data>
+  <data name="Code_PdfToImage_CannotReadPageCount" xml:space="preserve">
+    <value>Cannot read page count</value>
+  </data>
+  <data name="Code_PdfToImage_DragDropCaption" xml:space="preserve">
+    <value>Add PDF files</value>
+  </data>
+  <data name="Code_PdfToImage_Converting" xml:space="preserve">
+    <value>Converting {0}/{1}, ETA {2:D2}:{3:D2}</value>
+  </data>
+  <data name="Code_PdfToImage_ConvertCancelled" xml:space="preserve">
+    <value>Cancelled: {0} done, {1} cancelled</value>
+  </data>
+  <data name="Code_PdfToImage_ConvertComplete" xml:space="preserve">
+    <value>Complete: {0} succeeded, {1} failed, output: {2}</value>
+  </data>
+  <data name="Code_PdfToImage_NoWritePermission" xml:space="preserve">
+    <value>No write permission: </value>
+  </data>
+  <data name="Code_PdfToImage_DiskWriteFailed" xml:space="preserve">
+    <value>Disk write failed (possibly out of space): </value>
+  </data>
+  <data name="Code_PdfToImage_AllFilesNotFound" xml:space="preserve">
+    <value>All history files are unavailable</value>
+  </data>
+  <data name="Code_PdfToImage_SomeFilesNotFound" xml:space="preserve">
+    <value>{0} files unavailable, skipped</value>
+  </data>
+  <data name="ModelManagerTitle.Text" xml:space="preserve">
+    <value>Models</value>
+  </data>
+  <data name="ModelManagerRefresh.Content" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ModelManagerDownload.Content" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="ModelManagerDelete.Content" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Code_ModelManager_BundledGroup" xml:space="preserve">
+    <value>Built-in models</value>
+  </data>
+  <data name="Code_ModelManager_RemoteGroup" xml:space="preserve">
+    <value>Downloadable models</value>
+  </data>
+  <data name="Code_ModelManager_StatusReady" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Code_ModelManager_StatusMissing" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="Code_ModelManager_StatusCorrupt" xml:space="preserve">
+    <value>Corrupt</value>
+  </data>
+  <data name="Code_ModelManager_StatusUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="ScreenshotRegionTitle" xml:space="preserve">
+    <value>Region Screenshot</value>
+  </data>
+  <data name="ScreenshotRegionHint.Text" xml:space="preserve">
+    <value>Drag to select region, release to finish; Esc / right-click to cancel</value>
+  </data>
+  <data name="RichEditorWindowTitle.Title" xml:space="preserve">
+    <value>Rich Text Editor</value>
+  </data>
+  <data name="RichEditorTitle.Title" xml:space="preserve">
+    <value>Rich Text Editor</value>
+  </data>
+  <data name="RichEditorBold.Label" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="RichEditorItalic.Label" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="RichEditorUnderline.Label" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="RichEditorAlignLeft.Label" xml:space="preserve">
+    <value>Align left</value>
+  </data>
+  <data name="RichEditorAlignCenter.Label" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="RichEditorAlignRight.Label" xml:space="preserve">
+    <value>Align right</value>
+  </data>
+  <data name="RichEditorUndo.Label" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="RichEditorRedo.Label" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="RichEditorCopyAll.Text" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="RichEditorExportTxt.Text" xml:space="preserve">
+    <value>Export TXT</value>
+  </data>
+  <data name="RichEditorExportTxtItem.Text" xml:space="preserve">
+    <value>Export as TXT</value>
+  </data>
+  <data name="RichEditorExportWordItem.Text" xml:space="preserve">
+    <value>Export as Word (.docx)</value>
+  </data>
+  <data name="RichEditorExportMdItem.Text" xml:space="preserve">
+    <value>Export as Markdown (.md)</value>
+  </data>
+  <data name="Code_RichEditor_CharCountFmt" xml:space="preserve">
+    <value>{0} characters</value>
+  </data>
+  <data name="Code_RichEditor_PureTextFileType" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="RichEditor_WordFileType" xml:space="preserve">
+    <value>Word document</value>
+  </data>
+  <data name="SampleToolTitle.Text" xml:space="preserve">
+    <value>Sample Tool</value>
+  </data>
+  <data name="SampleToolSubtitle.Text" xml:space="preserve">
+    <value>For validating the tool system and navigation. Will be replaced/extended by actual OCR tools.</value>
+  </data>
 </root>

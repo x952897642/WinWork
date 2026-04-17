@@ -133,7 +133,7 @@
     <value>AI 模型</value>
   </data>
   <data name="TopBarTitle.Text" xml:space="preserve">
-    <value>WinWork</value>
+    <value>Offline OCR&amp;AI Toolkit</value>
   </data>
   <data name="TopBarSubtitle.Text" xml:space="preserve">
     <value>离线全能办公助手</value>
@@ -233,9 +233,6 @@
   </data>
   <data name="SettingsOcrItemUmi.Content" xml:space="preserve">
     <value>umi-ocr（推荐，本机离线）</value>
-  </data>
-  <data name="SettingsOcrItemTencent.Content" xml:space="preserve">
-    <value>腾讯 OCR（占位）</value>
   </data>
   <data name="SettingsOcrItemMicrosoft.Content" xml:space="preserve">
     <value>Windows 系统 OCR（兼容，效果较差）</value>
@@ -626,9 +623,6 @@
   <data name="OcrProvider_UmiLabel" xml:space="preserve">
     <value>umi-ocr（推荐，本机离线）</value>
   </data>
-  <data name="OcrProvider_TencentLabel" xml:space="preserve">
-    <value>腾讯 OCR（占位）</value>
-  </data>
   <data name="OcrProvider_MicrosoftLabel" xml:space="preserve">
     <value>Windows 系统 OCR（兼容，效果较差）</value>
   </data>
@@ -760,9 +754,6 @@
   </data>
   <data name="HistoryFilterProviderMicrosoft.Content" xml:space="preserve">
     <value>Windows 系统 OCR（兼容，效果较差）</value>
-  </data>
-  <data name="HistoryFilterProviderTencent.Content" xml:space="preserve">
-    <value>腾讯 OCR（占位）</value>
   </data>
   <data name="HistoryRefresh.Content" xml:space="preserve">
     <value>刷新</value>

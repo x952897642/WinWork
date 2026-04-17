@@ -88,7 +88,6 @@
                 <ComboBoxItem x:Uid="HistoryFilterProviderAll" Tag="" IsSelected="True" />
                 <ComboBoxItem x:Uid="HistoryFilterProviderUmi" Tag="umi-ocr" />
                 <ComboBoxItem x:Uid="HistoryFilterProviderMicrosoft" Tag="microsoft" />
-                <ComboBoxItem x:Uid="HistoryFilterProviderTencent" Tag="tencent" />
             </ComboBox>
             <Button
                 x:Name="RefreshButton"

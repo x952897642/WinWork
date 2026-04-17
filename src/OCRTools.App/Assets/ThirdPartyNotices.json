@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-04-15T00:00:00Z",
+  "generatedAtUtc": "2026-04-17T00:00:00Z",
   "app": "WinWork",
   "items": [
     {
@@ -92,6 +92,57 @@
       "homepageUrl": "https://github.com/dotnet/aspnetcore",
       "licenseName": "MIT License",
       "licenseUrl": "https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt"
+    },
+    {
+      "id": "sharpcompress",
+      "name": "SharpCompress",
+      "type": "nuget",
+      "summary": "Fully managed C# library for dealing with archives (RAR, 7Zip, Zip, Tar, GZip).",
+      "sourceUrl": "https://github.com/adamhathcock/sharpcompress",
+      "homepageUrl": "https://github.com/adamhathcock/sharpcompress",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/adamhathcock/sharpcompress/blob/main/LICENSE"
+    },
+    {
+      "id": "communitytoolkit-mvvm",
+      "name": "CommunityToolkit.Mvvm",
+      "type": "nuget",
+      "summary": "Modern, fast, and modular MVVM library for .NET applications.",
+      "sourceUrl": "https://github.com/CommunityToolkit/dotnet",
+      "homepageUrl": "https://learn.microsoft.com/windows/communitytoolkit/mvvm/",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/CommunityToolkit/dotnet/blob/main/License.md"
+    },
+    {
+      "id": "system-drawing-common",
+      "name": "System.Drawing.Common",
+      "type": "nuget",
+      "summary": "Provides access to GDI+ graphics functionality for cross-platform applications.",
+      "sourceUrl": "https://github.com/dotnet/runtime",
+      "homepageUrl": "https://learn.microsoft.com/dotnet/core/compatibility/system-drawing/",
+      "licenseName": "MIT License",
+      "licenseUrl": "https://github.com/dotnet/runtime/blob/main/LICENSE.TXT",
+      "notice": "System.Drawing.Common is only supported on Windows. For cross-platform image processing, ImageSharp is used instead."
+    },
+    {
+      "id": "u2netp",
+      "name": "U-2-Net (u2netp)",
+      "type": "ai-model",
+      "summary": "Deep learning model for salient object detection and background removal (lightweight version).",
+      "sourceUrl": "https://github.com/xuebinqin/U-2-Net",
+      "homepageUrl": "https://github.com/xuebinqin/U-2-Net",
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://github.com/xuebinqin/U-2-Net/blob/master/LICENSE"
+    },
+    {
+      "id": "birefnet-lite",
+      "name": "BiRefNet (lite)",
+      "type": "ai-model",
+      "summary": "Bilateral Reference Network for high-quality background removal (lightweight version).",
+      "sourceUrl": "https://github.com/ZhengPeng7/BiRefNet",
+      "homepageUrl": "https://github.com/ZhengPeng7/BiRefNet",
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE"
     }
   ]
 }

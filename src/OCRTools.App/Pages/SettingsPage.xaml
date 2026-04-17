@@ -50,7 +50,6 @@
                         <TextBlock x:Uid="SettingsOcrDefaultLabel" Grid.Column="1" Text="默认识别引擎" VerticalAlignment="Center" />
                         <ComboBox x:Name="OcrProviderComboBox" Grid.Column="2" SelectionChanged="OcrProviderComboBox_SelectionChanged">
                             <ComboBoxItem x:Uid="SettingsOcrItemUmi" Tag="umi-ocr" />
-                            <ComboBoxItem x:Uid="SettingsOcrItemTencent" Tag="tencent" />
                             <ComboBoxItem x:Uid="SettingsOcrItemMicrosoft" Tag="microsoft" />
                         </ComboBox>
                     </Grid>
