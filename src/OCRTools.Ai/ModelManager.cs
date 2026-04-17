@@ -253,10 +253,12 @@ public sealed class ModelManager
     /// <summary>
     /// 安装 self-extract-exe 类型（Umi-OCR 等）：
     /// 1. 下载 .7z.exe 自解压包（不校验 SHA-256）
-    /// 2. 静默运行自解压，解压到目标目录
-    /// 3. 解压失败时报告错误，让用户手动安装；不抛异常阻断流程
-    /// 4. 配置文件（.settings）在首次 GetResolvedModelPath 时自动复制
-    /// 5. 已下载的包会保留，下次优先使用已下载的包进行解压
+    /// 2. 移动到临时短路径目录，避免 Windows 长路径限制（260字符）
+    /// 3. 静默运行自解压，解压到临时目录
+    /// 4. 将解压结果拷贝到目标目录
+    /// 5. 清理临时目录
+    /// 6. 解压失败时报告错误，让用户手动安装；不抛异常阻断流程
+    /// 7. 配置文件（.settings）在首次 GetResolvedModelPath 时自动复制
     /// </summary>
     private async Task InstallSelfExtractExeAsync(
         AiModelCatalogEntry catalogEntry,
@@ -323,29 +325,41 @@ public sealed class ModelManager
             return;
         }
 
-        // 2. 优先运行自解压包本身进行静默解压（更兼容且更省内存）
+        // 2. 创建临时短路径目录，用于解压（避免 Windows 260字符路径限制）
+        var tempExtractDir = Path.Combine(Path.GetTempPath(), $"ocrm_{Guid.NewGuid():N}");
+        var tempExePath = Path.Combine(tempExtractDir, f.RelativePath);
+        Directory.CreateDirectory(tempExtractDir);
+
         progress?.Report(new ModelDownloadProgress(ModelInstallPhase.Extracting, 0, null, f.RelativePath));
 
         try
         {
-            Trace.TraceInformation($"[ModelManager] 开始静默解压: {exePath} -> {destDir}");
+            Trace.TraceInformation($"[ModelManager] 将安装包复制到临时目录: {exePath} -> {tempExePath}");
+            File.Copy(exePath, tempExePath, overwrite: true);
 
-            // 部分 SFX 会解压到子目录，稍后会尝试自动“提升”到根目录
-            await TryExtractByRunningSfxAsync(exePath, destDir, ct).ConfigureAwait(false);
+            Trace.TraceInformation($"[ModelManager] 开始在临时目录静默解压: {tempExePath} -> {tempExtractDir}");
 
-            // 若解压到了子目录，自动搬运到目标目录根
-            TryPromoteNestedInstallToRoot(destDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
+            // 部分 SFX 会解压到子目录，稍后会尝试自动"提升"到根目录
+            await TryExtractByRunningSfxAsync(tempExePath, tempExtractDir, ct).ConfigureAwait(false);
+
+            // 若解压到了子目录，自动搬运到临时目录根
+            TryPromoteNestedInstallToRoot(tempExtractDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
 
             // 仍未就绪则回退 SharpCompress（SFX 运行失败/不支持参数时）
-            if (!File.Exists(primaryPath))
+            var tempPrimaryPath = Path.Combine(tempExtractDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
+            if (!File.Exists(tempPrimaryPath))
             {
                 Trace.TraceWarning("[ModelManager] SFX 静默解压后未找到主文件，回退使用 SharpCompress 解压（可能较慢）。");
-                TryExtractBySharpCompress(exePath, destDir);
-                TryPromoteNestedInstallToRoot(destDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
+                TryExtractBySharpCompress(tempExePath, tempExtractDir);
+                TryPromoteNestedInstallToRoot(tempExtractDir, Path.GetFileName(NormalizeRel(catalogEntry.PrimaryFileRelativePath)));
             }
 
-            if (!File.Exists(primaryPath))
+            if (!File.Exists(tempPrimaryPath))
                 throw new InvalidOperationException("解压完成但未找到主程序文件，可能是安装包结构发生变化。");
+
+            // 3. 将解压结果从临时目录拷贝到目标目录
+            Trace.TraceInformation($"[ModelManager] 将解压结果从临时目录拷贝到目标目录: {tempExtractDir} -> {destDir}");
+            MoveDirectoryContents(tempExtractDir, destDir);
 
             Trace.TraceInformation("[ModelManager] 解压完成。");
         }
@@ -358,6 +372,20 @@ public sealed class ModelManager
         }
         finally
         {
+            // 清理临时目录
+            try
+            {
+                if (Directory.Exists(tempExtractDir))
+                {
+                    Directory.Delete(tempExtractDir, recursive: true);
+                    Trace.TraceInformation($"[ModelManager] 已清理临时目录: {tempExtractDir}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.TraceWarning($"[ModelManager] 清理临时目录失败: {ex.Message}");
+            }
+
             // 主文件已存在说明解压成功，清理安装包和失败标记
             if (File.Exists(primaryPath))
             {

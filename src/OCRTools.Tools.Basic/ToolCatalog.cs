@@ -9,7 +9,7 @@ public static class ToolCatalog
         yield return new ToolDefinition(
             Id: "basic.ocr.image",
             DisplayName: "单图 OCR",
-            Description: "选择一张图片并进行文字识别（默认 umi-ocr，端口 1224）。",
+            Description: "选择一张图片并进行文字识别。",
             CategoryId: "ocr",
             IconGlyph: "\uE91B",
             Order: 0
@@ -33,19 +33,19 @@ public static class ToolCatalog
             Order: 2
         );
 
-        yield return new ToolDefinition(
-            Id: "basic.sample",
-            DisplayName: "示例工具",
-            Description: "这是一个用于验证工具注册与导航的示例页面。",
-            CategoryId: "basic",
-            IconGlyph: "\uE8A5",
-            Order: 0
-        );
+        //yield return new ToolDefinition(
+        //    Id: "basic.sample",
+        //    DisplayName: "示例工具",
+        //    Description: "这是一个用于验证工具注册与导航的示例页面。",
+        //    CategoryId: "basic",
+        //    IconGlyph: "\uE8A5",
+        //    Order: 0
+        //);
 
         yield return new ToolDefinition(
             Id: "image.bg-remove",
             DisplayName: "批量抠图",
-            Description: "基于 U2Netp 模型本地离线抠图，无需注册、无需付费，结果保存为透明背景 PNG。",
+            Description: "本地离线抠图，无需注册、无需付费，结果保存为透明背景 PNG。",
             CategoryId: "image",
             IconGlyph: "\uEB9F",
             Order: 0

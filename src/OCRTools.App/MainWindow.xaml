@@ -86,7 +86,7 @@
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="NavAi" Content="AI" Tag="ai-demo">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE8B5;" />
+                        <FontIcon Glyph="&#xE7EE;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>

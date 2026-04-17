@@ -50,5 +50,7 @@
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
     <systemai:Capability Name="systemAIModels"/>
+    <!-- 长路径支持：Windows 10 版本 1607 及更高版本 -->
+    <rescap:Capability Name="broadFileSystemAccess" />
   </Capabilities>
 </Package>
