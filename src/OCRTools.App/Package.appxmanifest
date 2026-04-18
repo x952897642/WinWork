@@ -9,15 +9,15 @@
   IgnorableNamespaces="uap rescap systemai">
 
   <Identity
-    Name="D4B4C3A8-188E-4191-BD45-06ED737FA5EA"
-    Publisher="CN=AppPublisher"
-    Version="1.0.0.1" />
+    Name="7B252B65.OfflineAIOCRToolkit"
+    Publisher="CN=480B386A-F528-4D9C-A572-6538E49275DE"
+    Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="D4B4C3A8-188E-4191-BD45-06ED737FA5EA" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>WinWork</DisplayName>
-    <PublisherDisplayName>AppPublisher</PublisherDisplayName>
+    <DisplayName>Offline AI&amp;OCR Toolkit</DisplayName>
+    <PublisherDisplayName>望月悠悠</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -41,8 +41,9 @@
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"  Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png"/>
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        <uap:LockScreen BadgeLogo="Assets\BadgeLogo.png" Notification="badge"/>
       </uap:VisualElements>
     </Application>
   </Applications>

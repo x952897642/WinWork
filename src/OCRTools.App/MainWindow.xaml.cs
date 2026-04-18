@@ -23,7 +23,7 @@ public sealed partial class MainWindow : Window
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
-        AppWindow.SetIcon("Assets/AppIcon.png");
+        AppWindow.SetIcon("Assets/tubiao16x16.ico");
 
         // 设置窗口初始大小为正方形 (参考 Win11 设置页面比例)
         AppWindow.Resize(new SizeInt32(1280, 800));

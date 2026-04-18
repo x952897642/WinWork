@@ -12,6 +12,7 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
     <DefaultLanguage>zh-cn</DefaultLanguage>
+    <ApplicationIcon>Assets\tubiao16x16.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -95,6 +96,10 @@
       <Link>ocr-engine\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <PackagePath>ocr-engine\</PackagePath>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="AppPackages\" />
   </ItemGroup>
 
   <!--
