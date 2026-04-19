@@ -40,7 +40,7 @@
     //},
     {
       "id": "umi-ocr-paddle",
-      "displayName": "OCR引擎（Paddle 版）",
+      "displayName": "OCR引擎（高性能版）",
       "version": "2.1.4",
       "featureTags": [ "ocr-engine", "umi-ocr", "umi-ocr-paddle" ],
       "runtime": "native",
@@ -64,7 +64,7 @@
     },
     {
       "id": "umi-ocr-rapid",
-      "displayName": "OCR引擎（Rapid 版）",
+      "displayName": "OCR引擎（兼容版）",
       "version": "2.1.4",
       "featureTags": [ "ocr-engine", "umi-ocr", "umi-ocr-rapid" ],
       "runtime": "native",
@@ -88,7 +88,7 @@
     },
     {
       "id": "birefnet-lite",
-      "displayName": "精细抠图（需下载 ~224 MB）",
+      "displayName": "精细抠图",
       "version": "1.0.0",
       "featureTags": [ "bg-removal", "birefnet", "matting" ],
       "runtime": "onnx",
@@ -96,14 +96,14 @@
       "source": {
         "kind": "remote",
         "installKind": "direct",
-        "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx"
+        "url": "https://github.com/x947542112/ToolsModels/releases/download/imgset/model.onnx"
       },
       "files": [
         {
           "relativePath": "birefnet-lite.onnx",
           "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
           "sizeBytes": 224005088,
-          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx"
+          "url": "https://github.com/x947542112/ToolsModels/releases/download/imgset/model.onnx"
         }
       ]
     },

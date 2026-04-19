@@ -27,6 +27,20 @@
                 FontSize="13"
                 Opacity="0.55"
                 Text="本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。" />
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock
+                    x:Name="BgRemoveInferenceSummaryText"
+                    FontSize="12"
+                    Opacity="0.5"
+                    VerticalAlignment="Center"
+                    TextTrimming="CharacterEllipsis" />
+                <HyperlinkButton
+                    x:Uid="BgRemoveOpenInferenceSettings"
+                    Padding="4,2"
+                    VerticalAlignment="Center"
+                    Click="OpenInferenceSettings_Click"
+                    Content="设置" />
+            </StackPanel>
         </StackPanel>
 
         <!-- 工具栏 -->
@@ -101,7 +115,7 @@
             x:Name="ModelGate"
             Grid.Row="2"
             Margin="20,0,20,8"
-            Visibility="Collapsed" />
+            Visibility="Visible" />
 
         <!-- 主体：左侧列表 + 右侧对比预览 -->
         <Grid Grid.Row="3" Margin="20,0,20,0">

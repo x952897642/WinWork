@@ -289,10 +289,13 @@
     <value>View source links and license information</value>
   </data>
   <data name="SettingsAiHeader.Text" xml:space="preserve">
-    <value>AI and models</value>
+    <value>GPU &amp; inference</value>
   </data>
   <data name="SettingsAiEp.Header" xml:space="preserve">
     <value>Inference acceleration</value>
+  </data>
+  <data name="SettingsAiEpLabel.Text" xml:space="preserve">
+    <value>GPU acceleration (ONNX)</value>
   </data>
   <data name="SettingsAiEpCpu.Content" xml:space="preserve">
     <value>CPU only</value>
@@ -304,7 +307,7 @@
     <value>Prefer GPU (DirectML)</value>
   </data>
   <data name="SettingsAiGpuHint.Text" xml:space="preserve">
-    <value>GPU uses DirectML and depends on drivers; the app falls back to CPU if unavailable. This is normal on VMs or without a compatible GPU.</value>
+    <value>Chooses the execution provider for local ONNX models (batch matting, layout/table, and future models). On Windows, GPU means DirectML. Changes apply immediately.</value>
   </data>
   <data name="SettingsAiModelsHeader.Text" xml:space="preserve">
     <value>Catalog models</value>
@@ -1532,6 +1535,9 @@
   <data name="BgRemoveSubtitle.Text" xml:space="preserve">
     <value>Runs offline locally. No sign-up or network required. Results are saved as transparent PNG.</value>
   </data>
+  <data name="BgRemoveOpenInferenceSettings.Content" xml:space="preserve">
+    <value>Change…</value>
+  </data>
   <data name="BgRemoveAddImages.Content" xml:space="preserve">
     <value>Add images</value>
   </data>
@@ -1571,6 +1577,18 @@
   <data name="Code_BgRemove_PreparingModel" xml:space="preserve">
     <value>Preparing model...</value>
   </data>
+  <data name="Code_BgRemove_InferenceCurrentFmt" xml:space="preserve">
+    <value>ONNX device: {0}</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Cpu" xml:space="preserve">
+    <value>CPU only</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Auto" xml:space="preserve">
+    <value>Auto (prefer GPU)</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Gpu" xml:space="preserve">
+    <value>Prefer GPU (DirectML)</value>
+  </data>
   <data name="Code_BgRemove_StatusIdleHint" xml:space="preserve">
     <value>Add images, then click Start removal.</value>
   </data>
@@ -1609,6 +1627,9 @@
   </data>
   <data name="Code_BgRemove_ModelPrepareFailedFmt" xml:space="preserve">
     <value>Failed to prepare model: {0}</value>
+  </data>
+  <data name="Code_BgRemove_ModelNotReadyUseGate" xml:space="preserve">
+    <value>The selected model is not ready yet. Use Download and install model above, then start again.</value>
   </data>
   <data name="Code_BgRemove_ProcessingN" xml:space="preserve">
     <value>Processing {0} image(s)...</value>

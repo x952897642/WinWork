@@ -17,10 +17,8 @@ public sealed class BiRefNetRunner : IBgRemovalRunner, IDisposable
 
     public BiRefNetRunner(string modelPath, AiExecutionPreference preference)
     {
-        // BiRefNet 包含 Swin Transformer 算子，DML 执行提供程序对部分算子支持不完整，
-        // 强制使用 CPU 以避免 DmlFusedNode 运行时错误。
-        _ = preference;
-        _session = OnnxSessionFactory.CreateSession(modelPath, AiExecutionPreference.CpuOnly);
+        // 与全局推理加速设置一致；DirectML 对部分算子可能不兼容时，请在设置中选「仅 CPU」。
+        _session = OnnxSessionFactory.CreateSession(modelPath, preference);
     }
 
     public byte[] RemoveBackground(ReadOnlySpan<byte> imageBytes)
@@ -40,7 +38,12 @@ public sealed class BiRefNetRunner : IBgRemovalRunner, IDisposable
         var maskTensor = outputs[0].AsTensor<float>() as DenseTensor<float>
             ?? throw new InvalidOperationException("BiRefNet 输出非 DenseTensor<float>。");
 
-        return U2NetPostprocessor.BuildRgbaPng(maskTensor, imageBytes, origW, origH);
+        return U2NetPostprocessor.BuildRgbaPng(
+            maskTensor,
+            imageBytes,
+            origW,
+            origH,
+            MattingMaskMode.BiRefNetLogitsSigmoid);
     }
 
     public void Dispose() => _session.Dispose();

@@ -289,10 +289,13 @@
     <value>查看源码链接与许可证信息</value>
   </data>
   <data name="SettingsAiHeader.Text" xml:space="preserve">
-    <value>AI 与模型</value>
+    <value>显卡与推理加速</value>
   </data>
   <data name="SettingsAiEp.Header" xml:space="preserve">
     <value>推理加速</value>
+  </data>
+  <data name="SettingsAiEpLabel.Text" xml:space="preserve">
+    <value>GPU 加速（ONNX）</value>
   </data>
   <data name="SettingsAiEpCpu.Content" xml:space="preserve">
     <value>仅 CPU</value>
@@ -304,7 +307,7 @@
     <value>优先 GPU（DirectML）</value>
   </data>
   <data name="SettingsAiGpuHint.Text" xml:space="preserve">
-    <value>GPU 使用 DirectML，依赖显卡驱动；失败时会自动回退 CPU。虚拟机或无兼容 GPU 时属正常现象。</value>
+    <value>控制本地 ONNX 推理设备（含批量抠图、版面/表格等模型）。Windows 下 GPU 为 DirectML，依赖显卡驱动；失败时回退 CPU。改后立即生效。</value>
   </data>
   <data name="SettingsAiModelsHeader.Text" xml:space="preserve">
     <value>已登记模型</value>
@@ -1532,6 +1535,9 @@
   <data name="BgRemoveSubtitle.Text" xml:space="preserve">
     <value>本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。</value>
   </data>
+  <data name="BgRemoveOpenInferenceSettings.Content" xml:space="preserve">
+    <value>更改…</value>
+  </data>
   <data name="BgRemoveAddImages.Content" xml:space="preserve">
     <value>添加图片</value>
   </data>
@@ -1571,6 +1577,18 @@
   <data name="Code_BgRemove_PreparingModel" xml:space="preserve">
     <value>正在准备抠图模型...</value>
   </data>
+  <data name="Code_BgRemove_InferenceCurrentFmt" xml:space="preserve">
+    <value>当前 ONNX 设备：{0}</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Cpu" xml:space="preserve">
+    <value>仅 CPU</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Auto" xml:space="preserve">
+    <value>自动（优先 GPU）</value>
+  </data>
+  <data name="Code_BgRemove_InferenceName_Gpu" xml:space="preserve">
+    <value>优先 GPU（DirectML）</value>
+  </data>
   <data name="Code_BgRemove_StatusIdleHint" xml:space="preserve">
     <value>添加图片后点击「开始抠图」</value>
   </data>
@@ -1609,6 +1627,9 @@
   </data>
   <data name="Code_BgRemove_ModelPrepareFailedFmt" xml:space="preserve">
     <value>模型准备失败：{0}</value>
+  </data>
+  <data name="Code_BgRemove_ModelNotReadyUseGate" xml:space="preserve">
+    <value>当前所选模型尚未就绪。请先在上方区域点击「下载并安装模型」，完成后再开始抠图。</value>
   </data>
   <data name="Code_BgRemove_ProcessingN" xml:space="preserve">
     <value>正在处理 {0} 张图片...</value>

@@ -85,17 +85,8 @@ public sealed partial class ModelManagerViewModel : ObservableObject
 
         try
         {
-            var catalog = AiServices.Catalog;
-            if (catalog is not null)
-            {
-                foreach (var entry in catalog.GetEntries())
-                    map[entry.Id] = entry.ModelType;
-            }
-            else
-            {
-                foreach (var entry in modelManager.Catalog.All)
-                    map[entry.Id] = entry.Source.Kind;
-            }
+            foreach (var entry in modelManager.Catalog.All)
+                map[entry.Id] = entry.Source.Kind;
         }
         catch
         {

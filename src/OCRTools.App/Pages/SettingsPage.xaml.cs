@@ -71,7 +71,7 @@ public sealed partial class SettingsPage : Page
             : AppResources.Get("Code_Settings_ToggleOff");
         HistorySourcePolicyCombo.SelectedIndex = (int)settings.HistorySourceFilePolicy;
 
-        //AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
+        AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
 
         AboutVersionText.Text = GetDisplayVersion();
@@ -134,14 +134,14 @@ public sealed partial class SettingsPage : Page
             return;
         }
 
-        //if (AiExecutionComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string tag
-        //    || !int.TryParse(tag, out var v) || !Enum.IsDefined(typeof(AiExecutionPreference), v))
-        //{
-        //    return;
-        //}
+        if (AiExecutionComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string tag
+            || !int.TryParse(tag, out var v) || !Enum.IsDefined(typeof(AiExecutionPreference), v))
+        {
+            return;
+        }
 
-        //AppSettings.Current.AiExecutionPreference = (AiExecutionPreference)v;
-        //AiServices.NotifyExecutionPreferenceChanged();
+        AppSettings.Current.AiExecutionPreference = (AiExecutionPreference)v;
+        AiServices.NotifyExecutionPreferenceChanged();
     }
 
     private void HistoryEnabledToggle_Toggled(object sender, RoutedEventArgs e)

@@ -8,8 +8,11 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Ai;
+using OCRTools.Ai.BgRemoval;
 using OCRTools.Data.Ocr;
 using OCRTools_App.Models;
+using OCRTools_App.Pages;
 using OCRTools_App.Services;
 using Windows.Storage;
 using Windows.Storage.Pickers;
@@ -30,14 +33,35 @@ public sealed partial class BatchBgRemovePage : Page
     public BatchBgRemovePage()
     {
         InitializeComponent();
+        ModelGate.RequiredModelId = _currentModelId;
         ItemList.ItemsSource = _items;
         _items.CollectionChanged += (_, _) => UpdateUiState();
         UpdateUiState();
         Loaded += OnLoaded;
     }
 
+    private static string LocalizedInferencePreferenceName(AiExecutionPreference p) =>
+        p switch
+        {
+            AiExecutionPreference.CpuOnly => AppResources.Get("Code_BgRemove_InferenceName_Cpu"),
+            AiExecutionPreference.GpuPreferred => AppResources.Get("Code_BgRemove_InferenceName_Gpu"),
+            _ => AppResources.Get("Code_BgRemove_InferenceName_Auto"),
+        };
+
+    private void UpdateBgRemoveInferenceSummary()
+    {
+        var name = LocalizedInferencePreferenceName(AppSettings.Current.AiExecutionPreference);
+        BgRemoveInferenceSummaryText.Text = AppResources.Format("Code_BgRemove_InferenceCurrentFmt", name);
+    }
+
+    private void OpenInferenceSettings_Click(object sender, RoutedEventArgs e)
+    {
+        Frame?.Navigate(typeof(SettingsPage));
+    }
+
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
+        UpdateBgRemoveInferenceSummary();
         // 初始化模型选择下拉框
         InitializeModelComboBox();
 
@@ -49,7 +73,10 @@ public sealed partial class BatchBgRemovePage : Page
         {
             StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_PreparingModel");
             StartButton.IsEnabled = false;
-            await mgr.EnsureModelAsync(_currentModelId, null, CancellationToken.None);
+            ModelGate.RequiredModelId = _currentModelId;
+            // 内置模型可静默复制；远程模型由 ModelGate 提示用户手动下载安装
+            await EnsureBundledModelIfNeededAsync(CancellationToken.None);
+            await ModelGate.RefreshAsync();
             StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_StatusIdleHint");
         }
         catch (Exception ex)
@@ -65,6 +92,7 @@ public sealed partial class BatchBgRemovePage : Page
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        UpdateBgRemoveInferenceSummary();
         if (e.Parameter is HistoryBatchRestoreArgs hb)
         {
             _ = RestoreFromHistoryAsync(hb.OperationId);
@@ -124,6 +152,17 @@ public sealed partial class BatchBgRemovePage : Page
         _items.Clear();
         _currentModelId = detail.Operation.ProviderId;
         InitializeModelComboBox();
+        ModelGate.RequiredModelId = _currentModelId;
+        try
+        {
+            await EnsureBundledModelIfNeededAsync(CancellationToken.None);
+            await ModelGate.RefreshAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ModelLoadFailedFmt", ex.Message);
+        }
+
         var loaded = 0;
         foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
         {
@@ -211,13 +250,50 @@ public sealed partial class BatchBgRemovePage : Page
         }
     }
 
-    private void ModelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private async void ModelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (ModelComboBox.SelectedItem is ComboBoxItem item && item.Tag is string modelId)
+        if (ModelComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string modelId)
         {
-            _currentModelId = modelId;
+            return;
+        }
+
+        _currentModelId = modelId;
+        ModelGate.RequiredModelId = modelId;
+        var mgr = AiServices.Models;
+        if (mgr is null) return;
+
+        try
+        {
+            await EnsureBundledModelIfNeededAsync(CancellationToken.None);
+            await ModelGate.RefreshAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ModelLoadFailedFmt", ex.Message);
         }
     }
+
+    /// <summary>仅对 catalog 中 kind=bundled 的模型自动复制到用户目录；远程模型不自动下载。</summary>
+    private static async Task EnsureBundledModelIfNeededAsync(string modelId, CancellationToken ct)
+    {
+        var mgr = AiServices.Models;
+        if (mgr is null) return;
+
+        var entry = mgr.Catalog.TryGet(modelId);
+        if (entry is null) return;
+
+        if (!string.Equals(entry.Source.Kind, "bundled", StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var readiness = await mgr.GetReadinessAsync(modelId, ct).ConfigureAwait(true);
+        if (readiness.Kind == ModelReadinessKind.Ready)
+            return;
+
+        await mgr.EnsureModelAsync(modelId, null, ct).ConfigureAwait(true);
+    }
+
+    private Task EnsureBundledModelIfNeededAsync(CancellationToken ct) =>
+        EnsureBundledModelIfNeededAsync(_currentModelId, ct);
 
     // ── UI 状态管理 ─────────────────────────────────────────────────────────
 
@@ -330,7 +406,20 @@ public sealed partial class BatchBgRemovePage : Page
 
         try
         {
-            await mgr.EnsureModelAsync(_currentModelId, null, token);
+            var readiness = await mgr.GetReadinessAsync(_currentModelId, token);
+            if (readiness.Kind != ModelReadinessKind.Ready)
+            {
+                StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_ModelNotReadyUseGate");
+                await ModelGate.RefreshAsync();
+                _isRunning = false;
+                _runCts?.Dispose();
+                _runCts = null;
+                StartButton.IsEnabled = true;
+                CancelButton.IsEnabled = false;
+                ProcessingProgressBar.Visibility = Visibility.Collapsed;
+                UpdateUiState();
+                return;
+            }
         }
         catch (Exception ex)
         {
@@ -423,7 +512,9 @@ public sealed partial class BatchBgRemovePage : Page
             var bytes = await File.ReadAllBytesAsync(item.File.Path, token).ConfigureAwait(false);
 
             // 在线程池执行 ONNX 推理（避免阻塞 UI 线程）
-            var runner = AiServices.GetOrCreateU2NetRunner();
+            IBgRemovalRunner runner = string.Equals(_currentModelId, "birefnet-lite", StringComparison.OrdinalIgnoreCase)
+                ? AiServices.GetOrCreateBiRefNetRunner()
+                : AiServices.GetOrCreateU2NetRunner();
             var resultPng = await Task.Run(() => runner.RemoveBackground(bytes), token).ConfigureAwait(false);
 
             dq.TryEnqueue(async () =>
