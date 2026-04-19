@@ -17,11 +17,7 @@ public sealed class OcrHistoryRepository
     {
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
-        using (var cmd = connection.CreateCommand())
-        {
-            cmd.CommandText = "PRAGMA foreign_keys=ON;";
-            cmd.ExecuteNonQuery();
-        }
+        SqliteConnectionDefaults.Apply(connection);
 
         SqliteMigrator.ApplyPendingMigrations(connection);
     }
@@ -36,9 +32,7 @@ public sealed class OcrHistoryRepository
         {
             await using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA foreign_keys=ON;";
-            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
             await using var tx = await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
             await InsertOperationAsync(connection, operation, cancellationToken).ConfigureAwait(false);
@@ -128,9 +122,7 @@ public sealed class OcrHistoryRepository
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        await using var pragma = connection.CreateCommand();
-        pragma.CommandText = "PRAGMA foreign_keys=ON;";
-        await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
         var sql = new System.Text.StringBuilder("""
             SELECT id, created_at, tool_id, provider_id, provider_display_name, title, summary_plain,
@@ -207,9 +199,7 @@ public sealed class OcrHistoryRepository
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        await using var pragma = connection.CreateCommand();
-        pragma.CommandText = "PRAGMA foreign_keys=ON;";
-        await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
         OcrOperationListRow? op = null;
         await using (var cmd = connection.CreateCommand())
@@ -274,9 +264,7 @@ public sealed class OcrHistoryRepository
         {
             await using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA foreign_keys=ON;";
-            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
             await using var cmd = connection.CreateCommand();
             cmd.CommandText = "DELETE FROM ocr_operations WHERE id = @id;";

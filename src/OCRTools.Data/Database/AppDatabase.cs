@@ -32,6 +32,8 @@ public static class AppDatabase
             pragma.ExecuteNonQuery();
         }
 
+        SqliteConnectionDefaults.TryLoadSqliteVec(connection);
+
         SqliteMigrator.ApplyPendingMigrations(connection);
         return connection;
     }

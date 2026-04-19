@@ -24,9 +24,7 @@ public sealed class InvoiceBatchRepository
         {
             await using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA foreign_keys=ON;";
-            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
             await using var tx = await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
             await InsertOperationAsync(connection, operation, cancellationToken).ConfigureAwait(false);

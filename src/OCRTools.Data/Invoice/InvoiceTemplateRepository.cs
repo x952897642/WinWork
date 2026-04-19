@@ -17,9 +17,7 @@ public sealed class InvoiceTemplateRepository
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        await using var pragma = connection.CreateCommand();
-        pragma.CommandText = "PRAGMA foreign_keys=ON;";
-        await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
         var list = new List<InvoiceTemplateRow>();
         await using var cmd = connection.CreateCommand();
@@ -41,9 +39,7 @@ public sealed class InvoiceTemplateRepository
     {
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        await using var pragma = connection.CreateCommand();
-        pragma.CommandText = "PRAGMA foreign_keys=ON;";
-        await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+        await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
         await using var cmd = connection.CreateCommand();
         cmd.CommandText = """
@@ -68,9 +64,7 @@ public sealed class InvoiceTemplateRepository
         {
             await using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA foreign_keys=ON;";
-            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
             var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
@@ -104,9 +98,7 @@ public sealed class InvoiceTemplateRepository
         {
             await using var connection = new SqliteConnection(_connectionString);
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA foreign_keys=ON;";
-            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await SqliteConnectionDefaults.ApplyAsync(connection, cancellationToken).ConfigureAwait(false);
 
             await using var cmd = connection.CreateCommand();
             cmd.CommandText = "DELETE FROM invoice_templates WHERE id = @id;";
