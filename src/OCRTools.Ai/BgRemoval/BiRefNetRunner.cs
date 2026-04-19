@@ -13,26 +13,57 @@ public sealed class BiRefNetRunner : IBgRemovalRunner, IDisposable
     private const string InputName  = "input_image";
     private const string OutputName = "output_image";
 
-    private readonly InferenceSession _session;
+    private readonly object _sessionLock = new();
+    private readonly string _modelPath;
+    private readonly AiExecutionPreference _preference;
+    private InferenceSession _session;
+    private bool _cpuFallbackActive;
 
     public BiRefNetRunner(string modelPath, AiExecutionPreference preference)
     {
-        // 与全局推理加速设置一致；DirectML 对部分算子可能不兼容时，请在设置中选「仅 CPU」。
+        _modelPath = modelPath;
+        _preference = preference;
+        // 与全局推理加速设置一致；DirectML 对部分融合子图不兼容时，在首次 Run 失败后会自动回退 CPU。
         _session = OnnxSessionFactory.CreateSession(modelPath, preference);
     }
 
     public byte[] RemoveBackground(ReadOnlySpan<byte> imageBytes)
     {
-        var inputTensor = BiRefNetPreprocessor.BuildTensor(
-            imageBytes,
-            out var origW,
-            out var origH);
-
-        var inputs = new List<NamedOnnxValue>
+        lock (_sessionLock)
         {
-            NamedOnnxValue.CreateFromTensor(InputName, inputTensor),
-        };
+            while (true)
+            {
+                var inputTensor = BiRefNetPreprocessor.BuildTensor(
+                    imageBytes,
+                    out var origW,
+                    out var origH);
 
+                var inputs = new List<NamedOnnxValue>
+                {
+                    NamedOnnxValue.CreateFromTensor(InputName, inputTensor),
+                };
+
+                try
+                {
+                    return RunOnce(inputs, imageBytes, origW, origH);
+                }
+                catch (OnnxRuntimeException) when (!_cpuFallbackActive && _preference != AiExecutionPreference.CpuOnly)
+                {
+                    _session.Dispose();
+                    _session = new InferenceSession(_modelPath);
+                    _cpuFallbackActive = true;
+                    // 重新预处理并仅用 CPU 会话再跑一轮（DirectML 融合节点在部分显卡/驱动上会失败）。
+                }
+            }
+        }
+    }
+
+    private byte[] RunOnce(
+        IReadOnlyList<NamedOnnxValue> inputs,
+        ReadOnlySpan<byte> imageBytes,
+        int origW,
+        int origH)
+    {
         using var outputs = _session.Run(inputs, [OutputName]);
 
         var maskTensor = outputs[0].AsTensor<float>() as DenseTensor<float>
@@ -46,5 +77,11 @@ public sealed class BiRefNetRunner : IBgRemovalRunner, IDisposable
             MattingMaskMode.BiRefNetLogitsSigmoid);
     }
 
-    public void Dispose() => _session.Dispose();
+    public void Dispose()
+    {
+        lock (_sessionLock)
+        {
+            _session.Dispose();
+        }
+    }
 }

@@ -301,13 +301,10 @@
     <value>CPU only</value>
   </data>
   <data name="SettingsAiEpAuto.Content" xml:space="preserve">
-    <value>Auto (prefer GPU)</value>
-  </data>
-  <data name="SettingsAiEpGpu.Content" xml:space="preserve">
-    <value>Prefer GPU (DirectML)</value>
+    <value>Auto</value>
   </data>
   <data name="SettingsAiGpuHint.Text" xml:space="preserve">
-    <value>Chooses the execution provider for local ONNX models (batch matting, layout/table, and future models). On Windows, GPU means DirectML. Changes apply immediately.</value>
+    <value>CPU only, or Auto: Auto tries DirectML on Windows when available and falls back to CPU otherwise. Applies to local ONNX models (batch matting, layout/table, and similar). Changes apply immediately.</value>
   </data>
   <data name="SettingsAiModelsHeader.Text" xml:space="preserve">
     <value>Catalog models</value>
@@ -1585,9 +1582,6 @@
   </data>
   <data name="Code_BgRemove_InferenceName_Auto" xml:space="preserve">
     <value>Auto (prefer GPU)</value>
-  </data>
-  <data name="Code_BgRemove_InferenceName_Gpu" xml:space="preserve">
-    <value>Prefer GPU (DirectML)</value>
   </data>
   <data name="Code_BgRemove_StatusIdleHint" xml:space="preserve">
     <value>Add images, then click Start removal.</value>

@@ -189,9 +189,18 @@ public sealed class AppSettings
         get
         {
             var raw = _settings.Values[AiExecutionPreferenceKey];
-            return raw is int i && Enum.IsDefined(typeof(AiExecutionPreference), i)
-                ? (AiExecutionPreference)i
-                : AiExecutionPreference.Auto;
+            if (raw is not int i)
+            {
+                return AiExecutionPreference.Auto;
+            }
+
+            // 0=CpuOnly，1=Auto；历史版本曾存 2（GpuPreferred，与 Auto 行为相同）。
+            return i switch
+            {
+                0 => AiExecutionPreference.CpuOnly,
+                1 => AiExecutionPreference.Auto,
+                _ => AiExecutionPreference.Auto,
+            };
         }
         set => _settings.Values[AiExecutionPreferenceKey] = (int)value;
     }

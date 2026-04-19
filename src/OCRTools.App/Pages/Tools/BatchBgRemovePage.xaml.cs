@@ -41,12 +41,9 @@ public sealed partial class BatchBgRemovePage : Page
     }
 
     private static string LocalizedInferencePreferenceName(AiExecutionPreference p) =>
-        p switch
-        {
-            AiExecutionPreference.CpuOnly => AppResources.Get("Code_BgRemove_InferenceName_Cpu"),
-            AiExecutionPreference.GpuPreferred => AppResources.Get("Code_BgRemove_InferenceName_Gpu"),
-            _ => AppResources.Get("Code_BgRemove_InferenceName_Auto"),
-        };
+        p == AiExecutionPreference.CpuOnly
+            ? AppResources.Get("Code_BgRemove_InferenceName_Cpu")
+            : AppResources.Get("Code_BgRemove_InferenceName_Auto");
 
     private void UpdateBgRemoveInferenceSummary()
     {

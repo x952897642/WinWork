@@ -6,9 +6,6 @@ public enum AiExecutionPreference
     /// <summary>仅 CPU。</summary>
     CpuOnly = 0,
 
-    /// <summary>自动：尝试 DirectML，失败则回退 CPU。</summary>
+    /// <summary>自动：尝试 DirectML（DirectML 不可用或部分模型推理失败时回退 CPU）。</summary>
     Auto = 1,
-
-    /// <summary>优先 GPU（DirectML），失败则回退 CPU。</summary>
-    GpuPreferred = 2,
 }
