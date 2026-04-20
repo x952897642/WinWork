@@ -163,24 +163,9 @@ public sealed partial class HistoryPage : Page
             FilesExpanderHeader.Text = AppResources.Format("History_FilesExpanderFmt", fvm.Count);
             FilesExpander.IsExpanded = false;
 
-            if (string.Equals(detail.Operation.ToolId, ToolIds.PdfMerge, StringComparison.Ordinal))
-            {
-                // PDF 合并：只要有文件记录就启用（实际可用性在点击时检查）
-                OpenInToolButton.IsEnabled = fvm.Count > 0;
-                OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
-            }
-            else if (string.Equals(detail.Operation.ToolId, ToolIds.BgRemoval, StringComparison.Ordinal))
-            {
-                // 智能抠图：批量操作
-                OpenInToolButton.IsEnabled = fvm.Count > 0;
-                OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
-            }
-            else
-            {
-                var isBatch = string.Equals(detail.Operation.ToolId, ToolIds.BatchOcr, StringComparison.Ordinal);
-                OpenInToolButton.Label = AppResources.Get(isBatch ? "History_OpenToolBatch" : "History_OpenToolSingle");
-                OpenInToolButton.IsEnabled = fvm.Count > 0;
-            }
+            // 统一显示"重新打开"
+            OpenInToolButton.IsEnabled = fvm.Count > 0;
+            OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
 
             ExportWordButton.IsEnabled = detail.Files.Any(f => f.Status == OcrFileStatus.Succeeded && !string.IsNullOrEmpty(f.ResultJson));
             CopyTextButton.IsEnabled = !string.IsNullOrWhiteSpace(detail.Operation.SummaryPlain);
