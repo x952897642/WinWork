@@ -18,9 +18,16 @@ public static class RagServices
     public static RagService? Rag { get; private set; }
 
     /// <summary>
+    /// 是否在初始化时尝试加载 Phi-3 mini LLM。
+    /// 默认关闭——检索模式已满足日常使用需求。
+    /// 在性能足够的机器上可设为 true 以启用 AI 生成回答。
+    /// </summary>
+    public static bool EnableLlm { get; set; } = false;
+
+    /// <summary>
     /// 初始化 RAG 服务。
     /// 模型路径由 ModelManager.GetVersionDirectory("minilm-l12-v2", "1.0.0") 决定。
-    /// phi3/ 目录可选。
+    /// Phi-3 仅在 <see cref="EnableLlm"/> 为 true 时才会尝试加载。
     /// </summary>
     public static void Initialize()
     {
@@ -51,13 +58,19 @@ public static class RagServices
             var repo = new KnowledgeBaseRepository(AppDataSession.DatabasePath);
             var rag = new RagService(embedder, repo);
 
-            // 尝试加载 Phi-3 mini（可选）
-            var phi3Dir = mgr is not null
-                ? mgr.GetVersionDirectory("phi3-mini-onnx", "1.0.0")
-                : Path.Combine(AppDataSession.ModelsDirectoryPath, "phi3");
-            if (Directory.Exists(phi3Dir))
+            // 仅在明确开启时才加载 Phi-3 mini（需要独立 GPU 才有实用速度）
+            if (EnableLlm)
             {
-                rag.InitializeLlm(phi3Dir);
+                var phi3Dir = ResolvePhi3Dir(mgr);
+                if (phi3Dir is not null && Directory.Exists(phi3Dir))
+                {
+                    rag.InitializeLlm(phi3Dir);
+                    System.Diagnostics.Debug.WriteLine($"[RagServices] Phi-3 loaded from: {phi3Dir}");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine("[RagServices] Phi-3 dir not found, running in retrieval-only mode.");
+                }
             }
 
             Rag = rag;
