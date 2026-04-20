@@ -266,6 +266,49 @@ public sealed class OcrHistoryRepository
         return new OcrOperationDetail { Operation = op, Files = files };
     }
 
+    /// <summary>删除指定天数之前的历史记录（级联子表）。返回删除的操作ID列表。</summary>
+    public async Task<IReadOnlyList<string>> DeleteOperationsOlderThanDaysAsync(
+        int days,
+        CancellationToken cancellationToken = default)
+    {
+        await _writeGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            await using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+            await using var pragma = connection.CreateCommand();
+            pragma.CommandText = "PRAGMA foreign_keys=ON;";
+            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+
+            var cutoffMs = DateTimeOffset.UtcNow.AddDays(-days).ToUnixTimeMilliseconds();
+
+            // 先查询要删除的操作ID（用于返回）
+            var idsToDelete = new List<string>();
+            await using (var selectCmd = connection.CreateCommand())
+            {
+                selectCmd.CommandText = "SELECT id FROM ocr_operations WHERE created_at < @cutoff;";
+                selectCmd.Parameters.AddWithValue("@cutoff", cutoffMs);
+                await using var reader = await selectCmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+                while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+                {
+                    idsToDelete.Add(reader.GetString(0));
+                }
+            }
+
+            // 执行删除（外键级联会自动删除子表）
+            await using var deleteCmd = connection.CreateCommand();
+            deleteCmd.CommandText = "DELETE FROM ocr_operations WHERE created_at < @cutoff;";
+            deleteCmd.Parameters.AddWithValue("@cutoff", cutoffMs);
+            await deleteCmd.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+
+            return idsToDelete;
+        }
+        finally
+        {
+            _writeGate.Release();
+        }
+    }
+
     /// <summary>删除操作（级联子表）。调用方应先删除磁盘文件。</summary>
     public async Task<bool> DeleteOperationAsync(string operationId, CancellationToken cancellationToken = default)
     {

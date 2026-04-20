@@ -33,6 +33,8 @@ public sealed class AppSettings
     private const string ScreenshotHotkeyVkKey = "Hotkey.ScreenshotVk";
     private const string HistoryEnabledKey = "History.Enabled";
     private const string HistorySourceFilePolicyKey = "History.SourceFilePolicy";
+    private const string HistoryAutoCleanupEnabledKey = "History.AutoCleanupEnabled";
+    private const string HistoryRetentionDaysKey = "History.RetentionDays";
     private const string AiExecutionPreferenceKey = "Ai.ExecutionPreference";
     private const string InvoiceDefaultTemplateIdKey = "Invoice.DefaultTemplateId";
 
@@ -181,6 +183,20 @@ public sealed class AppSettings
                 : HistorySourceFilePolicy.Never;
         }
         set => _settings.Values[HistorySourceFilePolicyKey] = (int)value;
+    }
+
+    /// <summary>是否启用历史记录自动清理（按保留天数删除旧数据）。</summary>
+    public bool HistoryAutoCleanupEnabled
+    {
+        get => _settings.Values[HistoryAutoCleanupEnabledKey] is bool b ? b : true;
+        set => _settings.Values[HistoryAutoCleanupEnabledKey] = value;
+    }
+
+    /// <summary>历史记录保留天数（仅当自动清理启用时生效）。</summary>
+    public int HistoryRetentionDays
+    {
+        get => _settings.Values[HistoryRetentionDaysKey] is int i && i > 0 ? i : 7;
+        set => _settings.Values[HistoryRetentionDaysKey] = value > 0 ? value : 7;
     }
 
     /// <summary>ONNX 推理执行提供程序偏好（DirectML / CPU）。</summary>
