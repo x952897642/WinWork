@@ -35,6 +35,7 @@ public partial class App : Application
             // best-effort: keep engines from lingering if app crashes
             TryDisposeProviders();
             AiServices.Shutdown();
+            RagServices.Shutdown();
         };
     }
 
@@ -46,6 +47,7 @@ public partial class App : Application
     {
         AppDataSession.Initialize();
         AiServices.Initialize();
+        RagServices.Initialize();
 
         // 注册顺序无关；产品逻辑以 Umi 为权威，Microsoft 仅兜底（见各 Provider / OcrResult 注释）。
         _ocrProviders = new OcrProviderManager(new IOcrProvider[]

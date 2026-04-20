@@ -4,7 +4,7 @@ namespace OCRTools.Data.Database;
 
 internal static class SqliteMigrator
 {
-    internal const int LatestVersion = 3;
+    internal const int LatestVersion = 4;
 
     public static void ApplyPendingMigrations(SqliteConnection connection)
     {
@@ -44,6 +44,12 @@ internal static class SqliteMigrator
             {
                 ApplyVersion3(connection);
                 RecordMigration(connection, 3);
+            }
+
+            if (current < 4)
+            {
+                ApplyVersion4(connection);
+                RecordMigration(connection, 4);
             }
 
             tx.Commit();
@@ -180,5 +186,24 @@ internal static class SqliteMigrator
         {
             // SQLite 若列已存在会抛错；忽略以支持重复迁移/多次启动。
         }
+    }
+
+    private static void ApplyVersion4(SqliteConnection connection)
+    {
+        // RAG 对话历史持久化表。
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            CREATE TABLE IF NOT EXISTS rag_chat_history (
+                id         INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id TEXT    NOT NULL,
+                role       TEXT    NOT NULL,
+                content    TEXT    NOT NULL,
+                sources    TEXT,
+                created_at INTEGER NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_chat_history_session
+                ON rag_chat_history(session_id, id);
+            """;
+        cmd.ExecuteNonQuery();
     }
 }

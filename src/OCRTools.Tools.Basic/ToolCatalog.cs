@@ -68,6 +68,15 @@ public static class ToolCatalog
             IconGlyph: "\uEB9F",
             Order: 1
         );
+
+        yield return new ToolDefinition(
+            Id: "rag.knowledge-base",
+            DisplayName: "RAG 知识库",
+            Description: "将 OCR 文本入库，用自然语言提问，AI 从文档中检索并回答。",
+            CategoryId: "ai",
+            IconGlyph: "\uE8D4",
+            Order: 0
+        );
     }
 }
 

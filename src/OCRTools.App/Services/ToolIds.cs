@@ -8,4 +8,5 @@ public static class ToolIds
     public const string PdfMerge = "pdf.merge";
     public const string PdfToImage = "pdf.to-image";
     public const string BgRemoval = "ai.bg-removal";
+    public const string RagKnowledgeBase = "rag.knowledge-base";
 }

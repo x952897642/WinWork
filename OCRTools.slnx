@@ -4,5 +4,7 @@
     <Project Path="src/OCRTools.Core/OCRTools.Core.csproj" />
     <Project Path="src/OCRTools.LocalApi/OCRTools.LocalApi.csproj" />
     <Project Path="src/OCRTools.Tools.Basic/OCRTools.Tools.Basic.csproj" />
+    <Project Path="src/OCRTools.Rag/OCRTools.Rag.csproj" />
+    <Project Path="src/OCRTools.Rag.Tests/OCRTools.Rag.Tests.csproj" />
   </Folder>
 </Solution>

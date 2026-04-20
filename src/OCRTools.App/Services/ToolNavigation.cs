@@ -34,6 +34,9 @@ public static class ToolNavigation
             case "pdf.to-image":
                 frame.Navigate(typeof(PdfToImagePage), parameter);
                 return true;
+            case "rag.knowledge-base":
+                frame.Navigate(typeof(KnowledgeBasePage));
+                return true;
             default:
                 return false;
         }

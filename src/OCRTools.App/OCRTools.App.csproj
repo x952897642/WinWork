@@ -40,7 +40,7 @@
       <Link>Assets\ThirdPartyNotices.json</Link>
       <PackagePath>Assets\</PackagePath>
     </Content>
-    <!-- 应用图标（含各 scale 的 Square*/StoreLogo*、MSIX 宽图/启动屏等）：统一纳入包内 -->
+    <!-- 应用图标（含�?scale �?Square*/StoreLogo*、MSIX 宽图/启动屏等）：统一纳入包内 -->
     <Content Include="Assets\*.png" />
   </ItemGroup>
 
@@ -75,11 +75,12 @@
     <ProjectReference Include="..\OCRTools.Tools.Basic\OCRTools.Tools.Basic.csproj" />
     <ProjectReference Include="..\OCRTools.Data\OCRTools.Data.csproj" />
     <ProjectReference Include="..\OCRTools.Ai\OCRTools.Ai.csproj" />
+    <ProjectReference Include="..\OCRTools.Rag\OCRTools.Rag.csproj" />
   </ItemGroup>
 
-  <!-- 内置 OCR 引擎（对齐 WPF-Feat）：
-       将 repo 的 ocr-engine/vendor/umi-ocr/ 下所有文件复制到输出目录 ocr-engine\，
-       并打包进 MSIX 的 ocr-engine\ 下（其中直接包含 Umi-OCR.exe）。 -->
+  <!-- 内置 OCR 引擎（对�?WPF-Feat）：
+       �?repo �?ocr-engine/vendor/umi-ocr/ 下所有文件复制到输出目录 ocr-engine\�?
+       并打包进 MSIX �?ocr-engine\ 下（其中直接包含 Umi-OCR.exe）�?-->
   <ItemGroup>
     <UmiOcrEngineFiles Include="..\..\ocr-engine\vendor\umi-ocr\**\*.*" />
   </ItemGroup>

@@ -125,6 +125,52 @@
           "sizeBytes": 4574861
         }
       ]
+    },
+    {
+      "id": "minilm-l12-v2",
+      "displayName": "MiniLM-L12-v2 Embedding 模型",
+      "version": "1.0.0",
+      "featureTags": [ "rag", "embedding", "minilm" ],
+      "runtime": "onnx",
+      "primaryFileRelativePath": "model.onnx",
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2/resolve/main/onnx/model.onnx"
+      },
+      "files": [
+        {
+          "relativePath": "model.onnx",
+          "sha256": "",
+          "sizeBytes": 133000000
+        },
+        {
+          "relativePath": "vocab.txt",
+          "sha256": "",
+          "sizeBytes": 231508,
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2/resolve/main/vocab.txt"
+        }
+      ]
+    },
+    {
+      "id": "phi3-mini-onnx",
+      "displayName": "Phi-3 mini 语言模型（可选）",
+      "version": "1.0.0",
+      "featureTags": [ "rag", "llm", "phi3" ],
+      "runtime": "onnx",
+      "primaryFileRelativePath": "model.onnx",
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct-onnx/resolve/main/cpu_and_mobile/cpu-int4-rtn-block-32-acc-level-4/phi3-mini-4k-instruct-cpu-int4-rtn-block-32-acc-level-4.onnx"
+      },
+      "files": [
+        {
+          "relativePath": "model.onnx",
+          "sha256": "",
+          "sizeBytes": 0
+        }
+      ]
     }
     //{
     //  "id": "pp-slanet-mobile-v2",
