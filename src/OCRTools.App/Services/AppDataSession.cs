@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using Windows.Storage;
 using OCRTools.Data.Ocr;
 using OCRTools.Data.Invoice;
-using System.Threading.Tasks;
 
 namespace OCRTools_App.Services;
 
@@ -56,14 +57,54 @@ public static class AppDataSession
 
         try
         {
-            var deletedIds = await HistoryRepository.DeleteOperationsOlderThanDaysAsync(
+            var cutoffMs = DateTimeOffset.UtcNow.AddDays(-settings.HistoryRetentionDays).ToUnixTimeMilliseconds();
+
+            // 先查询要删除的操作ID
+            var idsToDelete = new List<string>();
+            await using (var connection = new Microsoft.Data.Sqlite.SqliteConnection(
+                OCRTools.Data.Database.AppDatabase.CreateConnectionString(DatabasePath)))
+            {
+                await connection.OpenAsync().ConfigureAwait(false);
+                await using var cmd = connection.CreateCommand();
+                cmd.CommandText = "SELECT id FROM ocr_operations WHERE created_at < @cutoff;";
+                cmd.Parameters.AddWithValue("@cutoff", cutoffMs);
+                await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
+                while (await reader.ReadAsync().ConfigureAwait(false))
+                {
+                    idsToDelete.Add(reader.GetString(0));
+                }
+            }
+
+            if (idsToDelete.Count == 0)
+            {
+                return;
+            }
+
+            // 获取所有相关文件的相对路径
+            var allPaths = await HistoryRepository.GetAllRelativePathsForOperationsAsync(idsToDelete).ConfigureAwait(false);
+
+            // 删除磁盘文件
+            foreach (var relPath in allPaths)
+            {
+                try
+                {
+                    var absPath = AbsolutePathFromRelative(relPath);
+                    if (File.Exists(absPath))
+                    {
+                        File.Delete(absPath);
+                    }
+                }
+                catch
+                {
+                    // 忽略单个文件删除失败
+                }
+            }
+
+            // 删除数据库记录
+            await HistoryRepository.DeleteOperationsOlderThanDaysAsync(
                 settings.HistoryRetentionDays).ConfigureAwait(false);
 
-            if (deletedIds.Count > 0)
-            {
-                // TODO: 可以添加日志记录清理了多少条历史
-                System.Diagnostics.Debug.WriteLine($"Auto-cleanup: deleted {deletedIds.Count} history records older than {settings.HistoryRetentionDays} days");
-            }
+            System.Diagnostics.Debug.WriteLine($"Auto-cleanup: deleted {idsToDelete.Count} history records and {allPaths.Count} files older than {settings.HistoryRetentionDays} days");
         }
         catch (Exception ex)
         {

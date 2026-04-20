@@ -364,4 +364,21 @@ public sealed class OcrHistoryRepository
 
         return paths.ToList();
     }
+
+    /// <summary>获取多个操作的所有相关文件路径（用于批量删除前清理文件）。</summary>
+    public async Task<IReadOnlyList<string>> GetAllRelativePathsForOperationsAsync(
+        IReadOnlyList<string> operationIds,
+        CancellationToken cancellationToken = default)
+    {
+        var allPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var opId in operationIds)
+        {
+            var paths = await GetAllRelativePathsForOperationAsync(opId, cancellationToken).ConfigureAwait(false);
+            foreach (var path in paths)
+            {
+                allPaths.Add(path);
+            }
+        }
+        return allPaths.ToList();
+    }
 }
