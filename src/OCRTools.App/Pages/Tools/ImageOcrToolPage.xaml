@@ -688,7 +688,7 @@
 
                                     Text="识别文本" />
 
-                                <ComboBox
+                                <ComboBox Visibility="Collapsed"
 
                                     x:Name="ResultTextFormatComboBox"
 

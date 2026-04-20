@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml;
 using OCRTools.Ai;
 using OCRTools_App.Services;
 using OCRTools_App.Pages;
+using System.Linq;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -73,6 +74,7 @@ public sealed partial class SettingsPage : Page
 
         AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
+        InitializeBgRemovalModelComboBox();
 
         AboutVersionText.Text = GetDisplayVersion();
 
@@ -119,6 +121,51 @@ public sealed partial class SettingsPage : Page
         }
 
         //AiModelListView.ItemsSource = AiServices.Models.ListModelStorageRows();
+    }
+
+    private void InitializeBgRemovalModelComboBox()
+    {
+        var mgr = AiServices.Models;
+        if (mgr is null) return;
+
+        BgRemovalModelComboBox.Items.Clear();
+
+        // 获取所有支持 bg-removal 标签的模型
+        var bgRemovalModels = mgr.Catalog.All
+            .Where(m => m.FeatureTags?.Contains("bg-removal") == true)
+            .ToList();
+
+        foreach (var model in bgRemovalModels)
+        {
+            BgRemovalModelComboBox.Items.Add(new ComboBoxItem
+            {
+                Content = model.DisplayName,
+                Tag = model.Id
+            });
+        }
+
+        // 选中当前设置的模型
+        var currentModelId = AppSettings.Current.BgRemovalDefaultModelId;
+        if (BgRemovalModelComboBox.Items.Count > 0)
+        {
+            var defaultIndex = bgRemovalModels.FindIndex(m => m.Id == currentModelId);
+            BgRemovalModelComboBox.SelectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
+        }
+    }
+
+    private void BgRemovalModelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        if (BgRemovalModelComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string modelId)
+        {
+            return;
+        }
+
+        AppSettings.Current.BgRemovalDefaultModelId = modelId;
     }
 
     private async void AiModelRemove_Click(object sender, RoutedEventArgs e)

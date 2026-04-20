@@ -69,14 +69,6 @@
                         Click="ClearAllButton_Click"
                         Content="清空" />
                     <AppBarSeparator Margin="4,0" />
-                    <!-- 模型选择 -->
-                    <TextBlock x:Uid="BgRemoveModelLabel" VerticalAlignment="Center" Opacity="0.7" Text="模型" FontSize="13" />
-                    <ComboBox
-                        x:Name="ModelComboBox"
-                        MinHeight="34"
-                        MinWidth="160"
-                        SelectionChanged="ModelComboBox_SelectionChanged" />
-                    <AppBarSeparator Margin="4,0" />
                     <Button
                         x:Name="StartButton"
                         x:Uid="BgRemoveStart"

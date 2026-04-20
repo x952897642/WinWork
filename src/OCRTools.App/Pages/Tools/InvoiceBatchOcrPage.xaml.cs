@@ -359,6 +359,12 @@ public sealed partial class InvoiceBatchOcrPage : Page
             return;
         }
 
+        if (_currentTemplate is null)
+        {
+            StatusTextBlock.Text = AppResources.Get("Code_InvoiceTemplate_SelectTemplateFirst");
+            return;
+        }
+
         var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
         if (!App.OcrProviders.TryGet(providerId, out var provider))
         {

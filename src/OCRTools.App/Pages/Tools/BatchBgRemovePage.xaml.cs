@@ -23,17 +23,16 @@ namespace OCRTools_App.Pages.Tools;
 
 public sealed partial class BatchBgRemovePage : Page
 {
-    private const string DefaultModelId = "u2netp-bg-removal";
-    private string _currentModelId = DefaultModelId;
-
     private readonly ObservableCollection<BgRemovalItem> _items = new();
     private CancellationTokenSource? _runCts;
     private bool _isRunning;
 
+    private string CurrentModelId => AppSettings.Current.BgRemovalDefaultModelId;
+
     public BatchBgRemovePage()
     {
         InitializeComponent();
-        ModelGate.RequiredModelId = _currentModelId;
+        ModelGate.RequiredModelId = CurrentModelId;
         ItemList.ItemsSource = _items;
         _items.CollectionChanged += (_, _) => UpdateUiState();
         UpdateUiState();
@@ -59,9 +58,6 @@ public sealed partial class BatchBgRemovePage : Page
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         UpdateBgRemoveInferenceSummary();
-        // 初始化模型选择下拉框
-        InitializeModelComboBox();
-
         // 页面打开时预先把内置模型从 Assets 复制到用户目录，避免首次点击才报错
         var mgr = AiServices.Models;
         if (mgr is null) return;
@@ -70,7 +66,7 @@ public sealed partial class BatchBgRemovePage : Page
         {
             StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_PreparingModel");
             StartButton.IsEnabled = false;
-            ModelGate.RequiredModelId = _currentModelId;
+            ModelGate.RequiredModelId = CurrentModelId;
             // 内置模型可静默复制；远程模型由 ModelGate 提示用户手动下载安装
             await EnsureBundledModelIfNeededAsync(CancellationToken.None);
             await ModelGate.RefreshAsync();
@@ -147,12 +143,10 @@ public sealed partial class BatchBgRemovePage : Page
         }
 
         _items.Clear();
-        _currentModelId = detail.Operation.ProviderId;
-        InitializeModelComboBox();
-        ModelGate.RequiredModelId = _currentModelId;
+        ModelGate.RequiredModelId = detail.Operation.ProviderId;
         try
         {
-            await EnsureBundledModelIfNeededAsync(CancellationToken.None);
+            await EnsureBundledModelIfNeededAsync(detail.Operation.ProviderId, CancellationToken.None);
             await ModelGate.RefreshAsync();
         }
         catch (Exception ex)
@@ -218,58 +212,6 @@ public sealed partial class BatchBgRemovePage : Page
         UpdateUiState();
     }
 
-    private void InitializeModelComboBox()
-    {
-        var mgr = AiServices.Models;
-        if (mgr is null) return;
-
-        ModelComboBox.Items.Clear();
-
-        // 获取所有支持 bg-removal 标签的模型
-        var bgRemovalModels = mgr.Catalog.All
-            .Where(m => m.FeatureTags?.Contains("bg-removal") == true)
-            .ToList();
-
-        foreach (var model in bgRemovalModels)
-        {
-            ModelComboBox.Items.Add(new ComboBoxItem
-            {
-                Content = model.DisplayName,
-                Tag = model.Id
-            });
-        }
-
-        // 默认选中第一个或当前 _currentModelId
-        if (ModelComboBox.Items.Count > 0)
-        {
-            var defaultIndex = bgRemovalModels.FindIndex(m => m.Id == _currentModelId);
-            ModelComboBox.SelectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
-        }
-    }
-
-    private async void ModelComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (ModelComboBox.SelectedItem is not ComboBoxItem item || item.Tag is not string modelId)
-        {
-            return;
-        }
-
-        _currentModelId = modelId;
-        ModelGate.RequiredModelId = modelId;
-        var mgr = AiServices.Models;
-        if (mgr is null) return;
-
-        try
-        {
-            await EnsureBundledModelIfNeededAsync(CancellationToken.None);
-            await ModelGate.RefreshAsync();
-        }
-        catch (Exception ex)
-        {
-            StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_ModelLoadFailedFmt", ex.Message);
-        }
-    }
-
     /// <summary>仅对 catalog 中 kind=bundled 的模型自动复制到用户目录；远程模型不自动下载。</summary>
     private static async Task EnsureBundledModelIfNeededAsync(string modelId, CancellationToken ct)
     {
@@ -290,7 +232,7 @@ public sealed partial class BatchBgRemovePage : Page
     }
 
     private Task EnsureBundledModelIfNeededAsync(CancellationToken ct) =>
-        EnsureBundledModelIfNeededAsync(_currentModelId, ct);
+        EnsureBundledModelIfNeededAsync(CurrentModelId, ct);
 
     // ── UI 状态管理 ─────────────────────────────────────────────────────────
 
@@ -403,7 +345,7 @@ public sealed partial class BatchBgRemovePage : Page
 
         try
         {
-            var readiness = await mgr.GetReadinessAsync(_currentModelId, token);
+            var readiness = await mgr.GetReadinessAsync(CurrentModelId, token);
             if (readiness.Kind != ModelReadinessKind.Ready)
             {
                 StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_ModelNotReadyUseGate");
@@ -467,12 +409,12 @@ public sealed partial class BatchBgRemovePage : Page
                     _ => await HistoryDialogs.AskSaveSourceCopyAsync(XamlRoot),
                 };
 
-                var model = mgr?.Catalog.All.FirstOrDefault(m => m.Id == _currentModelId);
-                var modelDisplayName = model?.DisplayName ?? _currentModelId;
+                var model = mgr?.Catalog.All.FirstOrDefault(m => m.Id == CurrentModelId);
+                var modelDisplayName = model?.DisplayName ?? CurrentModelId;
 
                 await BgRemovalHistoryRecorder.TryRecordBatchAsync(
                     pendingForHistory,
-                    _currentModelId,
+                    CurrentModelId,
                     modelDisplayName,
                     copy,
                     token.IsCancellationRequested);
@@ -509,7 +451,7 @@ public sealed partial class BatchBgRemovePage : Page
             var bytes = await File.ReadAllBytesAsync(item.File.Path, token).ConfigureAwait(false);
 
             // 在线程池执行 ONNX 推理（避免阻塞 UI 线程）
-            IBgRemovalRunner runner = string.Equals(_currentModelId, "birefnet-lite", StringComparison.OrdinalIgnoreCase)
+            IBgRemovalRunner runner = string.Equals(CurrentModelId, "birefnet-lite", StringComparison.OrdinalIgnoreCase)
                 ? AiServices.GetOrCreateBiRefNetRunner()
                 : AiServices.GetOrCreateU2NetRunner();
             var resultPng = await Task.Run(() => runner.RemoveBackground(bytes), token).ConfigureAwait(false);

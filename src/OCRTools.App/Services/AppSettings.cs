@@ -37,6 +37,7 @@ public sealed class AppSettings
     private const string HistoryRetentionDaysKey = "History.RetentionDays";
     private const string AiExecutionPreferenceKey = "Ai.ExecutionPreference";
     private const string InvoiceDefaultTemplateIdKey = "Invoice.DefaultTemplateId";
+    private const string BgRemovalDefaultModelIdKey = "BgRemoval.DefaultModelId";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -225,6 +226,12 @@ public sealed class AppSettings
     {
         get => _settings.Values[InvoiceDefaultTemplateIdKey] as string ?? string.Empty;
         set => _settings.Values[InvoiceDefaultTemplateIdKey] = value ?? string.Empty;
+    }
+
+    public string BgRemovalDefaultModelId
+    {
+        get => _settings.Values[BgRemovalDefaultModelIdKey] as string ?? "u2netp-bg-removal";
+        set => _settings.Values[BgRemovalDefaultModelIdKey] = value ?? "u2netp-bg-removal";
     }
 
     public void ApplyThemeToRoot(FrameworkElement root)
