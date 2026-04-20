@@ -9,14 +9,14 @@
   IgnorableNamespaces="uap rescap systemai">
 
   <Identity
-    Name="7B252B65.OfflineAIOCRToolkit"
+    Name="7B252B65.WinWork"
     Publisher="CN=480B386A-F528-4D9C-A572-6538E49275DE"
     Version="1.0.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="D4B4C3A8-188E-4191-BD45-06ED737FA5EA" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>Offline AI&amp;OCR Toolkit</DisplayName>
+    <DisplayName>WinWork</DisplayName>
     <PublisherDisplayName>望月悠悠</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -51,7 +51,5 @@
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
     <systemai:Capability Name="systemAIModels"/>
-    <!-- 长路径支持：Windows 10 版本 1607 及更高版本 -->
-    <rescap:Capability Name="broadFileSystemAccess" />
   </Capabilities>
 </Package>

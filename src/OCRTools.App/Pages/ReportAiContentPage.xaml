@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.ReportAiContentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Spacing="12" Padding="24,16,24,32">
+            <TextBlock x:Uid="ReportAiTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="举报 AI 生成内容" />
+            <TextBlock x:Uid="ReportAiIntro" Style="{ThemeResource BodyTextBlockStyle}" Opacity="0.8" Text="如果您发现 AI 生成的内容存在不当之处，请通过以下方式举报。" />
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="ReportAiEmailHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="通过邮件举报" />
+                    <TextBlock x:Uid="ReportAiEmailDesc" Style="{ThemeResource BodyTextBlockStyle}" Text="请发送邮件至以下地址，描述您遇到的问题：" />
+                    
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox 
+                            x:Name="EmailTextBox"
+                            Grid.Column="0"
+                            IsReadOnly="True"
+                            Text="947542112@qq.com" />
+                        <Button 
+                            x:Uid="ReportAiCopyEmail"
+                            Grid.Column="1"
+                            Click="CopyEmail_Click"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8C8;" FontSize="16" />
+                                <TextBlock x:Uid="ReportAiCopyLabel" Text="复制" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="16">
+                    <TextBlock x:Uid="ReportAiFormHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="在线举报" />
+                    <TextBlock x:Uid="ReportAiFormDesc" Style="{ThemeResource BodyTextBlockStyle}" Text="点击下方按钮打开在线举报表单：" />
+                    
+                    <Button 
+                        x:Uid="ReportAiOpenForm"
+                        Click="OpenForm_Click"
+                        HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE71B;" FontSize="16" />
+                            <TextBlock x:Uid="ReportAiFormButton" Text="打开举报表单" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="ReportAiWhatToInclude" Style="{ThemeResource SubtitleTextBlockStyle}" Text="举报时请包含以下信息" />
+                    <TextBlock x:Uid="ReportAiWhatToIncludeBody" Style="{ThemeResource BodyTextBlockStyle}" Text="- 问题描述（具体说明内容为何不当）&#x0A;- 生成内容的截图或文本&#x0A;- 使用的 AI 功能（如：版面分析、表格识别等）&#x0A;- 应用版本号" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

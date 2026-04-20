@@ -1,24 +1,24 @@
 {
   "models": [
-    {
-      "id": "ai-smoke",
-      "displayName": "AI 推理自检（内置）",
-      "version": "1.0.0",
-      "featureTags": [ "ai-test", "smoke" ],
-      "runtime": "onnx",
-      "primaryFileRelativePath": "model.onnx",
-      "source": {
-        "kind": "bundled",
-        "bundledRelativePath": "Assets/ai-models/smoke.onnx"
-      },
-      "files": [
-        {
-          "relativePath": "model.onnx",
-          "sha256": "71f431c4e9321ec6fbeb158d02ed240459a7dcc98673fa79a4f439ce42efaf10",
-          "sizeBytes": 130
-        }
-      ]
-    },
+    //{
+    //  "id": "ai-smoke",
+    //  "displayName": "AI 推理自检（内置）",
+    //  "version": "1.0.0",
+    //  "featureTags": [ "ai-test", "smoke" ],
+    //  "runtime": "onnx",
+    //  "primaryFileRelativePath": "model.onnx",
+    //  "source": {
+    //    "kind": "bundled",
+    //    "bundledRelativePath": "Assets/ai-models/smoke.onnx"
+    //  },
+    //  "files": [
+    //    {
+    //      "relativePath": "model.onnx",
+    //      "sha256": "71f431c4e9321ec6fbeb158d02ed240459a7dcc98673fa79a4f439ce42efaf10",
+    //      "sizeBytes": 130
+    //    }
+    //  ]
+    //},
     //{
     //  "id": "pp-layout-cdla",
     //  "displayName": "PP-Structure 版面分析 CDLA（百度 Paddle / RapidLayout ONNX）",
@@ -40,7 +40,7 @@
     //},
     {
       "id": "umi-ocr-paddle",
-      "displayName": "OCR引擎（高性能版）",
+      "displayName": "OCR引擎（高性能版）【OCR Engine (High-Performance Version)】",
       "version": "2.1.4",
       "featureTags": [ "ocr-engine", "umi-ocr", "umi-ocr-paddle" ],
       "runtime": "native",
@@ -64,7 +64,7 @@
     },
     {
       "id": "umi-ocr-rapid",
-      "displayName": "OCR引擎（兼容版）",
+      "displayName": "OCR引擎（兼容版）【OCR Engine (Compatible Version)】",
       "version": "2.1.4",
       "featureTags": [ "ocr-engine", "umi-ocr", "umi-ocr-rapid" ],
       "runtime": "native",
@@ -88,7 +88,7 @@
     },
     {
       "id": "birefnet-lite",
-      "displayName": "精细抠图",
+      "displayName": "精细抠图【fine matting】",
       "version": "1.0.0",
       "featureTags": [ "bg-removal", "birefnet", "matting" ],
       "runtime": "onnx",
@@ -109,7 +109,7 @@
     },
     {
       "id": "u2netp-bg-removal",
-      "displayName": "智能抠图（内置）",
+      "displayName": "智能抠图【Intelligent Matting】",
       "version": "1.0.0",
       "featureTags": [ "bg-removal", "u2net", "matting" ],
       "runtime": "onnx",

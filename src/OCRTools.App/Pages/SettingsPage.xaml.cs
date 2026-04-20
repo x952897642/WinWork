@@ -105,6 +105,11 @@ public sealed partial class SettingsPage : Page
         Frame.Navigate(typeof(ThirdPartyNoticesPage));
     }
 
+    private void ReportAiContent_Click(object sender, RoutedEventArgs e)
+    {
+        Frame.Navigate(typeof(ReportAiContentPage));
+    }
+
     private void RefreshAiModelList()
     {
         if (AiServices.Models is null)

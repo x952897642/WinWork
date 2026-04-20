@@ -1700,4 +1700,48 @@
   <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
     <value>批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。</value>
   </data>
+  <!-- ... -->
+  <!-- AI 举报功能 -->
+  <data name="SettingsAiSafetyHeader.Text" xml:space="preserve">
+    <value>AI 安全</value>
+  </data>
+  <data name="SettingsReportAiLabel.Text" xml:space="preserve">
+    <value>举报 AI 不当内容</value>
+  </data>
+  <data name="SettingsReportAiDesc.Text" xml:space="preserve">
+    <value>报告 AI 生成的不当或有害内容</value>
+  </data>
+  <data name="ReportAiTitle.Text" xml:space="preserve">
+    <value>举报 AI 生成内容</value>
+  </data>
+  <data name="ReportAiIntro.Text" xml:space="preserve">
+    <value>如果您发现 AI 生成的内容存在不当之处，请通过以下方式举报。</value>
+  </data>
+  <data name="ReportAiEmailHeader.Text" xml:space="preserve">
+    <value>通过邮件举报</value>
+  </data>
+  <data name="ReportAiEmailDesc.Text" xml:space="preserve">
+    <value>请发送邮件至以下地址，描述您遇到的问题：</value>
+  </data>
+  <data name="ReportAiCopyEmail.Content" xml:space="preserve">
+    <value>复制邮箱</value>
+  </data>
+  <data name="ReportAiCopyLabel.Text" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="ReportAiWhatToInclude.Text" xml:space="preserve">
+    <value>举报时请包含以下信息</value>
+  </data>
+  <data name="ReportAiWhatToIncludeBody.Text" xml:space="preserve">
+    <value>- 问题描述（具体说明内容为何不当）&#x0A;- 生成内容的截图或文本&#x0A;- 使用的 AI 功能（如：版面分析、表格识别等）&#x0A;- 应用版本号</value>
+  </data>
+  <data name="ReportAiCopySuccessTitle" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="ReportAiCopySuccessMessage" xml:space="preserve">
+    <value>邮箱地址已复制到剪贴板</value>
+  </data>
+  <data name="ReportAiCopySuccessButton" xml:space="preserve">
+    <value>确定</value>
+  </data>
 </root>

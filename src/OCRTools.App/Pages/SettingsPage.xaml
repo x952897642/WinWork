@@ -233,6 +233,34 @@
                 x:Uid="SettingsOcrTip"
                 Margin="0,8,0,0" />
 
+            <!-- AI 安全与举报 -->
+            <TextBlock x:Uid="SettingsAiSafetyHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="AI 安全" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <Button
+                        x:Uid="SettingsReportAiContent"
+                        Click="ReportAiContent_Click"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Padding="0"
+                        Style="{StaticResource SettingsRowButtonStyle}">
+                        <Grid Padding="16,12" ColumnSpacing="12" HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Grid.Column="0" Glyph="&#xE72E;" FontSize="20" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Uid="SettingsReportAiLabel" Text="举报 AI 不当内容" />
+                                <TextBlock x:Uid="SettingsReportAiDesc" FontSize="12" Opacity="0.6" Text="报告 AI 生成的不当或有害内容" />
+                            </StackPanel>
+                            <FontIcon Grid.Column="2" Glyph="&#xE72A;" FontSize="14" Opacity="0.7" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+
             <!-- 关于 -->
             <TextBlock x:Uid="SettingsAboutHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="关于" Margin="0,24,0,8" />
             <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
