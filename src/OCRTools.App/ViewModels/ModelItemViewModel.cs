@@ -116,13 +116,15 @@ public sealed partial class ModelItemViewModel : ObservableObject
                 });
             });
 
+            // 使用应用关闭取消令牌，确保应用关闭时能取消下载
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(AiServices.AppShutdownToken);
             // 不要 ConfigureAwait(false)：后续会更新可绑定属性，必须回到 UI 线程
-            await _modelManager.EnsureModelAsync(Id, progress, CancellationToken.None);
+            await _modelManager.EnsureModelAsync(Id, progress, cts.Token);
             await RefreshStatusAsync();
         }
         catch (OperationCanceledException)
         {
-            // 保持静默：用户取消或任务被取消
+            // 保持静默：用户取消或任务被取消（包括应用关闭）
         }
         catch (Exception ex)
         {

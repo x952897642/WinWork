@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading;
 using OCRTools.Ai;
 using OCRTools.Ai.BgRemoval;
 using OCRTools.Ai.Layout;
@@ -10,6 +11,7 @@ namespace OCRTools_App.Services;
 public static class AiServices
 {
     private static AppModelHttpDownloader? _downloader;
+    private static CancellationTokenSource? _appShutdownCts;
 
     public static ModelManager? Models { get; private set; }
 
@@ -34,6 +36,7 @@ public static class AiServices
         // 模型目录以嵌入式 catalog.json 为准，随应用升级更新，不写入本地数据库。
         var catalog = AiModelCatalog.LoadEmbedded();
 
+        _appShutdownCts = new CancellationTokenSource();
         _downloader = new AppModelHttpDownloader();
         Models = new ModelManager(catalog, AppDataSession.ModelsDirectoryPath, InstallRootResolver.GetInstallRoot(), _downloader);
         Inference = new OnnxAiInferenceService(Models, () => AppSettings.Current.AiExecutionPreference);
@@ -41,6 +44,15 @@ public static class AiServices
 
     public static void Shutdown()
     {
+        // 先取消所有正在进行的下载任务
+        try
+        {
+            _appShutdownCts?.Cancel();
+        }
+        catch
+        {
+        }
+
         try
         {
             Inference?.Dispose();
@@ -68,6 +80,17 @@ public static class AiServices
             _downloader = null;
         }
 
+        try
+        {
+            _appShutdownCts?.Dispose();
+        }
+        catch
+        {
+        }
+        finally
+        {
+            _appShutdownCts = null;
+        }
     }
 
     public static void NotifyExecutionPreferenceChanged()
@@ -204,4 +227,9 @@ public static class AiServices
         _biRefNetRunner = null;
         _biRefNetResolvedPath = null;
     }
+
+    /// <summary>
+    /// 获取应用关闭时的取消令牌，用于在应用关闭时取消长时间运行的任务（如模型下载）。
+    /// </summary>
+    public static CancellationToken AppShutdownToken => _appShutdownCts?.Token ?? CancellationToken.None;
 }
