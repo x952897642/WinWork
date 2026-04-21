@@ -2308,4 +2308,27 @@
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>无法重新加载 PDF 压缩任务。</value>
   </data>
+
+  <!-- 背景替换 -->
+  <data name="BgReplacementPanelHeader.Text" xml:space="preserve">
+    <value>更换背景</value>
+  </data>
+  <data name="BgReplacementOptionsTitle.Text" xml:space="preserve">
+    <value>选择背景</value>
+  </data>
+  <data name="BgReplacementCurrent.Text" xml:space="preserve">
+    <value>当前背景</value>
+  </data>
+  <data name="BgReplacementApply.Content" xml:space="preserve">
+    <value>应用背景</value>
+  </data>
+  <data name="Code_BgReplacement_Applying" xml:space="preserve">
+    <value>正在应用背景...</value>
+  </data>
+  <data name="Code_BgReplacement_Applied" xml:space="preserve">
+    <value>背景已应用</value>
+  </data>
+  <data name="Code_BgReplacement_FailedFmt" xml:space="preserve">
+    <value>应用背景失败：{0}</value>
+  </data>
 </root>

@@ -2308,4 +2308,27 @@
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>Cannot reload PDF compress task.</value>
   </data>
+
+  <!-- Background Replacement -->
+  <data name="BgReplacementPanelHeader.Text" xml:space="preserve">
+    <value>Replace background</value>
+  </data>
+  <data name="BgReplacementOptionsTitle.Text" xml:space="preserve">
+    <value>Choose background</value>
+  </data>
+  <data name="BgReplacementCurrent.Text" xml:space="preserve">
+    <value>Current background</value>
+  </data>
+  <data name="BgReplacementApply.Content" xml:space="preserve">
+    <value>Apply background</value>
+  </data>
+  <data name="Code_BgReplacement_Applying" xml:space="preserve">
+    <value>Applying background...</value>
+  </data>
+  <data name="Code_BgReplacement_Applied" xml:space="preserve">
+    <value>Background applied</value>
+  </data>
+  <data name="Code_BgReplacement_FailedFmt" xml:space="preserve">
+    <value>Failed to apply background: {0}</value>
+  </data>
 </root>

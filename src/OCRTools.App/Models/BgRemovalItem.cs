@@ -21,7 +21,12 @@ public sealed class BgRemovalItem : INotifyPropertyChanged
     private string? _errorMessage;
     private BitmapImage? _thumbnail;
     private BitmapImage? _resultPreview;
+    private BitmapImage? _enhancedPreview;
     private byte[]? _resultBytes;
+    private byte[]? _originalBytes;
+    private byte[]? _enhancedBytes;
+    private BgReplacementOptions? _appliedBackground;
+    private ImageEnhancementOptions? _appliedEnhancement;
 
     public StorageFile File { get; }
     public string DisplayName { get; }
@@ -43,6 +48,38 @@ public sealed class BgRemovalItem : INotifyPropertyChanged
         get => _resultBytes;
         set { _resultBytes = value; OnPropertyChanged(); }
     }
+
+    public byte[]? OriginalBytes
+    {
+        get => _originalBytes;
+        set { _originalBytes = value; OnPropertyChanged(); }
+    }
+
+    public byte[]? EnhancedBytes
+    {
+        get => _enhancedBytes;
+        set { _enhancedBytes = value; OnPropertyChanged(); }
+    }
+
+    public BitmapImage? EnhancedPreview
+    {
+        get => _enhancedPreview;
+        set { _enhancedPreview = value; OnPropertyChanged(); }
+    }
+
+    public BgReplacementOptions? AppliedBackground
+    {
+        get => _appliedBackground;
+        set { _appliedBackground = value; OnPropertyChanged(); }
+    }
+
+    public ImageEnhancementOptions? AppliedEnhancement
+    {
+        get => _appliedEnhancement;
+        set { _appliedEnhancement = value; OnPropertyChanged(); }
+    }
+
+    public bool HasResult => _resultBytes is not null && _resultBytes.Length > 0;
 
     public BgRemovalStatus Status
     {

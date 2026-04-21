@@ -180,50 +180,66 @@
                 </Grid>
             </Border>
 
-            <!-- 右侧：原图 vs 抠图对比 -->
-            <Border Grid.Column="2" Style="{StaticResource AppCardStyle}" Padding="0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+            <!-- 右侧：原图 vs 抠图对比 + 背景设置 -->
+            <Grid Grid.Column="2" RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-                    <Grid Grid.Row="0" Padding="12,10,12,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock x:Uid="BgRemoveOriginalColumn" Grid.Column="0" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="原图" />
-                        <TextBlock x:Uid="BgRemoveResultColumn" Grid.Column="1" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="抠图结果" />
+                <!-- 预览区 -->
+                <Border Grid.Row="0" Style="{StaticResource AppCardStyle}" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Padding="12,10,12,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="BgRemoveOriginalColumn" Grid.Column="0" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="原图" />
+                            <TextBlock x:Uid="BgRemoveResultColumn" Grid.Column="1" HorizontalAlignment="Center" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Text="抠图结果" />
+                        </Grid>
+
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ZoomMode="Enabled" MinZoomFactor="0.1" MaxZoomFactor="8">
+                                <Image x:Name="OriginalImage" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
+                            </ScrollViewer>
+
+                            <Border Grid.Column="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Width="1" />
+
+                            <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ZoomMode="Enabled" MinZoomFactor="0.1" MaxZoomFactor="8">
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Rectangle HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Fill="{ThemeResource CardBackgroundFillColorSecondaryBrush}" />
+                                    <Image x:Name="ResultImage" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
+                                </Grid>
+                            </ScrollViewer>
+                        </Grid>
+
+                        <Border Grid.Row="2" Padding="12,8">
+                            <TextBlock x:Name="StatusInfoTextBlock" x:Uid="BgRemoveStatusHint" FontSize="12" Opacity="0.7" Text="添加图片后点击「开始抠图」" />
+                        </Border>
                     </Grid>
+                </Border>
 
-                    <Grid Grid.Row="1">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="1" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ZoomMode="Enabled" MinZoomFactor="0.1" MaxZoomFactor="8">
-                            <Image x:Name="OriginalImage" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
-                        </ScrollViewer>
-
-                        <Border Grid.Column="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Width="1" />
-
-                        <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ZoomMode="Enabled" MinZoomFactor="0.1" MaxZoomFactor="8">
-                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Rectangle HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Fill="{ThemeResource CardBackgroundFillColorSecondaryBrush}" />
-                                <Image x:Name="ResultImage" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" />
-                            </Grid>
-                        </ScrollViewer>
-                    </Grid>
-
-                    <Border Grid.Row="2" Padding="12,8">
-                        <TextBlock x:Name="StatusInfoTextBlock" x:Uid="BgRemoveStatusHint" FontSize="12" Opacity="0.7" Text="添加图片后点击「开始抠图」" />
-                    </Border>
-                </Grid>
-            </Border>
+                <!-- 背景设置面板 -->
+                <Border Grid.Row="1" Style="{StaticResource AppCardStyle}" Padding="12">
+                    <controls:BgReplacementPanel
+                        x:Name="BgReplacementPanel"
+                        BackgroundOptionsChanged="OnBackgroundOptionsChanged"
+                        ApplyRequested="OnApplyBackgroundRequested" />
+                </Border>
+            </Grid>
         </Grid>
 
         <!-- 底部进度条 -->

@@ -459,6 +459,7 @@ public sealed partial class BatchBgRemovePage : Page
             dq.TryEnqueue(async () =>
             {
                 item.ResultBytes = resultPng;
+                item.OriginalBytes = bytes;
                 item.Status = BgRemovalStatus.Succeeded;
 
                 // 加载结果预览
@@ -477,6 +478,7 @@ public sealed partial class BatchBgRemovePage : Page
                     {
                         ResultImage.Source = bmp;
                         SaveSelectedButton.IsEnabled = true;
+                        BgReplacementPanel.SetApplyEnabled(true);
                     }
                 }
                 catch { /* 忽略预览加载错误 */ }
@@ -517,12 +519,17 @@ public sealed partial class BatchBgRemovePage : Page
             OriginalImage.Source = null;
             ResultImage.Source = null;
             SaveSelectedButton.IsEnabled = false;
+            BgReplacementPanel.SetApplyEnabled(false);
             return;
         }
 
         OriginalImage.Source = item.Thumbnail;
         ResultImage.Source = item.ResultPreview;
-        SaveSelectedButton.IsEnabled = item.Status == BgRemovalStatus.Succeeded && item.ResultBytes != null;
+        SaveSelectedButton.IsEnabled = item.Status == BgRemovalStatus.Succeeded && (item.EnhancedBytes ?? item.ResultBytes) != null;
+
+        // 恢复该项目的背景设置
+        BgReplacementPanel.SetOptions(item.AppliedBackground);
+        BgReplacementPanel.SetApplyEnabled(item.HasResult);
 
         // 如果有原图（高清），异步加载
         _ = LoadFullOriginalAsync(item);
@@ -545,13 +552,15 @@ public sealed partial class BatchBgRemovePage : Page
 
     private async void SaveSelectedButton_Click(object sender, RoutedEventArgs e)
     {
-        if (ItemList.SelectedItem is not BgRemovalItem item || item.ResultBytes is null) return;
-        await SaveSingleAsync(item);
+        var item = ItemList.SelectedItem as BgRemovalItem;
+        var bytesToSave = item?.EnhancedBytes ?? item?.ResultBytes;
+        if (bytesToSave is null) return;
+        await SaveSingleAsync(item!, bytesToSave);
     }
 
     private async void SaveAllButton_Click(object sender, RoutedEventArgs e)
     {
-        var done = _items.Where(i => i.Status == BgRemovalStatus.Succeeded && i.ResultBytes != null).ToList();
+        var done = _items.Where(i => i.Status == BgRemovalStatus.Succeeded && (i.EnhancedBytes ?? i.ResultBytes) != null).ToList();
         if (done.Count == 0) return;
 
         // 选择输出目录
@@ -568,9 +577,11 @@ public sealed partial class BatchBgRemovePage : Page
         {
             try
             {
-                var outName = Path.GetFileNameWithoutExtension(item.DisplayName) + "_nobg.png";
+                var bytes = item.EnhancedBytes ?? item.ResultBytes;
+                var suffix = item.EnhancedBytes != null ? "_enhanced" : "_nobg";
+                var outName = Path.GetFileNameWithoutExtension(item.DisplayName) + suffix + ".png";
                 var outFile = await folder.CreateFileAsync(outName, CreationCollisionOption.GenerateUniqueName);
-                await FileIO.WriteBytesAsync(outFile, item.ResultBytes!);
+                await FileIO.WriteBytesAsync(outFile, bytes!);
                 saved++;
             }
             catch { /* 跳过单文件失败 */ }
@@ -579,18 +590,96 @@ public sealed partial class BatchBgRemovePage : Page
         StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_SavedNToFolderFmt", saved, folder.Path);
     }
 
-    private async Task SaveSingleAsync(BgRemovalItem item)
+    private async Task SaveSingleAsync(BgRemovalItem item, byte[] bytes)
     {
         var picker = new FileSavePicker();
         picker.SuggestedStartLocation = PickerLocationId.PicturesLibrary;
-        picker.SuggestedFileName = Path.GetFileNameWithoutExtension(item.DisplayName) + "_nobg";
+        var suffix = item.EnhancedBytes != null ? "_enhanced" : "_nobg";
+        picker.SuggestedFileName = Path.GetFileNameWithoutExtension(item.DisplayName) + suffix;
         picker.FileTypeChoices.Add(AppResources.Get("Code_FileType_PngImage"), [".png"]);
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
 
         var file = await picker.PickSaveFileAsync();
         if (file is null) return;
 
-        await FileIO.WriteBytesAsync(file, item.ResultBytes!);
+        await FileIO.WriteBytesAsync(file, bytes);
         StatusInfoTextBlock.Text = AppResources.Format("Code_BgRemove_SavedSingleFmt", file.Name);
+    }
+
+    // ── 背景替换 ─────────────────────────────────────────────────────────────
+
+    private void OnBackgroundOptionsChanged(object? sender, OCRTools_App.Models.BgReplacementOptions options)
+    {
+        // 选项改变时实时预览（如果已有结果）
+        if (ItemList.SelectedItem is BgRemovalItem item && item.HasResult)
+        {
+            _ = ApplyBackgroundPreviewAsync(item, options);
+        }
+    }
+
+    private async void OnApplyBackgroundRequested(object? sender, EventArgs e)
+    {
+        if (ItemList.SelectedItem is not BgRemovalItem item) return;
+        if (!item.HasResult) return;
+
+        var options = BgReplacementPanel.CurrentOptions;
+        await ApplyBackgroundAsync(item, options);
+    }
+
+    private async Task ApplyBackgroundPreviewAsync(BgRemovalItem item, OCRTools_App.Models.BgReplacementOptions options)
+    {
+        // 实时预览模式（轻量级，仅更新显示）
+        try
+        {
+            using var foreground = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(item.ResultBytes!);
+            var aiOptions = options.ToAiOptions();
+            var compositeBytes = BackgroundComposer.Composite(foreground, aiOptions, item.OriginalBytes);
+
+            using var ms = new InMemoryRandomAccessStream();
+            using var writer = new DataWriter(ms.GetOutputStreamAt(0));
+            writer.WriteBytes(compositeBytes);
+            await writer.StoreAsync();
+            var bmp = new BitmapImage();
+            await bmp.SetSourceAsync(ms);
+
+            ResultImage.Source = bmp;
+        }
+        catch { /* 预览失败静默处理 */ }
+    }
+
+    private async Task ApplyBackgroundAsync(BgRemovalItem item, OCRTools_App.Models.BgReplacementOptions options)
+    {
+        StatusInfoTextBlock.Text = AppResources.Get("Code_BgReplacement_Applying");
+
+        try
+        {
+            using var foreground = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(item.ResultBytes!);
+            var aiOptions = options.ToAiOptions();
+            var compositeBytes = BackgroundComposer.Composite(foreground, aiOptions, item.OriginalBytes);
+
+            // 存储增强结果
+            item.EnhancedBytes = compositeBytes;
+            item.AppliedBackground = options;
+
+            // 更新预览
+            using var ms = new InMemoryRandomAccessStream();
+            using var writer = new DataWriter(ms.GetOutputStreamAt(0));
+            writer.WriteBytes(compositeBytes);
+            await writer.StoreAsync();
+            var bmp = new BitmapImage();
+            await bmp.SetSourceAsync(ms);
+            item.EnhancedPreview = bmp;
+
+            if (ItemList.SelectedItem == item)
+            {
+                ResultImage.Source = bmp;
+            }
+
+            StatusInfoTextBlock.Text = AppResources.Get("Code_BgReplacement_Applied");
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_BgReplacement_FailedFmt", ex.Message);
+        }
     }
 }
