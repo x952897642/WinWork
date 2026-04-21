@@ -1940,4 +1940,203 @@
   <data name="ReportAiCopySuccessButton" xml:space="preserve">
     <value>确定</value>
   </data>
+  <!-- Image To PDF Tool UI -->
+  <data name="Tool_image_to_pdf_Name" xml:space="preserve">
+    <value>图片转 PDF</value>
+  </data>
+  <data name="Tool_image_to_pdf_Desc" xml:space="preserve">
+    <value>批量将图片转换为 PDF，支持智能排版、自定义边距、纸张大小和水印。</value>
+  </data>
+  <data name="ImageToPdfTitle.Text" xml:space="preserve">
+    <value>图片转 PDF</value>
+  </data>
+  <data name="ImageToPdfSubtitle.Text" xml:space="preserve">
+    <value>批量导入图片，调整顺序，使用自定义布局和安全选项转换为 PDF。</value>
+  </data>
+  <data name="ImageToPdfFileListHeader.Text" xml:space="preserve">
+    <value>图片列表</value>
+  </data>
+  <data name="ImageToPdfPlaceholder.Text" xml:space="preserve">
+    <value>暂无图片</value>
+  </data>
+  <data name="ImageToPdfDragHint.Text" xml:space="preserve">
+    <value>拖拽图片或文件夹到此处</value>
+  </data>
+  <data name="ImageToPdfAddFiles.Content" xml:space="preserve">
+    <value>添加图片</value>
+  </data>
+  <data name="ImageToPdfClearAll.Content" xml:space="preserve">
+    <value>清空全部</value>
+  </data>
+  <data name="ImageToPdfSortByName.Content" xml:space="preserve">
+    <value>按名称排序</value>
+  </data>
+  <data name="ImageToPdfRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="ImageToPdfConvert.Content" xml:space="preserve">
+    <value>转换为 PDF</value>
+  </data>
+  <!-- Paper Settings -->
+  <data name="ImageToPdfPaperSettingsHeader.Text" xml:space="preserve">
+    <value>纸张设置</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLabel.Text" xml:space="preserve">
+    <value>纸张大小</value>
+  </data>
+  <data name="ImageToPdfPaperSizeA4.Content" xml:space="preserve">
+    <value>A4</value>
+  </data>
+  <data name="ImageToPdfPaperSizeA3.Content" xml:space="preserve">
+    <value>A3</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLetter.Content" xml:space="preserve">
+    <value>Letter</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLegal.Content" xml:space="preserve">
+    <value>Legal</value>
+  </data>
+  <data name="ImageToPdfOrientationLabel.Text" xml:space="preserve">
+    <value>页面方向</value>
+  </data>
+  <data name="ImageToPdfOrientationAuto.Content" xml:space="preserve">
+    <value>自动（根据图片）</value>
+  </data>
+  <data name="ImageToPdfOrientationPortrait.Content" xml:space="preserve">
+    <value>纵向</value>
+  </data>
+  <data name="ImageToPdfOrientationLandscape.Content" xml:space="preserve">
+    <value>横向</value>
+  </data>
+  <data name="ImageToPdfLayoutModeLabel.Text" xml:space="preserve">
+    <value>排版模式</value>
+  </data>
+  <data name="ImageToPdfLayoutOnePerPage.Content" xml:space="preserve">
+    <value>每页一张图</value>
+  </data>
+  <data name="ImageToPdfLayoutTwoPerPage.Content" xml:space="preserve">
+    <value>每页两张图</value>
+  </data>
+  <data name="ImageToPdfLayoutFourPerPage.Content" xml:space="preserve">
+    <value>每页四张图（2×2）</value>
+  </data>
+  <data name="ImageToPdfLayoutSixPerPage.Content" xml:space="preserve">
+    <value>每页六张图（2×3）</value>
+  </data>
+  <!-- Margin Settings -->
+  <data name="ImageToPdfMarginSettingsHeader.Text" xml:space="preserve">
+    <value>边距设置</value>
+  </data>
+  <data name="ImageToPdfMarginLabel.Text" xml:space="preserve">
+    <value>页面边距</value>
+  </data>
+  <data name="ImageToPdfSpacingLabel.Text" xml:space="preserve">
+    <value>图片间距</value>
+  </data>
+  <data name="ImageToPdfAutoRotate.Content" xml:space="preserve">
+    <value>自动旋转以适应页面</value>
+  </data>
+  <data name="ImageToPdfStretchToFit.Content" xml:space="preserve">
+    <value>拉伸填满页面（可能变形）</value>
+  </data>
+  <!-- Watermark Settings -->
+  <data name="ImageToPdfWatermarkSettingsHeader.Text" xml:space="preserve">
+    <value>水印设置</value>
+  </data>
+  <data name="ImageToPdfWatermarkTextLabel.Text" xml:space="preserve">
+    <value>水印文字</value>
+  </data>
+  <data name="ImageToPdfWatermarkTextPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>输入水印文字（可选）</value>
+  </data>
+  <data name="ImageToPdfWatermarkOpacityLabel.Text" xml:space="preserve">
+    <value>水印透明度</value>
+  </data>
+  <!-- Security Settings -->
+  <data name="ImageToPdfSecuritySettingsHeader.Text" xml:space="preserve">
+    <value>安全设置</value>
+  </data>
+  <data name="ImageToPdfEncrypt.Content" xml:space="preserve">
+    <value>使用密码加密 PDF</value>
+  </data>
+  <data name="ImageToPdfOpenPasswordLabel.Text" xml:space="preserve">
+    <value>打开密码</value>
+  </data>
+  <data name="ImageToPdfOpenPasswordPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>打开 PDF 的密码</value>
+  </data>
+  <data name="ImageToPdfPermissionPasswordLabel.Text" xml:space="preserve">
+    <value>权限密码</value>
+  </data>
+  <data name="ImageToPdfPermissionPasswordPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>更改权限的密码</value>
+  </data>
+  <data name="ImageToPdfAllowPrinting.Content" xml:space="preserve">
+    <value>允许打印</value>
+  </data>
+  <data name="ImageToPdfAllowCopying.Content" xml:space="preserve">
+    <value>允许复制内容</value>
+  </data>
+  <!-- Code Resources -->
+  <data name="Code_ImageToPdf_FileListHeader" xml:space="preserve">
+    <value>图片列表</value>
+  </data>
+  <data name="Code_ImageToPdf_StatsFmt" xml:space="preserve">
+    <value>{0} 张图片（{1} 张纵向，{2} 张横向）</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Converting" xml:space="preserve">
+    <value>转换中...</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Ready" xml:space="preserve">
+    <value>已就绪</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Landscape" xml:space="preserve">
+    <value>横向</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Portrait" xml:space="preserve">
+    <value>纵向</value>
+  </data>
+  <data name="Code_ImageToPdf_AddedN" xml:space="preserve">
+    <value>已添加 {0} 张图片</value>
+  </data>
+  <data name="Code_ImageToPdf_ListCleared" xml:space="preserve">
+    <value>列表已清空</value>
+  </data>
+  <data name="Code_ImageToPdf_SortedByName" xml:space="preserve">
+    <value>已按文件名排序</value>
+  </data>
+  <data name="Code_ImageToPdf_DragDropCaption" xml:space="preserve">
+    <value>添加图片</value>
+  </data>
+  <data name="Code_ImageToPdf_Converting" xml:space="preserve">
+    <value>转换中...</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertingProgress" xml:space="preserve">
+    <value>转换中... ({0}/{1})</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertSuccess" xml:space="preserve">
+    <value>已转换 {0} 张图片到 {1}</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertFailed" xml:space="preserve">
+    <value>转换失败</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertCancelled" xml:space="preserve">
+    <value>转换已取消</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertError" xml:space="preserve">
+    <value>转换错误：{0}</value>
+  </data>
+  <!-- History Filter -->
+  <data name="HistoryFilterToolImageToPdf.Content" xml:space="preserve">
+    <value>图片转 PDF</value>
+  </data>
+  <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
+    <value>无法重新加载图片转 PDF 任务。</value>
+  </data>
 </root>

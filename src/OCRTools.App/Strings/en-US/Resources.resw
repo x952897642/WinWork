@@ -1940,4 +1940,203 @@
   <data name="ReportAiCopySuccessButton" xml:space="preserve">
     <value>OK</value>
   </data>
+  <!-- Image To PDF Tool UI -->
+  <data name="Tool_image_to_pdf_Name" xml:space="preserve">
+    <value>Images to PDF</value>
+  </data>
+  <data name="Tool_image_to_pdf_Desc" xml:space="preserve">
+    <value>Batch convert images to PDF with smart layout, custom margins, paper size, and watermark support.</value>
+  </data>
+  <data name="ImageToPdfTitle.Text" xml:space="preserve">
+    <value>Images to PDF</value>
+  </data>
+  <data name="ImageToPdfSubtitle.Text" xml:space="preserve">
+    <value>Batch import images, adjust order, and convert to PDF with customizable layout and security options.</value>
+  </data>
+  <data name="ImageToPdfFileListHeader.Text" xml:space="preserve">
+    <value>Image list</value>
+  </data>
+  <data name="ImageToPdfPlaceholder.Text" xml:space="preserve">
+    <value>No images yet</value>
+  </data>
+  <data name="ImageToPdfDragHint.Text" xml:space="preserve">
+    <value>Drag and drop images or folders here</value>
+  </data>
+  <data name="ImageToPdfAddFiles.Content" xml:space="preserve">
+    <value>Add images</value>
+  </data>
+  <data name="ImageToPdfClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="ImageToPdfSortByName.Content" xml:space="preserve">
+    <value>Sort by name</value>
+  </data>
+  <data name="ImageToPdfRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ImageToPdfConvert.Content" xml:space="preserve">
+    <value>Convert to PDF</value>
+  </data>
+  <!-- Paper Settings -->
+  <data name="ImageToPdfPaperSettingsHeader.Text" xml:space="preserve">
+    <value>Paper settings</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLabel.Text" xml:space="preserve">
+    <value>Paper size</value>
+  </data>
+  <data name="ImageToPdfPaperSizeA4.Content" xml:space="preserve">
+    <value>A4</value>
+  </data>
+  <data name="ImageToPdfPaperSizeA3.Content" xml:space="preserve">
+    <value>A3</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLetter.Content" xml:space="preserve">
+    <value>Letter</value>
+  </data>
+  <data name="ImageToPdfPaperSizeLegal.Content" xml:space="preserve">
+    <value>Legal</value>
+  </data>
+  <data name="ImageToPdfOrientationLabel.Text" xml:space="preserve">
+    <value>Page orientation</value>
+  </data>
+  <data name="ImageToPdfOrientationAuto.Content" xml:space="preserve">
+    <value>Auto (based on image)</value>
+  </data>
+  <data name="ImageToPdfOrientationPortrait.Content" xml:space="preserve">
+    <value>Portrait</value>
+  </data>
+  <data name="ImageToPdfOrientationLandscape.Content" xml:space="preserve">
+    <value>Landscape</value>
+  </data>
+  <data name="ImageToPdfLayoutModeLabel.Text" xml:space="preserve">
+    <value>Layout mode</value>
+  </data>
+  <data name="ImageToPdfLayoutOnePerPage.Content" xml:space="preserve">
+    <value>One image per page</value>
+  </data>
+  <data name="ImageToPdfLayoutTwoPerPage.Content" xml:space="preserve">
+    <value>Two images per page</value>
+  </data>
+  <data name="ImageToPdfLayoutFourPerPage.Content" xml:space="preserve">
+    <value>Four images per page (2×2)</value>
+  </data>
+  <data name="ImageToPdfLayoutSixPerPage.Content" xml:space="preserve">
+    <value>Six images per page (2×3)</value>
+  </data>
+  <!-- Margin Settings -->
+  <data name="ImageToPdfMarginSettingsHeader.Text" xml:space="preserve">
+    <value>Margin settings</value>
+  </data>
+  <data name="ImageToPdfMarginLabel.Text" xml:space="preserve">
+    <value>Page margin</value>
+  </data>
+  <data name="ImageToPdfSpacingLabel.Text" xml:space="preserve">
+    <value>Image spacing</value>
+  </data>
+  <data name="ImageToPdfAutoRotate.Content" xml:space="preserve">
+    <value>Auto-rotate to fit page</value>
+  </data>
+  <data name="ImageToPdfStretchToFit.Content" xml:space="preserve">
+    <value>Stretch to fill page (may distort)</value>
+  </data>
+  <!-- Watermark Settings -->
+  <data name="ImageToPdfWatermarkSettingsHeader.Text" xml:space="preserve">
+    <value>Watermark settings</value>
+  </data>
+  <data name="ImageToPdfWatermarkTextLabel.Text" xml:space="preserve">
+    <value>Watermark text</value>
+  </data>
+  <data name="ImageToPdfWatermarkTextPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Enter watermark text (optional)</value>
+  </data>
+  <data name="ImageToPdfWatermarkOpacityLabel.Text" xml:space="preserve">
+    <value>Watermark opacity</value>
+  </data>
+  <!-- Security Settings -->
+  <data name="ImageToPdfSecuritySettingsHeader.Text" xml:space="preserve">
+    <value>Security settings</value>
+  </data>
+  <data name="ImageToPdfEncrypt.Content" xml:space="preserve">
+    <value>Encrypt PDF with password</value>
+  </data>
+  <data name="ImageToPdfOpenPasswordLabel.Text" xml:space="preserve">
+    <value>Open password</value>
+  </data>
+  <data name="ImageToPdfOpenPasswordPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Password to open the PDF</value>
+  </data>
+  <data name="ImageToPdfPermissionPasswordLabel.Text" xml:space="preserve">
+    <value>Permissions password</value>
+  </data>
+  <data name="ImageToPdfPermissionPasswordPlaceholder.PlaceholderText" xml:space="preserve">
+    <value>Password to change permissions</value>
+  </data>
+  <data name="ImageToPdfAllowPrinting.Content" xml:space="preserve">
+    <value>Allow printing</value>
+  </data>
+  <data name="ImageToPdfAllowCopying.Content" xml:space="preserve">
+    <value>Allow copying content</value>
+  </data>
+  <!-- Code Resources -->
+  <data name="Code_ImageToPdf_FileListHeader" xml:space="preserve">
+    <value>Image list</value>
+  </data>
+  <data name="Code_ImageToPdf_StatsFmt" xml:space="preserve">
+    <value>{0} images ({1} portrait, {2} landscape)</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Converting" xml:space="preserve">
+    <value>Converting...</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Landscape" xml:space="preserve">
+    <value>Landscape</value>
+  </data>
+  <data name="Code_ImageToPdfItem_Portrait" xml:space="preserve">
+    <value>Portrait</value>
+  </data>
+  <data name="Code_ImageToPdf_AddedN" xml:space="preserve">
+    <value>Added {0} image(s)</value>
+  </data>
+  <data name="Code_ImageToPdf_ListCleared" xml:space="preserve">
+    <value>List cleared</value>
+  </data>
+  <data name="Code_ImageToPdf_SortedByName" xml:space="preserve">
+    <value>Sorted by filename</value>
+  </data>
+  <data name="Code_ImageToPdf_DragDropCaption" xml:space="preserve">
+    <value>Add images</value>
+  </data>
+  <data name="Code_ImageToPdf_Converting" xml:space="preserve">
+    <value>Converting...</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertingProgress" xml:space="preserve">
+    <value>Converting {0}/{1}...</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertSuccess" xml:space="preserve">
+    <value>Converted {0} images to {1}</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertFailed" xml:space="preserve">
+    <value>Conversion failed</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertCancelled" xml:space="preserve">
+    <value>Conversion cancelled</value>
+  </data>
+  <data name="Code_ImageToPdf_ConvertError" xml:space="preserve">
+    <value>Conversion error: {0}</value>
+  </data>
+  <!-- History Filter -->
+  <data name="HistoryFilterToolImageToPdf.Content" xml:space="preserve">
+    <value>Images to PDF</value>
+  </data>
+  <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
+    <value>Cannot reload images to PDF task.</value>
+  </data>
 </root>

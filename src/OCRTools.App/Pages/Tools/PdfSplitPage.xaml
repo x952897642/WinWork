@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.Tools.PdfSplitPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:models="using:OCRTools_App.Models"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource CanvasBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid Padding="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 标题区 -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,16">
+            <TextBlock x:Uid="PdfSplitTitle" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock
+                x:Uid="PdfSplitSubtitle"
+                FontSize="13"
+                Opacity="0.55" />
+        </StackPanel>
+
+        <!-- 主内容区：左右结构 -->
+        <Grid Grid.Row="1" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：文件列表 -->
+            <Border Grid.Column="0" Style="{StaticResource AppCardStyle}" MinHeight="400">
+                <Grid RowSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- 文件列表工具栏 -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="StatsTextBlock"
+                            FontWeight="SemiBold"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            x:Uid="PdfSplitFileListHeader" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="AddFilesButton"
+                                x:Uid="PdfSplitAddFiles"
+                                MinHeight="32"
+                                Click="AddFilesButton_Click" />
+                            <Button
+                                x:Name="ClearAllButton"
+                                x:Uid="PdfSplitClearAll"
+                                MinHeight="32"
+                                Click="ClearAllButton_Click"
+                                IsEnabled="False" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 进度条 -->
+                    <ProgressBar
+                        x:Name="SplitProgressBar"
+                        Grid.Row="1"
+                        IsIndeterminate="True"
+                        Visibility="Collapsed" />
+
+                    <!-- 文件列表 -->
+                    <Grid Grid.Row="2">
+                        <!-- 占位文字 -->
+                        <TextBlock
+                            x:Name="PlaceholderTextBlock"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Opacity="0.45"
+                            x:Uid="PdfSplitPlaceholder" />
+
+                        <ListView
+                            x:Name="ItemList"
+                            MinHeight="300"
+                            AllowDrop="True"
+                            CanDragItems="True"
+                            CanReorderItems="True"
+                            DragItemsCompleted="ItemList_DragItemsCompleted"
+                            SelectionMode="Single"
+                            SelectionChanged="ItemList_SelectionChanged">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:PdfSplitItem">
+                                    <Grid Padding="4,6" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- PDF 图标 -->
+                                        <FontIcon
+                                            Grid.Column="0"
+                                            VerticalAlignment="Center"
+                                            FontSize="20"
+                                            Glyph="&#xEA90;"
+                                            Opacity="0.7" />
+
+                                        <!-- 文件信息 -->
+                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock
+                                                FontWeight="SemiBold"
+                                                Text="{x:Bind DisplayName, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                FontSize="11"
+                                                Opacity="0.65"
+                                                Text="{x:Bind StatusText, Mode=OneWay}" />
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.45"
+                                                    Text="{x:Bind FileSizeText, Mode=OneWay}" />
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.35"
+                                                    Text="{x:Bind FilePath, Mode=OneTime}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!-- 删除按钮 -->
+                                        <Button
+                                            Grid.Column="2"
+                                            Width="32"
+                                            Height="32"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            Click="DeleteItemButton_Click"
+                                            Tag="{x:Bind FilePath, Mode=OneTime}"
+                                            x:Uid="PdfSplitRemoveButton">
+                                            <FontIcon FontSize="12" Glyph="&#xE711;" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 右侧：操作工具条 -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+                    <!-- 拆分模式选择 -->
+                    <Border Style="{StaticResource AppCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitModeHeader" />
+
+                            <RadioButtons x:Name="SplitModeRadioButtons" SelectionChanged="SplitModeRadioButtons_SelectionChanged">
+                                <RadioButton x:Name="ModePageRange" x:Uid="PdfSplitModePageRange" IsChecked="True" />
+                                <RadioButton x:Name="ModeFixedCount" x:Uid="PdfSplitModeFixedCount" />
+                                <RadioButton x:Name="ModeBookmark" x:Uid="PdfSplitModeBookmark" />
+                                <RadioButton x:Name="ModeFileSize" x:Uid="PdfSplitModeFileSize" />
+                            </RadioButtons>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 按页码范围拆分设置 -->
+                    <Border x:Name="PageRangeSettings" Style="{StaticResource AppCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitPageRangeHeader" />
+                            <TextBox
+                                x:Name="PageRangeTextBox"
+                                x:Uid="PdfSplitPageRangeInput"
+                                TextChanged="PageRangeTextBox_TextChanged" />
+                            <TextBlock
+                                x:Name="PageRangePreview"
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="" />
+                            <TextBlock
+                                FontSize="11"
+                                Opacity="0.45"
+                                TextWrapping="Wrap"
+                                x:Uid="PdfSplitPageRangeHint" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 按固定页数拆分设置 -->
+                    <Border x:Name="FixedCountSettings" Style="{StaticResource AppCardStyle}" Visibility="Collapsed">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitFixedCountHeader" />
+                            <NumberBox
+                                x:Name="FixedPageCountBox"
+                                x:Uid="PdfSplitFixedCountInput"
+                                Minimum="1"
+                                Maximum="10000"
+                                Value="10"
+                                SpinButtonPlacementMode="Inline" />
+                            <TextBlock
+                                x:Name="FixedCountPreview"
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="" />
+                            <TextBlock
+                                FontSize="11"
+                                Opacity="0.45"
+                                TextWrapping="Wrap"
+                                x:Uid="PdfSplitFixedCountHint" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 按书签拆分设置 -->
+                    <Border x:Name="BookmarkSettings" Style="{StaticResource AppCardStyle}" Visibility="Collapsed">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitBookmarkHeader" />
+                            <Button
+                                x:Name="RefreshBookmarksButton"
+                                x:Uid="PdfSplitRefreshBookmarks"
+                                Click="RefreshBookmarksButton_Click" />
+                            <TextBlock
+                                x:Name="BookmarkCountText"
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="" />
+                            <ListView
+                                x:Name="BookmarkList"
+                                MaxHeight="200"
+                                SelectionMode="None"
+                                IsItemClickEnabled="False">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="4">
+                                            <TextBlock Text="{Binding}" FontSize="12" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock
+                                FontSize="11"
+                                Opacity="0.45"
+                                TextWrapping="Wrap"
+                                x:Uid="PdfSplitBookmarkHint" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 按文件大小拆分设置 -->
+                    <Border x:Name="FileSizeSettings" Style="{StaticResource AppCardStyle}" Visibility="Collapsed">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitFileSizeHeader" />
+                            <NumberBox
+                                x:Name="MaxFileSizeBox"
+                                x:Uid="PdfSplitFileSizeInput"
+                                Minimum="1"
+                                Maximum="10000"
+                                Value="10"
+                                SpinButtonPlacementMode="Inline" />
+                            <TextBlock
+                                x:Name="FileSizePreview"
+                                FontSize="12"
+                                Opacity="0.6"
+                                Text="" />
+                            <TextBlock
+                                FontSize="11"
+                                Opacity="0.45"
+                                TextWrapping="Wrap"
+                                x:Uid="PdfSplitFileSizeHint" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 输出设置 -->
+                    <Border Style="{StaticResource AppCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                x:Uid="PdfSplitOutputHeader" />
+                            <TextBox
+                                x:Name="OutputFolderTextBox"
+                                x:Uid="PdfSplitOutputFolder"
+                                IsReadOnly="True" />
+                            <Button
+                                x:Name="BrowseOutputButton"
+                                x:Uid="PdfSplitBrowseOutput"
+                                Click="BrowseOutputButton_Click" />
+                            <TextBox
+                                x:Name="FileNameTemplateBox"
+                                x:Uid="PdfSplitFileNameTemplate"
+                                Text="split_{index}.pdf" />
+                            <TextBlock
+                                FontSize="11"
+                                Opacity="0.45"
+                                TextWrapping="Wrap"
+                                x:Uid="PdfSplitTemplateHint" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 操作按钮 -->
+                    <Button
+                        x:Name="SplitButton"
+                        x:Uid="PdfSplitStart"
+                        MinHeight="40"
+                        HorizontalAlignment="Stretch"
+                        Click="SplitButton_Click"
+                        IsEnabled="False"
+                        Style="{ThemeResource AccentButtonStyle}" />
+
+                    <!-- 状态栏 -->
+                    <TextBlock
+                        x:Name="StatusInfoTextBlock"
+                        FontSize="12"
+                        Opacity="0.65"
+                        Text="" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

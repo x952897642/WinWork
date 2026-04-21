@@ -77,6 +77,15 @@ public static class ToolCatalog
             IconGlyph: "\uEB9F",
             Order: 2
         );
+
+        yield return new ToolDefinition(
+            Id: "image.to-pdf",
+            DisplayName: "图片转 PDF",
+            Description: "批量将图片转换为 PDF，支持智能排版、自定义边距、纸张大小和水印。",
+            CategoryId: "image",
+            IconGlyph: "\uEA90",
+            Order: 1
+        );
     }
 }
 

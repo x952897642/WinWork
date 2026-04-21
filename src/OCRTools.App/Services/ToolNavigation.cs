@@ -37,6 +37,9 @@ public static class ToolNavigation
             case "pdf.to-image":
                 frame.Navigate(typeof(PdfToImagePage), parameter);
                 return true;
+            case "image.to-pdf":
+                frame.Navigate(typeof(ImageToPdfPage), parameter);
+                return true;
             default:
                 return false;
         }
