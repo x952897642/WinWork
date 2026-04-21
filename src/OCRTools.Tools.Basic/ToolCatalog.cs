@@ -86,6 +86,15 @@ public static class ToolCatalog
             IconGlyph: "\uEA90",
             Order: 1
         );
+
+        yield return new ToolDefinition(
+            Id: "pdf.compress",
+            DisplayName: "PDF 压缩",
+            Description: "智能压缩模式：轻度、标准、深度压缩或自定义目标大小，支持批量处理。",
+            CategoryId: "pdf",
+            IconGlyph: "\uE7B8",
+            Order: 3
+        );
     }
 }
 

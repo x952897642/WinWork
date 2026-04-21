@@ -40,6 +40,9 @@ public static class ToolNavigation
             case "image.to-pdf":
                 frame.Navigate(typeof(ImageToPdfPage), parameter);
                 return true;
+            case "pdf.compress":
+                frame.Navigate(typeof(PdfCompressPage));
+                return true;
             default:
                 return false;
         }

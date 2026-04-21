@@ -2139,4 +2139,170 @@
   <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
     <value>Cannot reload images to PDF task.</value>
   </data>
+
+  <!-- Tool catalog: PDF Compress -->
+  <data name="Tool_pdf_compress_Name" xml:space="preserve">
+    <value>PDF Compress</value>
+  </data>
+  <data name="Tool_pdf_compress_Desc" xml:space="preserve">
+    <value>Smart compression: Light, Standard, Deep, or custom target size. Batch processing supported.</value>
+  </data>
+
+  <!-- PDF Compress Page UI -->
+  <data name="PdfCompressTitle.Text" xml:space="preserve">
+    <value>PDF Compress</value>
+  </data>
+  <data name="PdfCompressSubtitle.Text" xml:space="preserve">
+    <value>Smart compression modes for different scenarios. Batch process multiple files with before/after size comparison.</value>
+  </data>
+  <data name="PdfCompressAddFiles.Content" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="PdfCompressClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="PdfCompressFileListHeader.Text" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="PdfCompressPlaceholder.Text" xml:space="preserve">
+    <value>Click "Add files" to select PDF files</value>
+  </data>
+  <data name="PdfCompressDragHint.Text" xml:space="preserve">
+    <value>Or drag PDF files here</value>
+  </data>
+  <data name="PdfCompressRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+
+  <!-- Compression Mode Selection -->
+  <data name="PdfCompressModeHeader.Text" xml:space="preserve">
+    <value>Compression mode</value>
+  </data>
+  <data name="PdfCompressModeLightTitle.Text" xml:space="preserve">
+    <value>Light compression</value>
+  </data>
+  <data name="PdfCompressModeLightDesc.Text" xml:space="preserve">
+    <value>Keep high quality for printing. About 30% size reduction.</value>
+  </data>
+  <data name="PdfCompressModeStandardTitle.Text" xml:space="preserve">
+    <value>Standard compression (Recommended)</value>
+  </data>
+  <data name="PdfCompressModeStandardDesc.Text" xml:space="preserve">
+    <value>Balance quality and size for daily sharing. 50%+ size reduction.</value>
+  </data>
+  <data name="PdfCompressModeDeepTitle.Text" xml:space="preserve">
+    <value>Deep compression</value>
+  </data>
+  <data name="PdfCompressModeDeepDesc.Text" xml:space="preserve">
+    <value>Smallest size for WeChat/email. Some image quality loss.</value>
+  </data>
+  <data name="PdfCompressModeCustomTitle.Text" xml:space="preserve">
+    <value>Custom target size</value>
+  </data>
+  <data name="PdfCompressModeCustomDesc.Text" xml:space="preserve">
+    <value>Auto-adjust to reach target size (e.g., compress to under 5MB).</value>
+  </data>
+  <data name="PdfCompressModeStandard.Content" xml:space="preserve">
+    <value>Standard compression (Recommended)</value>
+  </data>
+  <data name="PdfCompressModeLight.Content" xml:space="preserve">
+    <value>Light compression</value>
+  </data>
+  <data name="PdfCompressModeDeep.Content" xml:space="preserve">
+    <value>Deep compression</value>
+  </data>
+  <data name="PdfCompressModeCustom.Content" xml:space="preserve">
+    <value>Custom target size</value>
+  </data>
+  <data name="PdfCompressCustomUnit.Text" xml:space="preserve">
+    <value>MB</value>
+  </data>
+
+  <!-- Output Settings -->
+  <data name="PdfCompressOutputHeader.Text" xml:space="preserve">
+    <value>Output settings</value>
+  </data>
+  <data name="PdfCompressOutputSameFolder.Content" xml:space="preserve">
+    <value>Same folder as source</value>
+  </data>
+  <data name="PdfCompressOutputSelectFolder.Content" xml:space="preserve">
+    <value>Select output folder</value>
+  </data>
+
+  <!-- Compression Statistics -->
+  <data name="PdfCompressStatsHeader.Text" xml:space="preserve">
+    <value>Compression statistics</value>
+  </data>
+  <data name="PdfCompressOriginalSizeLabel.Text" xml:space="preserve">
+    <value>Original size</value>
+  </data>
+  <data name="PdfCompressSavedSpaceLabel.Text" xml:space="preserve">
+    <value>Saved space</value>
+  </data>
+
+  <!-- Action Button -->
+  <data name="PdfCompressStart.Content" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+
+  <!-- Code strings -->
+  <data name="Code_PdfCompress_FileListHeader" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="Code_PdfCompress_StatsFmt" xml:space="preserve">
+    <value>{0} file(s) · {1} pages · {2}</value>
+  </data>
+  <data name="Code_PdfCompress_CannotReadPageCount" xml:space="preserve">
+    <value>Cannot read page count</value>
+  </data>
+  <data name="Code_PdfCompress_CannotReadFileSize" xml:space="preserve">
+    <value>Cannot read file size</value>
+  </data>
+  <data name="Code_PdfCompressItem_CannotRead" xml:space="preserve">
+    <value>Cannot read file</value>
+  </data>
+  <data name="Code_PdfCompressItem_Reading" xml:space="preserve">
+    <value>Reading...</value>
+  </data>
+  <data name="Code_PdfCompressItem_Processing" xml:space="preserve">
+    <value>Compressing...</value>
+  </data>
+  <data name="Code_PdfCompressItem_ReadyFmt" xml:space="preserve">
+    <value>{0} pages · {1}</value>
+  </data>
+  <data name="Code_PdfCompressItem_CompletedFmt" xml:space="preserve">
+    <value>{0} → {1} ({2} saved)</value>
+  </data>
+  <data name="Code_PdfCompress_NoValidFiles" xml:space="preserve">
+    <value>No valid files to compress</value>
+  </data>
+  <data name="Code_PdfCompress_Starting" xml:space="preserve">
+    <value>Starting to compress {0} file(s)...</value>
+  </data>
+  <data name="Code_PdfCompress_ProcessingFmt" xml:space="preserve">
+    <value>Compressing {0}/{1}: {2}</value>
+  </data>
+  <data name="Code_PdfCompress_CompletedFmt" xml:space="preserve">
+    <value>Done! {0}/{1} files compressed. Saved {2}</value>
+  </data>
+  <data name="Code_PdfCompress_Cancelled" xml:space="preserve">
+    <value>Compression cancelled</value>
+  </data>
+  <data name="Code_PdfCompress_ErrorFmt" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Code_PdfCompress_UnknownError" xml:space="preserve">
+    <value>Unknown error</value>
+  </data>
+  <data name="Code_PdfCompress_DragDropCaption" xml:space="preserve">
+    <value>Drop PDF files here</value>
+  </data>
+
+  <!-- History Filter -->
+  <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
+    <value>PDF compress</value>
+  </data>
+  <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
+    <value>Cannot reload PDF compress task.</value>
+  </data>
 </root>

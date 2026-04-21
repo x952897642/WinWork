@@ -2139,4 +2139,170 @@
   <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
     <value>无法重新加载图片转 PDF 任务。</value>
   </data>
+
+  <!-- Tool catalog: PDF Compress -->
+  <data name="Tool_pdf_compress_Name" xml:space="preserve">
+    <value>PDF 压缩</value>
+  </data>
+  <data name="Tool_pdf_compress_Desc" xml:space="preserve">
+    <value>智能压缩模式：轻度、标准、深度或自定义目标大小。支持批量处理。</value>
+  </data>
+
+  <!-- PDF Compress Page UI -->
+  <data name="PdfCompressTitle.Text" xml:space="preserve">
+    <value>PDF 压缩</value>
+  </data>
+  <data name="PdfCompressSubtitle.Text" xml:space="preserve">
+    <value>智能压缩模式适配不同场景。支持批量处理，显示压缩前后大小对比。</value>
+  </data>
+  <data name="PdfCompressAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PdfCompressClearAll.Content" xml:space="preserve">
+    <value>清空全部</value>
+  </data>
+  <data name="PdfCompressFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PdfCompressPlaceholder.Text" xml:space="preserve">
+    <value>点击"添加文件"选择 PDF 文件</value>
+  </data>
+  <data name="PdfCompressDragHint.Text" xml:space="preserve">
+    <value>或将 PDF 文件拖放到此处</value>
+  </data>
+  <data name="PdfCompressRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+
+  <!-- Compression Mode Selection -->
+  <data name="PdfCompressModeHeader.Text" xml:space="preserve">
+    <value>压缩模式</value>
+  </data>
+  <data name="PdfCompressModeLightTitle.Text" xml:space="preserve">
+    <value>轻度压缩</value>
+  </data>
+  <data name="PdfCompressModeLightDesc.Text" xml:space="preserve">
+    <value>保留高清画质，适合打印或正式提交。文件体积减少约 30%。</value>
+  </data>
+  <data name="PdfCompressModeStandardTitle.Text" xml:space="preserve">
+    <value>标准压缩（推荐）</value>
+  </data>
+  <data name="PdfCompressModeStandardDesc.Text" xml:space="preserve">
+    <value>平衡清晰度与大小，适合日常分享。体积缩减 50% 以上。</value>
+  </data>
+  <data name="PdfCompressModeDeepTitle.Text" xml:space="preserve">
+    <value>深度压缩</value>
+  </data>
+  <data name="PdfCompressModeDeepDesc.Text" xml:space="preserve">
+    <value>牺牲部分图片质量换取极小体积，适合微信传输或邮箱附件。</value>
+  </data>
+  <data name="PdfCompressModeCustomTitle.Text" xml:space="preserve">
+    <value>自定义目标大小</value>
+  </data>
+  <data name="PdfCompressModeCustomDesc.Text" xml:space="preserve">
+    <value>输入指定数值，自动调整参数达成目标（如压缩到 5MB 以内）。</value>
+  </data>
+  <data name="PdfCompressModeStandard.Content" xml:space="preserve">
+    <value>标准压缩（推荐）</value>
+  </data>
+  <data name="PdfCompressModeLight.Content" xml:space="preserve">
+    <value>轻度压缩</value>
+  </data>
+  <data name="PdfCompressModeDeep.Content" xml:space="preserve">
+    <value>深度压缩</value>
+  </data>
+  <data name="PdfCompressModeCustom.Content" xml:space="preserve">
+    <value>自定义目标大小</value>
+  </data>
+  <data name="PdfCompressCustomUnit.Text" xml:space="preserve">
+    <value>MB</value>
+  </data>
+
+  <!-- Output Settings -->
+  <data name="PdfCompressOutputHeader.Text" xml:space="preserve">
+    <value>输出设置</value>
+  </data>
+  <data name="PdfCompressOutputSameFolder.Content" xml:space="preserve">
+    <value>原文件所在文件夹</value>
+  </data>
+  <data name="PdfCompressOutputSelectFolder.Content" xml:space="preserve">
+    <value>选择输出文件夹</value>
+  </data>
+
+  <!-- Compression Statistics -->
+  <data name="PdfCompressStatsHeader.Text" xml:space="preserve">
+    <value>压缩统计</value>
+  </data>
+  <data name="PdfCompressOriginalSizeLabel.Text" xml:space="preserve">
+    <value>原始大小</value>
+  </data>
+  <data name="PdfCompressSavedSpaceLabel.Text" xml:space="preserve">
+    <value>节省空间</value>
+  </data>
+
+  <!-- Action Button -->
+  <data name="PdfCompressStart.Content" xml:space="preserve">
+    <value>开始压缩</value>
+  </data>
+
+  <!-- Code strings -->
+  <data name="Code_PdfCompress_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Code_PdfCompress_StatsFmt" xml:space="preserve">
+    <value>{0} 个文件 · {1} 页 · {2}</value>
+  </data>
+  <data name="Code_PdfCompress_CannotReadPageCount" xml:space="preserve">
+    <value>无法读取页数</value>
+  </data>
+  <data name="Code_PdfCompress_CannotReadFileSize" xml:space="preserve">
+    <value>无法读取文件大小</value>
+  </data>
+  <data name="Code_PdfCompressItem_CannotRead" xml:space="preserve">
+    <value>无法读取文件</value>
+  </data>
+  <data name="Code_PdfCompressItem_Reading" xml:space="preserve">
+    <value>读取中...</value>
+  </data>
+  <data name="Code_PdfCompressItem_Processing" xml:space="preserve">
+    <value>压缩中...</value>
+  </data>
+  <data name="Code_PdfCompressItem_ReadyFmt" xml:space="preserve">
+    <value>{0} 页 · {1}</value>
+  </data>
+  <data name="Code_PdfCompressItem_CompletedFmt" xml:space="preserve">
+    <value>{0} → {1}（节省 {2}）</value>
+  </data>
+  <data name="Code_PdfCompress_NoValidFiles" xml:space="preserve">
+    <value>没有有效的文件可压缩</value>
+  </data>
+  <data name="Code_PdfCompress_Starting" xml:space="preserve">
+    <value>开始压缩 {0} 个文件...</value>
+  </data>
+  <data name="Code_PdfCompress_ProcessingFmt" xml:space="preserve">
+    <value>正在压缩 {0}/{1}：{2}</value>
+  </data>
+  <data name="Code_PdfCompress_CompletedFmt" xml:space="preserve">
+    <value>完成！已压缩 {0}/{1} 个文件。节省 {2}</value>
+  </data>
+  <data name="Code_PdfCompress_Cancelled" xml:space="preserve">
+    <value>压缩已取消</value>
+  </data>
+  <data name="Code_PdfCompress_ErrorFmt" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="Code_PdfCompress_UnknownError" xml:space="preserve">
+    <value>未知错误</value>
+  </data>
+  <data name="Code_PdfCompress_DragDropCaption" xml:space="preserve">
+    <value>拖放 PDF 文件到此处</value>
+  </data>
+
+  <!-- History Filter -->
+  <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
+    <value>PDF 压缩</value>
+  </data>
+  <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
+    <value>无法重新加载 PDF 压缩任务。</value>
+  </data>
 </root>

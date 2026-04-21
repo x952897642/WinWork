@@ -8,5 +8,6 @@ public static class ToolIds
     public const string PdfMerge = "pdf.merge";
     public const string PdfSplit = "pdf.split";
     public const string PdfToImage = "pdf.to-image";
+    public const string PdfCompress = "pdf.compress";
     public const string BgRemoval = "ai.bg-removal";
 }
