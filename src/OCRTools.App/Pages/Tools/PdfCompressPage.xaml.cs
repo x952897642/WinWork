@@ -22,6 +22,7 @@ public sealed partial class PdfCompressPage : Page
     private readonly PdfCompressService _compressService = new();
     private bool _isCompressing;
     private CancellationTokenSource? _cancellationTokenSource;
+    private string? _outputFolder; // 用户选择的输出文件夹
 
     public PdfCompressPage()
     {
@@ -137,6 +138,30 @@ public sealed partial class PdfCompressPage : Page
         CustomSizePanel.Visibility = Visibility.Collapsed;
     }
 
+    private void SelectFolderRadio_Checked(object sender, RoutedEventArgs e)
+    {
+        SelectFolderPanel.Visibility = Visibility.Visible;
+    }
+
+    private void SelectFolderRadio_Unchecked(object sender, RoutedEventArgs e)
+    {
+        SelectFolderPanel.Visibility = Visibility.Collapsed;
+    }
+
+    private async void BrowseOutputFolderButton_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new FolderPicker();
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindowInstance));
+        picker.FileTypeFilter.Add("*");
+
+        var folder = await picker.PickSingleFolderAsync();
+        if (folder != null)
+        {
+            _outputFolder = folder.Path;
+            OutputFolderTextBox.Text = _outputFolder;
+        }
+    }
+
     private (PdfCompressMode Mode, long? TargetSize) GetCompressSettings()
     {
         if (LightModeRadio.IsChecked == true) return (PdfCompressMode.Light, null);
@@ -161,9 +186,24 @@ public sealed partial class PdfCompressPage : Page
             return;
         }
 
-        // 使用第一个文件所在文件夹作为输出文件夹
-        var firstFile = validItems.First().FilePath;
-        var outputFolder = Path.GetDirectoryName(firstFile)!;
+        // 确定输出文件夹
+        string outputFolder;
+        if (SelectFolderRadio.IsChecked == true)
+        {
+            // 用户选择了自定义文件夹
+            if (string.IsNullOrEmpty(_outputFolder))
+            {
+                StatusInfoTextBlock.Text = "请先选择输出文件夹";
+                return;
+            }
+            outputFolder = _outputFolder;
+        }
+        else
+        {
+            // 使用第一个文件所在文件夹
+            var firstFile = validItems.First().FilePath;
+            outputFolder = Path.GetDirectoryName(firstFile)!;
+        }
 
         // 获取压缩模式和自定义目标大小
         var (mode, targetSize) = GetCompressSettings();

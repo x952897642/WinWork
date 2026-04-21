@@ -2228,6 +2228,9 @@
   <data name="PdfCompressOutputSelectFolder.Content" xml:space="preserve">
     <value>选择输出文件夹</value>
   </data>
+  <data name="PdfCompressBrowseFolderButton.Content" xml:space="preserve">
+    <value>浏览...</value>
+  </data>
 
   <!-- Compression Statistics -->
   <data name="PdfCompressStatsHeader.Text" xml:space="preserve">

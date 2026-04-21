@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using PDFiumCore;
+using PdfSharp.Drawing;
 using PdfSharp.Pdf;
-using PdfSharp.Pdf.Filters;
 using PdfSharp.Pdf.IO;
 
 namespace OCRTools_App.Services;
@@ -97,17 +100,6 @@ public sealed class PdfCompressService
                 cancellationToken.ThrowIfCancellationRequested();
                 progress?.Report(0);
 
-                // 打开源文档
-                using var inputDoc = PdfReader.Open(inputPath, PdfDocumentOpenMode.Import);
-                using var outputDoc = new PdfDocument();
-
-                // 复制文档信息
-                if (inputDoc.Info.Title != null) outputDoc.Info.Title = inputDoc.Info.Title;
-                if (inputDoc.Info.Author != null) outputDoc.Info.Author = inputDoc.Info.Author;
-                if (inputDoc.Info.Subject != null) outputDoc.Info.Subject = inputDoc.Info.Subject;
-                if (inputDoc.Info.Keywords != null) outputDoc.Info.Keywords = inputDoc.Info.Keywords;
-                if (inputDoc.Info.Creator != null) outputDoc.Info.Creator = inputDoc.Info.Creator;
-
                 // 根据压缩模式确定目标质量
                 int targetDpi = mode switch
                 {
@@ -127,90 +119,42 @@ public sealed class PdfCompressService
                     _ => 70
                 };
 
-                progress?.Report(10);
+                // 执行压缩
+                var result = CompressWithPdfium(inputPath, outputPath, targetDpi, imageQuality, progress, cancellationToken);
 
-                // 复制所有页面并压缩图片
-                for (int i = 0; i < inputDoc.PageCount; i++)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    var page = inputDoc.Pages[i];
-                    var newPage = outputDoc.AddPage(page);
-
-                    // 压缩页面中的图片
-                    CompressImagesOnPage(newPage, targetDpi, imageQuality);
-
-                    // 报告进度
-                    var pageProgress = 10 + (i + 1) * 80 / inputDoc.PageCount;
-                    progress?.Report(pageProgress);
-                }
-
-                // 如果是指定目标大小模式，进行迭代优化
+                // 如果是指定目标大小模式且未达到目标，进行迭代优化
                 if (mode == PdfCompressMode.Custom && customTargetSizeBytes.HasValue)
                 {
-                    var currentSize = EstimateSize(outputDoc);
-                    if (currentSize > customTargetSizeBytes.Value)
+                    var finalSize = new FileInfo(outputPath).Length;
+                    if (finalSize > customTargetSizeBytes.Value && result.Success)
                     {
                         // 需要进一步压缩，降低质量参数
                         imageQuality = 50;
                         targetDpi = 72;
 
-                        // 重新创建文档
-                        outputDoc.Close();
+                        File.Delete(outputPath);
+                        result = CompressWithPdfium(inputPath, outputPath, targetDpi, imageQuality, progress, cancellationToken);
 
-                        using var inputDoc2 = PdfReader.Open(inputPath, PdfDocumentOpenMode.Import);
-                        using var outputDoc2 = new PdfDocument();
-
-                        for (int i = 0; i < inputDoc2.PageCount; i++)
+                        finalSize = new FileInfo(outputPath).Length;
+                        if (finalSize > customTargetSizeBytes.Value)
                         {
-                            cancellationToken.ThrowIfCancellationRequested();
-                            var page = inputDoc2.Pages[i];
-                            var newPage = outputDoc2.AddPage(page);
-                            CompressImagesOnPage(newPage, targetDpi, imageQuality);
-                        }
-
-                        // 如果还是太大，尝试更激进的压缩
-                        var newSize = EstimateSize(outputDoc2);
-                        if (newSize > customTargetSizeBytes.Value)
-                        {
+                            // 更激进的压缩
+                            File.Delete(outputPath);
                             imageQuality = 30;
                             targetDpi = 50;
-
-                            outputDoc2.Close();
-
-                            using var inputDoc3 = PdfReader.Open(inputPath, PdfDocumentOpenMode.Import);
-                            using var outputDoc3 = new PdfDocument();
-
-                            for (int i = 0; i < inputDoc3.PageCount; i++)
-                            {
-                                cancellationToken.ThrowIfCancellationRequested();
-                                var page = inputDoc3.Pages[i];
-                                var newPage = outputDoc3.AddPage(page);
-                                CompressImagesOnPage(newPage, targetDpi, imageQuality);
-                            }
-
-                            outputDoc3.Save(outputPath);
-                            progress?.Report(100);
-
-                            var finalSize = new FileInfo(outputPath).Length;
-                            return (true, finalSize, null);
-                        }
-                        else
-                        {
-                            outputDoc2.Save(outputPath);
-                            progress?.Report(100);
-
-                            var finalSize = new FileInfo(outputPath).Length;
-                            return (true, finalSize, null);
+                            result = CompressWithPdfium(inputPath, outputPath, targetDpi, imageQuality, progress, cancellationToken);
                         }
                     }
                 }
 
-                outputDoc.Save(outputPath);
-                progress?.Report(100);
+                if (result.Success)
+                {
+                    var finalSize = new FileInfo(outputPath).Length;
+                    progress?.Report(100);
+                    return (true, finalSize, null);
+                }
 
-                var size = new FileInfo(outputPath).Length;
-                return (true, size, null);
+                return result;
             }
             catch (OperationCanceledException)
             {
@@ -223,84 +167,228 @@ public sealed class PdfCompressService
         }, cancellationToken);
     }
 
-    /// <summary>压缩页面上的图片。</summary>
-    private void CompressImagesOnPage(PdfPage page, int targetDpi, int quality)
-    {
-        var resources = page.Elements.GetDictionary("/Resources");
-        if (resources == null) return;
-
-        var xObject = resources.Elements.GetDictionary("/XObject");
-        if (xObject == null) return;
-
-        var names = xObject.Elements.KeyNames.ToList();
-        foreach (var name in names)
-        {
-            var item = xObject.Elements[name];
-            if (item is PdfDictionary dictionary)
-            {
-                if (dictionary.Elements.GetString("/Subtype") == "/Image")
-                {
-                    CompressImage(dictionary, targetDpi, quality);
-                }
-            }
-        }
-    }
-
-    /// <summary>压缩单个图片。</summary>
-    private void CompressImage(PdfDictionary image, int targetDpi, int quality)
+    /// <summary>使用 PDFium 渲染页面并重新编码为压缩后的 PDF。</summary>
+    private (bool Success, long CompressedSize, string? Error) CompressWithPdfium(
+        string inputPath,
+        string outputPath,
+        int targetDpi,
+        int imageQuality,
+        IProgress<double>? progress = null,
+        CancellationToken cancellationToken = default)
     {
         try
         {
-            // 获取图片类型
-            var filter = image.Elements.GetArray("/Filter");
-            if (filter == null)
+            EnsureInitialized();
+
+            // 使用 PDFium 打开文档
+            var doc = fpdfview.FPDF_LoadDocument(inputPath, null);
+            if (doc == null)
+                return (false, 0, "Failed to load PDF document");
+
+            try
             {
-                var filterObj = image.Elements["/Filter"];
-                if (filterObj is PdfArray filterArray)
+                int pageCount = fpdfview.FPDF_GetPageCount(doc);
+                if (pageCount <= 0)
+                    return (false, 0, "PDF has no pages");
+
+                using var outputDoc = new PdfDocument();
+
+                progress?.Report(5);
+
+                for (int i = 0; i < pageCount; i++)
                 {
-                    filter = filterArray;
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    var page = fpdfview.FPDF_LoadPage(doc, i);
+                    if (page == null) continue;
+
+                    try
+                    {
+                        // 获取页面原始尺寸（点）
+                        double pageWidth = fpdfview.FPDF_GetPageWidthF(page);
+                        double pageHeight = fpdfview.FPDF_GetPageHeightF(page);
+
+                        // 计算渲染尺寸（像素）
+                        float scale = targetDpi / 72f; // PDF 默认 72 DPI
+                        int renderWidth = (int)Math.Max(1, pageWidth * scale);
+                        int renderHeight = (int)Math.Max(1, pageHeight * scale);
+
+                        // 渲染页面为位图
+                        using var bitmap = RenderPageToBitmap(page, renderWidth, renderHeight);
+                        if (bitmap == null) continue;
+
+                        // 将位图压缩为 JPEG
+                        using var jpegStream = CompressBitmapToJpeg(bitmap, imageQuality);
+                        if (jpegStream == null) continue;
+
+                        // 创建新 PDF 页面
+                        var pdfPage = outputDoc.AddPage();
+                        pdfPage.Width = XUnit.FromPoint(pageWidth);
+                        pdfPage.Height = XUnit.FromPoint(pageHeight);
+
+                        // 将 JPEG 绘制到页面
+                        DrawJpegOnPage(pdfPage, jpegStream);
+                    }
+                    finally
+                    {
+                        fpdfview.FPDF_ClosePage(page);
+                    }
+
+                    // 报告进度
+                    var pageProgress = 5 + (i + 1) * 90 / pageCount;
+                    progress?.Report(pageProgress);
+                }
+
+                // 保存输出文档
+                outputDoc.Save(outputPath);
+
+                var finalSize = new FileInfo(outputPath).Length;
+                return (true, finalSize, null);
+            }
+            finally
+            {
+                fpdfview.FPDF_CloseDocument(doc);
+            }
+        }
+        catch (Exception ex)
+        {
+            return (false, 0, ex.Message);
+        }
+    }
+
+    /// <summary>将 PDF 页面渲染为 System.Drawing.Bitmap。</summary>
+    private Bitmap? RenderPageToBitmap(FpdfPageT page, int width, int height)
+    {
+        try
+        {
+            // 创建 PDFium 位图（BGRA 格式），填充白色背景
+            var bitmapHandle = fpdfview.FPDFBitmapCreateEx(
+                width,
+                height,
+                (int)FPDFBitmapFormat.BGRA,
+                IntPtr.Zero,
+                0);
+
+            if (bitmapHandle == null) return null;
+
+            try
+            {
+                fpdfview.FPDFBitmapFillRect(bitmapHandle, 0, 0, width, height, (uint)Color.White.ToArgb());
+
+                // 构造缩放矩阵（pt → px）
+                float scale = width / (float)fpdfview.FPDF_GetPageWidthF(page);
+                using var matrix = new FS_MATRIX_();
+                using var clipping = new FS_RECTF_();
+
+                matrix.A = scale;
+                matrix.B = 0;
+                matrix.C = 0;
+                matrix.D = scale;
+                matrix.E = 0;
+                matrix.F = 0;
+
+                clipping.Left = 0;
+                clipping.Right = width;
+                clipping.Bottom = 0;
+                clipping.Top = height;
+
+                // 渲染页面到缓冲区
+                fpdfview.FPDF_RenderPageBitmapWithMatrix(
+                    bitmapHandle,
+                    page,
+                    matrix,
+                    clipping,
+                    (int)RenderFlags.RenderAnnotations);
+
+                // 获取位图缓冲区指针
+                var bufferPtr = fpdfview.FPDFBitmapGetBuffer(bitmapHandle);
+                if (bufferPtr == IntPtr.Zero) return null;
+
+                // 计算 stride
+                int stride = fpdfview.FPDFBitmapGetStride(bitmapHandle);
+                int byteCount = stride * height;
+
+                // 复制像素数据
+                byte[] pixels = new byte[byteCount];
+                Marshal.Copy(bufferPtr, pixels, 0, byteCount);
+
+                // 创建 System.Drawing.Bitmap
+                var handle = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+                try
+                {
+                    return new Bitmap(width, height, stride, PixelFormat.Format32bppArgb, handle.AddrOfPinnedObject());
+                }
+                finally
+                {
+                    handle.Free();
                 }
             }
-
-            // 只对特定类型的图片进行压缩
-            var width = image.Elements.GetInteger("/Width");
-            var height = image.Elements.GetInteger("/Height");
-            if (width <= 0 || height <= 0) return;
-
-            // 计算目标尺寸
-            int targetWidth = Math.Max(1, width * targetDpi / 150);
-            int targetHeight = Math.Max(1, height * targetDpi / 150);
-
-            // 如果图片已经很小，不需要处理
-            if (width <= targetWidth && height <= targetHeight) return;
-
-            // 尝试降低图片质量（对于 DCTDecode/JPEG）
-            if (filter != null)
+            finally
             {
-                var filters = filter.Elements.Select(f => f.ToString()).ToList();
-                if (filters.Contains("/DCTDecode"))
-                {
-                    // JPEG 图片，尝试降低质量
-                    // 注意：PdfSharp 不支持直接重新编码 JPEG，这里我们只是标记可以进一步优化
-                }
+                fpdfview.FPDFBitmapDestroy(bitmapHandle);
             }
-
-            // 对于非常大的图片，更新其参数以减小显示尺寸
-            // 实际的重新采样需要更复杂的处理，这里我们依赖于 PDF 渲染器的缩放
         }
         catch
         {
-            // 压缩失败不影响整体流程
+            return null;
         }
     }
 
-    /// <summary>估算文档大小（粗略估计）。</summary>
-    private long EstimateSize(PdfDocument doc)
+    /// <summary>将位图压缩为 JPEG 并返回内存流。</summary>
+    private MemoryStream? CompressBitmapToJpeg(Bitmap bitmap, int quality)
     {
-        using var ms = new MemoryStream();
-        doc.Save(ms, false);
-        return ms.Length;
+        try
+        {
+            var stream = new MemoryStream();
+
+            // 设置 JPEG 编码参数
+            var encoderParams = new EncoderParameters(1);
+            encoderParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, quality);
+
+            // 获取 JPEG 编码器
+            var jpegCodec = ImageCodecInfo.GetImageEncoders()
+                .FirstOrDefault(c => c.FormatID == ImageFormat.Jpeg.Guid);
+
+            if (jpegCodec == null)
+            {
+                // 回退到默认保存
+                bitmap.Save(stream, ImageFormat.Jpeg);
+            }
+            else
+            {
+                bitmap.Save(stream, jpegCodec, encoderParams);
+            }
+
+            stream.Position = 0;
+            return stream;
+        }
+        catch
+        {
+            return null;
+        }
     }
+
+    /// <summary>将 JPEG 流绘制到 PDF 页面。</summary>
+    private void DrawJpegOnPage(PdfPage page, MemoryStream jpegStream)
+    {
+        try
+        {
+            using var xGraphics = XGraphics.FromPdfPage(page);
+
+            // 从流创建 XImage
+            var xImage = XImage.FromStream(jpegStream);
+
+            // 绘制图像填充整个页面
+            var rect = new XRect(0, 0, page.Width.Point, page.Height.Point);
+            xGraphics.DrawImage(xImage, rect);
+        }
+        catch
+        {
+            // 绘制失败不影响整体流程
+        }
+    }
+
+    // 旧的压缩方法已移除，现在使用 PDFium 渲染方式实现真正的压缩
 
     /// <summary>批量压缩 PDF 文件。</summary>
     public async Task<List<(string FilePath, bool Success, long CompressedSize, string? Error)>> BatchCompressAsync(

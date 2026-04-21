@@ -243,7 +243,28 @@
                             <RadioButton
                                 x:Name="SelectFolderRadio"
                                 x:Uid="PdfCompressOutputSelectFolder"
-                                GroupName="OutputMode" />
+                                GroupName="OutputMode"
+                                Checked="SelectFolderRadio_Checked"
+                                Unchecked="SelectFolderRadio_Unchecked" />
+
+                            <!-- 选择文件夹区域（选择自定义文件夹时显示） -->
+                            <StackPanel
+                                x:Name="SelectFolderPanel"
+                                Spacing="4"
+                                Visibility="Collapsed"
+                                Margin="28,0,0,0">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBox
+                                        x:Name="OutputFolderTextBox"
+                                        IsReadOnly="true"
+                                        PlaceholderText="选择输出文件夹"
+                                        Width="160" />
+                                    <Button
+                                        x:Name="BrowseOutputFolderButton"
+                                        x:Uid="PdfCompressBrowseFolderButton"
+                                        Click="BrowseOutputFolderButton_Click" />
+                                </StackPanel>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 
