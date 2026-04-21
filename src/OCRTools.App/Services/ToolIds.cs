@@ -9,5 +9,6 @@ public static class ToolIds
     public const string PdfSplit = "pdf.split";
     public const string PdfToImage = "pdf.to-image";
     public const string PdfCompress = "pdf.compress";
+    public const string ImageToPdf = "pdf.from-image";
     public const string BgRemoval = "ai.bg-removal";
 }

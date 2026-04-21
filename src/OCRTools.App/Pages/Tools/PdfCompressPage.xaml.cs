@@ -7,6 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Data.Ocr;
 using OCRTools_App.Models;
 using OCRTools_App.Services;
 using Windows.ApplicationModel.DataTransfer;
@@ -35,6 +37,15 @@ public sealed partial class PdfCompressPage : Page
         ItemList.DragOver += ItemList_DragOver;
 
         UpdateStats();
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        if (e.Parameter is HistoryBatchRestoreArgs hb)
+        {
+            _ = RestoreFromHistoryAsync(hb.OperationId);
+        }
     }
 
     private void UpdateStats()
@@ -262,6 +273,13 @@ public sealed partial class PdfCompressPage : Page
             var totalSaved = validItems.Where(i => i.IsCompleted).Sum(i => i.OriginalSize - i.CompressedSize);
 
             StatusInfoTextBlock.Text = AppResources.Format("Code_PdfCompress_CompletedFmt", completedCount, validItems.Count, FormatFileSize(totalSaved));
+
+            // 记录历史
+            if (AppSettings.Current.HistoryEnabled && completedCount > 0)
+            {
+                var (modehty, targetSizehty) = GetCompressSettings();
+                await PdfCompressHistoryRecorder.TryRecordAsync(validItems, modehty, targetSizehty);
+            }
         }
         catch (OperationCanceledException)
         {
@@ -365,5 +383,81 @@ public sealed partial class PdfCompressPage : Page
         {
             // 忽略访问失败的文件夹
         }
+    }
+
+    private async Task RestoreFromHistoryAsync(string operationId)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null) return;
+
+        OcrOperationDetail? detail;
+        try
+        {
+            detail = await repo.GetOperationWithFilesAsync(operationId);
+        }
+        catch
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
+            return;
+        }
+
+        if (detail is null)
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
+            return;
+        }
+
+        int skipped = 0;
+        foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
+        {
+            var abs = PickExistingAbsolutePath(f);
+            if (abs is null)
+            {
+                skipped++;
+                continue;
+            }
+
+            var pageCount = _compressService.TryGetPageCount(abs);
+            var fileSize = _compressService.GetFileSize(abs);
+
+            string? errorMessage = null;
+            if (pageCount < 0)
+            {
+                errorMessage = AppResources.Get("Code_PdfCompress_CannotReadPageCount");
+            }
+            else if (fileSize <= 0)
+            {
+                errorMessage = AppResources.Get("Code_PdfCompress_CannotReadFileSize");
+            }
+
+            _items.Add(new PdfCompressItem(abs, fileSize, pageCount, errorMessage));
+        }
+
+        if (_items.Count == 0)
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_AllFilesNotFound");
+        }
+        else if (skipped > 0)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfMerge_SomeFilesNotFound", skipped);
+        }
+
+        UpdateStats();
+    }
+
+    private static string? PickExistingAbsolutePath(OcrOperationFileRow f)
+    {
+        if (!string.IsNullOrEmpty(f.SourceStoredRelativePath))
+        {
+            var abs = AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath);
+            if (File.Exists(abs)) return abs;
+        }
+
+        if (!string.IsNullOrEmpty(f.SourceOriginalPath) && File.Exists(f.SourceOriginalPath))
+        {
+            return f.SourceOriginalPath;
+        }
+
+        return null;
     }
 }

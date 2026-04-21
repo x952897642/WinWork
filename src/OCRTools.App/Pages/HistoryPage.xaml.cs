@@ -299,6 +299,93 @@ public sealed partial class HistoryPage : Page
             return;
         }
 
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.PdfSplit, StringComparison.Ordinal))
+        {
+            bool canRestore = _currentDetail.Files.Any(f =>
+                (!string.IsNullOrEmpty(f.SourceStoredRelativePath) &&
+                 File.Exists(AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath)))
+                ||
+                (!string.IsNullOrEmpty(f.SourceOriginalPath) &&
+                 File.Exists(f.SourceOriginalPath)));
+
+            if (!canRestore)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = "源文件不存在，无法重新打开此操作",
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
+                    XamlRoot = XamlRoot!,
+                };
+                await dialog.ShowAsyncTask();
+                return;
+            }
+
+            Frame.Navigate(typeof(PdfSplitPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.PdfCompress, StringComparison.Ordinal))
+        {
+            bool canRestore = _currentDetail.Files.Any(f =>
+                (!string.IsNullOrEmpty(f.SourceStoredRelativePath) &&
+                 File.Exists(AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath)))
+                ||
+                (!string.IsNullOrEmpty(f.SourceOriginalPath) &&
+                 File.Exists(f.SourceOriginalPath)));
+
+            if (!canRestore)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = "源文件不存在，无法重新打开此操作",
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
+                    XamlRoot = XamlRoot!,
+                };
+                await dialog.ShowAsyncTask();
+                return;
+            }
+
+            Frame.Navigate(typeof(PdfCompressPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.ImageToPdf, StringComparison.Ordinal))
+        {
+            bool canRestore = _currentDetail.Files.Any(f =>
+                (!string.IsNullOrEmpty(f.SourceStoredRelativePath) &&
+                 File.Exists(AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath)))
+                ||
+                (!string.IsNullOrEmpty(f.SourceOriginalPath) &&
+                 File.Exists(f.SourceOriginalPath)));
+
+            if (!canRestore)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = "源文件不存在，无法重新打开此操作",
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
+                    XamlRoot = XamlRoot!,
+                };
+                await dialog.ShowAsyncTask();
+                return;
+            }
+
+            Frame.Navigate(typeof(ImageToPdfPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
         string? fileId = null;
         if (FileListView.SelectedItem is HistoryFileViewModel sel)
         {
