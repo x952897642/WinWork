@@ -1703,11 +1703,197 @@
   <data name="Tool_pdf_merge_Desc" xml:space="preserve">
     <value>批量选择多个 PDF 文件，拖拽调整顺序后一键合并为单个 PDF。</value>
   </data>
+  <data name="Tool_pdf_split_Name" xml:space="preserve">
+    <value>PDF 拆分</value>
+  </data>
+  <data name="Tool_pdf_split_Desc" xml:space="preserve">
+    <value>多种拆分模式：按页码范围、固定页数、书签结构或文件大小拆分 PDF。</value>
+  </data>
   <data name="Tool_pdf_to_image_Name" xml:space="preserve">
     <value>PDF 转图片</value>
   </data>
   <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
     <value>批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。</value>
+  </data>
+  <!-- PDF Split Page UI -->
+  <data name="PdfSplitTitle.Text" xml:space="preserve">
+    <value>PDF 拆分</value>
+  </data>
+  <data name="PdfSplitSubtitle.Text" xml:space="preserve">
+    <value>多种拆分模式，满足不同场景：按页码范围、固定页数、书签结构或文件大小拆分。</value>
+  </data>
+  <data name="PdfSplitAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PdfSplitClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="PdfSplitFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PdfSplitPlaceholder.Text" xml:space="preserve">
+    <value>点击「添加文件」选择 PDF 文件</value>
+  </data>
+  <data name="PdfSplitRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <!-- PDF Split Mode Selection -->
+  <data name="PdfSplitModeHeader.Text" xml:space="preserve">
+    <value>拆分模式</value>
+  </data>
+  <data name="PdfSplitModePageRange.Content" xml:space="preserve">
+    <value>按页码范围</value>
+  </data>
+  <data name="PdfSplitModeFixedCount.Content" xml:space="preserve">
+    <value>按固定页数</value>
+  </data>
+  <data name="PdfSplitModeBookmark.Content" xml:space="preserve">
+    <value>按书签/目录</value>
+  </data>
+  <data name="PdfSplitModeFileSize.Content" xml:space="preserve">
+    <value>按文件大小</value>
+  </data>
+  <!-- Page Range Settings -->
+  <data name="PdfSplitPageRangeHeader.Text" xml:space="preserve">
+    <value>页码范围设置</value>
+  </data>
+  <data name="PdfSplitPageRangeInput.Header" xml:space="preserve">
+    <value>页码范围</value>
+  </data>
+  <data name="PdfSplitPageRangeInput.PlaceholderText" xml:space="preserve">
+    <value>如：1-5,8,10-12</value>
+  </data>
+  <data name="PdfSplitPageRangeHint.Text" xml:space="preserve">
+    <value>输入页码范围，使用逗号分隔多个范围，短横线表示范围。例如：1-5,8,10-12 表示第1-5页、第8页、第10-12页。</value>
+  </data>
+  <!-- Fixed Count Settings -->
+  <data name="PdfSplitFixedCountHeader.Text" xml:space="preserve">
+    <value>固定页数设置</value>
+  </data>
+  <data name="PdfSplitFixedCountInput.Header" xml:space="preserve">
+    <value>每文件页数</value>
+  </data>
+  <data name="PdfSplitFixedCountHint.Text" xml:space="preserve">
+    <value>设置每个输出文件包含的页数。例如：每10页生成一个文件，适合批量处理长文档。</value>
+  </data>
+  <!-- Bookmark Settings -->
+  <data name="PdfSplitBookmarkHeader.Text" xml:space="preserve">
+    <value>书签拆分设置</value>
+  </data>
+  <data name="PdfSplitRefreshBookmarks.Content" xml:space="preserve">
+    <value>刷新书签列表</value>
+  </data>
+  <data name="PdfSplitBookmarkHint.Text" xml:space="preserve">
+    <value>按 PDF 中的书签/目录结构自动拆分，每个书签创建一个文件。适合学术或项目文档管理。</value>
+  </data>
+  <!-- File Size Settings -->
+  <data name="PdfSplitFileSizeHeader.Text" xml:space="preserve">
+    <value>文件大小设置</value>
+  </data>
+  <data name="PdfSplitFileSizeInput.Header" xml:space="preserve">
+    <value>最大文件大小 (MB)</value>
+  </data>
+  <data name="PdfSplitFileSizeHint.Text" xml:space="preserve">
+    <value>设置每个输出文件的最大大小（MB）。系统会自动估算合适的页数范围，便于上传或传输。</value>
+  </data>
+  <!-- Output Settings -->
+  <data name="PdfSplitOutputHeader.Text" xml:space="preserve">
+    <value>输出设置</value>
+  </data>
+  <data name="PdfSplitOutputFolder.Header" xml:space="preserve">
+    <value>输出文件夹</value>
+  </data>
+  <data name="PdfSplitBrowseOutput.Content" xml:space="preserve">
+    <value>浏览...</value>
+  </data>
+  <data name="PdfSplitFileNameTemplate.Header" xml:space="preserve">
+    <value>文件名模板</value>
+  </data>
+  <data name="PdfSplitTemplateHint.Text" xml:space="preserve">
+    <value>使用 {index} 表示序号，{bookmark} 表示书签名称（书签模式下）。</value>
+  </data>
+  <!-- Action Buttons -->
+  <data name="PdfSplitStart.Content" xml:space="preserve">
+    <value>开始拆分</value>
+  </data>
+  <!-- Code Resources -->
+  <data name="Code_PdfSplit_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Code_PdfSplit_StatsFmt" xml:space="preserve">
+    <value>共 {0} 个文件，{1} 页</value>
+  </data>
+  <data name="Code_PdfSplit_CannotReadPageCount" xml:space="preserve">
+    <value>无法读取页数</value>
+  </data>
+  <data name="Code_PdfSplitItem_PagesFmt" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Code_PdfSplitItem_CannotRead" xml:space="preserve">
+    <value>无法读取</value>
+  </data>
+  <data name="Code_PdfSplitItem_Reading" xml:space="preserve">
+    <value>读取中…</value>
+  </data>
+  <data name="Code_PdfSplit_SelectFileFirst" xml:space="preserve">
+    <value>请先选择一个文件</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidRange" xml:space="preserve">
+    <value>无效的页码范围</value>
+  </data>
+  <data name="Code_PdfSplit_RangePreview" xml:space="preserve">
+    <value>将生成 {0} 个文件：{1}</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidPageCount" xml:space="preserve">
+    <value>无效的页数</value>
+  </data>
+  <data name="Code_PdfSplit_FixedCountPreview" xml:space="preserve">
+    <value>将生成约 {0} 个文件，每文件 {1} 页</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidFileSize" xml:space="preserve">
+    <value>无效的文件大小</value>
+  </data>
+  <data name="Code_PdfSplit_FileSizePreview" xml:space="preserve">
+    <value>最大 {0}MB/文件，预计生成约 {1} 个文件</value>
+  </data>
+  <data name="Code_PdfSplit_LoadingBookmarks" xml:space="preserve">
+    <value>正在加载书签...</value>
+  </data>
+  <data name="Code_PdfSplit_NoBookmarks" xml:space="preserve">
+    <value>此 PDF 没有书签</value>
+  </data>
+  <data name="Code_PdfSplit_BookmarkCount" xml:space="preserve">
+    <value>共 {0} 个书签</value>
+  </data>
+  <data name="Code_PdfSplit_ClickRefreshBookmarks" xml:space="preserve">
+    <value>点击「刷新书签列表」加载书签</value>
+  </data>
+  <data name="Code_PdfSplit_SelectFileAndOutput" xml:space="preserve">
+    <value>请选择文件并设置输出文件夹</value>
+  </data>
+  <data name="Code_PdfSplit_Splitting" xml:space="preserve">
+    <value>正在拆分...</value>
+  </data>
+  <data name="Code_PdfSplit_SplittingProgress" xml:space="preserve">
+    <value>正在拆分... ({0})</value>
+  </data>
+  <data name="Code_PdfSplit_SplitSuccess" xml:space="preserve">
+    <value>拆分完成，生成 {0} 个文件，保存至：{1}</value>
+  </data>
+  <data name="Code_PdfSplit_SplitPartial" xml:space="preserve">
+    <value>部分成功：{0} 个成功，{1} 个失败</value>
+  </data>
+  <data name="Code_PdfSplit_SplitFailed" xml:space="preserve">
+    <value>拆分失败：{0}</value>
+  </data>
+  <data name="Code_PdfSplit_Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="HistoryFilterToolPdfSplit.Content" xml:space="preserve">
+    <value>PDF 拆分</value>
+  </data>
+  <data name="History_CannotReopenPdfSplitBody.Text" xml:space="preserve">
+    <value>无法重新加载 PDF 拆分任务。</value>
   </data>
   <data name="SettingsAiSafetyHeader.Text" xml:space="preserve">
     <value>AI 安全</value>

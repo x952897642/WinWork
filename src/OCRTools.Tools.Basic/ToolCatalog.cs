@@ -61,12 +61,21 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "pdf.split",
+            DisplayName: "PDF 拆分",
+            Description: "多种拆分模式：按页码范围、固定页数、书签结构或文件大小拆分 PDF。",
+            CategoryId: "pdf",
+            IconGlyph: "\uE8A1",
+            Order: 1
+        );
+
+        yield return new ToolDefinition(
             Id: "pdf.to-image",
             DisplayName: "PDF 转图片",
             Description: "批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。",
             CategoryId: "pdf",
             IconGlyph: "\uEB9F",
-            Order: 1
+            Order: 2
         );
     }
 }

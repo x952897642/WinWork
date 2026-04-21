@@ -1703,11 +1703,197 @@
   <data name="Tool_pdf_merge_Desc" xml:space="preserve">
     <value>Select multiple PDFs, reorder, and merge into a single PDF.</value>
   </data>
+  <data name="Tool_pdf_split_Name" xml:space="preserve">
+    <value>PDF split</value>
+  </data>
+  <data name="Tool_pdf_split_Desc" xml:space="preserve">
+    <value>Multiple split modes: by page range, fixed page count, bookmarks, or file size.</value>
+  </data>
   <data name="Tool_pdf_to_image_Name" xml:space="preserve">
     <value>PDF to images</value>
   </data>
   <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
     <value>Convert PDFs to images with JPG/PNG/BMP and custom resolution.</value>
+  </data>
+  <!-- PDF Split Page UI -->
+  <data name="PdfSplitTitle.Text" xml:space="preserve">
+    <value>PDF Split</value>
+  </data>
+  <data name="PdfSplitSubtitle.Text" xml:space="preserve">
+    <value>Multiple split modes for different scenarios: by page range, fixed count, bookmarks, or file size.</value>
+  </data>
+  <data name="PdfSplitAddFiles.Content" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="PdfSplitClearAll.Content" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="PdfSplitFileListHeader.Text" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="PdfSplitPlaceholder.Text" xml:space="preserve">
+    <value>Click "Add files" to select PDF files</value>
+  </data>
+  <data name="PdfSplitRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <!-- PDF Split Mode Selection -->
+  <data name="PdfSplitModeHeader.Text" xml:space="preserve">
+    <value>Split mode</value>
+  </data>
+  <data name="PdfSplitModePageRange.Content" xml:space="preserve">
+    <value>By page range</value>
+  </data>
+  <data name="PdfSplitModeFixedCount.Content" xml:space="preserve">
+    <value>By fixed page count</value>
+  </data>
+  <data name="PdfSplitModeBookmark.Content" xml:space="preserve">
+    <value>By bookmarks</value>
+  </data>
+  <data name="PdfSplitModeFileSize.Content" xml:space="preserve">
+    <value>By file size</value>
+  </data>
+  <!-- Page Range Settings -->
+  <data name="PdfSplitPageRangeHeader.Text" xml:space="preserve">
+    <value>Page range settings</value>
+  </data>
+  <data name="PdfSplitPageRangeInput.Header" xml:space="preserve">
+    <value>Page range</value>
+  </data>
+  <data name="PdfSplitPageRangeInput.PlaceholderText" xml:space="preserve">
+    <value>e.g., 1-5,8,10-12</value>
+  </data>
+  <data name="PdfSplitPageRangeHint.Text" xml:space="preserve">
+    <value>Enter page ranges separated by commas. Use hyphens for ranges. Example: 1-5,8,10-12 means pages 1-5, page 8, and pages 10-12.</value>
+  </data>
+  <!-- Fixed Count Settings -->
+  <data name="PdfSplitFixedCountHeader.Text" xml:space="preserve">
+    <value>Fixed page count settings</value>
+  </data>
+  <data name="PdfSplitFixedCountInput.Header" xml:space="preserve">
+    <value>Pages per file</value>
+  </data>
+  <data name="PdfSplitFixedCountHint.Text" xml:space="preserve">
+    <value>Set the number of pages per output file. Example: 10 pages per file, ideal for processing long documents.</value>
+  </data>
+  <!-- Bookmark Settings -->
+  <data name="PdfSplitBookmarkHeader.Text" xml:space="preserve">
+    <value>Bookmark split settings</value>
+  </data>
+  <data name="PdfSplitRefreshBookmarks.Content" xml:space="preserve">
+    <value>Refresh bookmarks</value>
+  </data>
+  <data name="PdfSplitBookmarkHint.Text" xml:space="preserve">
+    <value>Auto-split by PDF bookmarks/outline structure. Each bookmark creates one file. Great for academic or project document management.</value>
+  </data>
+  <!-- File Size Settings -->
+  <data name="PdfSplitFileSizeHeader.Text" xml:space="preserve">
+    <value>File size settings</value>
+  </data>
+  <data name="PdfSplitFileSizeInput.Header" xml:space="preserve">
+    <value>Max file size (MB)</value>
+  </data>
+  <data name="PdfSplitFileSizeHint.Text" xml:space="preserve">
+    <value>Set the maximum size per output file (MB). The system will estimate appropriate page ranges for easy upload or transfer.</value>
+  </data>
+  <!-- Output Settings -->
+  <data name="PdfSplitOutputHeader.Text" xml:space="preserve">
+    <value>Output settings</value>
+  </data>
+  <data name="PdfSplitOutputFolder.Header" xml:space="preserve">
+    <value>Output folder</value>
+  </data>
+  <data name="PdfSplitBrowseOutput.Content" xml:space="preserve">
+    <value>Browse...</value>
+  </data>
+  <data name="PdfSplitFileNameTemplate.Header" xml:space="preserve">
+    <value>Filename template</value>
+  </data>
+  <data name="PdfSplitTemplateHint.Text" xml:space="preserve">
+    <value>Use {index} for sequence number, {bookmark} for bookmark name (in bookmark mode).</value>
+  </data>
+  <!-- Action Buttons -->
+  <data name="PdfSplitStart.Content" xml:space="preserve">
+    <value>Start splitting</value>
+  </data>
+  <!-- Code Resources -->
+  <data name="Code_PdfSplit_FileListHeader" xml:space="preserve">
+    <value>File list</value>
+  </data>
+  <data name="Code_PdfSplit_StatsFmt" xml:space="preserve">
+    <value>{0} files, {1} pages</value>
+  </data>
+  <data name="Code_PdfSplit_CannotReadPageCount" xml:space="preserve">
+    <value>Cannot read page count</value>
+  </data>
+  <data name="Code_PdfSplitItem_PagesFmt" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Code_PdfSplitItem_CannotRead" xml:space="preserve">
+    <value>Unreadable</value>
+  </data>
+  <data name="Code_PdfSplitItem_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="Code_PdfSplit_SelectFileFirst" xml:space="preserve">
+    <value>Please select a file first</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidRange" xml:space="preserve">
+    <value>Invalid page range</value>
+  </data>
+  <data name="Code_PdfSplit_RangePreview" xml:space="preserve">
+    <value>Will generate {0} files: {1}</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidPageCount" xml:space="preserve">
+    <value>Invalid page count</value>
+  </data>
+  <data name="Code_PdfSplit_FixedCountPreview" xml:space="preserve">
+    <value>Will generate about {0} files, {1} pages each</value>
+  </data>
+  <data name="Code_PdfSplit_InvalidFileSize" xml:space="preserve">
+    <value>Invalid file size</value>
+  </data>
+  <data name="Code_PdfSplit_FileSizePreview" xml:space="preserve">
+    <value>Max {0}MB/file, estimated {1} files</value>
+  </data>
+  <data name="Code_PdfSplit_LoadingBookmarks" xml:space="preserve">
+    <value>Loading bookmarks...</value>
+  </data>
+  <data name="Code_PdfSplit_NoBookmarks" xml:space="preserve">
+    <value>No bookmarks in this PDF</value>
+  </data>
+  <data name="Code_PdfSplit_BookmarkCount" xml:space="preserve">
+    <value>{0} bookmarks found</value>
+  </data>
+  <data name="Code_PdfSplit_ClickRefreshBookmarks" xml:space="preserve">
+    <value>Click "Refresh bookmarks" to load</value>
+  </data>
+  <data name="Code_PdfSplit_SelectFileAndOutput" xml:space="preserve">
+    <value>Please select a file and set output folder</value>
+  </data>
+  <data name="Code_PdfSplit_Splitting" xml:space="preserve">
+    <value>Splitting...</value>
+  </data>
+  <data name="Code_PdfSplit_SplittingProgress" xml:space="preserve">
+    <value>Splitting... ({0})</value>
+  </data>
+  <data name="Code_PdfSplit_SplitSuccess" xml:space="preserve">
+    <value>Split complete: {0} files saved to {1}</value>
+  </data>
+  <data name="Code_PdfSplit_SplitPartial" xml:space="preserve">
+    <value>Partial success: {0} succeeded, {1} failed</value>
+  </data>
+  <data name="Code_PdfSplit_SplitFailed" xml:space="preserve">
+    <value>Split failed: {0}</value>
+  </data>
+  <data name="Code_PdfSplit_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="HistoryFilterToolPdfSplit.Content" xml:space="preserve">
+    <value>PDF split</value>
+  </data>
+  <data name="History_CannotReopenPdfSplitBody.Text" xml:space="preserve">
+    <value>Cannot reload PDF split task.</value>
   </data>
   <data name="SettingsAiSafetyHeader.Text" xml:space="preserve">
     <value>AI Safety</value>
