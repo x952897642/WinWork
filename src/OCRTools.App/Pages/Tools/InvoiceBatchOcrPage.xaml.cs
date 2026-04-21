@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
+using OCRTools.Ai;
 using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
@@ -34,6 +35,15 @@ public sealed partial class InvoiceBatchOcrPage : Page
     private (uint Width, uint Height)? _currentTemplateImageSize;
     private string _lastProviderSettingsId = string.Empty;
     private string _lastProviderDisplayName = string.Empty;
+    private bool _isOcrReady = true;
+
+    private string CurrentOcrEngineModelId => GetOcrEngineModelId();
+
+    private string GetOcrEngineModelId()
+    {
+        var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+        return providerId == OcrProviderId.UmiOcr ? "umi-ocr-paddle" : null;
+    }
 
     public InvoiceBatchOcrPage()
     {
@@ -41,7 +51,48 @@ public sealed partial class InvoiceBatchOcrPage : Page
         ItemList.ItemsSource = _items;
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
         PreviewHost.SizeChanged += (_, _) => RedrawRois();
+        Loaded += InvoiceBatchOcrPage_Loaded;
         _ = LoadTemplatesAsync();
+    }
+
+    private async void InvoiceBatchOcrPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        // 初始化OCR引擎门禁
+        OcrEngineGate.RequiredModelId = CurrentOcrEngineModelId;
+        await OcrEngineGate.RefreshAsync();
+
+        // 检查OCR组件就绪状态并缓存
+        _isOcrReady = await CheckOcrReadyAsync();
+
+        // 根据模型就绪状态设置初始按钮状态
+        UpdateStartButtonState();
+    }
+
+    /// <summary>检查OCR组件是否就绪</summary>
+    private async Task<bool> CheckOcrReadyAsync()
+    {
+        var modelId = CurrentOcrEngineModelId;
+        if (string.IsNullOrWhiteSpace(modelId))
+        {
+            // 微软OCR不需要下载，直接可用
+            return true;
+        }
+
+        // umi-ocr需要检查模型是否就绪
+        var mgr = AiServices.Models;
+        if (mgr is not null)
+        {
+            var readiness = await mgr.GetReadinessAsync(modelId, CancellationToken.None);
+            return readiness.Kind == ModelReadinessKind.Ready;
+        }
+
+        return false;
+    }
+
+    /// <summary>更新开始识别按钮状态（基于缓存的OCR就绪状态）</summary>
+    private void UpdateStartButtonState()
+    {
+        StartButton.IsEnabled = _isOcrReady && _items.Count > 0 && !_running;
     }
 
     protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
@@ -179,7 +230,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
     private void SetRunningState(bool running)
     {
         _running = running;
-        StartButton.IsEnabled = !running && _items.Count > 0;
+        UpdateStartButtonState();
         CancelButton.IsEnabled = running;
         AddFilesButton.IsEnabled = !running;
         RemoveSelectedButton.IsEnabled = !running;
@@ -217,7 +268,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
             }
 
             StatusTextBlock.Text = AppResources.Format("Code_Batch_AddedN", files.Count);
-            StartButton.IsEnabled = _items.Count > 0 && !_running;
+            UpdateStartButtonState();
             UpdateExportButtonState();
         }
         catch (Exception ex)
@@ -333,7 +384,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
             _items.Remove(it);
         }
 
-        StartButton.IsEnabled = _items.Count > 0 && !_running;
+        UpdateStartButtonState();
         UpdateExportButtonState();
     }
 
@@ -348,7 +399,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         PreviewImage.Source = null;
         RoiCanvas.Children.Clear();
         FieldList.ItemsSource = null;
-        StartButton.IsEnabled = false;
+        UpdateStartButtonState();
         UpdateExportButtonState();
     }
 

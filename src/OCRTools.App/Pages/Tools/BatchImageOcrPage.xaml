@@ -6,6 +6,7 @@
     xmlns:converters="using:OCRTools_App.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:models="using:OCRTools_App.Models"
+    xmlns:controls="using:OCRTools_App.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Background="{StaticResource CanvasBackgroundBrush}"
     mc:Ignorable="d">
@@ -14,25 +15,43 @@
         <converters:BatchSeverityToBrushConverter x:Key="SeverityBrushConverter" />
     </Page.Resources>
 
-    <ScrollViewer
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        HorizontalScrollBarVisibility="Disabled"
-        VerticalScrollBarVisibility="Auto">
-        <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
-            <StackPanel Spacing="4">
-                <TextBlock x:Uid="BatchOcrTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="批量 OCR" />
-                <TextBlock
-                    x:Uid="BatchOcrDescription"
-                    FontSize="13"
-                    Opacity="0.55"
-                    Text="多图识别后合并导出 Word，低置信内容在列表与文档中标示。若已在「单图 OCR」开启图片预处理，批量将自动使用相同选项。" />
-            </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-            <Border Style="{StaticResource AppCardStyle}">
-                <StackPanel Spacing="10">
-                    <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+        <!-- 页头 -->
+        <StackPanel Grid.Row="0" Padding="{StaticResource PagePadding}" Spacing="4">
+            <TextBlock x:Uid="BatchOcrTitle" Style="{ThemeResource TitleTextBlockStyle}" Text="批量 OCR" />
+            <TextBlock
+                x:Uid="BatchOcrDescription"
+                FontSize="13"
+                Opacity="0.55"
+                Text="多图识别后合并导出 Word，低置信内容在列表与文档中标示。若已在「单图 OCR」开启图片预处理，批量将自动使用相同选项。" />
+        </StackPanel>
+
+        <!-- OCR引擎下载门控 -->
+        <controls:ModelRequirementHost
+            x:Name="OcrEngineGate"
+            Grid.Row="1"
+            Margin="20,0,20,8"
+            Visibility="Visible" />
+
+        <!-- 主内容区 -->
+        <ScrollViewer
+            Grid.Row="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
+
+                <Border Style="{StaticResource AppCardStyle}">
+                    <StackPanel Spacing="10">
+                        <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
                             <Button
                                 x:Name="AddImagesButton"
                                 x:Uid="BatchOcrAddImages"
@@ -52,11 +71,6 @@
                                 Click="ClearAllButton_Click"
                                 Content="清空" />
                             <AppBarSeparator Margin="4,0" />
-                            <TextBlock x:Uid="BatchOcrEngineLabel" VerticalAlignment="Center" Opacity="0.7" Text="引擎" />
-                            <ComboBox
-                                x:Name="OcrProviderComboBox"
-                                Width="180"
-                                MinHeight="32" />
                             <Button
                                 x:Name="StartBatchButton"
                                 x:Uid="BatchOcrStart"
@@ -221,11 +235,13 @@
                 </Border>
             </Grid>
 
-            <TextBlock
-                x:Name="StatusInfoTextBlock"
-                FontSize="12"
-                Opacity="0.65"
-                Text="" />
-        </StackPanel>
-    </ScrollViewer>
+                <TextBlock
+                    x:Name="StatusInfoTextBlock"
+                    FontSize="12"
+                    Opacity="0.65"
+                    Text="" />
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
 </Page>

@@ -99,7 +99,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="AppPackages\" />
+    <Compile Remove="AppPackages\**" />
+    <EmbeddedResource Remove="AppPackages\**" />
+    <None Remove="AppPackages\**" />
+    <Page Remove="AppPackages\**" />
   </ItemGroup>
 
   <!--
@@ -110,6 +113,9 @@
   <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
+  <ItemGroup>
+    <PRIResource Remove="AppPackages\**" />
+  </ItemGroup>
 
   <!-- Publish settings (trimming/R2R) should live in pubxml when publishing, not during build. -->
 </Project>

@@ -6,22 +6,41 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:OCRTools_App.Models"
+    xmlns:controls="using:OCRTools_App.Controls"
     Background="{StaticResource CanvasBackgroundBrush}"
     mc:Ignorable="d">
 
-    <ScrollViewer
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        HorizontalScrollBarVisibility="Disabled"
-        VerticalScrollBarVisibility="Auto">
-        <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
-            <StackPanel Spacing="4">
-                <TextBlock x:Uid="InvoiceBatchTitle" Style="{ThemeResource TitleTextBlockStyle}" />
-                <TextBlock
-                    x:Uid="InvoiceBatchSubtitle"
-                    FontSize="13"
-                    Opacity="0.55" />
-            </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头 -->
+        <StackPanel Grid.Row="0" Padding="{StaticResource PagePadding}" Spacing="4">
+            <TextBlock x:Uid="InvoiceBatchTitle" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock
+                x:Uid="InvoiceBatchSubtitle"
+                FontSize="13"
+                Opacity="0.55" />
+        </StackPanel>
+
+        <!-- OCR引擎下载门控 -->
+        <controls:ModelRequirementHost
+            x:Name="OcrEngineGate"
+            Grid.Row="1"
+            Margin="20,0,20,8"
+            Visibility="Visible" />
+
+        <!-- 主内容区 -->
+        <ScrollViewer
+            Grid.Row="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
 
             <Border Style="{StaticResource AppCardStyle}">
                 <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
@@ -198,7 +217,9 @@
                     </Grid>
                 </Border>
             </Grid>
-        </StackPanel>
-    </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
 </Page>
 

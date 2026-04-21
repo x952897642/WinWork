@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Xaml.Media.Imaging;
+using OCRTools.Ai;
 using OCRTools.Data.Ocr;
 using OCRTools.ImageSmartPreprocess;
 using OCRTools.OcrProviders;
@@ -27,12 +28,51 @@ public sealed partial class BatchImageOcrPage : Page
     private CancellationTokenSource? _runCts;
     private bool _batchRunning;
 
+    private string CurrentOcrEngineModelId => GetOcrEngineModelId();
+
+    private string GetOcrEngineModelId()
+    {
+        var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+        return providerId == OcrProviderId.UmiOcr ? "umi-ocr-paddle" : null;
+    }
+
     public BatchImageOcrPage()
     {
         InitializeComponent();
         ItemList.ItemsSource = _items;
-        OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
         _items.CollectionChanged += (_, _) => UpdateExportButtonState();
+        Loaded += BatchImageOcrPage_Loaded;
+    }
+
+    private async void BatchImageOcrPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        // 初始化OCR引擎门禁
+        OcrEngineGate.RequiredModelId = CurrentOcrEngineModelId;
+        await OcrEngineGate.RefreshAsync();
+
+        // 根据模型就绪状态启用/禁用开始识别按钮
+        await UpdateStartButtonStateAsync();
+    }
+
+    private async Task UpdateStartButtonStateAsync()
+    {
+        var modelId = CurrentOcrEngineModelId;
+        if (string.IsNullOrWhiteSpace(modelId))
+        {
+            // 微软OCR不需要下载，直接启用
+            return;
+        }
+
+        // umi-ocr需要检查模型是否就绪
+        var mgr = AiServices.Models;
+        if (mgr is not null)
+        {
+            var readiness = await mgr.GetReadinessAsync(modelId, CancellationToken.None);
+            if (readiness.Kind != ModelReadinessKind.Ready)
+            {
+                StartBatchButton.IsEnabled = false;
+            }
+        }
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -98,7 +138,7 @@ public sealed partial class BatchImageOcrPage : Page
         }
 
         _items.Clear();
-        OcrProviderUiHelper.SelectProviderBySettingsId(OcrProviderComboBox, detail.Operation.ProviderId);
+        // 使用历史记录中的引擎ID
         var pid = OcrProviderIds.Parse(detail.Operation.ProviderId);
         var loaded = 0;
         foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
@@ -265,7 +305,24 @@ public sealed partial class BatchImageOcrPage : Page
             return;
         }
 
-        var providerIdEnum = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
+        var providerIdEnum = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+
+        // 检查umi-ocr模型是否就绪
+        if (providerIdEnum == OcrProviderId.UmiOcr)
+        {
+            var mgr = AiServices.Models;
+            if (mgr is not null)
+            {
+                var readiness = await mgr.GetReadinessAsync("umi-ocr-paddle", CancellationToken.None);
+                if (readiness.Kind != ModelReadinessKind.Ready)
+                {
+                    StatusInfoTextBlock.Text = AppResources.Get("Code_ImageOcr_ModelNotReady");
+                    await OcrEngineGate.RefreshAsync();
+                    return;
+                }
+            }
+        }
+
         if (!App.OcrProviders.TryGet(providerIdEnum, out var provider))
         {
             StatusInfoTextBlock.Text = AppResources.Get("Code_ImageOcr_ProviderNotRegistered");
@@ -285,7 +342,6 @@ public sealed partial class BatchImageOcrPage : Page
         ClearAllButton.IsEnabled = false;
         RemoveSelectedButton.IsEnabled = false;
         ExportWordButton.IsEnabled = false;
-        OcrProviderComboBox.IsEnabled = false;
 
         var dq = DispatcherQueue;
         var sem = new SemaphoreSlim(2);
@@ -311,7 +367,6 @@ public sealed partial class BatchImageOcrPage : Page
             AddImagesButton.IsEnabled = true;
             ClearAllButton.IsEnabled = true;
             RemoveSelectedButton.IsEnabled = true;
-            OcrProviderComboBox.IsEnabled = true;
             UpdateExportButtonState();
 
             if (AppSettings.Current.HistoryEnabled && pendingForHistory.Count > 0 && XamlRoot is not null)

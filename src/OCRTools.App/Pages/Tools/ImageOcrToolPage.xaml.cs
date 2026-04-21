@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
+using OCRTools.Ai;
 using OCRTools.Ai.Invoice;
 using OCRTools.Ai.Table;
 using OCRTools.Data.Ocr;
@@ -19,6 +20,7 @@ using OCRTools_App.Services;
 using OCRTools_App.Windows;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -77,6 +79,14 @@ public sealed partial class ImageOcrToolPage : Page
     private int _lastLayoutImageWidth;
     private int _lastLayoutImageHeight;
 
+    private string CurrentOcrEngineModelId => GetOcrEngineModelId();
+
+    private string GetOcrEngineModelId()
+    {
+        var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+        return providerId == OcrProviderId.UmiOcr ? "umi-ocr-paddle" : null;
+    }
+
     public ImageOcrToolPage()
     {
         InitializeComponent();
@@ -84,7 +94,6 @@ public sealed partial class ImageOcrToolPage : Page
         LoadPreprocessUiFromSettings();
         ResultTextFormatComboBox.SelectedIndex = 0;
         ApplyResultFormatPlaceholder();
-        InitializeOcrProviders();
         PreviewGrid.SizeChanged += PreviewGrid_SizeChanged;
         PreviewGrid.PointerWheelChanged += PreviewGrid_PointerWheelChanged;
         PreviewZoomRoot.SizeChanged += (_, _) => ApplyPreviewZoom();
@@ -152,8 +161,7 @@ public sealed partial class ImageOcrToolPage : Page
             _loadedSourcePath = null;
             await LoadImageFromBytesAsync(bytes, file.DisplayName);
 
-            OcrProviderUiHelper.SelectProviderBySettingsId(OcrProviderComboBox, detail.Operation.ProviderId);
-
+            // 使用历史记录中的引擎ID，如果需要使用默认引擎则不修改历史记录
             var pid = OcrProviderIds.Parse(detail.Operation.ProviderId);
             var result = OcrPersistMapper.FromResultJson(file.ResultJson, pid);
             _lastOcrPlainSnapshot = result.Text ?? string.Empty;
@@ -201,9 +209,16 @@ public sealed partial class ImageOcrToolPage : Page
         });
     }
 
-    private void ImageOcrToolPage_Loaded(object sender, RoutedEventArgs e)
+    private async void ImageOcrToolPage_Loaded(object sender, RoutedEventArgs e)
     {
         ApplyLocalizedToolTips();
+
+        // 初始化OCR引擎门禁
+        OcrEngineGate.RequiredModelId = CurrentOcrEngineModelId;
+        await OcrEngineGate.RefreshAsync();
+
+        // 根据模型就绪状态启用/禁用识别按钮
+        await UpdateRunOcrButtonStateAsync();
 
         if (!ScreenshotHotkeyService.PendingCaptureAfterNavigate)
         {
@@ -212,6 +227,32 @@ public sealed partial class ImageOcrToolPage : Page
 
         ScreenshotHotkeyService.PendingCaptureAfterNavigate = false;
         RequestScreenshotCapture();
+    }
+
+    /// <summary>检查OCR组件是否可以运行（微软OCR直接可用，umi-ocr需要模型就绪）</summary>
+    private async Task<bool> CanRunOcrAsync()
+    {
+        var modelId = CurrentOcrEngineModelId;
+        if (string.IsNullOrWhiteSpace(modelId))
+        {
+            // 微软OCR不需要下载，直接可用
+            return true;
+        }
+
+        // umi-ocr需要检查模型是否就绪
+        var mgr = AiServices.Models;
+        if (mgr is not null)
+        {
+            var readiness = await mgr.GetReadinessAsync(modelId, CancellationToken.None);
+            return readiness.Kind == ModelReadinessKind.Ready;
+        }
+
+        return false;
+    }
+
+    private async Task UpdateRunOcrButtonStateAsync()
+    {
+        RunOcrButton.IsEnabled = await CanRunOcrAsync();
     }
 
     private void ApplyLocalizedToolTips()
@@ -340,7 +381,6 @@ public sealed partial class ImageOcrToolPage : Page
         DisplayRecognitionResults(_lastOcrLines, _lastTextAngle);
     }
 
-    private void InitializeOcrProviders() => OcrProviderUiHelper.FillOcrProviderComboBox(OcrProviderComboBox);
 
     private void BuildOcrPreprocessSectionUi()
     {
@@ -797,7 +837,8 @@ public sealed partial class ImageOcrToolPage : Page
             InvoiceStructureHintText.Visibility = Visibility.Collapsed;
             _overlayEditableTexts.Clear();
             ResultTextBox.Text = string.Empty;
-            RunOcrButton.IsEnabled = true;
+            // 启用识别按钮（如果OCR组件就绪）
+            RunOcrButton.IsEnabled = await CanRunOcrAsync();
             RecognitionInfo.Text = AppResources.Format("Code_Format_LoadedHint", displayNameForStatus);
         }
         catch (Exception ex)
@@ -828,7 +869,26 @@ public sealed partial class ImageOcrToolPage : Page
             LoadingOverlay.Visibility = Visibility.Visible;
             RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_Recognizing");
 
-            var ocrProviderId = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox);
+            var ocrProviderId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
+
+            // 检查umi-ocr模型是否就绪
+            if (ocrProviderId == OcrProviderId.UmiOcr)
+            {
+                var mgr = AiServices.Models;
+                if (mgr is not null)
+                {
+                    var readiness = await mgr.GetReadinessAsync("umi-ocr-paddle", CancellationToken.None);
+                    if (readiness.Kind != ModelReadinessKind.Ready)
+                    {
+                        RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ModelNotReady");
+                        await OcrEngineGate.RefreshAsync();
+                        RunOcrButton.IsEnabled = true;
+                        LoadingOverlay.Visibility = Visibility.Collapsed;
+                        return;
+                    }
+                }
+            }
+
             if (!App.OcrProviders.TryGet(ocrProviderId, out var provider))
             {
                 RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ProviderNotRegistered");
@@ -1277,7 +1337,7 @@ public sealed partial class ImageOcrToolPage : Page
         }
         finally
         {
-            var can = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
+            var can = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId) == OcrProviderId.UmiOcr
                 && _lastOcrLines is { Count: > 0 };
             InvoiceStructureButton.IsEnabled = can;
             TableStructureButton.IsEnabled = can;
@@ -1333,7 +1393,7 @@ public sealed partial class ImageOcrToolPage : Page
         }
         finally
         {
-            var can = OcrProviderUiHelper.GetSelectedProviderId(OcrProviderComboBox) == OcrProviderId.UmiOcr
+            var can = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId) == OcrProviderId.UmiOcr
                 && _lastOcrLines is { Count: > 0 };
             InvoiceStructureButton.IsEnabled = can;
             TableStructureButton.IsEnabled = can;

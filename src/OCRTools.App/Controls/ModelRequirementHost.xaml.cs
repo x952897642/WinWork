@@ -82,6 +82,13 @@ public sealed partial class ModelRequirementHost : UserControl
         var id = RequiredModelId;
         if (mgr is null || string.IsNullOrWhiteSpace(id))
         {
+            // 如果不需要模型（id为null），直接显示就绪内容（隐藏门禁）
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                ShowReady();
+                return;
+            }
+            // 否则是模型管理器不可用，显示错误
             ShowGate(AppResources.Get("Code_ModelReq_AiNotReadyTitle"), AppResources.Get("Code_ModelReq_AiNotReadyDetail"));
             GateErrorBar.IsOpen = true;
             GateErrorBar.Message = AppResources.Get("Code_ModelReq_ModelManagerUnavailable");
