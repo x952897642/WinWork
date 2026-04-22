@@ -16,24 +16,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Assets\ai-models\smoke.onnx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <Link>Assets\ai-models\smoke.onnx</Link>
-      <PackagePath>Assets\ai-models\</PackagePath>
-    </Content>
-    <Content Include="Assets\ai-models\layout_cdla.onnx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <Link>Assets\ai-models\layout_cdla.onnx</Link>
-      <PackagePath>Assets\ai-models\</PackagePath>
-    </Content>
-    <Content Include="Assets\ai-models\pp_slanet_mobile_v2.onnx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <Link>Assets\ai-models\pp_slanet_mobile_v2.onnx</Link>
-      <PackagePath>Assets\ai-models\</PackagePath>
-    </Content>
     <Content Include="Assets\ThirdPartyNotices.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

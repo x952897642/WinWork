@@ -2331,4 +2331,61 @@
   <data name="Code_BgReplacement_FailedFmt" xml:space="preserve">
     <value>Failed to apply background: {0}</value>
   </data>
+  <data name="Code_Enhancement_Applying" xml:space="preserve">
+    <value>Enhancing image...</value>
+  </data>
+  <data name="Code_Enhancement_Applied" xml:space="preserve">
+    <value>Enhancement applied</value>
+  </data>
+  <data name="Code_Enhancement_FailedFmt" xml:space="preserve">
+    <value>Enhancement failed: {0}</value>
+  </data>
+  <data name="Code_Enhancement_AiModelNotReady" xml:space="preserve">
+    <value>AI super-resolution model is not ready. Please download and install it first.</value>
+  </data>
+  <data name="Code_Enhancement_ModeAutoShort" xml:space="preserve">
+    <value>Auto enhance</value>
+  </data>
+  <data name="EnhancementPanelHeader.Text" xml:space="preserve">
+    <value>Image Enhancement</value>
+  </data>
+  <data name="EnhancementModeTitle.Text" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="EnhancementModeNone.Content" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="EnhancementModeAuto.Content" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="EnhancementModeManual.Content" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="EnhancementModeAi.Content" xml:space="preserve">
+    <value>AI Super-Res</value>
+  </data>
+  <data name="EnhancementAiInfoTitle.Text" xml:space="preserve">
+    <value>AI Super-Resolution (2x upscale)</value>
+  </data>
+  <data name="EnhancementAiInfoDesc.Text" xml:space="preserve">
+    <value>Uses RealESRGAN to upscale the image 2x with denoising and detail enhancement. Requires ~17MB model download.</value>
+  </data>
+  <data name="EnhancementBrightness.Text" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="EnhancementContrast.Text" xml:space="preserve">
+    <value>Contrast</value>
+  </data>
+  <data name="EnhancementSaturation.Text" xml:space="preserve">
+    <value>Saturation</value>
+  </data>
+  <data name="EnhancementSharpness.Text" xml:space="preserve">
+    <value>Sharpness</value>
+  </data>
+  <data name="EnhancementReset.Content" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="EnhancementApply.Content" xml:space="preserve">
+    <value>Apply Enhancement</value>
+  </data>
 </root>

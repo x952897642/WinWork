@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using OCRTools.Ai;
 using OCRTools.Ai.BgRemoval;
+using OCRTools.Ai.Enhancement;
 using OCRTools.Ai.Layout;
 using OCRTools.Ai.Table;
 
@@ -28,6 +29,9 @@ public static class AiServices
 
     private static BiRefNetRunner? _biRefNetRunner;
     private static string? _biRefNetResolvedPath;
+
+    private static RealEsrganRunner? _esrganRunner;
+    private static string? _esrganResolvedPath;
 
     public static void Initialize()
     {
@@ -67,6 +71,7 @@ public static class AiServices
         InvalidateSlanetRunner();
         InvalidateU2NetRunner();
         InvalidateBiRefNetRunner();
+        InvalidateEsrganRunner();
 
         try
         {
@@ -100,6 +105,7 @@ public static class AiServices
         InvalidateSlanetRunner();
         InvalidateU2NetRunner();
         InvalidateBiRefNetRunner();
+        InvalidateEsrganRunner();
     }
 
     public static PpLayoutCdlaRunner GetOrCreateLayoutCdlaRunner()
@@ -226,6 +232,31 @@ public static class AiServices
         try { _biRefNetRunner?.Dispose(); } catch { }
         _biRefNetRunner = null;
         _biRefNetResolvedPath = null;
+    }
+
+    public static RealEsrganRunner GetOrCreateEsrganRunner()
+    {
+        if (Models is null)
+            throw new InvalidOperationException("ModelManager 未初始化。");
+
+        var path = Models.GetResolvedModelPath("realesrgan-x2plus");
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            throw new FileNotFoundException("未找到 realesrgan-x2plus 模型文件，请先下载安装。");
+
+        if (_esrganRunner is not null && string.Equals(_esrganResolvedPath, path, StringComparison.OrdinalIgnoreCase))
+            return _esrganRunner;
+
+        InvalidateEsrganRunner();
+        _esrganResolvedPath = path;
+        _esrganRunner = new RealEsrganRunner(path, AppSettings.Current.AiExecutionPreference);
+        return _esrganRunner;
+    }
+
+    public static void InvalidateEsrganRunner()
+    {
+        try { _esrganRunner?.Dispose(); } catch { }
+        _esrganRunner = null;
+        _esrganResolvedPath = null;
     }
 
     /// <summary>

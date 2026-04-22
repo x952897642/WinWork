@@ -2331,4 +2331,61 @@
   <data name="Code_BgReplacement_FailedFmt" xml:space="preserve">
     <value>应用背景失败：{0}</value>
   </data>
+  <data name="Code_Enhancement_Applying" xml:space="preserve">
+    <value>正在增强图像...</value>
+  </data>
+  <data name="Code_Enhancement_Applied" xml:space="preserve">
+    <value>图像增强完成</value>
+  </data>
+  <data name="Code_Enhancement_FailedFmt" xml:space="preserve">
+    <value>图像增强失败：{0}</value>
+  </data>
+  <data name="Code_Enhancement_AiModelNotReady" xml:space="preserve">
+    <value>AI 超分模型未就绪，请先下载安装模型</value>
+  </data>
+  <data name="Code_Enhancement_ModeAutoShort" xml:space="preserve">
+    <value>自动优化</value>
+  </data>
+  <data name="EnhancementPanelHeader.Text" xml:space="preserve">
+    <value>图像增强</value>
+  </data>
+  <data name="EnhancementModeTitle.Text" xml:space="preserve">
+    <value>增强模式</value>
+  </data>
+  <data name="EnhancementModeNone.Content" xml:space="preserve">
+    <value>不增强</value>
+  </data>
+  <data name="EnhancementModeAuto.Content" xml:space="preserve">
+    <value>自动优化</value>
+  </data>
+  <data name="EnhancementModeManual.Content" xml:space="preserve">
+    <value>手动调节</value>
+  </data>
+  <data name="EnhancementModeAi.Content" xml:space="preserve">
+    <value>AI 超分</value>
+  </data>
+  <data name="EnhancementAiInfoTitle.Text" xml:space="preserve">
+    <value>AI 超分辨率（2x 放大）</value>
+  </data>
+  <data name="EnhancementAiInfoDesc.Text" xml:space="preserve">
+    <value>使用 RealESRGAN 模型将图像放大 2 倍，同时去噪增强细节。需下载约 17MB 模型。</value>
+  </data>
+  <data name="EnhancementBrightness.Text" xml:space="preserve">
+    <value>亮度</value>
+  </data>
+  <data name="EnhancementContrast.Text" xml:space="preserve">
+    <value>对比度</value>
+  </data>
+  <data name="EnhancementSaturation.Text" xml:space="preserve">
+    <value>饱和度</value>
+  </data>
+  <data name="EnhancementSharpness.Text" xml:space="preserve">
+    <value>锐化</value>
+  </data>
+  <data name="EnhancementReset.Content" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="EnhancementApply.Content" xml:space="preserve">
+    <value>应用增强</value>
+  </data>
 </root>

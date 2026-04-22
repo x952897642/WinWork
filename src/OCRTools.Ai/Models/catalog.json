@@ -96,14 +96,14 @@
       "source": {
         "kind": "remote",
         "installKind": "direct",
-        "url": "https://github.com/x947542112/ToolsModels/releases/download/imgset/model.onnx"
+        "url": "https://github.com/x952897642/ToolsModels/releases/download/birefnet-lite/model.onnx"
       },
       "files": [
         {
           "relativePath": "birefnet-lite.onnx",
           "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
           "sizeBytes": 224005088,
-          "url": "https://github.com/x947542112/ToolsModels/releases/download/imgset/model.onnx"
+          "url": "https://github.com/x952897642/ToolsModels/releases/download/birefnet-lite/model.onnx"
         }
       ]
     },
@@ -123,6 +123,27 @@
           "relativePath": "u2netp.onnx",
           "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
           "sizeBytes": 4574861
+        }
+      ]
+    },
+    {
+      "id": "realesrgan-x2plus",
+      "displayName": "AI 图像超分辨率增强 2x【AI Super-Resolution x2】",
+      "version": "1.0.0",
+      "featureTags": [ "enhancement", "super-resolution", "realesrgan" ],
+      "runtime": "onnx",
+      "primaryFileRelativePath": "realesrgan-x2plus.onnx",
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://github.com/x952897642/ToolsModels/releases/download/x2plus/realesrgan-x2plus.onnx"
+      },
+      "files": [
+        {
+          "relativePath": "realesrgan-x2plus.onnx",
+          "sha256": "",
+          "sizeBytes": 32000000,
+          "url": "https://github.com/x952897642/ToolsModels/releases/download/x2plus/realesrgan-x2plus.onnx"
         }
       ]
     }

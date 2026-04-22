@@ -27,7 +27,7 @@
                 FontSize="13"
                 Opacity="0.55"
                 Text="本地离线抠图，无需注册，无需联网，结果保存为透明 PNG。" />
-            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Visibility="Collapsed">
                 <TextBlock
                     x:Name="BgRemoveInferenceSummaryText"
                     FontSize="12"
@@ -185,6 +185,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
                 <!-- 预览区 -->
@@ -238,6 +239,13 @@
                         x:Name="BgReplacementPanel"
                         BackgroundOptionsChanged="OnBackgroundOptionsChanged"
                         ApplyRequested="OnApplyBackgroundRequested" />
+                </Border>
+
+                <!-- 图像增强面板 -->
+                <Border Grid.Row="2" Style="{StaticResource AppCardStyle}" Padding="12">
+                    <controls:ImageEnhancementPanel
+                        x:Name="EnhancementPanel"
+                        ApplyRequested="OnApplyEnhancementRequested" />
                 </Border>
             </Grid>
         </Grid>

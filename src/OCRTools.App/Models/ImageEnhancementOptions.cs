@@ -24,6 +24,7 @@ public sealed class ImageEnhancementOptions : System.ComponentModel.INotifyPrope
     private float _sharpness = 1f;     // 0.0 ~ 2.0 (1.0 = 原图)
     private bool _edgeAntiAlias = true;
     private float _featherRadius = 0f; // 0 ~ 10
+    private bool _aiSuperResolution;   // AI 超分辨率
 
     public bool AutoEnhance
     {
@@ -67,8 +68,15 @@ public sealed class ImageEnhancementOptions : System.ComponentModel.INotifyPrope
         set { _featherRadius = Math.Clamp(value, 0f, 10f); OnPropertyChanged(); }
     }
 
+    public bool AiSuperResolution
+    {
+        get => _aiSuperResolution;
+        set { _aiSuperResolution = value; OnPropertyChanged(); }
+    }
+
     /// <summary>是否有任何增强设置</summary>
     public bool HasEnhancement => AutoEnhance
+        || AiSuperResolution
         || Brightness != 0
         || Contrast != 0
         || Saturation != 0
@@ -79,6 +87,7 @@ public sealed class ImageEnhancementOptions : System.ComponentModel.INotifyPrope
     public void Reset()
     {
         AutoEnhance = false;
+        AiSuperResolution = false;
         Brightness = 0f;
         Contrast = 0f;
         Saturation = 0f;

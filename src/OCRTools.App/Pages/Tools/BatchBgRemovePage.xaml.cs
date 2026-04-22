@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using OCRTools.Ai;
 using OCRTools.Ai.BgRemoval;
+using OCRTools.Ai.Enhancement;
 using OCRTools.Data.Ocr;
 using OCRTools_App.Models;
 using OCRTools_App.Pages;
@@ -479,6 +480,7 @@ public sealed partial class BatchBgRemovePage : Page
                         ResultImage.Source = bmp;
                         SaveSelectedButton.IsEnabled = true;
                         BgReplacementPanel.SetApplyEnabled(true);
+                        EnhancementPanel.SetApplyEnabled(true);
                     }
                 }
                 catch { /* 忽略预览加载错误 */ }
@@ -530,6 +532,10 @@ public sealed partial class BatchBgRemovePage : Page
         // 恢复该项目的背景设置
         BgReplacementPanel.SetOptions(item.AppliedBackground);
         BgReplacementPanel.SetApplyEnabled(item.HasResult);
+
+        // 恢复该项目的增强设置
+        EnhancementPanel.SetOptions(item.AppliedEnhancement);
+        EnhancementPanel.SetApplyEnabled(item.HasResult);
 
         // 如果有原图（高清），异步加载
         _ = LoadFullOriginalAsync(item);
@@ -608,8 +614,7 @@ public sealed partial class BatchBgRemovePage : Page
 
     // ── 背景替换 ─────────────────────────────────────────────────────────────
 
-    private void OnBackgroundOptionsChanged(object? sender, OCRTools_App.Models.BgReplacementOptions options)
-    {
+    private void OnBackgroundOptionsChanged(object? sender, OCRTools_App.Models.BgReplacementOptions options)    {
         // 选项改变时实时预览（如果已有结果）
         if (ItemList.SelectedItem is BgRemovalItem item && item.HasResult)
         {
@@ -680,6 +685,106 @@ public sealed partial class BatchBgRemovePage : Page
         catch (Exception ex)
         {
             StatusInfoTextBlock.Text = AppResources.Format("Code_BgReplacement_FailedFmt", ex.Message);
+        }
+    }
+
+    // ── 图像增强 ─────────────────────────────────────────────────────────────
+
+    private async void OnApplyEnhancementRequested(object? sender, EventArgs e)
+    {
+        if (ItemList.SelectedItem is not BgRemovalItem item) return;
+        if (!item.HasResult) return;
+
+        var options = EnhancementPanel.CurrentOptions;
+        await ApplyEnhancementAsync(item, options);
+    }
+
+    private async Task ApplyEnhancementAsync(BgRemovalItem item, ImageEnhancementOptions options)
+    {
+        StatusInfoTextBlock.Text = AppResources.Get("Code_Enhancement_Applying");
+        ProcessingProgressBar.Visibility = Visibility.Visible;
+
+        // 增强的源：优先用背景合成后的结果，否则用抠图结果
+        var sourceBytes = item.EnhancedBytes ?? item.ResultBytes;
+        if (sourceBytes is null)
+        {
+            ProcessingProgressBar.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        try
+        {
+            byte[] enhancedBytes;
+
+            if (options.AiSuperResolution)
+            {
+                var mgr = AiServices.Models;
+                if (mgr is null)
+                {
+                    StatusInfoTextBlock.Text = AppResources.Get("Code_BgRemove_AiNotInitialized");
+                    return;
+                }
+
+                var readiness = await mgr.GetReadinessAsync("realesrgan-x2plus", CancellationToken.None);
+                if (readiness.Kind != ModelReadinessKind.Ready)
+                {
+                    StatusInfoTextBlock.Text = AppResources.Get("Code_Enhancement_AiModelNotReady");
+                    return;
+                }
+
+                var aiOpts = new ImageEnhanceOptions
+                {
+                    AiSuperResolution = true,
+                    AutoEnhance = options.AutoEnhance,
+                    Brightness  = options.Brightness,
+                    Contrast    = options.Contrast,
+                    Saturation  = options.Saturation,
+                    Sharpness   = options.Sharpness,
+                };
+
+                var runner = AiServices.GetOrCreateEsrganRunner();
+                enhancedBytes = await Task.Run(() => runner.Enhance(sourceBytes, aiOpts));
+            }
+            else
+            {
+                var aiOpts = new ImageEnhanceOptions
+                {
+                    AutoEnhance = options.AutoEnhance,
+                    Brightness  = options.Brightness,
+                    Contrast    = options.Contrast,
+                    Saturation  = options.Saturation,
+                    Sharpness   = options.Sharpness,
+                };
+
+                enhancedBytes = await Task.Run(() => ImageSharpEnhancer.Instance.Enhance(sourceBytes, aiOpts));
+            }
+
+            item.EnhancedBytes = enhancedBytes;
+            item.AppliedEnhancement = options;
+
+            using var ms = new InMemoryRandomAccessStream();
+            using var writer = new DataWriter(ms.GetOutputStreamAt(0));
+            writer.WriteBytes(enhancedBytes);
+            await writer.StoreAsync();
+            var bmp = new BitmapImage();
+            await bmp.SetSourceAsync(ms);
+            item.EnhancedPreview = bmp;
+
+            if (ItemList.SelectedItem == item)
+            {
+                ResultImage.Source = bmp;
+                SaveSelectedButton.IsEnabled = true;
+            }
+
+            StatusInfoTextBlock.Text = AppResources.Get("Code_Enhancement_Applied");
+        }
+        catch (Exception ex)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_Enhancement_FailedFmt", ex.Message);
+        }
+        finally
+        {
+            ProcessingProgressBar.Visibility = Visibility.Collapsed;
         }
     }
 }
