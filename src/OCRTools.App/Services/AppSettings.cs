@@ -262,7 +262,7 @@ public sealed class AppSettings
         ApplicationLanguages.PrimaryLanguageOverride =
             string.IsNullOrWhiteSpace(LanguageOverride) ? string.Empty : LanguageOverride.Trim();
         //模拟Pro用户
-        OCRTools_App.Services.AppSettings.Current.ProLlmEnabled = true;
+        Current.ProLlmEnabled = true;
     }
 }
 

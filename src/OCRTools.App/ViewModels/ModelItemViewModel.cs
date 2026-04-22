@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Dispatching;
 using OCRTools.Ai;
+using OCRTools.Ai.Llm;
 using OCRTools_App.Services;
 
 namespace OCRTools_App.ViewModels;
@@ -57,8 +58,24 @@ public sealed partial class ModelItemViewModel : ObservableObject
     /// <summary>是否为可下载的远程模型（轻量或 LLM）</summary>
     private bool IsRemoteModel => ModelType == "remote" || ModelType == "llm";
 
-    public bool CanDownload =>
+    public bool IsLlmModel => ModelType == "llm";
+
+    /// <summary>当前设备是否支持该 LLM（仅对 LLM 生效）。</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanDownload))]
+    [NotifyPropertyChangedFor(nameof(ShowDownloadButton))]
+    public partial bool IsHardwareSupported { get; set; } = true;
+
+    /// <summary>不支持原因（仅对 LLM 生效）。</summary>
+    [ObservableProperty]
+    public partial string? HardwareUnsupportedReason { get; set; }
+
+    /// <summary>下载按钮区域是否显示（即使禁用也显示）。</summary>
+    public bool ShowDownloadButton =>
         IsRemoteModel && Readiness != ModelReadinessKind.Ready && !IsDownloading;
+
+    public bool CanDownload =>
+        ShowDownloadButton && (!IsLlmModel || IsHardwareSupported);
 
     public bool CanDelete =>
         IsRemoteModel && Readiness == ModelReadinessKind.Ready && !IsDownloading;
@@ -107,7 +124,8 @@ public sealed partial class ModelItemViewModel : ObservableObject
         ModelReadinessKind readiness,
         AiModelCatalogEntry? entry,
         ModelManager modelManager,
-        Func<Task<bool>> confirmDeleteAsync)
+        Func<Task<bool>> confirmDeleteAsync,
+        SystemHardwareInfo? hardwareInfo = null)
     {
         Id = row.Id;
         DisplayName = row.DisplayName;
@@ -128,6 +146,19 @@ public sealed partial class ModelItemViewModel : ObservableObject
         Description = entry?.LlmConfig?.Description 
             ?? ResolveDescription(row.Id) 
             ?? "";
+
+        // LLM：若硬件不满足最低要求，禁用下载并提示
+        if (ModelType == "llm" && entry?.LlmConfig is { } llmCfg && hardwareInfo is { } hw)
+        {
+            if (hw.TotalMemoryGb > 0 && llmCfg.MinMemoryGb > 0 && hw.TotalMemoryGb < llmCfg.MinMemoryGb)
+            {
+                IsHardwareSupported = false;
+                HardwareUnsupportedReason = AppResources.Format(
+                    "Code_LlmUnsupported_MinMemoryFmt",
+                    llmCfg.MinMemoryGb,
+                    hw.TotalMemoryGb);
+            }
+        }
 
         _modelManager = modelManager;
         _confirmDeleteAsync = confirmDeleteAsync;

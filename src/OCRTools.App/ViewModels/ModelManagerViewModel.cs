@@ -51,8 +51,8 @@ public sealed partial class ModelManagerViewModel : ObservableObject
     {
         var proLlmEnabled = AppSettings.Current.ProLlmEnabled;
 
-        // 首次加载时检测硬件和生成推荐（仅 Pro）
-        if (proLlmEnabled && HardwareInfo is null)
+        // 首次加载时检测硬件和生成推荐（无论是否 Pro，都可以展示“支持/不支持”的检测结果）
+        if (HardwareInfo is null)
         {
             HardwareInfo = SystemHardwareInfo.Detect();
             HardwareSummary = HardwareInfo.GetSummary();
@@ -62,18 +62,14 @@ public sealed partial class ModelManagerViewModel : ObservableObject
             // Core 层返回的是资源键，这里映射为本地化显示文本
             if (LlmRecommendation is not null)
             {
-                LlmRecommendation.DisplayName =
-                    AppResources.Get(LlmRecommendation.DisplayName) ?? LlmRecommendation.DisplayName;
+                LlmRecommendation.DisplayName = AppResources.Get(LlmRecommendation.DisplayName) ?? LlmRecommendation.DisplayName;
             }
-            ShowLlmRecommendation = LlmRecommendation.Level != LlmRecommendationLevel.Unsupported;
+            ShowLlmRecommendation = LlmRecommendation is not null &&
+                                    LlmRecommendation.Level != LlmRecommendationLevel.Unsupported;
         }
-        else if (!proLlmEnabled)
+        else
         {
-            // 非 Pro：不显示推荐卡片，也不触发硬件检测
-            ShowLlmRecommendation = false;
-            LlmRecommendation = null;
-            HardwareInfo = null;
-            HardwareSummary = null;
+            // 已检测过：保持现有结果；仅 UI 分组层面做 Pro 门禁
         }
 
         var groups = await BuildGroupsAsync().ConfigureAwait(false);
@@ -136,13 +132,13 @@ public sealed partial class ModelManagerViewModel : ObservableObject
             var capturedId = row.Id;
             Func<Task<bool>> confirmDelete = () => _confirmDeleteAsync(capturedId);
 
-            var vm = new ModelItemViewModel(row, readiness.Kind, entry, modelManager, confirmDelete);
+            var vm = new ModelItemViewModel(row, readiness.Kind, entry, modelManager, confirmDelete, HardwareInfo);
 
-            // 标记是否为推荐的 LLM 模型（仅作内部排序/徽章，不展示具体模型名）
+            // 标记是否为推荐的 LLM 模型（仅作内部排序/徽章）
             if (category == "llm" && recommendedIds.Contains(row.Id))
             {
                 vm.IsRecommended = true;
-                vm.RecommendationReason = "根据您的设备配置推荐";
+                vm.RecommendationReason = AppResources.Get("Code_LlmRecommended_ByHardware") ?? "根据您的设备配置推荐";
             }
 
             switch (category)

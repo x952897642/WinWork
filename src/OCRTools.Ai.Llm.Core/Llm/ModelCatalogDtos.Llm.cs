@@ -122,7 +122,7 @@ public sealed class SystemHardwareInfo
     {
         status = new MemoryStatusEx();
         status.dwLength = (uint)System.Runtime.InteropServices.Marshal.SizeOf<MemoryStatusEx>();
-        return NativeGlobalMemoryStatusEx(ref status);
+        return PInvokeGlobalMemoryStatusEx(ref status);
     }
 
     [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -139,8 +139,8 @@ public sealed class SystemHardwareInfo
         public ulong ullAvailExtendedVirtual;
     }
 
-    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
-    private static extern bool NativeGlobalMemoryStatusEx(ref MemoryStatusEx lpBuffer);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint = "GlobalMemoryStatusEx", SetLastError = true)]
+    private static extern bool PInvokeGlobalMemoryStatusEx(ref MemoryStatusEx lpBuffer);
 }
 
 /// <summary>

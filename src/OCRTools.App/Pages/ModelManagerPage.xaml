@@ -41,7 +41,7 @@
                 BorderThickness="1"
                 CornerRadius="8"
                 Padding="16,12"
-                Visibility="{x:Bind ViewModel.ShowLlmRecommendation, Mode=OneWay}">
+                Visibility="{x:Bind ViewModel.ShowLlmRecommendation, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -123,19 +123,25 @@
                                                 <!-- 推荐标签（仅 LLM 推荐模型显示） -->
                                                 <Border
                                                     Grid.Row="0" Grid.Column="0"
-                                                    CornerRadius="4"
-                                                    Padding="8,2"
+                                                    CornerRadius="999"
+                                                    Padding="10,4"
                                                     HorizontalAlignment="Left"
                                                     Margin="0,0,0,4"
                                                     Visibility="{x:Bind IsRecommended, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                                                     <Border.Background>
-                                                        <SolidColorBrush Color="{ThemeResource SystemFillColorSuccess}" Opacity="0.2" />
+                                                        <SolidColorBrush Color="{ThemeResource SystemFillColorSuccess}" Opacity="0.18" />
                                                     </Border.Background>
-                                                    <TextBlock
-                                                        x:Uid="ModelManagerRecommendedBadge"
-                                                        FontSize="11"
-                                                        FontWeight="SemiBold"
-                                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon
+                                                            Glyph="&#xE73E;"
+                                                            FontSize="12"
+                                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                                        <TextBlock
+                                                            x:Uid="ModelManagerRecommendedBadge"
+                                                            FontSize="11"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                                    </StackPanel>
                                                 </Border>
 
                                                 <!-- 模型名称 + 描述 -->
@@ -190,12 +196,35 @@
                                                     Grid.RowSpan="3"
                                                     VerticalAlignment="Center"
                                                     Spacing="4"
-                                                    Visibility="{x:Bind CanDownload, Mode=OneWay}">
+                                                    Visibility="{x:Bind ShowDownloadButton, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                                                     <Button
                                                         Command="{x:Bind DownloadCommand}"
                                                         IsEnabled="{x:Bind CanDownload, Mode=OneWay}"
                                                         x:Uid="ModelManagerDownload"
                                                         Style="{ThemeResource AccentButtonStyle}" />
+
+                                                    <!-- 不支持提示：浅色提示条 -->
+                                                    <Border
+                                                        CornerRadius="6"
+                                                        Padding="10,6"
+                                                        MaxWidth="240"
+                                                        Visibility="{x:Bind IsHardwareSupported, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay, ConverterParameter=invert}">
+                                                        <Border.Background>
+                                                            <SolidColorBrush Color="{ThemeResource SystemFillColorCaution}" Opacity="0.16" />
+                                                        </Border.Background>
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <FontIcon
+                                                                Glyph="&#xE814;"
+                                                                FontSize="12"
+                                                                Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                                            <TextBlock
+                                                                Text="{x:Bind HardwareUnsupportedReason, Mode=OneWay}"
+                                                                FontSize="11"
+                                                                Opacity="0.85"
+                                                                TextWrapping="Wrap"
+                                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                                        </StackPanel>
+                                                    </Border>
                                                 </StackPanel>
 
                                                 <!-- 下载进度条（下载中时显示） -->
@@ -204,7 +233,7 @@
                                                     Grid.RowSpan="3"
                                                     VerticalAlignment="Center"
                                                     Spacing="4"
-                                                    Visibility="{x:Bind IsDownloading, Mode=OneWay}">
+                                                    Visibility="{x:Bind IsDownloading, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
                                                     <ProgressBar
                                                         Value="{x:Bind DownloadProgress, Mode=OneWay}"
                                                         Minimum="0"
@@ -226,7 +255,7 @@
                                                     Command="{x:Bind DeleteCommand}"
                                                     IsEnabled="{x:Bind CanDelete, Mode=OneWay}"
                                                     VerticalAlignment="Center"
-                                                    Visibility="{x:Bind CanDelete, Mode=OneWay}" />
+                                                    Visibility="{x:Bind CanDelete, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
 
                                             </Grid>
                                         </Border>
