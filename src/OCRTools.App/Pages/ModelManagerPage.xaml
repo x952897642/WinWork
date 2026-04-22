@@ -132,7 +132,7 @@
                                                         <SolidColorBrush Color="{ThemeResource SystemFillColorSuccess}" Opacity="0.2" />
                                                     </Border.Background>
                                                     <TextBlock
-                                                        x:Uid="LlmLevelBadge_Smooth"
+                                                        x:Uid="ModelManagerRecommendedBadge"
                                                         FontSize="11"
                                                         FontWeight="SemiBold"
                                                         Foreground="{ThemeResource SystemFillColorSuccessBrush}" />

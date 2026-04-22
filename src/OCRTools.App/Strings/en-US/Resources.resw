@@ -1364,6 +1364,30 @@
   <data name="ModelManagerTitle.Text" xml:space="preserve">
     <value>Models</value>
   </data>
+  <data name="LlmRecommenderTitle.Text" xml:space="preserve">
+    <value>Assistant recommendation</value>
+  </data>
+  <data name="LlmLevelBadge_Compatible.Text" xml:space="preserve">
+    <value>Compatible</value>
+  </data>
+  <data name="LlmLevelBadge_Speed.Text" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="LlmLevelBadge_Smart.Text" xml:space="preserve">
+    <value>Smart</value>
+  </data>
+  <data name="Code_LlmLevel_Unsupported" xml:space="preserve">
+    <value>Unsupported</value>
+  </data>
+  <data name="Code_LlmLevel_Compatible" xml:space="preserve">
+    <value>Compatible</value>
+  </data>
+  <data name="Code_LlmLevel_Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Code_LlmLevel_Smart" xml:space="preserve">
+    <value>Smart</value>
+  </data>
   <data name="ModelManagerRefresh.Content" xml:space="preserve">
     <value>Refresh</value>
   </data>
@@ -1378,6 +1402,12 @@
   </data>
   <data name="Code_ModelManager_RemoteGroup" xml:space="preserve">
     <value>Downloadable models</value>
+  </data>
+  <data name="Code_ModelManager_LlmGroup" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="ModelManagerRecommendedBadge.Text" xml:space="preserve">
+    <value>Recommended</value>
   </data>
   <data name="Code_ModelManager_StatusReady" xml:space="preserve">
     <value>Installed</value>

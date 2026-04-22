@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using OCRTools.Ai.Llm;
 
 namespace OCRTools.Ai;
 

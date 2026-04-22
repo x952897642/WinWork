@@ -57,6 +57,7 @@
     <ProjectReference Include="..\OCRTools.Tools.Basic\OCRTools.Tools.Basic.csproj" />
     <ProjectReference Include="..\OCRTools.Data\OCRTools.Data.csproj" />
     <ProjectReference Include="..\OCRTools.Ai\OCRTools.Ai.csproj" />
+    <ProjectReference Include="..\OCRTools.Ai.Llm.Core\OCRTools.Ai.Llm.Core.csproj" />
   </ItemGroup>
 
   <!-- 内置 OCR 引擎（对齐 WPF-Feat）：
@@ -89,9 +90,6 @@
   <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
-  <ItemGroup>
-    <PRIResource Remove="AppPackages\**" />
-  </ItemGroup>
 
   <!-- Publish settings (trimming/R2R) should live in pubxml when publishing, not during build. -->
 </Project>

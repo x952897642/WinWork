@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace OCRTools.Ai;
+namespace OCRTools.Ai.Llm;
 
 /// <summary>
 /// LLM 模型特定配置扩展
@@ -38,6 +38,13 @@ public sealed class LlmModelConfig
     /// <summary>模型描述/推荐语</summary>
     [JsonPropertyName("description")]
     public string Description { get; set; } = "";
+
+    /// <summary>
+    /// 面向用户的模式（不暴露具体模型名）。
+    /// 允许值：compatible / speed / smart（留空表示由逻辑推断）
+    /// </summary>
+    [JsonPropertyName("userMode")]
+    public string UserMode { get; set; } = "";
 }
 
 /// <summary>
@@ -101,17 +108,39 @@ public sealed class SystemHardwareInfo
 
     private static double GetTotalMemoryGb()
     {
-        try
+        // 读取物理内存：不要用 GC.GetGCMemoryInfo()（那是进程可用内存估计，不等于物理内存）
+        if (GlobalMemoryStatusEx(out var status))
         {
-            var gcMemory = GC.GetGCMemoryInfo();
-            return gcMemory.TotalAvailableMemoryBytes / (1024.0 * 1024.0 * 1024.0);
+            return status.ullTotalPhys / (1024.0 * 1024.0 * 1024.0);
         }
-        catch
-        {
-            // 回退：假设 8GB
-            return 8;
-        }
+
+        // 回退：保守假设
+        return 8;
     }
+
+    private static bool GlobalMemoryStatusEx(out MemoryStatusEx status)
+    {
+        status = new MemoryStatusEx();
+        status.dwLength = (uint)System.Runtime.InteropServices.Marshal.SizeOf<MemoryStatusEx>();
+        return NativeGlobalMemoryStatusEx(ref status);
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct MemoryStatusEx
+    {
+        public uint dwLength;
+        public uint dwMemoryLoad;
+        public ulong ullTotalPhys;
+        public ulong ullAvailPhys;
+        public ulong ullTotalPageFile;
+        public ulong ullAvailPageFile;
+        public ulong ullTotalVirtual;
+        public ulong ullAvailVirtual;
+        public ulong ullAvailExtendedVirtual;
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool NativeGlobalMemoryStatusEx(ref MemoryStatusEx lpBuffer);
 }
 
 /// <summary>
@@ -131,3 +160,4 @@ public sealed class LlmRecommendation
     /// <summary>备选模型 ID（如果主推荐不满足）</summary>
     public string? AlternativeModelId { get; set; }
 }
+

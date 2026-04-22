@@ -12,8 +12,7 @@ public sealed class LlamaCppService : IDisposable
 {
     private LLamaWeights? _weights;
     private LLamaContext? _context;
-    private ChatSession? _session;
-    private readonly List<ChatHistory.Message> _history = new();
+    private InteractiveExecutor? _executor;
     private readonly object _lock = new();
     private bool _isLoaded;
 
@@ -47,12 +46,9 @@ public sealed class LlamaCppService : IDisposable
 
             _weights = LLamaWeights.LoadFromFile(parameters);
             _context = _weights.CreateContext(parameters);
-            
-            // 创建聊天会话
-            var executor = new InteractiveExecutor(_context);
-            var chatHistory = new ChatHistory();
-            _session = new ChatSession(executor, chatHistory);
-            
+
+            _executor = new InteractiveExecutor(_context);
+
             _isLoaded = true;
             CurrentConfig = config;
         }, ct);
@@ -63,13 +59,12 @@ public sealed class LlamaCppService : IDisposable
     {
         lock (_lock)
         {
-            _session = null;
-            _history.Clear();
+            _executor = null;
             _context?.Dispose();
             _context = null;
             _weights?.Dispose();
             _weights = null;
-            
+
             _isLoaded = false;
             CurrentConfig = null;
         }
@@ -82,18 +77,12 @@ public sealed class LlamaCppService : IDisposable
         string prompt,
         LlmInferenceParams? inferenceParams = null)
     {
-        if (!_isLoaded || _session == null || _context == null)
+        if (!_isLoaded || _executor == null)
         {
             throw new InvalidOperationException("模型未加载，请先调用 LoadModelAsync");
         }
 
         var options = inferenceParams ?? new LlmInferenceParams();
-        
-        // 添加用户消息到历史
-        _history.Add(new ChatHistory.Message(AuthorRole.User, prompt));
-
-        // 构建完整提示词（包含历史）
-        var fullPrompt = BuildPromptFromHistory();
 
         // 使用原始生成方式
         var inferenceParamsInternal = new InferenceParams
@@ -108,31 +97,14 @@ public sealed class LlamaCppService : IDisposable
             }
         };
 
-        // 流式生成回复 - 使用 ChatSession 生成
-        var responseBuilder = new StringBuilder();
-        
-        // 使用最简单的生成方式：直接调用模型
-        var tokens = Tokenize(fullPrompt);
-        var generatedTokens = new List<int>();
-        
-        for (int i = 0; i < options.MaxTokens; i++)
+        // 使用 LLamaSharp 的 InteractiveExecutor 流式输出，避免自维护 token/采样 API 变更风险
+        await foreach (var chunk in _executor.InferAsync(prompt, inferenceParamsInternal))
         {
-            // 使用 Native API 生成下一个 token
-            var token = GenerateNextToken(tokens.Concat(generatedTokens).ToList(), inferenceParamsInternal);
-            if (token < 0) break; // EOS
-            
-            generatedTokens.Add(token);
-            var tokenText = Detokenize(new[] { token });
-            responseBuilder.Append(tokenText);
-            yield return tokenText;
-            
-            // 检查停止条件
-            if (ShouldStop(tokenText, inferenceParamsInternal.AntiPrompts)) break;
+            if (!string.IsNullOrEmpty(chunk))
+            {
+                yield return chunk;
+            }
         }
-
-        // 将完整回复添加到历史
-        var response = responseBuilder.ToString().Trim();
-        _history.Add(new ChatHistory.Message(AuthorRole.Assistant, response));
     }
 
     /// <summary>
@@ -148,71 +120,22 @@ public sealed class LlamaCppService : IDisposable
         {
             sb.Append(token);
         }
+
         return sb.ToString();
     }
 
     /// <summary>清除对话历史</summary>
     public void ClearHistory()
     {
-        _history.Clear();
+        // 当前简化实现依赖 ChatSession 内部历史；如需“清空上下文”，建议卸载并重载模型/会话
     }
 
     /// <summary>获取模型信息</summary>
     public string GetModelInfo()
     {
         if (_weights == null) return "未加载模型";
-        
+
         return $"模型: {Path.GetFileName(CurrentConfig?.GgufRelativePath ?? "unknown")}\n上下文: {CurrentConfig?.ContextSize ?? 0}\nGPU 层: {CurrentConfig?.GpuLayerCount ?? 0}";
-    }
-
-    private string BuildPromptFromHistory()
-    {
-        var sb = new StringBuilder();
-        foreach (var msg in _history)
-        {
-            var role = msg.AuthorRole == AuthorRole.User ? "User" : "Assistant";
-            sb.AppendLine($"{role}: {msg.Content}");
-        }
-        sb.Append("Assistant:");
-        return sb.ToString();
-    }
-
-    private List<int> Tokenize(string text)
-    {
-        if (_context == null) return new List<int>();
-        return _context.Tokenize(text, addBos: true).ToList();
-    }
-
-    private string Detokenize(IEnumerable<int> tokens)
-    {
-        if (_context == null) return "";
-        return _context.DeTokenize(tokens.ToArray());
-    }
-
-    private int GenerateNextToken(List<int> inputTokens, InferenceParams inferenceParams)
-    {
-        if (_context == null || _weights == null) return -1;
-        
-        // 使用 LLamaContext 的评估和采样功能
-        _context.Eval(inputTokens.ToArray());
-        
-        // 获取采样结果
-        var token = _context.Sample(inferenceParams.SamplingPipeline);
-        
-        // 检查 EOS
-        if (token == _weights.NativeHandle.Tokens.EOS) return -1;
-        
-        return token;
-    }
-
-    private bool ShouldStop(string generatedText, List<string> antiPrompts)
-    {
-        foreach (var antiPrompt in antiPrompts)
-        {
-            if (generatedText.Contains(antiPrompt, StringComparison.OrdinalIgnoreCase))
-                return true;
-        }
-        return false;
     }
 
     public void Dispose()
@@ -241,3 +164,4 @@ public sealed class LlmInferenceParams
     /// <summary>系统提示词（角色设定）</summary>
     public string? SystemPrompt { get; set; }
 }
+

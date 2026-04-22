@@ -36,6 +36,7 @@ public sealed class AppSettings
     private const string HistoryAutoCleanupEnabledKey = "History.AutoCleanupEnabled";
     private const string HistoryRetentionDaysKey = "History.RetentionDays";
     private const string AiExecutionPreferenceKey = "Ai.ExecutionPreference";
+    private const string ProLlmEnabledKey = "Pro.Llm.Enabled";
     private const string InvoiceDefaultTemplateIdKey = "Invoice.DefaultTemplateId";
     private const string BgRemovalDefaultModelIdKey = "BgRemoval.DefaultModelId";
 
@@ -222,6 +223,16 @@ public sealed class AppSettings
         set => _settings.Values[AiExecutionPreferenceKey] = (int)value;
     }
 
+    /// <summary>
+    /// Pro 功能开关：本地 LLM（智能助手）。
+    /// 后续可替换为本地授权/许可证校验 + feature flag。
+    /// </summary>
+    public bool ProLlmEnabled
+    {
+        get => _settings.Values[ProLlmEnabledKey] is bool b && b;
+        set => _settings.Values[ProLlmEnabledKey] = value;
+    }
+
     public string InvoiceDefaultTemplateId
     {
         get => _settings.Values[InvoiceDefaultTemplateIdKey] as string ?? string.Empty;
@@ -250,6 +261,8 @@ public sealed class AppSettings
         // to fully reload resources across all pages.
         ApplicationLanguages.PrimaryLanguageOverride =
             string.IsNullOrWhiteSpace(LanguageOverride) ? string.Empty : LanguageOverride.Trim();
+        //模拟Pro用户
+        OCRTools_App.Services.AppSettings.Current.ProLlmEnabled = true;
     }
 }
 

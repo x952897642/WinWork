@@ -1364,6 +1364,30 @@
   <data name="ModelManagerTitle.Text" xml:space="preserve">
     <value>模型管理</value>
   </data>
+  <data name="LlmRecommenderTitle.Text" xml:space="preserve">
+    <value>智能助手推荐</value>
+  </data>
+  <data name="LlmLevelBadge_Compatible.Text" xml:space="preserve">
+    <value>兼容型</value>
+  </data>
+  <data name="LlmLevelBadge_Speed.Text" xml:space="preserve">
+    <value>速度型</value>
+  </data>
+  <data name="LlmLevelBadge_Smart.Text" xml:space="preserve">
+    <value>聪明型</value>
+  </data>
+  <data name="Code_LlmLevel_Unsupported" xml:space="preserve">
+    <value>不支持</value>
+  </data>
+  <data name="Code_LlmLevel_Compatible" xml:space="preserve">
+    <value>兼容型</value>
+  </data>
+  <data name="Code_LlmLevel_Speed" xml:space="preserve">
+    <value>速度型</value>
+  </data>
+  <data name="Code_LlmLevel_Smart" xml:space="preserve">
+    <value>聪明型</value>
+  </data>
   <data name="ModelManagerRefresh.Content" xml:space="preserve">
     <value>刷新</value>
   </data>
@@ -1378,6 +1402,12 @@
   </data>
   <data name="Code_ModelManager_RemoteGroup" xml:space="preserve">
     <value>可下载模型</value>
+  </data>
+  <data name="Code_ModelManager_LlmGroup" xml:space="preserve">
+    <value>智能助手</value>
+  </data>
+  <data name="ModelManagerRecommendedBadge.Text" xml:space="preserve">
+    <value>推荐</value>
   </data>
   <data name="Code_ModelManager_StatusReady" xml:space="preserve">
     <value>已安装</value>
@@ -2370,22 +2400,3 @@
     <value>应用增强</value>
   </data>
 </root>
-  <data name=" Code_LlmLevel_Unsupported\ xml:space=\preserve\>
- <value>暂不支持</value>
- </data>
- <data name=\Code_LlmLevel_Compatible\ xml:space=\preserve\>
- <value>兼容运行</value>
- </data>
- <data name=\Code_LlmLevel_Smooth\ xml:space=\preserve\>
- <value>流畅体验</value>
- </data>
- <data name=\Code_LlmLevel_Smart\ xml:space=\preserve\>
- <value>聪明高效</value>
- </data>
-
-  <data name=" Code_ModelManager_LightweightGroup\ xml:space=\preserve\>
- <value>轻量模型</value>
- </data>
- <data name=\Code_ModelManager_LlmGroup\ xml:space=\preserve\>
- <value>智能助手</value>
- </data>

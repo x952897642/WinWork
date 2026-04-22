@@ -30,7 +30,7 @@ public sealed class LlmServiceManager : IDisposable
     public void DetectHardwareAndRecommend()
     {
         _hardwareInfo = SystemHardwareInfo.Detect();
-        
+
         var llmEntries = LlmModelRecommender.GetLlmEntries(_catalog);
         if (llmEntries.Count > 0)
         {
@@ -48,23 +48,30 @@ public sealed class LlmServiceManager : IDisposable
     }
 
     /// <summary>
-    /// 加载指定的 LLM 模型
+    /// 确保指定 LLM 模型已安装并加载（通过 ModelManager）。
     /// </summary>
-    public async Task LoadModelAsync(AiModelCatalogEntry entry, string modelsBasePath, CancellationToken ct = default)
+    public async Task EnsureAndLoadModelAsync(
+        AiModelCatalogEntry entry,
+        ModelManager modelManager,
+        IProgress<ModelDownloadProgress>? progress = null,
+        CancellationToken ct = default)
     {
         if (entry.LlmConfig == null)
         {
             throw new ArgumentException($"模型 {entry.Id} 不是有效的 LLM 模型");
         }
 
-        var ggufPath = Path.Combine(modelsBasePath, entry.LlmConfig.GgufRelativePath);
-        
-        if (!File.Exists(ggufPath))
+        // 走统一安装链路（含下载、解压、复制等）
+        await modelManager.EnsureModelAsync(entry.Id, progress, ct).ConfigureAwait(false);
+
+        // 以 catalog 的 primaryFileRelativePath 作为最终加载文件（对 GGUF 即 .gguf）
+        var resolved = modelManager.GetResolvedModelPath(entry.Id);
+        if (string.IsNullOrWhiteSpace(resolved) || !File.Exists(resolved))
         {
-            throw new FileNotFoundException($"模型文件不存在: {ggufPath}，请先下载模型");
+            throw new FileNotFoundException($"模型安装后未找到主文件: modelId={entry.Id}");
         }
 
-        await LlmService.LoadModelAsync(ggufPath, entry.LlmConfig, ct);
+        await LlmService.LoadModelAsync(resolved, entry.LlmConfig, ct).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -75,26 +82,6 @@ public sealed class LlmServiceManager : IDisposable
         LlmService.UnloadModel();
     }
 
-    /// <summary>
-    /// 检查模型是否已安装（文件存在）
-    /// </summary>
-    public bool IsModelInstalled(AiModelCatalogEntry entry, string modelsBasePath)
-    {
-        if (entry.LlmConfig == null) return false;
-        
-        var ggufPath = Path.Combine(modelsBasePath, entry.LlmConfig.GgufRelativePath);
-        return File.Exists(ggufPath);
-    }
-
-    /// <summary>
-    /// 获取模型安装路径
-    /// </summary>
-    public string GetModelPath(AiModelCatalogEntry entry, string modelsBasePath)
-    {
-        if (entry.LlmConfig == null) return "";
-        return Path.Combine(modelsBasePath, entry.LlmConfig.GgufRelativePath);
-    }
-
     public void Dispose()
     {
         if (_llmService.IsValueCreated)
@@ -103,3 +90,4 @@ public sealed class LlmServiceManager : IDisposable
         }
     }
 }
+

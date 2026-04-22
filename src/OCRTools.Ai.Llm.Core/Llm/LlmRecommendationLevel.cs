@@ -9,8 +9,8 @@ public enum LlmRecommendationLevel
     Unsupported,
     /// <summary>可运行但较慢（兼容模式）</summary>
     Compatible,
-    /// <summary>运行流畅（推荐配置）</summary>
-    Smooth,
+    /// <summary>速度较快（推荐配置）</summary>
+    Speed,
     /// <summary>高性能体验（最佳配置）</summary>
     Smart
 }
@@ -61,7 +61,7 @@ public sealed class SmartLlmRecommender
 
         return memoryGb switch
         {
-            < 4 => new LlmRecommendationInfo
+            < 8 => new LlmRecommendationInfo
             {
                 Level = LlmRecommendationLevel.Unsupported,
                 DisplayName = GetLevelName(LlmRecommendationLevel.Unsupported),
@@ -70,7 +70,7 @@ public sealed class SmartLlmRecommender
                 IsRecommended = false,
                 ColorTag = "Error"
             },
-            < 8 => new LlmRecommendationInfo
+            < 16 => new LlmRecommendationInfo
             {
                 Level = LlmRecommendationLevel.Compatible,
                 DisplayName = GetLevelName(LlmRecommendationLevel.Compatible),
@@ -79,10 +79,10 @@ public sealed class SmartLlmRecommender
                 IsRecommended = true,
                 ColorTag = "Caution"
             },
-            < 16 => new LlmRecommendationInfo
+            < 32 => new LlmRecommendationInfo
             {
-                Level = LlmRecommendationLevel.Smooth,
-                DisplayName = GetLevelName(LlmRecommendationLevel.Smooth),
+                Level = LlmRecommendationLevel.Speed,
+                DisplayName = GetLevelName(LlmRecommendationLevel.Speed),
                 Description = "您的设备可以流畅运行智能助手，体验良好",
                 PerformanceHint = "支持连续对话、文档分析和中等长度文本生成",
                 IsRecommended = true,
@@ -123,21 +123,21 @@ public sealed class SmartLlmRecommender
                 CanRun = true,
                 SuggestedModelSizeGb = 2.0, // 3B 参数级别
                 SuggestedContextSize = 4096,
-                Reason = isChinese 
+                Reason = isChinese
                     ? "推荐使用「轻量模式」，可使用基础中文对话能力"
                     : "Recommended to use 'Light Mode' for basic chat",
-                RecommendedModelIds = isChinese 
+                RecommendedModelIds = isChinese
                     ? new[] { "qwen2.5-3b-instruct" }
                     : new[] { "gemma-3-4b-it" }
             },
 
-            LlmRecommendationLevel.Smooth => new LlmModelConfigSuggestion
+            LlmRecommendationLevel.Speed => new LlmModelConfigSuggestion
             {
                 CanRun = true,
                 SuggestedModelSizeGb = 4.0, // 7B 参数级别
                 SuggestedContextSize = 8192,
                 Reason = isChinese
-                    ? "推荐使用「标准模式」，体验流畅的智能对话"
+                    ? "推荐使用「速度模式」，体验流畅的智能对话"
                     : "Recommended to use 'Standard Mode' for smooth experience",
                 RecommendedModelIds = isChinese
                     ? new[] { "qwen2.5-7b-instruct", "qwen2.5-3b-instruct" }
@@ -171,7 +171,7 @@ public sealed class SmartLlmRecommender
         {
             LlmRecommendationLevel.Unsupported => "Code_LlmLevel_Unsupported",
             LlmRecommendationLevel.Compatible => "Code_LlmLevel_Compatible",
-            LlmRecommendationLevel.Smooth => "Code_LlmLevel_Smooth",
+            LlmRecommendationLevel.Speed => "Code_LlmLevel_Speed",
             LlmRecommendationLevel.Smart => "Code_LlmLevel_Smart",
             _ => "Code_LlmLevel_Unknown"
         };
@@ -208,3 +208,4 @@ public sealed class LlmModelConfigSuggestion
     /// <summary>推荐的具体模型 ID 列表</summary>
     public string[] RecommendedModelIds { get; set; } = Array.Empty<string>();
 }
+

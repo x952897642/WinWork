@@ -162,6 +162,7 @@
         "contextSize": 32768,
         "gpuLayerCount": -1,
         "modelFamily": "qwen",
+        "userMode": "compatible",
         "description": "阿里云通义千问 2.5 系列轻量版，3B 参数，中文对话效果优秀，适合低配电脑"
       },
       "source": {
@@ -193,6 +194,7 @@
         "contextSize": 32768,
         "gpuLayerCount": -1,
         "modelFamily": "qwen",
+        "userMode": "speed",
         "description": "阿里云通义千问 2.5 系列标准版，7B 参数，中文理解和生成能力强大"
       },
       "source": {
@@ -224,6 +226,7 @@
         "contextSize": 128000,
         "gpuLayerCount": -1,
         "modelFamily": "gemma",
+        "userMode": "compatible",
         "description": "Google Gemma 3 系列，4B 参数，支持超长上下文（128K），多语言能力优秀"
       },
       "source": {

@@ -1,7 +1,9 @@
+using OCRTools.Ai.Llm;
+
 namespace OCRTools.Ai.Llm;
 
 /// <summary>
-/// 根据硬件配置和系统区域推荐合适的 LLM 模型
+/// 根据硬件配置和系统区域推荐合适的 LLM 模型（依赖 catalog DTO，放在 Runtime 层）
 /// </summary>
 public sealed class LlmModelRecommender
 {
@@ -18,7 +20,7 @@ public sealed class LlmModelRecommender
     public LlmRecommendation GetRecommendation(IEnumerable<AiModelCatalogEntry> llmEntries)
     {
         var entries = llmEntries.Where(e => e.LlmConfig != null).ToList();
-        
+
         if (entries.Count == 0)
         {
             return new LlmRecommendation { Reason = "暂无可用模型" };
@@ -26,7 +28,7 @@ public sealed class LlmModelRecommender
 
         // 根据系统区域确定首选模型系列
         var preferredFamily = _hardware.IsChineseSystem ? "qwen" : "gemma";
-        
+
         // 过滤出首选系列的模型
         var preferredModels = entries
             .Where(e => e.LlmConfig?.ModelFamily?.Equals(preferredFamily, StringComparison.OrdinalIgnoreCase) == true)
@@ -47,7 +49,7 @@ public sealed class LlmModelRecommender
         foreach (var model in sortedModels)
         {
             var config = model.LlmConfig!;
-            
+
             if (_hardware.CanRunLlm(config))
             {
                 recommendedModel = model;
@@ -72,8 +74,8 @@ public sealed class LlmModelRecommender
         if (canRun)
         {
             var largerModel = sortedModels
-                .FirstOrDefault(m => m.LlmConfig!.ModelSizeGb > recommendedModel.LlmConfig!.ModelSizeGb 
-                                    && _hardware.CanRunLlm(m.LlmConfig));
+                .FirstOrDefault(m => m.LlmConfig!.ModelSizeGb > recommendedModel.LlmConfig!.ModelSizeGb
+                                     && _hardware.CanRunLlm(m.LlmConfig));
             if (largerModel != null)
             {
                 alternativeId = largerModel.Id;
@@ -92,17 +94,39 @@ public sealed class LlmModelRecommender
     private string BuildRecommendationReason(AiModelCatalogEntry model, bool canRun, string preferredFamily)
     {
         var config = model.LlmConfig!;
-        var familyName = preferredFamily == "qwen" ? "千问" : "Gemma";
-        
+        var mode = GetUserFacingMode(config);
+
         if (canRun)
         {
-            return $"根据您的硬件配置({_hardware.GetSummary()})，推荐 {familyName} 系列 {model.DisplayName}。模型大小 {config.ModelSizeGb:F1}GB，可流畅运行。";
+            return $"根据您的设备配置（{_hardware.GetSummary()}），推荐使用「{mode}」。";
         }
-        else
+
+        var requiredMemory = config.ModelSizeGb * 1.3;
+        return $"您的设备配置（{_hardware.GetSummary()}）可能不足以运行推荐的「{mode}」（预计需约 {requiredMemory:F1}GB 内存）。建议关闭其他应用或选择更轻量的模式。";
+    }
+
+    private static string GetUserFacingMode(LlmModelConfig config)
+    {
+        // 面向用户的“模式”文案，不暴露具体模型名/系列
+        // 优先使用 catalog.json 中的 userMode；为空时再用模型大小做粗映射。
+        var raw = (config.UserMode ?? string.Empty).Trim();
+        if (!string.IsNullOrWhiteSpace(raw))
         {
-            var requiredMemory = config.ModelSizeGb * 1.3;
-            return $"您的配置({_hardware.GetSummary()})可能不足以流畅运行 {model.DisplayName}(需约 {requiredMemory:F1}GB 内存)。建议关闭其他应用或选择更小模型。";
+            return raw.ToLowerInvariant() switch
+            {
+                "compatible" => "兼容型",
+                "speed" => "速度型",
+                "smart" => "聪明型",
+                _ => "兼容型"
+            };
         }
+
+        return config.ModelSizeGb switch
+        {
+            <= 3.0 => "兼容型",
+            <= 6.0 => "速度型",
+            _ => "聪明型"
+        };
     }
 
     /// <summary>
@@ -111,8 +135,9 @@ public sealed class LlmModelRecommender
     public static List<AiModelCatalogEntry> GetLlmEntries(AiModelCatalogDocument catalog)
     {
         return catalog.Models
-            .Where(m => m.Runtime.Equals("llama", StringComparison.OrdinalIgnoreCase) 
-                     && m.LlmConfig != null)
+            .Where(m => m.Runtime.Equals("llama", StringComparison.OrdinalIgnoreCase)
+                        && m.LlmConfig != null)
             .ToList();
     }
 }
+

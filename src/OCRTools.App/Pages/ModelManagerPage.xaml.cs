@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using OCRTools_App.ViewModels;
+using OCRTools_App.Converters;
 
 namespace OCRTools_App.Pages;
 
