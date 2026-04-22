@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using OCRTools.Data.Ocr;
 using OCRTools.ImageSmartPreprocess;
 using OCRTools_App.Models;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.Services;
 
@@ -49,7 +50,7 @@ public static class BgRemovalHistoryRecorder
             var success = itemsFromRun.Count(i => i.Status == BgRemovalStatus.Succeeded);
             var failed = itemsFromRun.Count(i => i.Status is BgRemovalStatus.Failed or BgRemovalStatus.Cancelled or BgRemovalStatus.Pending);
 
-            var title = $"智能抠图（{itemsFromRun.Count}，成功 {success}）";
+            var title = AppResources.Format("Code_BgRemove_HistoryTitleFmt", itemsFromRun.Count, success);
 
             var op = new OcrOperationInsert
             {

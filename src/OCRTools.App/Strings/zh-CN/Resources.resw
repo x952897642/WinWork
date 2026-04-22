@@ -133,7 +133,7 @@
     <value>AI 模型</value>
   </data>
   <data name="TopBarTitle.Text" xml:space="preserve">
-    <value>Offline OCR&amp;AI Toolkit</value>
+    <value>WinWork</value>
   </data>
   <data name="TopBarSubtitle.Text" xml:space="preserve">
     <value>离线全能办公助手</value>
@@ -1673,6 +1673,9 @@
   <data name="Code_BgRemove_Status_Cancelled" xml:space="preserve">
     <value>已取消</value>
   </data>
+  <data name="Code_BgRemove_HistoryTitleFmt" xml:space="preserve">
+    <value>智能抠图（{0} 张，成功 {1}）</value>
+  </data>
   <data name="Tool_basic_ocr_image_Name" xml:space="preserve">
     <value>单图 OCR</value>
   </data>
@@ -1715,7 +1718,6 @@
   <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
     <value>批量将 PDF 文件转换为图片，支持 JPG/PNG/BMP 格式及自定义分辨率。</value>
   </data>
-  <!-- PDF Split Page UI -->
   <data name="PdfSplitTitle.Text" xml:space="preserve">
     <value>PDF 拆分</value>
   </data>
@@ -1737,7 +1739,6 @@
   <data name="PdfSplitRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>移除</value>
   </data>
-  <!-- PDF Split Mode Selection -->
   <data name="PdfSplitModeHeader.Text" xml:space="preserve">
     <value>拆分模式</value>
   </data>
@@ -1753,7 +1754,6 @@
   <data name="PdfSplitModeFileSize.Content" xml:space="preserve">
     <value>按文件大小</value>
   </data>
-  <!-- Page Range Settings -->
   <data name="PdfSplitPageRangeHeader.Text" xml:space="preserve">
     <value>页码范围设置</value>
   </data>
@@ -1766,7 +1766,6 @@
   <data name="PdfSplitPageRangeHint.Text" xml:space="preserve">
     <value>输入页码范围，使用逗号分隔多个范围，短横线表示范围。例如：1-5,8,10-12 表示第1-5页、第8页、第10-12页。</value>
   </data>
-  <!-- Fixed Count Settings -->
   <data name="PdfSplitFixedCountHeader.Text" xml:space="preserve">
     <value>固定页数设置</value>
   </data>
@@ -1776,7 +1775,6 @@
   <data name="PdfSplitFixedCountHint.Text" xml:space="preserve">
     <value>设置每个输出文件包含的页数。例如：每10页生成一个文件，适合批量处理长文档。</value>
   </data>
-  <!-- Bookmark Settings -->
   <data name="PdfSplitBookmarkHeader.Text" xml:space="preserve">
     <value>书签拆分设置</value>
   </data>
@@ -1786,7 +1784,6 @@
   <data name="PdfSplitBookmarkHint.Text" xml:space="preserve">
     <value>按 PDF 中的书签/目录结构自动拆分，每个书签创建一个文件。适合学术或项目文档管理。</value>
   </data>
-  <!-- File Size Settings -->
   <data name="PdfSplitFileSizeHeader.Text" xml:space="preserve">
     <value>文件大小设置</value>
   </data>
@@ -1796,7 +1793,6 @@
   <data name="PdfSplitFileSizeHint.Text" xml:space="preserve">
     <value>设置每个输出文件的最大大小（MB）。系统会自动估算合适的页数范围，便于上传或传输。</value>
   </data>
-  <!-- Output Settings -->
   <data name="PdfSplitOutputHeader.Text" xml:space="preserve">
     <value>输出设置</value>
   </data>
@@ -1812,11 +1808,9 @@
   <data name="PdfSplitTemplateHint.Text" xml:space="preserve">
     <value>使用 {index} 表示序号，{bookmark} 表示书签名称（书签模式下）。</value>
   </data>
-  <!-- Action Buttons -->
   <data name="PdfSplitStart.Content" xml:space="preserve">
     <value>开始拆分</value>
   </data>
-  <!-- Code Resources -->
   <data name="Code_PdfSplit_FileListHeader" xml:space="preserve">
     <value>文件列表</value>
   </data>
@@ -1940,7 +1934,6 @@
   <data name="ReportAiCopySuccessButton" xml:space="preserve">
     <value>确定</value>
   </data>
-  <!-- Image To PDF Tool UI -->
   <data name="Tool_image_to_pdf_Name" xml:space="preserve">
     <value>图片转 PDF</value>
   </data>
@@ -1977,7 +1970,6 @@
   <data name="ImageToPdfConvert.Content" xml:space="preserve">
     <value>转换为 PDF</value>
   </data>
-  <!-- Paper Settings -->
   <data name="ImageToPdfPaperSettingsHeader.Text" xml:space="preserve">
     <value>纸张设置</value>
   </data>
@@ -2023,7 +2015,6 @@
   <data name="ImageToPdfLayoutSixPerPage.Content" xml:space="preserve">
     <value>每页六张图（2×3）</value>
   </data>
-  <!-- Margin Settings -->
   <data name="ImageToPdfMarginSettingsHeader.Text" xml:space="preserve">
     <value>边距设置</value>
   </data>
@@ -2039,7 +2030,6 @@
   <data name="ImageToPdfStretchToFit.Content" xml:space="preserve">
     <value>拉伸填满页面（可能变形）</value>
   </data>
-  <!-- Watermark Settings -->
   <data name="ImageToPdfWatermarkSettingsHeader.Text" xml:space="preserve">
     <value>水印设置</value>
   </data>
@@ -2052,7 +2042,6 @@
   <data name="ImageToPdfWatermarkOpacityLabel.Text" xml:space="preserve">
     <value>水印透明度</value>
   </data>
-  <!-- Security Settings -->
   <data name="ImageToPdfSecuritySettingsHeader.Text" xml:space="preserve">
     <value>安全设置</value>
   </data>
@@ -2077,7 +2066,6 @@
   <data name="ImageToPdfAllowCopying.Content" xml:space="preserve">
     <value>允许复制内容</value>
   </data>
-  <!-- Code Resources -->
   <data name="Code_ImageToPdf_FileListHeader" xml:space="preserve">
     <value>图片列表</value>
   </data>
@@ -2132,23 +2120,18 @@
   <data name="Code_ImageToPdf_ConvertError" xml:space="preserve">
     <value>转换错误：{0}</value>
   </data>
-  <!-- History Filter -->
   <data name="HistoryFilterToolImageToPdf.Content" xml:space="preserve">
     <value>图片转 PDF</value>
   </data>
   <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
     <value>无法重新加载图片转 PDF 任务。</value>
   </data>
-
-  <!-- Tool catalog: PDF Compress -->
   <data name="Tool_pdf_compress_Name" xml:space="preserve">
     <value>PDF 压缩</value>
   </data>
   <data name="Tool_pdf_compress_Desc" xml:space="preserve">
     <value>智能压缩模式：轻度、标准、深度或自定义目标大小。支持批量处理。</value>
   </data>
-
-  <!-- PDF Compress Page UI -->
   <data name="PdfCompressTitle.Text" xml:space="preserve">
     <value>PDF 压缩</value>
   </data>
@@ -2173,8 +2156,6 @@
   <data name="PdfCompressRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>移除</value>
   </data>
-
-  <!-- Compression Mode Selection -->
   <data name="PdfCompressModeHeader.Text" xml:space="preserve">
     <value>压缩模式</value>
   </data>
@@ -2217,8 +2198,6 @@
   <data name="PdfCompressCustomUnit.Text" xml:space="preserve">
     <value>MB</value>
   </data>
-
-  <!-- Output Settings -->
   <data name="PdfCompressOutputHeader.Text" xml:space="preserve">
     <value>输出设置</value>
   </data>
@@ -2231,8 +2210,6 @@
   <data name="PdfCompressBrowseFolderButton.Content" xml:space="preserve">
     <value>浏览...</value>
   </data>
-
-  <!-- Compression Statistics -->
   <data name="PdfCompressStatsHeader.Text" xml:space="preserve">
     <value>压缩统计</value>
   </data>
@@ -2242,13 +2219,9 @@
   <data name="PdfCompressSavedSpaceLabel.Text" xml:space="preserve">
     <value>节省空间</value>
   </data>
-
-  <!-- Action Button -->
   <data name="PdfCompressStart.Content" xml:space="preserve">
     <value>开始压缩</value>
   </data>
-
-  <!-- Code strings -->
   <data name="Code_PdfCompress_FileListHeader" xml:space="preserve">
     <value>文件列表</value>
   </data>
@@ -2300,16 +2273,12 @@
   <data name="Code_PdfCompress_DragDropCaption" xml:space="preserve">
     <value>拖放 PDF 文件到此处</value>
   </data>
-
-  <!-- History Filter -->
   <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
     <value>PDF 压缩</value>
   </data>
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>无法重新加载 PDF 压缩任务。</value>
   </data>
-
-  <!-- 背景替换 -->
   <data name="BgReplacementPanelHeader.Text" xml:space="preserve">
     <value>更换背景</value>
   </data>
@@ -2368,7 +2337,7 @@
     <value>AI 超分辨率（2x 放大）</value>
   </data>
   <data name="EnhancementAiInfoDesc.Text" xml:space="preserve">
-    <value>使用 RealESRGAN 模型将图像放大 2 倍，同时去噪增强细节。需下载约 17MB 模型。</value>
+    <value>使用 AI 模型将图像放大 2 倍，同时去噪增强细节。</value>
   </data>
   <data name="EnhancementBrightness.Text" xml:space="preserve">
     <value>亮度</value>

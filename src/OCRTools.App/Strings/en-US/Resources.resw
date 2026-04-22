@@ -133,7 +133,7 @@
     <value>AI models</value>
   </data>
   <data name="TopBarTitle.Text" xml:space="preserve">
-    <value>Offline OCR&amp;AI Toolkit</value>
+    <value>WinWork</value>
   </data>
   <data name="TopBarSubtitle.Text" xml:space="preserve">
     <value>Offline all-in-one office assistant</value>
@@ -1673,6 +1673,9 @@
   <data name="Code_BgRemove_Status_Cancelled" xml:space="preserve">
     <value>Cancelled</value>
   </data>
+  <data name="Code_BgRemove_HistoryTitleFmt" xml:space="preserve">
+    <value>BgRemoval ({0}, {1} succeeded)</value>
+  </data>
   <data name="Tool_basic_ocr_image_Name" xml:space="preserve">
     <value>Single-image OCR</value>
   </data>
@@ -1715,7 +1718,6 @@
   <data name="Tool_pdf_to_image_Desc" xml:space="preserve">
     <value>Convert PDFs to images with JPG/PNG/BMP and custom resolution.</value>
   </data>
-  <!-- PDF Split Page UI -->
   <data name="PdfSplitTitle.Text" xml:space="preserve">
     <value>PDF Split</value>
   </data>
@@ -1737,7 +1739,6 @@
   <data name="PdfSplitRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Remove</value>
   </data>
-  <!-- PDF Split Mode Selection -->
   <data name="PdfSplitModeHeader.Text" xml:space="preserve">
     <value>Split mode</value>
   </data>
@@ -1753,7 +1754,6 @@
   <data name="PdfSplitModeFileSize.Content" xml:space="preserve">
     <value>By file size</value>
   </data>
-  <!-- Page Range Settings -->
   <data name="PdfSplitPageRangeHeader.Text" xml:space="preserve">
     <value>Page range settings</value>
   </data>
@@ -1766,7 +1766,6 @@
   <data name="PdfSplitPageRangeHint.Text" xml:space="preserve">
     <value>Enter page ranges separated by commas. Use hyphens for ranges. Example: 1-5,8,10-12 means pages 1-5, page 8, and pages 10-12.</value>
   </data>
-  <!-- Fixed Count Settings -->
   <data name="PdfSplitFixedCountHeader.Text" xml:space="preserve">
     <value>Fixed page count settings</value>
   </data>
@@ -1776,7 +1775,6 @@
   <data name="PdfSplitFixedCountHint.Text" xml:space="preserve">
     <value>Set the number of pages per output file. Example: 10 pages per file, ideal for processing long documents.</value>
   </data>
-  <!-- Bookmark Settings -->
   <data name="PdfSplitBookmarkHeader.Text" xml:space="preserve">
     <value>Bookmark split settings</value>
   </data>
@@ -1786,7 +1784,6 @@
   <data name="PdfSplitBookmarkHint.Text" xml:space="preserve">
     <value>Auto-split by PDF bookmarks/outline structure. Each bookmark creates one file. Great for academic or project document management.</value>
   </data>
-  <!-- File Size Settings -->
   <data name="PdfSplitFileSizeHeader.Text" xml:space="preserve">
     <value>File size settings</value>
   </data>
@@ -1796,7 +1793,6 @@
   <data name="PdfSplitFileSizeHint.Text" xml:space="preserve">
     <value>Set the maximum size per output file (MB). The system will estimate appropriate page ranges for easy upload or transfer.</value>
   </data>
-  <!-- Output Settings -->
   <data name="PdfSplitOutputHeader.Text" xml:space="preserve">
     <value>Output settings</value>
   </data>
@@ -1812,11 +1808,9 @@
   <data name="PdfSplitTemplateHint.Text" xml:space="preserve">
     <value>Use {index} for sequence number, {bookmark} for bookmark name (in bookmark mode).</value>
   </data>
-  <!-- Action Buttons -->
   <data name="PdfSplitStart.Content" xml:space="preserve">
     <value>Start splitting</value>
   </data>
-  <!-- Code Resources -->
   <data name="Code_PdfSplit_FileListHeader" xml:space="preserve">
     <value>File list</value>
   </data>
@@ -1940,7 +1934,6 @@
   <data name="ReportAiCopySuccessButton" xml:space="preserve">
     <value>OK</value>
   </data>
-  <!-- Image To PDF Tool UI -->
   <data name="Tool_image_to_pdf_Name" xml:space="preserve">
     <value>Images to PDF</value>
   </data>
@@ -1977,7 +1970,6 @@
   <data name="ImageToPdfConvert.Content" xml:space="preserve">
     <value>Convert to PDF</value>
   </data>
-  <!-- Paper Settings -->
   <data name="ImageToPdfPaperSettingsHeader.Text" xml:space="preserve">
     <value>Paper settings</value>
   </data>
@@ -2023,7 +2015,6 @@
   <data name="ImageToPdfLayoutSixPerPage.Content" xml:space="preserve">
     <value>Six images per page (2×3)</value>
   </data>
-  <!-- Margin Settings -->
   <data name="ImageToPdfMarginSettingsHeader.Text" xml:space="preserve">
     <value>Margin settings</value>
   </data>
@@ -2039,7 +2030,6 @@
   <data name="ImageToPdfStretchToFit.Content" xml:space="preserve">
     <value>Stretch to fill page (may distort)</value>
   </data>
-  <!-- Watermark Settings -->
   <data name="ImageToPdfWatermarkSettingsHeader.Text" xml:space="preserve">
     <value>Watermark settings</value>
   </data>
@@ -2052,7 +2042,6 @@
   <data name="ImageToPdfWatermarkOpacityLabel.Text" xml:space="preserve">
     <value>Watermark opacity</value>
   </data>
-  <!-- Security Settings -->
   <data name="ImageToPdfSecuritySettingsHeader.Text" xml:space="preserve">
     <value>Security settings</value>
   </data>
@@ -2077,7 +2066,6 @@
   <data name="ImageToPdfAllowCopying.Content" xml:space="preserve">
     <value>Allow copying content</value>
   </data>
-  <!-- Code Resources -->
   <data name="Code_ImageToPdf_FileListHeader" xml:space="preserve">
     <value>Image list</value>
   </data>
@@ -2132,23 +2120,18 @@
   <data name="Code_ImageToPdf_ConvertError" xml:space="preserve">
     <value>Conversion error: {0}</value>
   </data>
-  <!-- History Filter -->
   <data name="HistoryFilterToolImageToPdf.Content" xml:space="preserve">
     <value>Images to PDF</value>
   </data>
   <data name="History_CannotReopenImageToPdfBody.Text" xml:space="preserve">
     <value>Cannot reload images to PDF task.</value>
   </data>
-
-  <!-- Tool catalog: PDF Compress -->
   <data name="Tool_pdf_compress_Name" xml:space="preserve">
     <value>PDF Compress</value>
   </data>
   <data name="Tool_pdf_compress_Desc" xml:space="preserve">
     <value>Smart compression: Light, Standard, Deep, or custom target size. Batch processing supported.</value>
   </data>
-
-  <!-- PDF Compress Page UI -->
   <data name="PdfCompressTitle.Text" xml:space="preserve">
     <value>PDF Compress</value>
   </data>
@@ -2173,8 +2156,6 @@
   <data name="PdfCompressRemoveButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Remove</value>
   </data>
-
-  <!-- Compression Mode Selection -->
   <data name="PdfCompressModeHeader.Text" xml:space="preserve">
     <value>Compression mode</value>
   </data>
@@ -2217,8 +2198,6 @@
   <data name="PdfCompressCustomUnit.Text" xml:space="preserve">
     <value>MB</value>
   </data>
-
-  <!-- Output Settings -->
   <data name="PdfCompressOutputHeader.Text" xml:space="preserve">
     <value>Output settings</value>
   </data>
@@ -2231,8 +2210,6 @@
   <data name="PdfCompressBrowseFolderButton.Content" xml:space="preserve">
     <value>Browse...</value>
   </data>
-
-  <!-- Compression Statistics -->
   <data name="PdfCompressStatsHeader.Text" xml:space="preserve">
     <value>Compression statistics</value>
   </data>
@@ -2242,13 +2219,9 @@
   <data name="PdfCompressSavedSpaceLabel.Text" xml:space="preserve">
     <value>Saved space</value>
   </data>
-
-  <!-- Action Button -->
   <data name="PdfCompressStart.Content" xml:space="preserve">
     <value>Compress</value>
   </data>
-
-  <!-- Code strings -->
   <data name="Code_PdfCompress_FileListHeader" xml:space="preserve">
     <value>File list</value>
   </data>
@@ -2300,16 +2273,12 @@
   <data name="Code_PdfCompress_DragDropCaption" xml:space="preserve">
     <value>Drop PDF files here</value>
   </data>
-
-  <!-- History Filter -->
   <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
     <value>PDF compress</value>
   </data>
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>Cannot reload PDF compress task.</value>
   </data>
-
-  <!-- Background Replacement -->
   <data name="BgReplacementPanelHeader.Text" xml:space="preserve">
     <value>Replace background</value>
   </data>
@@ -2368,7 +2337,7 @@
     <value>AI Super-Resolution (2x upscale)</value>
   </data>
   <data name="EnhancementAiInfoDesc.Text" xml:space="preserve">
-    <value>Uses RealESRGAN to upscale the image 2x with denoising and detail enhancement. Requires ~17MB model download.</value>
+    <value>Uses AI to upscale the image 2x with denoising and detail enhancement. </value>
   </data>
   <data name="EnhancementBrightness.Text" xml:space="preserve">
     <value>Brightness</value>
