@@ -11,6 +11,7 @@
 
     <Page.Resources>
         <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
     </Page.Resources>
 
     <ScrollViewer>
@@ -31,6 +32,57 @@
                     Command="{x:Bind ViewModel.RefreshCommand}"
                     VerticalAlignment="Center" />
             </Grid>
+
+            <!-- LLM 推荐等级卡片 -->
+            <Border
+                x:Name="LlmRecommendationCard"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="16,12"
+                Visibility="{x:Bind ViewModel.ShowLlmRecommendation, Mode=OneWay}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- 等级徽章 -->
+                    <Border
+                        Grid.Column="0"
+                        CornerRadius="4"
+                        Padding="12,6"
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center">
+                        <Border.Background>
+                            <SolidColorBrush Color="{ThemeResource SystemFillColorSuccess}" Opacity="0.2" />
+                        </Border.Background>
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LlmRecommendation.DisplayName, Mode=OneWay}"
+                            FontWeight="SemiBold"
+                            FontSize="14"
+                            Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                    </Border>
+                    <!-- 描述信息 -->
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock
+                            x:Uid="LlmRecommenderTitle"
+                            FontWeight="SemiBold"
+                            FontSize="14" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LlmRecommendation.Description, Mode=OneWay}"
+                            FontSize="12"
+                            Opacity="0.7"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.LlmRecommendation.PerformanceHint, Mode=OneWay}"
+                            FontSize="11"
+                            Opacity="0.5"
+                            FontStyle="Italic"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
 
             <!-- 模型分组列表 -->
             <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}">
@@ -65,10 +117,29 @@
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
 
+                                                <!-- 推荐标签（仅 LLM 推荐模型显示） -->
+                                                <Border
+                                                    Grid.Row="0" Grid.Column="0"
+                                                    CornerRadius="4"
+                                                    Padding="8,2"
+                                                    HorizontalAlignment="Left"
+                                                    Margin="0,0,0,4"
+                                                    Visibility="{x:Bind IsRecommended, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                                                    <Border.Background>
+                                                        <SolidColorBrush Color="{ThemeResource SystemFillColorSuccess}" Opacity="0.2" />
+                                                    </Border.Background>
+                                                    <TextBlock
+                                                        x:Uid="LlmLevelBadge_Smooth"
+                                                        FontSize="11"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                                </Border>
+
                                                 <!-- 模型名称 + 描述 -->
-                                                <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
+                                                <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2">
                                                     <TextBlock
                                                         Text="{x:Bind DisplayName}"
                                                         FontWeight="SemiBold"
@@ -83,7 +154,7 @@
 
                                                 <!-- 版本 + 大小 -->
                                                 <StackPanel
-                                                    Grid.Row="1" Grid.Column="0"
+                                                    Grid.Row="2" Grid.Column="0"
                                                     Orientation="Horizontal"
                                                     Spacing="12"
                                                     Margin="0,4,0,0">
@@ -100,7 +171,7 @@
                                                 <!-- 状态徽章 -->
                                                 <Border
                                                     Grid.Row="0" Grid.Column="1"
-                                                    Grid.RowSpan="2"
+                                                    Grid.RowSpan="3"
                                                     CornerRadius="4"
                                                     Padding="8,4"
                                                     VerticalAlignment="Center">
@@ -116,7 +187,7 @@
                                                 <!-- 下载按钮 + 进度条 -->
                                                 <StackPanel
                                                     Grid.Row="0" Grid.Column="2"
-                                                    Grid.RowSpan="2"
+                                                    Grid.RowSpan="3"
                                                     VerticalAlignment="Center"
                                                     Spacing="4"
                                                     Visibility="{x:Bind CanDownload, Mode=OneWay}">
@@ -130,7 +201,7 @@
                                                 <!-- 下载进度条（下载中时显示） -->
                                                 <StackPanel
                                                     Grid.Row="0" Grid.Column="2"
-                                                    Grid.RowSpan="2"
+                                                    Grid.RowSpan="3"
                                                     VerticalAlignment="Center"
                                                     Spacing="4"
                                                     Visibility="{x:Bind IsDownloading, Mode=OneWay}">
@@ -150,7 +221,7 @@
 
                                                 <Button
                                                     Grid.Row="0" Grid.Column="3"
-                                                    Grid.RowSpan="2"
+                                                    Grid.RowSpan="3"
                                                     x:Uid="ModelManagerDelete"
                                                     Command="{x:Bind DeleteCommand}"
                                                     IsEnabled="{x:Bind CanDelete, Mode=OneWay}"

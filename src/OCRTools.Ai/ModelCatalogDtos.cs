@@ -33,6 +33,10 @@ public sealed class AiModelCatalogEntry
 
     [JsonPropertyName("files")]
     public List<AiModelFileSpec> Files { get; set; } = [];
+
+    /// <summary>LLM 模型专属配置（仅当 runtime=llama 时有效）</summary>
+    [JsonPropertyName("llmConfig")]
+    public LlmModelConfig? LlmConfig { get; set; }
 }
 
 public sealed class AiModelSource

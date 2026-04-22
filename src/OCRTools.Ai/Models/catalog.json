@@ -146,25 +146,98 @@
           "url": "https://github.com/x952897642/ToolsModels/releases/download/x2plus/realesrgan-x2plus.onnx"
         }
       ]
+    },
+    {
+      "id": "qwen2.5-3b-instruct",
+      "displayName": "Qwen 2.5 3B Instruct（阿里千问，适合中文）",
+      "version": "1.0.0",
+      "featureTags": [ "llm", "chat", "chinese" ],
+      "runtime": "llama",
+      "primaryFileRelativePath": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "llmConfig": {
+        "ggufRelativePath": "qwen2.5-3b-instruct-q4_k_m.gguf",
+        "modelSizeGb": 1.9,
+        "minMemoryGb": 4,
+        "recommendedMemoryGb": 8,
+        "contextSize": 32768,
+        "gpuLayerCount": -1,
+        "modelFamily": "qwen",
+        "description": "阿里云通义千问 2.5 系列轻量版，3B 参数，中文对话效果优秀，适合低配电脑"
+      },
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf",
+        "urlCn": "https://modelscope.cn/models/qwen/Qwen2.5-3B-Instruct-GGUF/files/qwen2.5-3b-instruct-q4_k_m.gguf"
+      },
+      "files": [
+        {
+          "relativePath": "qwen2.5-3b-instruct-q4_k_m.gguf",
+          "sha256": "",
+          "sizeBytes": 2040109466
+        }
+      ]
+    },
+    {
+      "id": "qwen2.5-7b-instruct",
+      "displayName": "Qwen 2.5 7B Instruct（阿里千问，高性能）",
+      "version": "1.0.0",
+      "featureTags": [ "llm", "chat", "chinese" ],
+      "runtime": "llama",
+      "primaryFileRelativePath": "qwen2.5-7b-instruct-q4_k_m.gguf",
+      "llmConfig": {
+        "ggufRelativePath": "qwen2.5-7b-instruct-q4_k_m.gguf",
+        "modelSizeGb": 4.7,
+        "minMemoryGb": 8,
+        "recommendedMemoryGb": 16,
+        "contextSize": 32768,
+        "gpuLayerCount": -1,
+        "modelFamily": "qwen",
+        "description": "阿里云通义千问 2.5 系列标准版，7B 参数，中文理解和生成能力强大"
+      },
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf",
+        "urlCn": "https://modelscope.cn/models/qwen/Qwen2.5-7B-Instruct-GGUF/files/qwen2.5-7b-instruct-q4_k_m.gguf"
+      },
+      "files": [
+        {
+          "relativePath": "qwen2.5-7b-instruct-q4_k_m.gguf",
+          "sha256": "",
+          "sizeBytes": 5054139904
+        }
+      ]
+    },
+    {
+      "id": "gemma-3-4b-it",
+      "displayName": "Gemma 3 4B IT（Google，多语言）",
+      "version": "1.0.0",
+      "featureTags": [ "llm", "chat", "multilingual" ],
+      "runtime": "llama",
+      "primaryFileRelativePath": "gemma-3-4b-it-q4_k_m.gguf",
+      "llmConfig": {
+        "ggufRelativePath": "gemma-3-4b-it-q4_k_m.gguf",
+        "modelSizeGb": 2.8,
+        "minMemoryGb": 6,
+        "recommendedMemoryGb": 12,
+        "contextSize": 128000,
+        "gpuLayerCount": -1,
+        "modelFamily": "gemma",
+        "description": "Google Gemma 3 系列，4B 参数，支持超长上下文（128K），多语言能力优秀"
+      },
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/google/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-q4_k_m.gguf"
+      },
+      "files": [
+        {
+          "relativePath": "gemma-3-4b-it-q4_k_m.gguf",
+          "sha256": "",
+          "sizeBytes": 3000000000
+        }
+      ]
     }
-    //{
-    //  "id": "pp-slanet-mobile-v2",
-    //  "displayName": "PP-Structure 表格结构 SLANet mobile v2（百度 Paddle ONNX）",
-    //  "version": "2.0.0",
-    //  "featureTags": [ "table", "pp-structure", "slanet" ],
-    //  "runtime": "onnx",
-    //  "primaryFileRelativePath": "pp_slanet_mobile_v2.onnx",
-    //  "source": {
-    //    "kind": "bundled",
-    //    "bundledRelativePath": "Assets/ai-models/pp_slanet_mobile_v2.onnx"
-    //  },
-    //  "files": [
-    //    {
-    //      "relativePath": "pp_slanet_mobile_v2.onnx",
-    //      "sha256": "ddfc6c97ee4db2a5e9de4de8b6a14508a39d42d228503219fdfebfac364885e3",
-    //      "sizeBytes": 7790807
-    //    }
-    //  ]
-    //}
   ]
 }

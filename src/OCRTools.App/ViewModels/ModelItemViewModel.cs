@@ -23,6 +23,14 @@ public sealed partial class ModelItemViewModel : ObservableObject
     /// <summary>模型简短描述，用于 UI 展示（如 Paddle/Rapid 的适用场景说明）。</summary>
     public string Description { get; }
 
+    /// <summary>是否为推荐的 LLM 模型</summary>
+    [ObservableProperty]
+    public partial bool IsRecommended { get; set; }
+
+    /// <summary>推荐原因说明</summary>
+    [ObservableProperty]
+    public partial string? RecommendationReason { get; set; }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDownload))]
     [NotifyPropertyChangedFor(nameof(CanDelete))]
@@ -46,11 +54,14 @@ public sealed partial class ModelItemViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(DownloadProgressInt))]
     public partial int DownloadProgressInt { get; set; }
 
+    /// <summary>是否为可下载的远程模型（轻量或 LLM）</summary>
+    private bool IsRemoteModel => ModelType == "remote" || ModelType == "llm";
+
     public bool CanDownload =>
-        ModelType == "remote" && Readiness != ModelReadinessKind.Ready && !IsDownloading;
+        IsRemoteModel && Readiness != ModelReadinessKind.Ready && !IsDownloading;
 
     public bool CanDelete =>
-        ModelType == "remote" && Readiness == ModelReadinessKind.Ready && !IsDownloading;
+        IsRemoteModel && Readiness == ModelReadinessKind.Ready && !IsDownloading;
 
     public string StatusText => Readiness switch
     {
@@ -67,6 +78,7 @@ public sealed partial class ModelItemViewModel : ObservableObject
     public IAsyncRelayCommand DownloadCommand { get; }
     public IAsyncRelayCommand DeleteCommand { get; }
 
+    /// <summary>传统构造（使用字符串 modelType）</summary>
     public ModelItemViewModel(
         ModelStorageRow row,
         ModelReadinessKind readiness,
@@ -81,6 +93,42 @@ public sealed partial class ModelItemViewModel : ObservableObject
         Readiness = readiness;
         ModelType = modelType;
         Description = ResolveDescription(row.Id);
+        _modelManager = modelManager;
+        _confirmDeleteAsync = confirmDeleteAsync;
+        _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+
+        DownloadCommand = new AsyncRelayCommand(ExecuteDownloadAsync);
+        DeleteCommand = new AsyncRelayCommand(ExecuteDeleteAsync);
+    }
+
+    /// <summary>新构造（使用 AiModelCatalogEntry 自动推断类型）</summary>
+    public ModelItemViewModel(
+        ModelStorageRow row,
+        ModelReadinessKind readiness,
+        AiModelCatalogEntry? entry,
+        ModelManager modelManager,
+        Func<Task<bool>> confirmDeleteAsync)
+    {
+        Id = row.Id;
+        DisplayName = row.DisplayName;
+        Version = row.Version;
+        SizeBytes = row.SizeBytes;
+        Readiness = readiness;
+        
+        // 根据 entry 推断模型类型
+        ModelType = entry switch
+        {
+            null => "remote",
+            _ when entry.Runtime.Equals("llama", StringComparison.OrdinalIgnoreCase) => "llm",
+            _ when entry.Source.Kind.Equals("bundled", StringComparison.OrdinalIgnoreCase) => "bundled",
+            _ => "remote"
+        };
+
+        // 使用 entry 的描述或解析内置描述
+        Description = entry?.LlmConfig?.Description 
+            ?? ResolveDescription(row.Id) 
+            ?? "";
+
         _modelManager = modelManager;
         _confirmDeleteAsync = confirmDeleteAsync;
         _dispatcherQueue = DispatcherQueue.GetForCurrentThread();

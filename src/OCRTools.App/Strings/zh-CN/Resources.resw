@@ -2370,3 +2370,22 @@
     <value>应用增强</value>
   </data>
 </root>
+  <data name=" Code_LlmLevel_Unsupported\ xml:space=\preserve\>
+ <value>暂不支持</value>
+ </data>
+ <data name=\Code_LlmLevel_Compatible\ xml:space=\preserve\>
+ <value>兼容运行</value>
+ </data>
+ <data name=\Code_LlmLevel_Smooth\ xml:space=\preserve\>
+ <value>流畅体验</value>
+ </data>
+ <data name=\Code_LlmLevel_Smart\ xml:space=\preserve\>
+ <value>聪明高效</value>
+ </data>
+
+  <data name=" Code_ModelManager_LightweightGroup\ xml:space=\preserve\>
+ <value>轻量模型</value>
+ </data>
+ <data name=\Code_ModelManager_LlmGroup\ xml:space=\preserve\>
+ <value>智能助手</value>
+ </data>
