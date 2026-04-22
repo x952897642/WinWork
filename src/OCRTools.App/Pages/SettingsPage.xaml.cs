@@ -71,6 +71,7 @@ public sealed partial class SettingsPage : Page
             ? AppResources.Get("Code_Settings_ToggleOn")
             : AppResources.Get("Code_Settings_ToggleOff");
         HistorySourcePolicyCombo.SelectedIndex = (int)settings.HistorySourceFilePolicy;
+        InitializeHistoryRetentionCombo();
 
         AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
@@ -219,6 +220,34 @@ public sealed partial class SettingsPage : Page
         if (HistorySourcePolicyCombo.SelectedItem is ComboBoxItem item && item.Tag is string tag && int.TryParse(tag, out var v))
         {
             AppSettings.Current.HistorySourceFilePolicy = (HistorySourceFilePolicy)v;
+        }
+    }
+
+    private void InitializeHistoryRetentionCombo()
+    {
+        var days = AppSettings.Current.HistoryRetentionDays;
+        // 0 = 永久, 7 = 7天, 30 = 30天
+        var selectedIndex = days switch
+        {
+            0 => 2,   // 永久
+            30 => 1, // 30天
+            _ => 0,  // 默认7天
+        };
+        HistoryRetentionCombo.SelectedIndex = selectedIndex;
+    }
+
+    private void HistoryRetentionCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        if (HistoryRetentionCombo.SelectedItem is ComboBoxItem item && item.Tag is string tag && int.TryParse(tag, out var days))
+        {
+            AppSettings.Current.HistoryRetentionDays = days;
+            // days = 0 表示永久保留，此时禁用自动清理
+            AppSettings.Current.HistoryAutoCleanupEnabled = days > 0;
         }
     }
 

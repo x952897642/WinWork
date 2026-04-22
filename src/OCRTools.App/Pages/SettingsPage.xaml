@@ -217,6 +217,22 @@
                             <ComboBoxItem x:Uid="SettingsHistorySourceAsk" Tag="2" />
                         </ComboBox>
                     </Grid>
+                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                    <!-- 历史数据保留时间 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE81C;" FontSize="20" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="SettingsHistoryRetentionLabel" Grid.Column="1" Text="历史数据保留时间" VerticalAlignment="Center" />
+                        <ComboBox x:Name="HistoryRetentionCombo" Grid.Column="2" SelectionChanged="HistoryRetentionCombo_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsHistoryRetention7Days" Tag="7" />
+                            <ComboBoxItem x:Uid="SettingsHistoryRetention30Days" Tag="30" />
+                            <ComboBoxItem x:Uid="SettingsHistoryRetentionForever" Tag="0" />
+                        </ComboBox>
+                    </Grid>
                 </StackPanel>
             </Border>
 

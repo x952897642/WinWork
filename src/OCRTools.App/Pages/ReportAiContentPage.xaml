@@ -41,7 +41,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
+            <!--<Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
                 <StackPanel Spacing="16">
                     <TextBlock x:Uid="ReportAiFormHeader" Style="{ThemeResource SubtitleTextBlockStyle}" Text="在线举报" />
                     <TextBlock x:Uid="ReportAiFormDesc" Style="{ThemeResource BodyTextBlockStyle}" Text="点击下方按钮打开在线举报表单：" />
@@ -56,7 +56,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-            </Border>
+            </Border>-->
 
             <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="12" Padding="16">
                 <StackPanel Spacing="8">

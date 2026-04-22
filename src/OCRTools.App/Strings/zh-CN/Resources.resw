@@ -264,6 +264,18 @@
   <data name="SettingsHistorySourceAsk.Content" xml:space="preserve">
     <value>每次询问</value>
   </data>
+  <data name="SettingsHistoryRetentionLabel.Text" xml:space="preserve">
+    <value>历史数据保留时间</value>
+  </data>
+  <data name="SettingsHistoryRetention7Days.Content" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="SettingsHistoryRetention30Days.Content" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="SettingsHistoryRetentionForever.Content" xml:space="preserve">
+    <value>永久保留</value>
+  </data>
   <data name="SettingsAboutHeader.Text" xml:space="preserve">
     <value>关于</value>
   </data>

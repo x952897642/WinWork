@@ -55,6 +55,12 @@ public static class AppDataSession
             return;
         }
 
+        // RetentionDays <= 0 表示永久保留，跳过清理
+        if (settings.HistoryRetentionDays <= 0)
+        {
+            return;
+        }
+
         try
         {
             var cutoffMs = DateTimeOffset.UtcNow.AddDays(-settings.HistoryRetentionDays).ToUnixTimeMilliseconds();
