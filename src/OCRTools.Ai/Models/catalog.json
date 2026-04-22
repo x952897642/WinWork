@@ -159,6 +159,9 @@
         "modelSizeGb": 1.9,
         "minMemoryGb": 4,
         "recommendedMemoryGb": 8,
+        "requiresAvx2": true,
+        "minLogicalCores": 4,
+        "recommendedLogicalCores": 8,
         "contextSize": 32768,
         "gpuLayerCount": -1,
         "modelFamily": "qwen",
@@ -191,6 +194,9 @@
         "modelSizeGb": 4.7,
         "minMemoryGb": 8,
         "recommendedMemoryGb": 16,
+        "requiresAvx2": true,
+        "minLogicalCores": 6,
+        "recommendedLogicalCores": 12,
         "contextSize": 32768,
         "gpuLayerCount": -1,
         "modelFamily": "qwen",
@@ -215,7 +221,7 @@
       "id": "gemma-3-4b-it",
       "displayName": "Gemma 3 4B IT（Google，多语言）",
       "version": "1.0.0",
-      "featureTags": [ "llm", "chat", "multilingual" ],
+      "featureTags": [ "llm", "chat", "english", "fallback", "multilingual" ],
       "runtime": "llama",
       "primaryFileRelativePath": "gemma-3-4b-it-q4_k_m.gguf",
       "llmConfig": {
@@ -223,6 +229,9 @@
         "modelSizeGb": 2.8,
         "minMemoryGb": 6,
         "recommendedMemoryGb": 12,
+        "requiresAvx2": true,
+        "minLogicalCores": 4,
+        "recommendedLogicalCores": 8,
         "contextSize": 128000,
         "gpuLayerCount": -1,
         "modelFamily": "gemma",
@@ -239,6 +248,40 @@
           "relativePath": "gemma-3-4b-it-q4_k_m.gguf",
           "sha256": "",
           "sizeBytes": 3000000000
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-e4b-it",
+      "displayName": "Gemma 4 E4B IT（Google，英文优先）",
+      "version": "1.0.0",
+      "featureTags": [ "llm", "chat", "english" ],
+      "runtime": "llama",
+      "primaryFileRelativePath": "gemma-4-E4B-it_Q4_K_M.gguf",
+      "llmConfig": {
+        "ggufRelativePath": "gemma-4-E4B-it_Q4_K_M.gguf",
+        "modelSizeGb": 5.3,
+        "minMemoryGb": 12,
+        "recommendedMemoryGb": 16,
+        "requiresAvx2": true,
+        "minLogicalCores": 8,
+        "recommendedLogicalCores": 16,
+        "contextSize": 8192,
+        "gpuLayerCount": -1,
+        "modelFamily": "gemma",
+        "userMode": "speed",
+        "description": "Google Gemma 4 系列（GGUF 量化），英文能力更强；在内存较充足的设备上体验更好"
+      },
+      "source": {
+        "kind": "remote",
+        "installKind": "direct",
+        "url": "https://huggingface.co/daniloreddy/gemma-4-E4B-it_GGUF/resolve/main/gemma-4-E4B-it_Q4_K_M.gguf"
+      },
+      "files": [
+        {
+          "relativePath": "gemma-4-E4B-it_Q4_K_M.gguf",
+          "sha256": "",
+          "sizeBytes": 5340000000
         }
       ]
     }

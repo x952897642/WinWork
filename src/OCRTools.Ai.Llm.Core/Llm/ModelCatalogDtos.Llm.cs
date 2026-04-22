@@ -45,6 +45,18 @@ public sealed class LlmModelConfig
     /// </summary>
     [JsonPropertyName("userMode")]
     public string UserMode { get; set; } = "";
+
+    /// <summary>是否要求 CPU 支持 AVX2（不满足则视为不支持）。</summary>
+    [JsonPropertyName("requiresAvx2")]
+    public bool RequiresAvx2 { get; set; }
+
+    /// <summary>最低逻辑核心数（不满足则视为不支持）。</summary>
+    [JsonPropertyName("minLogicalCores")]
+    public int MinLogicalCores { get; set; }
+
+    /// <summary>推荐逻辑核心数（不满足则提示“可能较慢”，但不禁用）。</summary>
+    [JsonPropertyName("recommendedLogicalCores")]
+    public int RecommendedLogicalCores { get; set; }
 }
 
 /// <summary>
@@ -63,6 +75,12 @@ public sealed class SystemHardwareInfo
 
     /// <summary>系统区域设置（用于推荐模型）</summary>
     public string SystemLocale { get; set; } = "en-US";
+
+    /// <summary>逻辑核心数（线程数）。</summary>
+    public int LogicalCoreCount { get; set; }
+
+    /// <summary>CPU 是否支持 AVX2。</summary>
+    public bool HasAvx2 { get; set; }
 
     /// <summary>是否为中文系统</summary>
     public bool IsChineseSystem => SystemLocale.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
@@ -88,7 +106,9 @@ public sealed class SystemHardwareInfo
         var info = new SystemHardwareInfo
         {
             TotalMemoryGb = GetTotalMemoryGb(),
-            SystemLocale = System.Globalization.CultureInfo.CurrentCulture.Name
+            SystemLocale = System.Globalization.CultureInfo.CurrentCulture.Name,
+            LogicalCoreCount = Math.Max(1, Environment.ProcessorCount),
+            HasAvx2 = System.Runtime.Intrinsics.X86.Avx2.IsSupported
         };
 
         // 简单检测 GPU（通过检查是否有 CUDA 或 DirectML 环境）

@@ -1415,6 +1415,18 @@
   <data name="Code_LlmUnsupported_MinMemoryFmt" xml:space="preserve">
     <value>不支持：至少需要 {0}GB 内存（当前约 {1:F1}GB）</value>
   </data>
+  <data name="Code_LlmUnsupported_NoAvx2" xml:space="preserve">
+    <value>不支持：当前 CPU 不支持 AVX2 指令集</value>
+  </data>
+  <data name="Code_LlmUnsupported_MinCoresFmt" xml:space="preserve">
+    <value>不支持：至少需要 {0} 线程（当前 {1}）</value>
+  </data>
+  <data name="Code_LlmWarn_RecommendedMemoryFmt" xml:space="preserve">
+    <value>提示：推荐 {0}GB 内存（当前约 {1:F1}GB），运行可能较慢</value>
+  </data>
+  <data name="Code_LlmWarn_RecommendedCoresFmt" xml:space="preserve">
+    <value>提示：推荐 {0} 线程（当前 {1}），运行可能较慢</value>
+  </data>
   <data name="Code_ModelManager_StatusReady" xml:space="preserve">
     <value>已安装</value>
   </data>

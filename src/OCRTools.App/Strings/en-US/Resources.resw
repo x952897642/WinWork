@@ -1415,6 +1415,18 @@
   <data name="Code_LlmUnsupported_MinMemoryFmt" xml:space="preserve">
     <value>Not supported: requires at least {0} GB RAM (you have ~{1:F1} GB)</value>
   </data>
+  <data name="Code_LlmUnsupported_NoAvx2" xml:space="preserve">
+    <value>Not supported: your CPU does not support AVX2</value>
+  </data>
+  <data name="Code_LlmUnsupported_MinCoresFmt" xml:space="preserve">
+    <value>Not supported: requires at least {0} threads (you have {1})</value>
+  </data>
+  <data name="Code_LlmWarn_RecommendedMemoryFmt" xml:space="preserve">
+    <value>Tip: recommended {0} GB RAM (you have ~{1:F1} GB). It may run slowly.</value>
+  </data>
+  <data name="Code_LlmWarn_RecommendedCoresFmt" xml:space="preserve">
+    <value>Tip: recommended {0} threads (you have {1}). It may run slowly.</value>
+  </data>
   <data name="Code_ModelManager_StatusReady" xml:space="preserve">
     <value>Installed</value>
   </data>

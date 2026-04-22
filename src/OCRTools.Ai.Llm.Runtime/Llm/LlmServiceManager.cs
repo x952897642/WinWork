@@ -61,6 +61,10 @@ public sealed class LlmServiceManager : IDisposable
             throw new ArgumentException($"模型 {entry.Id} 不是有效的 LLM 模型");
         }
 
+        // 加载前再做一次硬件硬门槛校验（避免“能下载但运行卡死/崩溃”）
+        _hardwareInfo ??= SystemHardwareInfo.Detect();
+        ValidateHardwareOrThrow(entry.LlmConfig, _hardwareInfo);
+
         // 走统一安装链路（含下载、解压、复制等）
         await modelManager.EnsureModelAsync(entry.Id, progress, ct).ConfigureAwait(false);
 
@@ -72,6 +76,24 @@ public sealed class LlmServiceManager : IDisposable
         }
 
         await LlmService.LoadModelAsync(resolved, entry.LlmConfig, ct).ConfigureAwait(false);
+    }
+
+    private static void ValidateHardwareOrThrow(LlmModelConfig cfg, SystemHardwareInfo hw)
+    {
+        if (cfg.MinMemoryGb > 0 && hw.TotalMemoryGb > 0 && hw.TotalMemoryGb < cfg.MinMemoryGb)
+        {
+            throw new InvalidOperationException($"设备内存不足：至少需要 {cfg.MinMemoryGb}GB（当前约 {hw.TotalMemoryGb:F1}GB）。");
+        }
+
+        if (cfg.RequiresAvx2 && !hw.HasAvx2)
+        {
+            throw new InvalidOperationException("当前 CPU 不支持 AVX2，无法运行该模型。");
+        }
+
+        if (cfg.MinLogicalCores > 0 && hw.LogicalCoreCount < cfg.MinLogicalCores)
+        {
+            throw new InvalidOperationException($"CPU 线程数不足：至少需要 {cfg.MinLogicalCores}（当前 {hw.LogicalCoreCount}）。");
+        }
     }
 
     /// <summary>

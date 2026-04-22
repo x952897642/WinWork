@@ -68,7 +68,31 @@ public sealed partial class ModelItemViewModel : ObservableObject
 
     /// <summary>不支持原因（仅对 LLM 生效）。</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HardwareHintText))]
+    [NotifyPropertyChangedFor(nameof(ShowHardwareHintIcon))]
+    [NotifyPropertyChangedFor(nameof(ShowPerformanceHintIcon))]
     public partial string? HardwareUnsupportedReason { get; set; }
+
+    /// <summary>性能提示（仅对 LLM 生效；不禁用）。</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HardwareHintText))]
+    [NotifyPropertyChangedFor(nameof(ShowHardwareHintIcon))]
+    [NotifyPropertyChangedFor(nameof(ShowPerformanceHintIcon))]
+    public partial string? PerformanceWarning { get; set; }
+
+    /// <summary>是否显示“不支持”提示图标。</summary>
+    public bool ShowHardwareHintIcon =>
+        IsLlmModel && !IsHardwareSupported && !string.IsNullOrWhiteSpace(HardwareUnsupportedReason);
+
+    /// <summary>是否显示“可能较慢”提示图标。</summary>
+    public bool ShowPerformanceHintIcon =>
+        IsLlmModel && IsHardwareSupported && !string.IsNullOrWhiteSpace(PerformanceWarning);
+
+    /// <summary>悬浮提示文本：优先不支持原因，其次性能提示。</summary>
+    public string HardwareHintText =>
+        !IsHardwareSupported
+            ? (HardwareUnsupportedReason ?? string.Empty)
+            : (PerformanceWarning ?? string.Empty);
 
     /// <summary>下载按钮区域是否显示（即使禁用也显示）。</summary>
     public bool ShowDownloadButton =>
@@ -157,6 +181,41 @@ public sealed partial class ModelItemViewModel : ObservableObject
                     "Code_LlmUnsupported_MinMemoryFmt",
                     llmCfg.MinMemoryGb,
                     hw.TotalMemoryGb);
+            }
+
+            if (IsHardwareSupported && llmCfg.RequiresAvx2 && !hw.HasAvx2)
+            {
+                IsHardwareSupported = false;
+                HardwareUnsupportedReason = AppResources.Get("Code_LlmUnsupported_NoAvx2")
+                                           ?? "不支持：当前 CPU 不支持 AVX2 指令集";
+            }
+
+            if (IsHardwareSupported && llmCfg.MinLogicalCores > 0 && hw.LogicalCoreCount < llmCfg.MinLogicalCores)
+            {
+                IsHardwareSupported = false;
+                HardwareUnsupportedReason = AppResources.Format(
+                    "Code_LlmUnsupported_MinCoresFmt",
+                    llmCfg.MinLogicalCores,
+                    hw.LogicalCoreCount);
+            }
+
+            // 软提示：达不到推荐配置，提示可能较慢，但不禁用
+            if (IsHardwareSupported)
+            {
+                if (llmCfg.RecommendedMemoryGb > 0 && hw.TotalMemoryGb > 0 && hw.TotalMemoryGb < llmCfg.RecommendedMemoryGb)
+                {
+                    PerformanceWarning = AppResources.Format(
+                        "Code_LlmWarn_RecommendedMemoryFmt",
+                        llmCfg.RecommendedMemoryGb,
+                        hw.TotalMemoryGb);
+                }
+                else if (llmCfg.RecommendedLogicalCores > 0 && hw.LogicalCoreCount < llmCfg.RecommendedLogicalCores)
+                {
+                    PerformanceWarning = AppResources.Format(
+                        "Code_LlmWarn_RecommendedCoresFmt",
+                        llmCfg.RecommendedLogicalCores,
+                        hw.LogicalCoreCount);
+                }
             }
         }
 

@@ -197,34 +197,30 @@
                                                     VerticalAlignment="Center"
                                                     Spacing="4"
                                                     Visibility="{x:Bind ShowDownloadButton, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
-                                                    <Button
-                                                        Command="{x:Bind DownloadCommand}"
-                                                        IsEnabled="{x:Bind CanDownload, Mode=OneWay}"
-                                                        x:Uid="ModelManagerDownload"
-                                                        Style="{ThemeResource AccentButtonStyle}" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                        <Button
+                                                            Command="{x:Bind DownloadCommand}"
+                                                            IsEnabled="{x:Bind CanDownload, Mode=OneWay}"
+                                                            x:Uid="ModelManagerDownload"
+                                                            Style="{ThemeResource AccentButtonStyle}" />
 
-                                                    <!-- 不支持提示：浅色提示条 -->
-                                                    <Border
-                                                        CornerRadius="6"
-                                                        Padding="10,6"
-                                                        MaxWidth="240"
-                                                        Visibility="{x:Bind IsHardwareSupported, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay, ConverterParameter=invert}">
-                                                        <Border.Background>
-                                                            <SolidColorBrush Color="{ThemeResource SystemFillColorCaution}" Opacity="0.16" />
-                                                        </Border.Background>
-                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <!-- 硬件/性能提示：放在下载按钮后面，详细信息放 ToolTip -->
+                                                        <Grid VerticalAlignment="Center">
                                                             <FontIcon
                                                                 Glyph="&#xE814;"
-                                                                FontSize="12"
-                                                                Foreground="{ThemeResource SystemFillColorCautionBrush}" />
-                                                            <TextBlock
-                                                                Text="{x:Bind HardwareUnsupportedReason, Mode=OneWay}"
-                                                                FontSize="11"
+                                                                FontSize="14"
+                                                                Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                                Visibility="{x:Bind ShowHardwareHintIcon, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"
+                                                                ToolTipService.ToolTip="{x:Bind HardwareHintText, Mode=OneWay}" />
+                                                            <FontIcon
+                                                                Glyph="&#xE946;"
+                                                                FontSize="14"
                                                                 Opacity="0.85"
-                                                                TextWrapping="Wrap"
-                                                                Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
-                                                        </StackPanel>
-                                                    </Border>
+                                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                Visibility="{x:Bind ShowPerformanceHintIcon, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"
+                                                                ToolTipService.ToolTip="{x:Bind HardwareHintText, Mode=OneWay}" />
+                                                        </Grid>
+                                                    </StackPanel>
                                                 </StackPanel>
 
                                                 <!-- 下载进度条（下载中时显示） -->
