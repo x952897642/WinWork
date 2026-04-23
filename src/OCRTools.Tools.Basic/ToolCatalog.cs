@@ -95,6 +95,15 @@ public static class ToolCatalog
             IconGlyph: "\uE7B8",
             Order: 3
         );
+
+        yield return new ToolDefinition(
+            Id: "llm.chat-test",
+            DisplayName: "大模型对话测试",
+            Description: "测试本地 LLM 模型对话功能，支持流式输出和模型管理。",
+            CategoryId: "ai",
+            IconGlyph: "\uE8C0",
+            Order: 0
+        );
     }
 }
 

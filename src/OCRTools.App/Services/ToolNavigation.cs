@@ -43,6 +43,9 @@ public static class ToolNavigation
             case "pdf.compress":
                 frame.Navigate(typeof(PdfCompressPage));
                 return true;
+            case "llm.chat-test":
+                frame.Navigate(typeof(LlmChatTestPage));
+                return true;
             default:
                 return false;
         }

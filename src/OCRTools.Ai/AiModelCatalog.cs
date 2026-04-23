@@ -12,10 +12,12 @@ public sealed class AiModelCatalog
     };
 
     private readonly IReadOnlyDictionary<string, AiModelCatalogEntry> _byId;
+    private readonly AiModelCatalogDocument _document;
 
-    public AiModelCatalog(IEnumerable<AiModelCatalogEntry> models)
+    public AiModelCatalog(AiModelCatalogDocument document)
     {
-        _byId = models.ToDictionary(m => m.Id, StringComparer.OrdinalIgnoreCase);
+        _document = document;
+        _byId = document.Models.ToDictionary(m => m.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static AiModelCatalog LoadEmbedded()
@@ -28,8 +30,11 @@ public sealed class AiModelCatalog
         var json = reader.ReadToEnd();
         var doc = JsonSerializer.Deserialize<AiModelCatalogDocument>(json, JsonOptions)
             ?? throw new InvalidOperationException("Invalid catalog JSON.");
-        return new AiModelCatalog(doc.Models);
+        return new AiModelCatalog(doc);
     }
+
+    /// <summary>原始 catalog 文档（用于 LLM 服务等需要完整文档的场景）</summary>
+    public AiModelCatalogDocument CatalogDocument => _document;
 
     public AiModelCatalogEntry? TryGet(string modelId) =>
         _byId.TryGetValue(modelId, out var e) ? e : null;
