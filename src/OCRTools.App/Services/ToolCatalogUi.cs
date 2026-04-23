@@ -10,7 +10,10 @@ namespace OCRTools_App.Services;
 public static class ToolCatalogUi
 {
     public static IReadOnlyList<ToolCardViewModel> GetLocalizedToolCards() =>
-        ToolCatalog.GetTools().Select(ToViewModel).ToList();
+        ToolCatalog.GetTools()
+            .Where(t => !t.IsPro || AppSettings.Current.ProLlmEnabled)
+            .Select(ToViewModel)
+            .ToList();
 
     private static ToolCardViewModel ToViewModel(ToolDefinition t) =>
         new(

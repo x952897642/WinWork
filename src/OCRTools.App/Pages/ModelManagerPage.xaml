@@ -34,7 +34,7 @@
             </Grid>
 
             <!-- LLM 推荐等级卡片 -->
-            <Border
+            <!--<Border
                 x:Name="LlmRecommendationCard"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -47,7 +47,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <!-- 等级徽章 -->
+                    --><!-- 等级徽章 --><!--
                     <Border
                         Grid.Column="0"
                         CornerRadius="4"
@@ -63,7 +63,7 @@
                             FontSize="14"
                             Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
                     </Border>
-                    <!-- 描述信息 -->
+                    --><!-- 描述信息 --><!--
                     <StackPanel Grid.Column="1" Spacing="4">
                         <TextBlock
                             x:Uid="LlmRecommenderTitle"
@@ -82,7 +82,7 @@
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </Grid>
-            </Border>
+            </Border>-->
 
             <!-- 模型分组列表 -->
             <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}">

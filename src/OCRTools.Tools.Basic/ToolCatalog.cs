@@ -102,7 +102,8 @@ public static class ToolCatalog
             Description: "测试本地 LLM 模型对话功能，支持流式输出和模型管理。",
             CategoryId: "ai",
             IconGlyph: "\uE8C0",
-            Order: 0
+            Order: 0,
+            IsPro:true
         );
     }
 }

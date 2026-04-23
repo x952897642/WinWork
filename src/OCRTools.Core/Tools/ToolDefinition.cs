@@ -6,6 +6,7 @@ public sealed record ToolDefinition(
     string Description,
     string CategoryId,
     string IconGlyph,
-    int Order
+    int Order,
+    bool IsPro = false
 );
 
