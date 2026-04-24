@@ -10,6 +10,8 @@ using OCRTools_App.Services;
 using OCRTools_App.Pages;
 using System.Linq;
 using System.Threading.Tasks;
+using Windows.Storage;
+using Windows.Storage.Pickers;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -367,7 +369,7 @@ public sealed partial class SettingsPage : Page
         var customPath = settings.ModelsDirectoryPath;
         if (string.IsNullOrWhiteSpace(customPath))
         {
-            var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+            var defaultPath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "models");
             ModelsLocationPathText.Text = $"{defaultPath} ({AppResources.Get("Code_Settings_ModelsLocation_Default")})";
         }
         else
@@ -378,13 +380,13 @@ public sealed partial class SettingsPage : Page
 
     private async void ModelsLocationChange_Click(object sender, RoutedEventArgs e)
     {
-        var folderPicker = new Windows.Storage.Pickers.FolderPicker();
-        folderPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.List;
-        folderPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+        var folderPicker = new FolderPicker();
+        folderPicker.ViewMode = PickerViewMode.List;
+        folderPicker.SuggestedStartLocation = PickerLocationId.ComputerFolder;
         folderPicker.FileTypeFilter.Add("*");
 
         // 对于桌面应用需要初始化窗口句柄
-        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.CurrentWindow);
+        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.MainWindowInstance);
         WinRT.Interop.InitializeWithWindow.Initialize(folderPicker, hwnd);
 
         var folder = await folderPicker.PickSingleFolderAsync();
@@ -400,7 +402,7 @@ public sealed partial class SettingsPage : Page
             return;
 
         // 验证新路径不是当前默认路径的子目录
-        var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+        var defaultPath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "models");
         if (newPath.StartsWith(defaultPath, StringComparison.OrdinalIgnoreCase))
         {
             ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Invalid"), InfoBarSeverity.Warning);
@@ -506,7 +508,7 @@ public sealed partial class SettingsPage : Page
 
         try
         {
-            var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+            var defaultPath = System.IO.Path.Combine(ApplicationData.Current.LocalFolder.Path, "models");
             string? errorMessage = null;
 
             // 如果自定义路径存在模型，移回默认位置
