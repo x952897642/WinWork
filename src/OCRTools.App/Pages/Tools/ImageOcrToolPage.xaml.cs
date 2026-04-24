@@ -84,7 +84,21 @@ public sealed partial class ImageOcrToolPage : Page
     private string GetOcrEngineModelId()
     {
         var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
-        return providerId == OcrProviderId.UmiOcr ? "umi-ocr-paddle" : null;
+        if (providerId != OcrProviderId.UmiOcr)
+            return null;
+
+        // 检查已安装的 Umi-OCR 版本（paddle 优先，其次 rapid）
+        var mgr = AiServices.Models;
+        if (mgr is not null)
+        {
+            if (mgr.GetResolvedModelPath("umi-ocr-paddle") is not null)
+                return "umi-ocr-paddle";
+            if (mgr.GetResolvedModelPath("umi-ocr-rapid") is not null)
+                return "umi-ocr-rapid";
+        }
+
+        // 默认返回 paddle，让门禁提示下载
+        return "umi-ocr-paddle";
     }
 
     public ImageOcrToolPage()
@@ -871,14 +885,15 @@ public sealed partial class ImageOcrToolPage : Page
 
             var ocrProviderId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
 
-            // 检查umi-ocr模型是否就绪
+            // 检查umi-ocr模型是否就绪（paddle 或 rapid 任意一个就绪即可）
             if (ocrProviderId == OcrProviderId.UmiOcr)
             {
                 var mgr = AiServices.Models;
                 if (mgr is not null)
                 {
-                    var readiness = await mgr.GetReadinessAsync("umi-ocr-paddle", CancellationToken.None);
-                    if (readiness.Kind != ModelReadinessKind.Ready)
+                    var paddleReadiness = await mgr.GetReadinessAsync("umi-ocr-paddle", CancellationToken.None);
+                    var rapidReadiness = await mgr.GetReadinessAsync("umi-ocr-rapid", CancellationToken.None);
+                    if (paddleReadiness.Kind != ModelReadinessKind.Ready && rapidReadiness.Kind != ModelReadinessKind.Ready)
                     {
                         RecognitionInfo.Text = AppResources.Get("Code_ImageOcr_ModelNotReady");
                         await OcrEngineGate.RefreshAsync();

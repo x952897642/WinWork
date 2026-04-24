@@ -578,6 +578,9 @@
   <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve">
     <value>Could not prepare image for OCR</value>
   </data>
+  <data name="Code_ImageOcr_ModelNotReady" xml:space="preserve">
+    <value>OCR engine is not ready. Please download and install the required model first.</value>
+  </data>
   <data name="Code_Format_RecognizeDone" xml:space="preserve">
     <value>Done in {0:F2} s, {1} line(s)</value>
   </data>
@@ -2465,6 +2468,12 @@
   <data name="Code_Settings_ModelsLocation_MoveFailed" xml:space="preserve">
     <value>Failed to move models</value>
   </data>
+  <data name="Code_Settings_ModelsLocation_Changed" xml:space="preserve">
+    <value>Model storage location changed</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Reset" xml:space="preserve">
+    <value>Default model storage location restored</value>
+  </data>
   <data name="Code_Settings_ModelsLocation_ErrorFmt" xml:space="preserve">
     <value>Operation failed: {0}</value>
   </data>
@@ -2479,5 +2488,14 @@
   </data>
   <data name="Code_Common_Yes" xml:space="preserve">
     <value>Yes</value>
+  </data>
+  <data name="Code_Common_Restart" xml:space="preserve">
+    <value>Restart Now</value>
+  </data>
+  <data name="Code_Common_Later" xml:space="preserve">
+    <value>Restart Later</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Changed_RestartContent" xml:space="preserve">
+    <value>Model storage location has been changed. The application needs to be restarted for the changes to take effect.</value>
   </data>
 </root>

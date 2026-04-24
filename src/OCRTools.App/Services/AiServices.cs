@@ -42,7 +42,7 @@ public static class AiServices
 
         _appShutdownCts = new CancellationTokenSource();
         _downloader = new AppModelHttpDownloader();
-        Models = new ModelManager(catalog, AppDataSession.ModelsDirectoryPath, InstallRootResolver.GetInstallRoot(), _downloader);
+        Models = new ModelManager(catalog, () => AppDataSession.ModelsDirectoryPath, InstallRootResolver.GetInstallRoot(), _downloader);
         Inference = new OnnxAiInferenceService(Models, () => AppSettings.Current.AiExecutionPreference);
     }
 

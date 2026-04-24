@@ -578,6 +578,9 @@
   <data name="Code_ImageOcr_CannotPrepareImage" xml:space="preserve">
     <value>无法准备识别图像</value>
   </data>
+  <data name="Code_ImageOcr_ModelNotReady" xml:space="preserve">
+    <value>OCR引擎未就绪，请先下载并安装所需模型</value>
+  </data>
   <data name="Code_Format_RecognizeDone" xml:space="preserve">
     <value>识别完成，耗时：{0:F2} 秒，共 {1} 行</value>
   </data>
@@ -2465,6 +2468,12 @@
   <data name="Code_Settings_ModelsLocation_MoveFailed" xml:space="preserve">
     <value>移动模型失败</value>
   </data>
+  <data name="Code_Settings_ModelsLocation_Changed" xml:space="preserve">
+    <value>模型存储位置已更改</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Reset" xml:space="preserve">
+    <value>已恢复默认模型存储位置</value>
+  </data>
   <data name="Code_Settings_ModelsLocation_ErrorFmt" xml:space="preserve">
     <value>操作失败: {0}</value>
   </data>
@@ -2479,5 +2488,14 @@
   </data>
   <data name="Code_Common_Yes" xml:space="preserve">
     <value>是</value>
+  </data>
+  <data name="Code_Common_Restart" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="Code_Common_Later" xml:space="preserve">
+    <value>稍后重启</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Changed_RestartContent" xml:space="preserve">
+    <value>模型存储位置已更改，需要重启应用才能生效。</value>
   </data>
 </root>

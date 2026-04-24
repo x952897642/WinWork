@@ -46,6 +46,7 @@ public sealed partial class ModelItemViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDownload))]
     [NotifyPropertyChangedFor(nameof(CanDelete))]
+    [NotifyPropertyChangedFor(nameof(ShowDownloadButton))]
     public partial bool IsDownloading { get; set; }
 
     [ObservableProperty]

@@ -12,29 +12,29 @@ namespace OCRTools.Ai;
 public sealed class ModelManager
 {
     private readonly AiModelCatalog _catalog;
-    private readonly string _userModelsRoot;
+    private readonly Func<string> _getUserModelsRoot;
     private readonly string? _installRoot;
     private readonly IModelHttpDownloader? _downloader;
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _locks = new(StringComparer.OrdinalIgnoreCase);
 
     public ModelManager(
         AiModelCatalog catalog,
-        string userModelsRoot,
+        Func<string> getUserModelsRoot,
         string? installRoot,
         IModelHttpDownloader? downloader)
     {
         _catalog = catalog;
-        _userModelsRoot = userModelsRoot;
+        _getUserModelsRoot = getUserModelsRoot;
         _installRoot = string.IsNullOrWhiteSpace(installRoot) ? null : installRoot;
         _downloader = downloader;
-        Directory.CreateDirectory(_userModelsRoot);
+        Directory.CreateDirectory(_getUserModelsRoot());
     }
 
-    public string UserModelsRoot => _userModelsRoot;
+    public string UserModelsRoot => _getUserModelsRoot();
     public AiModelCatalog Catalog => _catalog;
 
     public string GetVersionDirectory(string modelId, string version) =>
-        Path.Combine(_userModelsRoot, modelId, version);
+        Path.Combine(_getUserModelsRoot(), modelId, version);
 
     public Task<ModelReadiness> GetReadinessAsync(string modelId, CancellationToken ct)
     {
@@ -139,7 +139,7 @@ public sealed class ModelManager
         var entry = _catalog.TryGet(modelId);
         if (entry is null) return Task.CompletedTask;
 
-        var dir = Path.Combine(_userModelsRoot, entry.Id);
+        var dir = Path.Combine(_getUserModelsRoot(), entry.Id);
         if (Directory.Exists(dir))
             Directory.Delete(dir, recursive: true);
 

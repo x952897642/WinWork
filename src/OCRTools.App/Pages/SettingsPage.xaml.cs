@@ -470,8 +470,8 @@ public sealed partial class SettingsPage : Page
                 settings.ModelsDirectoryPath = newPath;
                 RefreshModelsLocationDisplay();
 
-                // 重启提示
-                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Changed_RestartRequired"), InfoBarSeverity.Informational);
+                // 提示设置已更改
+                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Changed"), InfoBarSeverity.Success);
             }
             else
             {
@@ -527,8 +527,8 @@ public sealed partial class SettingsPage : Page
                 settings.ModelsDirectoryPath = string.Empty;
                 RefreshModelsLocationDisplay();
 
-                // 重启提示
-                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Reset_RestartRequired"), InfoBarSeverity.Informational);
+                // 提示设置已更改
+                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Reset"), InfoBarSeverity.Success);
             }
             else
             {

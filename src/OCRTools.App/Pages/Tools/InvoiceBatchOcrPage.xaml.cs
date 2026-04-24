@@ -42,7 +42,21 @@ public sealed partial class InvoiceBatchOcrPage : Page
     private string GetOcrEngineModelId()
     {
         var providerId = OcrProviderIds.Parse(AppSettings.Current.DefaultOcrProviderId);
-        return providerId == OcrProviderId.UmiOcr ? "umi-ocr-paddle" : null;
+        if (providerId != OcrProviderId.UmiOcr)
+            return null;
+
+        // 检查已安装的 Umi-OCR 版本（paddle 优先，其次 rapid）
+        var mgr = AiServices.Models;
+        if (mgr is not null)
+        {
+            if (mgr.GetResolvedModelPath("umi-ocr-paddle") is not null)
+                return "umi-ocr-paddle";
+            if (mgr.GetResolvedModelPath("umi-ocr-rapid") is not null)
+                return "umi-ocr-rapid";
+        }
+
+        // 默认返回 paddle，让门禁提示下载
+        return "umi-ocr-paddle";
     }
 
     public InvoiceBatchOcrPage()

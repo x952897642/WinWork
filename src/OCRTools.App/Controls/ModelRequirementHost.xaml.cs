@@ -184,6 +184,7 @@ public sealed partial class ModelRequirementHost : UserControl
         var ct = _downloadCts.Token;
 
         DownloadButton.IsEnabled = false;
+        DownloadButton.Visibility = Visibility.Collapsed;
         GateErrorBar.IsOpen = false;
         GateProgressBar.IsIndeterminate = false;
         GateProgressBar.Value = 0;
@@ -221,6 +222,7 @@ public sealed partial class ModelRequirementHost : UserControl
             dq.TryEnqueue(() =>
             {
                 DownloadButton.IsEnabled = true;
+                DownloadButton.Visibility = Visibility.Visible;
                 GateProgressLabel.Text = AppResources.Get("Code_ModelReq_Cancelled");
             });
         }
@@ -231,6 +233,7 @@ public sealed partial class ModelRequirementHost : UserControl
                 GateErrorBar.IsOpen = true;
                 GateErrorBar.Message = ex.Message;
                 DownloadButton.IsEnabled = true;
+                DownloadButton.Visibility = Visibility.Visible;
             });
         }
     }
