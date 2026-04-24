@@ -97,38 +97,47 @@ public static class BackgroundComposer
 
         if (bgPixel.A == 0)
         {
-            // 透明背景，直接复制
-            for (var y = 0; y < height && y < foreground.Height; y++)
-            for (var x = 0; x < width && x < foreground.Width; x++)
+            // 透明背景：整行复制
+            foreground.ProcessPixelRows(result, (fgAccessor, resultAccessor) =>
             {
-                result[x, y] = foreground[x, y];
-            }
+                for (var y = 0; y < height && y < foreground.Height; y++)
+                {
+                    var fgRow     = fgAccessor.GetRowSpan(y);
+                    var resultRow = resultAccessor.GetRowSpan(y);
+                    fgRow[..Math.Min(width, foreground.Width)].CopyTo(resultRow);
+                }
+            });
             return result;
         }
 
-        // 填充背景色
-        for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
+        foreground.ProcessPixelRows(result, (fgAccessor, resultAccessor) =>
         {
-            var fg = foreground[x, y];
-            if (fg.A == 0)
+            for (var y = 0; y < height; y++)
             {
-                result[x, y] = new Rgba32(bgPixel.R, bgPixel.G, bgPixel.B, 255);
+                var fgRow     = fgAccessor.GetRowSpan(y);
+                var resultRow = resultAccessor.GetRowSpan(y);
+                for (var x = 0; x < width; x++)
+                {
+                    var fg = fgRow[x];
+                    if (fg.A == 0)
+                    {
+                        resultRow[x] = new Rgba32(bgPixel.R, bgPixel.G, bgPixel.B, 255);
+                    }
+                    else if (fg.A == 255)
+                    {
+                        resultRow[x] = fg;
+                    }
+                    else
+                    {
+                        var alpha = fg.A / 255f;
+                        resultRow[x] = new Rgba32(
+                            (byte)(fg.R * alpha + bgPixel.R * (1 - alpha)),
+                            (byte)(fg.G * alpha + bgPixel.G * (1 - alpha)),
+                            (byte)(fg.B * alpha + bgPixel.B * (1 - alpha)), 255);
+                    }
+                }
             }
-            else if (fg.A == 255)
-            {
-                result[x, y] = fg;
-            }
-            else
-            {
-                // Alpha 混合
-                var alpha = fg.A / 255f;
-                var r = (byte)(fg.R * alpha + bgPixel.R * (1 - alpha));
-                var g = (byte)(fg.G * alpha + bgPixel.G * (1 - alpha));
-                var b = (byte)(fg.B * alpha + bgPixel.B * (1 - alpha));
-                result[x, y] = new Rgba32(r, g, b, 255);
-            }
-        }
+        });
 
         return result;
     }
@@ -149,29 +158,35 @@ public static class BackgroundComposer
 
         var result = new Image<Rgba32>(width, height);
 
-        for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
+        foreground.ProcessPixelRows(result, (fgAccessor, resultAccessor) =>
         {
-            var fg = foreground[x, y];
-            var bg = background[x, y];
-
-            if (fg.A == 0)
+            for (var y = 0; y < height; y++)
             {
-                result[x, y] = new Rgba32(bg.R, bg.G, bg.B, 255);
+                var fgRow     = fgAccessor.GetRowSpan(y);
+                var resultRow = resultAccessor.GetRowSpan(y);
+                for (var x = 0; x < width; x++)
+                {
+                    var fg = fgRow[x];
+                    var bg = background[x, y];
+                    if (fg.A == 0)
+                    {
+                        resultRow[x] = new Rgba32(bg.R, bg.G, bg.B, 255);
+                    }
+                    else if (fg.A == 255)
+                    {
+                        resultRow[x] = fg;
+                    }
+                    else
+                    {
+                        var alpha = fg.A / 255f;
+                        resultRow[x] = new Rgba32(
+                            (byte)(fg.R * alpha + bg.R * (1 - alpha)),
+                            (byte)(fg.G * alpha + bg.G * (1 - alpha)),
+                            (byte)(fg.B * alpha + bg.B * (1 - alpha)), 255);
+                    }
+                }
             }
-            else if (fg.A == 255)
-            {
-                result[x, y] = fg;
-            }
-            else
-            {
-                var alpha = fg.A / 255f;
-                var r = (byte)(fg.R * alpha + bg.R * (1 - alpha));
-                var g = (byte)(fg.G * alpha + bg.G * (1 - alpha));
-                var b = (byte)(fg.B * alpha + bg.B * (1 - alpha));
-                result[x, y] = new Rgba32(r, g, b, 255);
-            }
-        }
+        });
 
         return result;
     }
@@ -211,29 +226,35 @@ public static class BackgroundComposer
 
         var result = new Image<Rgba32>(width, height);
 
-        for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
+        foreground.ProcessPixelRows(result, (fgAccessor, resultAccessor) =>
         {
-            var fg = foreground[x, y];
-            var bg = background[x, y];
-
-            if (fg.A == 0)
+            for (var y = 0; y < height; y++)
             {
-                result[x, y] = new Rgba32(bg.R, bg.G, bg.B, 255);
+                var fgRow     = fgAccessor.GetRowSpan(y);
+                var resultRow = resultAccessor.GetRowSpan(y);
+                for (var x = 0; x < width; x++)
+                {
+                    var fg = fgRow[x];
+                    var bg = background[x, y];
+                    if (fg.A == 0)
+                    {
+                        resultRow[x] = new Rgba32(bg.R, bg.G, bg.B, 255);
+                    }
+                    else if (fg.A == 255)
+                    {
+                        resultRow[x] = fg;
+                    }
+                    else
+                    {
+                        var alpha = fg.A / 255f;
+                        resultRow[x] = new Rgba32(
+                            (byte)(fg.R * alpha + bg.R * (1 - alpha)),
+                            (byte)(fg.G * alpha + bg.G * (1 - alpha)),
+                            (byte)(fg.B * alpha + bg.B * (1 - alpha)), 255);
+                    }
+                }
             }
-            else if (fg.A == 255)
-            {
-                result[x, y] = fg;
-            }
-            else
-            {
-                var alpha = fg.A / 255f;
-                var r = (byte)(fg.R * alpha + bg.R * (1 - alpha));
-                var g = (byte)(fg.G * alpha + bg.G * (1 - alpha));
-                var b = (byte)(fg.B * alpha + bg.B * (1 - alpha));
-                result[x, y] = new Rgba32(r, g, b, 255);
-            }
-        }
+        });
 
         background.Dispose();
         return result;
@@ -245,43 +266,49 @@ public static class BackgroundComposer
         var result = new Image<Rgba32>(width, height);
         var start = options.GradientStart.ToPixel<Rgba32>();
         var end = options.GradientEnd.ToPixel<Rgba32>();
+        var direction = options.GradientDirection;
 
-        // 生成渐变背景
-        for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
+        foreground.ProcessPixelRows(result, (fgAccessor, resultAccessor) =>
         {
-            float ratio = options.GradientDirection switch
+            for (var y = 0; y < height; y++)
             {
-                GradientDirection.TopToBottom => y / (float)height,
-                GradientDirection.LeftToRight => x / (float)width,
-                GradientDirection.TopLeftToBottomRight => (x + y) / (float)(width + height),
-                _ => y / (float)height
-            };
+                var fgRow     = fgAccessor.GetRowSpan(y);
+                var resultRow = resultAccessor.GetRowSpan(y);
+                for (var x = 0; x < width; x++)
+                {
+                    float ratio = direction switch
+                    {
+                        GradientDirection.TopToBottom => y / (float)height,
+                        GradientDirection.LeftToRight => x / (float)width,
+                        GradientDirection.TopLeftToBottomRight => (x + y) / (float)(width + height),
+                        _ => y / (float)height
+                    };
 
-            ratio = Math.Clamp(ratio, 0f, 1f);
-            var bgR = (byte)(start.R + (end.R - start.R) * ratio);
-            var bgG = (byte)(start.G + (end.G - start.G) * ratio);
-            var bgB = (byte)(start.B + (end.B - start.B) * ratio);
+                    ratio = Math.Clamp(ratio, 0f, 1f);
+                    var bgR = (byte)(start.R + (end.R - start.R) * ratio);
+                    var bgG = (byte)(start.G + (end.G - start.G) * ratio);
+                    var bgB = (byte)(start.B + (end.B - start.B) * ratio);
 
-            var fg = foreground[x, y];
-
-            if (fg.A == 0)
-            {
-                result[x, y] = new Rgba32(bgR, bgG, bgB, 255);
+                    var fg = fgRow[x];
+                    if (fg.A == 0)
+                    {
+                        resultRow[x] = new Rgba32(bgR, bgG, bgB, 255);
+                    }
+                    else if (fg.A == 255)
+                    {
+                        resultRow[x] = fg;
+                    }
+                    else
+                    {
+                        var alpha = fg.A / 255f;
+                        resultRow[x] = new Rgba32(
+                            (byte)(fg.R * alpha + bgR * (1 - alpha)),
+                            (byte)(fg.G * alpha + bgG * (1 - alpha)),
+                            (byte)(fg.B * alpha + bgB * (1 - alpha)), 255);
+                    }
+                }
             }
-            else if (fg.A == 255)
-            {
-                result[x, y] = fg;
-            }
-            else
-            {
-                var alpha = fg.A / 255f;
-                var r = (byte)(fg.R * alpha + bgR * (1 - alpha));
-                var g = (byte)(fg.G * alpha + bgG * (1 - alpha));
-                var b = (byte)(fg.B * alpha + bgB * (1 - alpha));
-                result[x, y] = new Rgba32(r, g, b, 255);
-            }
-        }
+        });
 
         return result;
     }

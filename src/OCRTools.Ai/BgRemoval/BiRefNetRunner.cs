@@ -50,7 +50,7 @@ public sealed class BiRefNetRunner : IBgRemovalRunner, IDisposable
                 catch (OnnxRuntimeException) when (!_cpuFallbackActive && _preference != AiExecutionPreference.CpuOnly)
                 {
                     _session.Dispose();
-                    _session = new InferenceSession(_modelPath);
+                    _session = OnnxSessionFactory.CreateSession(_modelPath, AiExecutionPreference.CpuOnly);
                     _cpuFallbackActive = true;
                     // 重新预处理并仅用 CPU 会话再跑一轮（DirectML 融合节点在部分显卡/驱动上会失败）。
                 }

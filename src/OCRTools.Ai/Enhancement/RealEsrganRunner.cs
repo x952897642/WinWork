@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 using SixLabors.ImageSharp;
@@ -21,7 +22,11 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
     private readonly string _modelPath;
     private readonly AiExecutionPreference _preference;
     private InferenceSession _session;
-    private bool _cpuFallbackActive;
+    private volatile bool _cpuFallbackActive;
+
+    // Session 池（用于大图并行分块推理）
+    private ConcurrentQueue<InferenceSession>? _sessionPool;
+    private int _poolSize;
 
     // 从模型元数据读取的实际节点名和输入尺寸
     private readonly string _inputName;
@@ -119,26 +124,18 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
             return RunTile(inputTensor);
         }
 
-        // 大图分块处理
+        // 大图分块处理（并行推理）
         var effectiveTileSize = RealEsrganPreprocessor.DefaultTileSize;
         var tiles = RealEsrganPreprocessor.SplitTiles(src, effectiveTileSize);
-        var tileResults = new List<(Image<Rgb24> TileResult, int SrcX, int SrcY, int SrcW, int SrcH)>();
 
-        foreach (var (tile, srcX, srcY, srcW, srcH) in tiles)
+        if (tiles.Count == 1)
         {
-            using var t = tile;
+            using var t = tiles[0].Tile;
             var inputTensor = RealEsrganPreprocessor.BuildTileTensor(t);
-            var tileResult = RunTile(inputTensor);
-            tileResults.Add((tileResult, srcX, srcY, srcW, srcH));
+            return RunTile(inputTensor);
         }
 
-        if (tileResults.Count == 1)
-        {
-            var (single, _, _, _, _) = tileResults[0];
-            return single;
-        }
-
-        return RealEsrganPostprocessor.MergeTiles(tileResults, src.Width, src.Height, Scale);
+        return RunTilesParallel(tiles, src.Width, src.Height);
     }
 
     /// <summary>
@@ -163,8 +160,83 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
         return upscaled;
     }
 
-    private Image<Rgb24> RunTile(DenseTensor<float> inputTensor)
+    /// <summary>
+    /// 并行推理多个分块（使用 Session 池）
+    /// </summary>
+    private Image<Rgb24> RunTilesParallel(
+        List<(Image<Rgb24> Tile, int SrcX, int SrcY, int SrcW, int SrcH)> tiles,
+        int originalWidth,
+        int originalHeight)
     {
+        EnsureSessionPool(tiles.Count);
+
+        var tileResults = new (Image<Rgb24> TileResult, int SrcX, int SrcY, int SrcW, int SrcH)[tiles.Count];
+
+        var parallelOptions = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = _poolSize
+        };
+
+        Parallel.ForEach(tiles.Select((t, i) => (t, i)), parallelOptions, item =>
+        {
+            var ((tile, srcX, srcY, srcW, srcH), index) = item;
+            using var t = tile;
+
+            // 从池中借出 Session（若池为空则临时创建，防止死锁）
+            if (!_sessionPool!.TryDequeue(out var session))
+                session = OnnxSessionFactory.CreateSession(_modelPath, _preference);
+
+            try
+            {
+                var inputTensor = RealEsrganPreprocessor.BuildTileTensor(t);
+                var inputs = new List<NamedOnnxValue>
+                {
+                    NamedOnnxValue.CreateFromTensor(_inputName, inputTensor),
+                };
+
+                using var outputs = session.Run(inputs, [_outputName]);
+                var outTensor = outputs[0].AsTensor<float>() as DenseTensor<float>
+                    ?? throw new InvalidOperationException("RealESRGAN 输出非 DenseTensor<float>。");
+                tileResults[index] = (RealEsrganPostprocessor.TensorToImage(outTensor), srcX, srcY, srcW, srcH);
+            }
+            finally
+            {
+                _sessionPool.Enqueue(session);  // 归还
+            }
+        });
+
+        return RealEsrganPostprocessor.MergeTiles(tileResults.ToList(), originalWidth, originalHeight, Scale);
+    }
+
+    /// <summary>
+    /// 初始化 Session 池（懒加载）
+    /// </summary>
+    private void EnsureSessionPool(int tileCount)
+    {
+        if (_sessionPool is not null) return;
+
+        lock (_sessionLock)
+        {
+            if (_sessionPool is not null) return;
+
+            // 池大小：min(tile 数量, 处理器数 / 2, 硬上限 4)
+            _poolSize = Math.Min(tileCount, Math.Max(1, Environment.ProcessorCount / 2));
+            _poolSize = Math.Min(_poolSize, 4);
+
+            // DirectML 模式不支持多实例并行，池大小设为 1
+            if (_preference != AiExecutionPreference.CpuOnly && !_cpuFallbackActive)
+                _poolSize = 1;
+
+            _sessionPool = new ConcurrentQueue<InferenceSession>();
+            for (var i = 0; i < _poolSize; i++)
+            {
+                var session = OnnxSessionFactory.CreateSession(_modelPath, _preference);
+                _sessionPool.Enqueue(session);
+            }
+        }
+    }
+
+    private Image<Rgb24> RunTile(DenseTensor<float> inputTensor)    {
         lock (_sessionLock)
         {
             while (true)
@@ -185,7 +257,7 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
                 {
                     _cpuFallbackActive = true;
                     try { _session.Dispose(); } catch { }
-                    _session = new InferenceSession(_modelPath);
+                    _session = OnnxSessionFactory.CreateSession(_modelPath, AiExecutionPreference.CpuOnly);
                 }
             }
         }
@@ -206,10 +278,16 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
     private static Image<L8> ExtractAndUpscaleAlpha(Image<Rgba32> src, int targetW, int targetH)
     {
         var alpha = new Image<L8>(src.Width, src.Height);
-        for (var y = 0; y < src.Height; y++)
-        for (var x = 0; x < src.Width; x++)
-            alpha[x, y] = new L8(src[x, y].A);
-
+        src.ProcessPixelRows(alpha, (srcAccessor, alphaAccessor) =>
+        {
+            for (var y = 0; y < src.Height; y++)
+            {
+                var srcRow   = srcAccessor.GetRowSpan(y);
+                var alphaRow = alphaAccessor.GetRowSpan(y);
+                for (var x = 0; x < src.Width; x++)
+                    alphaRow[x] = new L8(srcRow[x].A);
+            }
+        });
         alpha.Mutate(op => op.Resize(targetW, targetH, LanczosResampler.Lanczos3));
         return alpha;
     }
@@ -217,12 +295,19 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
     private static Image<Rgba32> MergeAlpha(Image<Rgb24> rgb, Image<L8> alpha)
     {
         var result = new Image<Rgba32>(rgb.Width, rgb.Height);
-        for (var y = 0; y < rgb.Height; y++)
-        for (var x = 0; x < rgb.Width; x++)
+        rgb.ProcessPixelRows(result, (rgbAccessor, resultAccessor) =>
         {
-            var p = rgb[x, y];
-            result[x, y] = new Rgba32(p.R, p.G, p.B, alpha[x, y].PackedValue);
-        }
+            for (var y = 0; y < rgb.Height; y++)
+            {
+                var rgbRow    = rgbAccessor.GetRowSpan(y);
+                var resultRow = resultAccessor.GetRowSpan(y);
+                for (var x = 0; x < rgb.Width; x++)
+                {
+                    var p = rgbRow[x];
+                    resultRow[x] = new Rgba32(p.R, p.G, p.B, alpha[x, y].PackedValue);
+                }
+            }
+        });
         return result;
     }
 
@@ -231,6 +316,15 @@ public sealed class RealEsrganRunner : IImageEnhancer, IDisposable
         lock (_sessionLock)
         {
             _session.Dispose();
+
+            // 清理 Session 池
+            if (_sessionPool is not null)
+            {
+                while (_sessionPool.TryDequeue(out var poolSession))
+                {
+                    try { poolSession.Dispose(); } catch { }
+                }
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.ML.OnnxRuntime.Tensors;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
@@ -23,14 +24,23 @@ public static class RealEsrganPreprocessor
         var h = tile.Height;
         var w = tile.Width;
         var t = new DenseTensor<float>([1, 3, h, w]);
+        // Buffer.Span 在普通 for 循环中可以直接使用（无 lambda 捕获限制）
+        var tSpan = t.Buffer.Span;
+        var stride = h * w;
+
         for (var y = 0; y < h; y++)
-        for (var x = 0; x < w; x++)
         {
-            var p = tile[x, y];
-            t[0, 0, y, x] = p.R / 255f;
-            t[0, 1, y, x] = p.G / 255f;
-            t[0, 2, y, x] = p.B / 255f;
+            var row = tile.DangerousGetPixelRowMemory(y).Span;
+            var rowOffset = y * w;
+            for (var x = 0; x < w; x++)
+            {
+                var p = row[x];
+                tSpan[rowOffset + x]              = p.R / 255f;
+                tSpan[stride + rowOffset + x]     = p.G / 255f;
+                tSpan[stride * 2 + rowOffset + x] = p.B / 255f;
+            }
         }
+
         return t;
     }
 
@@ -42,7 +52,6 @@ public static class RealEsrganPreprocessor
         var w = src.Width;
         var h = src.Height;
 
-        // 如果图片足够小，直接作为单块
         if (w <= tileSize && h <= tileSize)
         {
             var clone = src.Clone();
@@ -60,8 +69,8 @@ public static class RealEsrganPreprocessor
                 var tileW = Math.Min(tileSize, w - tileX);
                 var tileH = Math.Min(tileSize, h - tileY);
 
-                var tile = src.Clone(op => op.Crop(new Rectangle(tileX, tileY, tileW, tileH)));
-                result.Add((tile, tileX, tileY, tileW, tileH));
+                var t2 = src.Clone(op => op.Crop(new Rectangle(tileX, tileY, tileW, tileH)));
+                result.Add((t2, tileX, tileY, tileW, tileH));
             }
         }
 

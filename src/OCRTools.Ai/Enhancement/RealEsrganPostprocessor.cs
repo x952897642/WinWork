@@ -1,5 +1,7 @@
+using System.Buffers;
 using Microsoft.ML.OnnxRuntime.Tensors;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace OCRTools.Ai.Enhancement;
@@ -13,21 +15,27 @@ public static class RealEsrganPostprocessor
     public static Image<Rgb24> TensorToImage(DenseTensor<float> output)
     {
         var d = output.Dimensions;
-        // 期望 [1, 3, H, W]
         if (d.Length != 4 || d[0] != 1 || d[1] != 3)
             throw new InvalidOperationException($"RealESRGAN 输出形状不符合预期: [{string.Join(',', d.ToArray())}]");
 
         var h = d[2];
         var w = d[3];
         var img = new Image<Rgb24>(w, h);
+        // Buffer.Span 在普通 for 循环中可以直接使用
+        var tSpan = output.Buffer.Span;
+        var stride = h * w;
 
         for (var y = 0; y < h; y++)
-        for (var x = 0; x < w; x++)
         {
-            var r = (byte)Math.Clamp(output[0, 0, y, x] * 255f, 0f, 255f);
-            var g = (byte)Math.Clamp(output[0, 1, y, x] * 255f, 0f, 255f);
-            var b = (byte)Math.Clamp(output[0, 2, y, x] * 255f, 0f, 255f);
-            img[x, y] = new Rgb24(r, g, b);
+            var row = img.DangerousGetPixelRowMemory(y).Span;
+            var rowOffset = y * w;
+            for (var x = 0; x < w; x++)
+            {
+                row[x] = new Rgb24(
+                    (byte)Math.Clamp(tSpan[rowOffset + x]              * 255f, 0f, 255f),
+                    (byte)Math.Clamp(tSpan[stride + rowOffset + x]     * 255f, 0f, 255f),
+                    (byte)Math.Clamp(tSpan[stride * 2 + rowOffset + x] * 255f, 0f, 255f));
+            }
         }
 
         return img;
@@ -45,53 +53,80 @@ public static class RealEsrganPostprocessor
         var outW = originalWidth * scale;
         var outH = originalHeight * scale;
         var result = new Image<Rgb24>(outW, outH);
+        var size = outH * outW;
 
-        // 使用累加权重图做混合（float 精度）
-        var accR = new float[outH, outW];
-        var accG = new float[outH, outW];
-        var accB = new float[outH, outW];
-        var accW = new float[outH, outW];
+        var accR = ArrayPool<float>.Shared.Rent(size);
+        var accG = ArrayPool<float>.Shared.Rent(size);
+        var accB = ArrayPool<float>.Shared.Rent(size);
+        var accW = ArrayPool<float>.Shared.Rent(size);
 
-        var overlap = RealEsrganPreprocessor.TileOverlap * scale;
-
-        foreach (var (tile, srcX, srcY, srcW, srcH) in tiles)
+        try
         {
-            var dstX = srcX * scale;
-            var dstY = srcY * scale;
-            var dstW = srcW * scale;
-            var dstH = srcH * scale;
+            Array.Clear(accR, 0, size);
+            Array.Clear(accG, 0, size);
+            Array.Clear(accB, 0, size);
+            Array.Clear(accW, 0, size);
 
-            for (var ty = 0; ty < tile.Height && ty < dstH; ty++)
-            for (var tx = 0; tx < tile.Width && tx < dstW; tx++)
+            var overlap = RealEsrganPreprocessor.TileOverlap * scale;
+            var isSingleTile = tiles.Count == 1;
+
+            foreach (var (tile, srcX, srcY, srcW, srcH) in tiles)
             {
-                var gx = dstX + tx;
-                var gy = dstY + ty;
-                if (gx >= outW || gy >= outH) continue;
+                var dstX = srcX * scale;
+                var dstY = srcY * scale;
+                var dstW = srcW * scale;
+                var dstH = srcH * scale;
 
-                // 边缘权重渐变（避免拼接缝）
-                var wx = tiles.Count == 1 ? 1f : EdgeWeight(tx, tile.Width, overlap);
-                var wy = tiles.Count == 1 ? 1f : EdgeWeight(ty, tile.Height, overlap);
-                var w = wx * wy;
+                for (var ty = 0; ty < tile.Height && ty < dstH; ty++)
+                {
+                    var row = tile.DangerousGetPixelRowMemory(ty).Span;
+                    var gy = dstY + ty;
+                    if (gy >= outH) continue;
 
-                var p = tile[tx, ty];
-                accR[gy, gx] += p.R * w;
-                accG[gy, gx] += p.G * w;
-                accB[gy, gx] += p.B * w;
-                accW[gy, gx] += w;
+                    var wy = isSingleTile ? 1f : EdgeWeight(ty, tile.Height, overlap);
+
+                    for (var tx = 0; tx < tile.Width && tx < dstW; tx++)
+                    {
+                        var gx = dstX + tx;
+                        if (gx >= outW) continue;
+
+                        var wx = isSingleTile ? 1f : EdgeWeight(tx, tile.Width, overlap);
+                        var w = wx * wy;
+                        var idx = gy * outW + gx;
+
+                        var p = row[tx];
+                        accR[idx] += p.R * w;
+                        accG[idx] += p.G * w;
+                        accB[idx] += p.B * w;
+                        accW[idx] += w;
+                    }
+                }
+
+                tile.Dispose();
             }
 
-            tile.Dispose();
+            for (var y = 0; y < outH; y++)
+            {
+                var row = result.DangerousGetPixelRowMemory(y).Span;
+                var rowOffset = y * outW;
+                for (var x = 0; x < outW; x++)
+                {
+                    var idx = rowOffset + x;
+                    var w = accW[idx];
+                    if (w < 1e-6f) continue;
+                    row[x] = new Rgb24(
+                        (byte)Math.Clamp(accR[idx] / w, 0f, 255f),
+                        (byte)Math.Clamp(accG[idx] / w, 0f, 255f),
+                        (byte)Math.Clamp(accB[idx] / w, 0f, 255f));
+                }
+            }
         }
-
-        for (var y = 0; y < outH; y++)
-        for (var x = 0; x < outW; x++)
+        finally
         {
-            var w = accW[y, x];
-            if (w < 1e-6f) continue;
-            result[x, y] = new Rgb24(
-                (byte)Math.Clamp(accR[y, x] / w, 0f, 255f),
-                (byte)Math.Clamp(accG[y, x] / w, 0f, 255f),
-                (byte)Math.Clamp(accB[y, x] / w, 0f, 255f));
+            ArrayPool<float>.Shared.Return(accR);
+            ArrayPool<float>.Shared.Return(accG);
+            ArrayPool<float>.Shared.Return(accB);
+            ArrayPool<float>.Shared.Return(accW);
         }
 
         return result;

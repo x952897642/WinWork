@@ -1,5 +1,6 @@
 using Microsoft.ML.OnnxRuntime.Tensors;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 
@@ -27,13 +28,21 @@ public static class BiRefNetPreprocessor
         image.Mutate(x => x.Resize(InputSize, InputSize));
 
         var t = new DenseTensor<float>([1, 3, InputSize, InputSize]);
+        // Buffer.Span 在普通 for 循环中可以直接使用（无 lambda 捕获限制）
+        var tSpan = t.Buffer.Span;
+        var stride = InputSize * InputSize;
+
         for (var y = 0; y < InputSize; y++)
-        for (var x = 0; x < InputSize; x++)
         {
-            var p = image[x, y];
-            t[0, 0, y, x] = (p.R / 255f - Mean[0]) / Std[0];
-            t[0, 1, y, x] = (p.G / 255f - Mean[1]) / Std[1];
-            t[0, 2, y, x] = (p.B / 255f - Mean[2]) / Std[2];
+            var row = image.DangerousGetPixelRowMemory(y).Span;
+            var rowOffset = y * InputSize;
+            for (var x = 0; x < InputSize; x++)
+            {
+                var p = row[x];
+                tSpan[rowOffset + x]              = (p.R / 255f - Mean[0]) / Std[0];
+                tSpan[stride + rowOffset + x]     = (p.G / 255f - Mean[1]) / Std[1];
+                tSpan[stride * 2 + rowOffset + x] = (p.B / 255f - Mean[2]) / Std[2];
+            }
         }
 
         return t;
