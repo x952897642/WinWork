@@ -2417,4 +2417,67 @@
   <data name="EnhancementApply.Content" xml:space="preserve">
     <value>Apply Enhancement</value>
   </data>
+  <data name="SettingsModelsLocationHeader.Text" xml:space="preserve">
+    <value>Model Storage Location</value>
+  </data>
+  <data name="SettingsModelsLocationLabel.Text" xml:space="preserve">
+    <value>Model storage path</value>
+  </data>
+  <data name="SettingsModelsLocationChangeBtnText.Text" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="SettingsModelsLocationResetLabel.Text" xml:space="preserve">
+    <value>Restore default location</value>
+  </data>
+  <data name="SettingsModelsLocationResetHint.Text" xml:space="preserve">
+    <value>Move models back to app data directory</value>
+  </data>
+  <data name="SettingsModelsLocationTip.Title" xml:space="preserve">
+    <value>Notice</value>
+  </data>
+  <data name="SettingsModelsLocationTip.Message" xml:space="preserve">
+    <value>The app needs to restart for the new model storage location to take effect.</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Invalid" xml:space="preserve">
+    <value>Cannot select default location or its subdirectories as custom path</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_TargetNotEmpty_Title" xml:space="preserve">
+    <value>Target directory is not empty</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_TargetNotEmpty_Content" xml:space="preserve">
+    <value>The target directory already contains files. Please choose how to proceed:</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Changed_RestartRequired" xml:space="preserve">
+    <value>Model storage location changed. Restart the app to apply.</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ResetConfirm_Title" xml:space="preserve">
+    <value>Confirm restore default</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ResetConfirm_Content" xml:space="preserve">
+    <value>This will move models from the current custom location back to the app data directory. Continue?</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Reset_RestartRequired" xml:space="preserve">
+    <value>Default location restored. Restart the app to apply.</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_MoveFailed" xml:space="preserve">
+    <value>Failed to move models</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ErrorFmt" xml:space="preserve">
+    <value>Operation failed: {0}</value>
+  </data>
+  <data name="Code_Common_Merge" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="Code_Common_Overwrite" xml:space="preserve">
+    <value>Overwrite</value>
+  </data>
+  <data name="Code_Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Code_Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
 </root>

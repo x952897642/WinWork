@@ -14,8 +14,10 @@ public static class AppDataSession
     public static string LocalFolderPath { get; private set; } = string.Empty;
     public static string DatabasePath { get; private set; } = string.Empty;
 
+    private static string _defaultModelsDirectoryPath = string.Empty;
+
     /// <summary>按需下载与用户安装 ONNX 模型的根目录。</summary>
-    public static string ModelsDirectoryPath => Path.Combine(LocalFolderPath, "models");
+    public static string ModelsDirectoryPath => AppSettings.Current.GetEffectiveModelsDirectoryPath(_defaultModelsDirectoryPath);
 
     public static OcrHistoryRepository? HistoryRepository { get; private set; }
     public static InvoiceBatchRepository? InvoiceBatchRepository { get; private set; }
@@ -25,9 +27,12 @@ public static class AppDataSession
     {
         var local = ApplicationData.Current.LocalFolder.Path;
         LocalFolderPath = local;
+        _defaultModelsDirectoryPath = Path.Combine(local, "models");
+
         var dataDir = Path.Combine(local, "Data");
         Directory.CreateDirectory(dataDir);
         Directory.CreateDirectory(Path.Combine(local, "store"));
+        Directory.CreateDirectory(_defaultModelsDirectoryPath);
         Directory.CreateDirectory(ModelsDirectoryPath);
 
         var dbPath = Path.Combine(dataDir, "app.db");

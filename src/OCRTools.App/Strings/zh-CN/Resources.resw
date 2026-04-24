@@ -2417,4 +2417,67 @@
   <data name="EnhancementApply.Content" xml:space="preserve">
     <value>应用增强</value>
   </data>
+  <data name="SettingsModelsLocationHeader.Text" xml:space="preserve">
+    <value>模型存储位置</value>
+  </data>
+  <data name="SettingsModelsLocationLabel.Text" xml:space="preserve">
+    <value>模型存放路径</value>
+  </data>
+  <data name="SettingsModelsLocationChangeBtnText.Text" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="SettingsModelsLocationResetLabel.Text" xml:space="preserve">
+    <value>恢复默认位置</value>
+  </data>
+  <data name="SettingsModelsLocationResetHint.Text" xml:space="preserve">
+    <value>将模型移回应用数据目录</value>
+  </data>
+  <data name="SettingsModelsLocationTip.Title" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="SettingsModelsLocationTip.Message" xml:space="preserve">
+    <value>更改模型存储位置后需要重启应用才能生效。</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Default" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Invalid" xml:space="preserve">
+    <value>不能选择默认位置或其子目录作为自定义路径</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_TargetNotEmpty_Title" xml:space="preserve">
+    <value>目标目录非空</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_TargetNotEmpty_Content" xml:space="preserve">
+    <value>目标目录中已存在文件，请选择如何处理：</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Changed_RestartRequired" xml:space="preserve">
+    <value>模型存储位置已更改，重启应用后生效</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ResetConfirm_Title" xml:space="preserve">
+    <value>确认恢复默认</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ResetConfirm_Content" xml:space="preserve">
+    <value>这将把模型从当前自定义位置移回应用数据目录，是否继续？</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_Reset_RestartRequired" xml:space="preserve">
+    <value>已恢复默认位置，重启应用后生效</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_MoveFailed" xml:space="preserve">
+    <value>移动模型失败</value>
+  </data>
+  <data name="Code_Settings_ModelsLocation_ErrorFmt" xml:space="preserve">
+    <value>操作失败: {0}</value>
+  </data>
+  <data name="Code_Common_Merge" xml:space="preserve">
+    <value>合并</value>
+  </data>
+  <data name="Code_Common_Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Code_Common_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Code_Common_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
 </root>

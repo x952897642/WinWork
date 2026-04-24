@@ -236,6 +236,67 @@
                 </StackPanel>
             </Border>
 
+            <!-- 模型存储位置 -->
+            <TextBlock x:Uid="SettingsModelsLocationHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="模型存储位置" Margin="0,24,0,8" />
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">
+                <StackPanel>
+                    <!-- 当前路径显示与选择按钮 -->
+                    <Grid Padding="16,12" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE8B7;" FontSize="20" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock x:Uid="SettingsModelsLocationLabel" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="模型存放路径" />
+                            <TextBlock x:Name="ModelsLocationPathText" FontSize="12" Opacity="0.6" TextWrapping="WrapWholeWords" Text="" />
+                        </StackPanel>
+                        <Button
+                            x:Uid="SettingsModelsLocationChangeBtn"
+                            Grid.Column="2"
+                            Click="ModelsLocationChange_Click"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="16" />
+                                <TextBlock x:Uid="SettingsModelsLocationChangeBtnText" Text="更改" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="52,0,16,0" />
+                    <!-- 重置为默认位置 -->
+                    <Button
+                        x:Uid="SettingsModelsLocationResetBtn"
+                        Click="ModelsLocationReset_Click"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Padding="0"
+                        Style="{StaticResource SettingsRowButtonStyle}">
+                        <Grid Padding="16,12" ColumnSpacing="12" HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Grid.Column="0" Glyph="&#xE72A;" FontSize="20" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Uid="SettingsModelsLocationResetLabel" Text="恢复默认位置" />
+                                <TextBlock x:Uid="SettingsModelsLocationResetHint" FontSize="12" Opacity="0.6" Text="将模型移回应用数据目录" />
+                            </StackPanel>
+                            <FontIcon Grid.Column="2" Glyph="&#xE72A;" FontSize="14" Opacity="0.7" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <InfoBar
+                x:Name="ModelsLocationInfoBar"
+                IsOpen="False"
+                IsClosable="True"
+                Severity="Informational"
+                x:Uid="SettingsModelsLocationTip"
+                Margin="0,8,0,0" />
+
             <!-- 语言 -->
             <TextBlock x:Uid="SettingsLanguageHeader" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="语言" Margin="0,24,0,8" />
             <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8">

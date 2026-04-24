@@ -9,6 +9,7 @@ using OCRTools.Ai;
 using OCRTools_App.Services;
 using OCRTools_App.Pages;
 using System.Linq;
+using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -76,6 +77,7 @@ public sealed partial class SettingsPage : Page
         AiExecutionComboBox.SelectedIndex = (int)settings.AiExecutionPreference;
         RefreshAiModelList();
         InitializeBgRemovalModelComboBox();
+        RefreshModelsLocationDisplay();
 
         AboutVersionText.Text = GetDisplayVersion();
 
@@ -357,6 +359,252 @@ public sealed partial class SettingsPage : Page
         settings.DefaultOcrProviderId = tag;
         OcrProviderInfoBar.IsOpen =
             string.Equals(tag, "microsoft", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void RefreshModelsLocationDisplay()
+    {
+        var settings = AppSettings.Current;
+        var customPath = settings.ModelsDirectoryPath;
+        if (string.IsNullOrWhiteSpace(customPath))
+        {
+            var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+            ModelsLocationPathText.Text = $"{defaultPath} ({AppResources.Get("Code_Settings_ModelsLocation_Default")})";
+        }
+        else
+        {
+            ModelsLocationPathText.Text = customPath;
+        }
+    }
+
+    private async void ModelsLocationChange_Click(object sender, RoutedEventArgs e)
+    {
+        var folderPicker = new Windows.Storage.Pickers.FolderPicker();
+        folderPicker.ViewMode = Windows.Storage.Pickers.PickerViewMode.List;
+        folderPicker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+        folderPicker.FileTypeFilter.Add("*");
+
+        // 对于桌面应用需要初始化窗口句柄
+        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.CurrentWindow);
+        WinRT.Interop.InitializeWithWindow.Initialize(folderPicker, hwnd);
+
+        var folder = await folderPicker.PickSingleFolderAsync();
+        if (folder == null)
+            return;
+
+        var newPath = folder.Path;
+        var settings = AppSettings.Current;
+        var oldCustomPath = settings.ModelsDirectoryPath;
+
+        // 如果路径没有变化，不需要操作
+        if (string.Equals(newPath, oldCustomPath, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        // 验证新路径不是当前默认路径的子目录
+        var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+        if (newPath.StartsWith(defaultPath, StringComparison.OrdinalIgnoreCase))
+        {
+            ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Invalid"), InfoBarSeverity.Warning);
+            return;
+        }
+
+        // 尝试移动模型
+        bool moveSuccess = false;
+        string? errorMessage = null;
+
+        try
+        {
+            // 确定源目录：如果有自定义路径则使用，否则使用默认路径
+            var sourcePath = !string.IsNullOrWhiteSpace(oldCustomPath) && System.IO.Directory.Exists(oldCustomPath)
+                ? oldCustomPath
+                : defaultPath;
+
+            // 如果源目录存在且有内容，移动到新位置
+            if (System.IO.Directory.Exists(sourcePath) && System.IO.Directory.GetFiles(sourcePath, "*", System.IO.SearchOption.AllDirectories).Length > 0)
+            {
+                // 如果目标目录已存在且非空，需要确认
+                if (System.IO.Directory.Exists(newPath) && System.IO.Directory.GetFiles(newPath, "*", System.IO.SearchOption.AllDirectories).Length > 0)
+                {
+                    var confirmDialog = new ContentDialog
+                    {
+                        Title = AppResources.Get("Code_Settings_ModelsLocation_TargetNotEmpty_Title"),
+                        Content = AppResources.Get("Code_Settings_ModelsLocation_TargetNotEmpty_Content"),
+                        PrimaryButtonText = AppResources.Get("Code_Common_Merge"),
+                        SecondaryButtonText = AppResources.Get("Code_Common_Overwrite"),
+                        CloseButtonText = AppResources.Get("Code_Common_Cancel"),
+                        DefaultButton = ContentDialogButton.Primary,
+                        XamlRoot = this.XamlRoot
+                    };
+
+                    var result = await confirmDialog.ShowAsync();
+                    if (result == ContentDialogResult.None)
+                    {
+                        return; // 用户取消
+                    }
+
+                    // 执行移动操作
+                    moveSuccess = await MoveModelsAsync(sourcePath, newPath, result == ContentDialogResult.Secondary, error =>
+                    {
+                        errorMessage = error;
+                    });
+                }
+                else
+                {
+                    // 目标目录为空或不存在，直接移动
+                    moveSuccess = await MoveModelsAsync(sourcePath, newPath, false, error =>
+                    {
+                        errorMessage = error;
+                    });
+                }
+            }
+            else
+            {
+                // 源目录为空或不存在，无需移动
+                moveSuccess = true;
+            }
+
+            if (moveSuccess)
+            {
+                // 更新设置
+                settings.ModelsDirectoryPath = newPath;
+                RefreshModelsLocationDisplay();
+
+                // 重启提示
+                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Changed_RestartRequired"), InfoBarSeverity.Informational);
+            }
+            else
+            {
+                ShowModelsLocationInfoBar(errorMessage ?? AppResources.Get("Code_Settings_ModelsLocation_MoveFailed"), InfoBarSeverity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowModelsLocationInfoBar(string.Format(AppResources.Get("Code_Settings_ModelsLocation_ErrorFmt") ?? "移动模型失败: {0}", ex.Message), InfoBarSeverity.Error);
+        }
+    }
+
+    private async void ModelsLocationReset_Click(object sender, RoutedEventArgs e)
+    {
+        var settings = AppSettings.Current;
+        var customPath = settings.ModelsDirectoryPath;
+
+        if (string.IsNullOrWhiteSpace(customPath))
+            return; // 已经是默认路径
+
+        var confirmDialog = new ContentDialog
+        {
+            Title = AppResources.Get("Code_Settings_ModelsLocation_ResetConfirm_Title"),
+            Content = AppResources.Get("Code_Settings_ModelsLocation_ResetConfirm_Content"),
+            PrimaryButtonText = AppResources.Get("Code_Common_Yes"),
+            CloseButtonText = AppResources.Get("Code_Common_Cancel"),
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = this.XamlRoot
+        };
+
+        var result = await confirmDialog.ShowAsync();
+        if (result != ContentDialogResult.Primary)
+            return;
+
+        try
+        {
+            var defaultPath = System.IO.Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "models");
+            string? errorMessage = null;
+
+            // 如果自定义路径存在模型，移回默认位置
+            bool moveSuccess = true;
+            if (System.IO.Directory.Exists(customPath) && System.IO.Directory.GetFiles(customPath, "*", System.IO.SearchOption.AllDirectories).Length > 0)
+            {
+                moveSuccess = await MoveModelsAsync(customPath, defaultPath, false, error =>
+                {
+                    errorMessage = error;
+                });
+            }
+
+            if (moveSuccess)
+            {
+                // 清除自定义路径
+                settings.ModelsDirectoryPath = string.Empty;
+                RefreshModelsLocationDisplay();
+
+                // 重启提示
+                ShowModelsLocationInfoBar(AppResources.Get("Code_Settings_ModelsLocation_Reset_RestartRequired"), InfoBarSeverity.Informational);
+            }
+            else
+            {
+                ShowModelsLocationInfoBar(errorMessage ?? AppResources.Get("Code_Settings_ModelsLocation_MoveFailed"), InfoBarSeverity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowModelsLocationInfoBar(string.Format(AppResources.Get("Code_Settings_ModelsLocation_ErrorFmt") ?? "重置模型位置失败: {0}", ex.Message), InfoBarSeverity.Error);
+        }
+    }
+
+    private async Task<bool> MoveModelsAsync(string sourcePath, string destPath, bool overwrite, Action<string> onError)
+    {
+        return await Task.Run(() =>
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(destPath);
+
+                // 获取源目录下所有文件
+                var files = System.IO.Directory.GetFiles(sourcePath, "*", System.IO.SearchOption.AllDirectories);
+
+                foreach (var file in files)
+                {
+                    var relativePath = file.Substring(sourcePath.Length).TrimStart(System.IO.Path.DirectorySeparatorChar);
+                    var destFilePath = System.IO.Path.Combine(destPath, relativePath);
+                    var destFileDir = System.IO.Path.GetDirectoryName(destFilePath);
+
+                    if (!string.IsNullOrEmpty(destFileDir))
+                        System.IO.Directory.CreateDirectory(destFileDir);
+
+                    if (System.IO.File.Exists(destFilePath))
+                    {
+                        if (overwrite)
+                        {
+                            System.IO.File.Delete(destFilePath);
+                        }
+                        else
+                        {
+                            continue; // 跳过已存在的文件
+                        }
+                    }
+
+                    System.IO.File.Move(file, destFilePath);
+                }
+
+                // 尝试删除源目录中的空文件夹
+                try
+                {
+                    var dirs = System.IO.Directory.GetDirectories(sourcePath, "*", System.IO.SearchOption.AllDirectories)
+                        .OrderByDescending(d => d.Length);
+                    foreach (var dir in dirs)
+                    {
+                        if (System.IO.Directory.GetFiles(dir).Length == 0 &&
+                            System.IO.Directory.GetDirectories(dir).Length == 0)
+                        {
+                            System.IO.Directory.Delete(dir);
+                        }
+                    }
+                }
+                catch { /* 忽略删除空文件夹的失败 */ }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                onError(ex.Message);
+                return false;
+            }
+        });
+    }
+
+    private void ShowModelsLocationInfoBar(string message, InfoBarSeverity severity)
+    {
+        ModelsLocationInfoBar.Message = message;
+        ModelsLocationInfoBar.Severity = severity;
+        ModelsLocationInfoBar.IsOpen = true;
     }
 
 }

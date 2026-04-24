@@ -39,6 +39,7 @@ public sealed class AppSettings
     private const string ProLlmEnabledKey = "Pro.Llm.Enabled";
     private const string InvoiceDefaultTemplateIdKey = "Invoice.DefaultTemplateId";
     private const string BgRemovalDefaultModelIdKey = "BgRemoval.DefaultModelId";
+    private const string ModelsDirectoryPathKey = "Models.DirectoryPath";
 
     private readonly ApplicationDataContainer _settings = ApplicationData.Current.LocalSettings;
 
@@ -243,6 +244,24 @@ public sealed class AppSettings
     {
         get => _settings.Values[BgRemovalDefaultModelIdKey] as string ?? "u2netp-bg-removal";
         set => _settings.Values[BgRemovalDefaultModelIdKey] = value ?? "u2netp-bg-removal";
+    }
+
+    /// <summary>用户自定义的模型存储目录路径，空字符串表示使用默认位置。</summary>
+    public string ModelsDirectoryPath
+    {
+        get => _settings.Values[ModelsDirectoryPathKey] as string ?? string.Empty;
+        set => _settings.Values[ModelsDirectoryPathKey] = value ?? string.Empty;
+    }
+
+    /// <summary>获取有效的模型存储目录路径（优先使用自定义路径，否则使用默认路径）。</summary>
+    public string GetEffectiveModelsDirectoryPath(string defaultPath)
+    {
+        var customPath = ModelsDirectoryPath;
+        if (!string.IsNullOrWhiteSpace(customPath) && System.IO.Directory.Exists(customPath))
+        {
+            return customPath;
+        }
+        return defaultPath;
     }
 
     public void ApplyThemeToRoot(FrameworkElement root)
