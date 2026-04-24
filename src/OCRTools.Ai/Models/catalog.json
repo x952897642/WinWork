@@ -73,7 +73,7 @@
         "kind": "remote",
         "installKind": "self-extract-exe",
         "url": "https://github.com/hiroi-sora/Umi-OCR/releases/download/v2.1.4/Umi-OCR_Rapid_v2.1.4.7z.exe",
-        "urlCn": "https://sourceforge.net/projects/umi-ocr/files/v2.1.4/Umi-OCR_Rapid_v2.1.4.7z.exe/download",
+        "urlCn": "https://gitee.com/zhao-xiong921101/tools-models/releases/download/umiocr/Umi-OCR_Rapid_v2.1.5.7z.exe",
         "postInstallCopyFiles": {
           ".settings": "UmiOCR-data/.settings"
         }
