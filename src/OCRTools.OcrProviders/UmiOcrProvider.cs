@@ -39,6 +39,8 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     private readonly ModelManager _modelManager;
     private Process? _process;
+    private bool _ocrStarted;
+    private string? _ocrExePath;
 
     public UmiOcrProvider(ModelManager modelManager)
     {
@@ -338,24 +340,38 @@ public sealed class UmiOcrProvider : IOcrProvider
 
     public async ValueTask DisposeAsync()
     {
+        // 使用--quit参数关闭Umi-OCR
+        if (_ocrStarted && _ocrExePath is not null)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = _ocrExePath,
+                    Arguments = "--quit",
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                });
+            }
+            catch { }
+        }
+
+        // 如果进程还在，强制结束
         try
         {
             if (_process is { HasExited: false })
             {
                 _process.Kill(entireProcessTree: true);
+                _process.WaitForExit(2000);
             }
         }
-        catch
-        {
-        }
+        catch { }
         finally
         {
             _process?.Dispose();
             _process = null;
             _http.Dispose();
         }
-
-        await Task.CompletedTask;
     }
 
     private async Task<bool> IsHealthyAsync(CancellationToken cancellationToken)
@@ -379,6 +395,10 @@ public sealed class UmiOcrProvider : IOcrProvider
         {
             if (await IsOcrHttpAliveAsync(ct).ConfigureAwait(false))
                 return true;
+
+            // 记录启动信息
+            _ocrExePath = exePath;
+            _ocrStarted = true;
 
             var psi = new ProcessStartInfo
             {

@@ -34,7 +34,12 @@ public sealed partial class MainWindow : Window
         AppSettings.Current.ApplyThemeToRoot(RootGrid);
         NavFrame.Navigate(typeof(HomePage));
         RootGrid.Loaded += (_, _) => ScreenshotHotkeyService.Attach(this);
-        Closed += (_, _) => AiServices.Shutdown();
+        Closed += (_, _) =>
+        {
+            // 关闭OCR引擎
+            _ = App.OcrProviders.DisposeAsync();
+            AiServices.Shutdown();
+        };
     }
 
     private void CenterWindow()
