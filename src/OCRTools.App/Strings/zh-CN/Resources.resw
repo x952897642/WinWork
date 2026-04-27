@@ -2498,4 +2498,70 @@
   <data name="Code_Settings_ModelsLocation_Changed_RestartContent" xml:space="preserve">
     <value>模型存储位置已更改，需要重启应用才能生效。</value>
   </data>
+  <data name="PdfToSearchableTitle.Text" xml:space="preserve">
+    <value>PDF转可搜索PDF</value>
+  </data>
+  <data name="PdfToSearchableSubtitle.Text" xml:space="preserve">
+    <value>将扫描件/图片PDF转换为可搜索的双层PDF</value>
+  </data>
+  <data name="PdfToSearchableAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PdfToSearchableClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="PdfToSearchableStart.Content" xml:space="preserve">
+    <value>开始转换</value>
+  </data>
+  <data name="PdfToSearchableFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PdfToSearchablePlaceholder.Text" xml:space="preserve">
+    <value>拖入PDF文件或点击"添加文件"</value>
+  </data>
+  <data name="PdfToSearchableDragHint.Text" xml:space="preserve">
+    <value>支持批量添加，自动识别文字层</value>
+  </data>
+  <data name="PdfToSearchableOutputFormatHeader.Text" xml:space="preserve">
+    <value>输出格式</value>
+  </data>
+  <data name="PdfToSearchableFormatLayered.Content" xml:space="preserve">
+    <value>双层可搜索PDF（推荐）</value>
+  </data>
+  <data name="PdfToSearchableFormatOneLayer.Content" xml:space="preserve">
+    <value>单层纯文本PDF</value>
+  </data>
+  <data name="PdfToSearchableOutputLocationHeader.Text" xml:space="preserve">
+    <value>输出位置</value>
+  </data>
+  <data name="PdfToSearchableOutputSameFolder.Content" xml:space="preserve">
+    <value>与原文件相同目录</value>
+  </data>
+  <data name="PdfToSearchableOutputSelectFolder.Content" xml:space="preserve">
+    <value>选择其他文件夹...</value>
+  </data>
+  <data name="PdfToSearchableTipHeader.Text" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="PdfToSearchableTipContent.Text" xml:space="preserve">
+    <value>转换后的PDF包含可搜索的文字层，可直接复制文本。处理时间取决于PDF页数和电脑性能。</value>
+  </data>
+  <data name="Code_PdfToSearchable_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="Code_PdfToSearchable_NoPending" xml:space="preserve">
+    <value>没有待处理的文件</value>
+  </data>
+  <data name="Code_PdfToSearchable_ConvertingN" xml:space="preserve">
+    <value>正在转换 {0} 个文件...</value>
+  </data>
+  <data name="Code_PdfToSearchable_CompletedFmt" xml:space="preserve">
+    <value>完成！成功: {0}, 失败: {1}</value>
+  </data>
+  <data name="Tool_pdf_to_searchable_Name" xml:space="preserve">
+    <value>PDF转可搜索PDF</value>
+  </data>
+  <data name="Tool_pdf_to_searchable_Description" xml:space="preserve">
+    <value>将扫描件或图片PDF转换为可搜索的双层PDF，保留原图并添加可复制的文字层。</value>
+  </data>
 </root>

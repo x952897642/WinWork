@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="OCRTools_App.Pages.Tools.PdfToSearchablePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OCRTools_App.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:models="using:OCRTools_App.Models"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource CanvasBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid Padding="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 标题区 -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,16">
+            <TextBlock x:Uid="PdfToSearchableTitle" Style="{ThemeResource TitleTextBlockStyle}" />
+            <TextBlock
+                x:Uid="PdfToSearchableSubtitle"
+                FontSize="13"
+                Opacity="0.55" />
+        </StackPanel>
+
+        <!-- 工具栏 -->
+        <Border Grid.Row="1" Style="{StaticResource AppCardStyle}" Margin="0,0,0,16">
+            <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        x:Name="AddFilesButton"
+                        x:Uid="PdfToSearchableAddFiles"
+                        MinHeight="34"
+                        Click="AddFilesButton_Click" />
+                    <Button
+                        x:Name="ClearAllButton"
+                        x:Uid="PdfToSearchableClearAll"
+                        MinHeight="34"
+                        Click="ClearAllButton_Click"
+                        IsEnabled="False" />
+                    <Button
+                        x:Name="ConvertButton"
+                        x:Uid="PdfToSearchableStart"
+                        MinHeight="34"
+                        Click="ConvertButton_Click"
+                        IsEnabled="False"
+                        Style="{ThemeResource AccentButtonStyle}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- 主内容区：左侧文件列表，右侧设置 -->
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="400" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：文件列表卡片 -->
+            <Border Grid.Column="0" Style="{StaticResource AppCardStyle}">
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- 文件列表头部 -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="StatsTextBlock"
+                            Grid.Column="0"
+                            FontWeight="SemiBold"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            x:Uid="PdfToSearchableFileListHeader" />
+                    </Grid>
+
+                    <!-- 进度条 -->
+                    <ProgressBar
+                        x:Name="ConvertProgressBar"
+                        Grid.Row="1"
+                        IsIndeterminate="True"
+                        Visibility="Collapsed" />
+
+                    <!-- 文件列表 -->
+                    <Grid Grid.Row="2">
+                        <!-- 占位文字 -->
+                        <Grid
+                            x:Name="PlaceholderGrid"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Opacity="0.45">
+                            <StackPanel Spacing="12" HorizontalAlignment="Center">
+                                <FontIcon Glyph="&#xE91B;" FontSize="48" />
+                                <TextBlock
+                                    x:Uid="PdfToSearchablePlaceholder"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Uid="PdfToSearchableDragHint"
+                                    FontSize="12"
+                                    Opacity="0.7"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- 列表 -->
+                        <ListView
+                            x:Name="ItemList"
+                            Visibility="Collapsed"
+                            SelectionMode="None"
+                            IsItemClickEnabled="False">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:PdfToSearchableItem">
+                                    <Grid Padding="8,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- 状态图标 -->
+                                        <FontIcon
+                                            Grid.Column="0"
+                                            Margin="0,0,12,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="16"
+                                            Glyph="{x:Bind StatusIcon}" />
+
+                                        <!-- 文件名和详情 -->
+                                        <StackPanel Grid.Column="1" Spacing="2">
+                                            <TextBlock
+                                                Text="{x:Bind FileName}"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTipService.ToolTip="{x:Bind FilePath}" />
+                                            <TextBlock
+                                                FontSize="12"
+                                                Opacity="0.6"
+                                                Text="{x:Bind FileInfoText}" />
+                                            <TextBlock
+                                                FontSize="12"
+                                                Foreground="{ThemeResource SystemErrorTextColor}"
+                                                Text="{x:Bind ErrorMessage}"
+                                                TextTrimming="CharacterEllipsis"
+                                                Visibility="{x:Bind HasError, Mode=OneWay}" />
+                                        </StackPanel>
+
+                                        <!-- 页数 -->
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Margin="12,0"
+                                            VerticalAlignment="Center"
+                                            Opacity="0.6"
+                                            Text="{x:Bind PageCountText}" />
+
+                                        <!-- 移除按钮 -->
+                                        <Button
+                                            Grid.Column="3"
+                                            Width="32"
+                                            Height="32"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            Click="RemoveItemButton_Click"
+                                            Tag="{x:Bind}">
+                                            <FontIcon FontSize="12" Glyph="&#xE711;" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 右侧：设置面板 -->
+            <StackPanel Grid.Column="1" Spacing="16">
+                <!-- OCR引擎门禁 -->
+                <controls:ModelRequirementHost
+                    x:Name="OcrEngineGate"
+                    x:Uid="PdfToSearchableOcrEngineGate">
+                    <controls:ModelRequirementHost.ReadyContent>
+                        <Border Style="{StaticResource AppCardStyle}">
+                            <StackPanel Spacing="16">
+                                <!-- 输出格式 -->
+                                <StackPanel Spacing="8">
+                                    <TextBlock
+                                        x:Uid="PdfToSearchableOutputFormatHeader"
+                                        FontWeight="SemiBold" />
+                                    <RadioButtons x:Name="OutputFormatRadioButtons" SelectedIndex="0">
+                                        <RadioButton x:Uid="PdfToSearchableFormatLayered" />
+                                        <RadioButton x:Uid="PdfToSearchableFormatOneLayer" />
+                                    </RadioButtons>
+                                </StackPanel>
+
+                                <!-- 输出位置 -->
+                                <StackPanel Spacing="8">
+                                    <TextBlock
+                                        x:Uid="PdfToSearchableOutputLocationHeader"
+                                        FontWeight="SemiBold" />
+                                    <RadioButtons x:Name="OutputLocationRadioButtons" SelectionChanged="OutputLocationRadioButtons_SelectionChanged">
+                                        <RadioButton
+                                            x:Uid="PdfToSearchableOutputSameFolder"
+                                            IsChecked="True" />
+                                        <RadioButton x:Uid="PdfToSearchableOutputSelectFolder" />
+                                    </RadioButtons>
+                                    <TextBlock
+                                        x:Name="OutputFolderTextBlock"
+                                        FontSize="12"
+                                        Opacity="0.6"
+                                        TextTrimming="CharacterEllipsis"
+                                        Visibility="Collapsed" />
+                                </StackPanel>
+
+                                <!-- 状态信息 -->
+                                <TextBlock
+                                    x:Name="StatusInfoTextBlock"
+                                    FontSize="13"
+                                    Opacity="0.8"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </controls:ModelRequirementHost.ReadyContent>
+                </controls:ModelRequirementHost>
+
+                <!-- 提示信息 -->
+                <Border Style="{StaticResource AppCardStyle}" Opacity="0.8">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="PdfToSearchableTipHeader" FontWeight="SemiBold" />
+                        <TextBlock
+                            x:Uid="PdfToSearchableTipContent"
+                            FontSize="12"
+                            Opacity="0.7"
+                            TextWrapping="WrapWholeWords" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

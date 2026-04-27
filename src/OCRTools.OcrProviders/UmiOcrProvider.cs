@@ -21,6 +21,10 @@ public sealed class UmiOcrProvider : IOcrProvider
     private static readonly Uri BaseUri = new($"http://127.0.0.1:{FixedPort}");
     private const string HealthPath = "/api/state";
     private const string OcrPath = "/api/ocr";
+    private const string DocUploadPath = "/api/doc/upload";
+    private const string DocResultPath = "/api/doc/result";
+    private const string DocDownloadPath = "/api/doc/download";
+    private const string DocClearPath = "/api/doc/clear";
     private const int StartupWaitMs = 800;
     private const int StartupTimeoutSec = 30;
 
@@ -410,6 +414,262 @@ public sealed class UmiOcrProvider : IOcrProvider
         }
         catch { return false; }
     }
+
+    #region PDF文档识别
+
+    /// <summary>
+    /// 将PDF转换为可搜索PDF
+    /// </summary>
+    /// <param name="inputPath">输入PDF路径</param>
+    /// <param name="outputPath">输出PDF路径</param>
+    /// <param name="format">pdfLayered(双层) 或 pdfOneLayer(单层)</param>
+    /// <param name="progress">进度回调 (status, currentPage, totalPage)</param>
+    /// <param name="ct">取消令牌</param>
+    public async Task ConvertPdfToSearchableAsync(
+        string inputPath,
+        string outputPath,
+        string format,
+        IProgress<(string Status, int CurrPage, int TotalPage)>? progress,
+        CancellationToken ct)
+    {
+        var exePath = GetExePath();
+
+        if (!File.Exists(exePath))
+        {
+            throw new InvalidOperationException("umi-ocr 不可用：未找到 Umi-OCR.exe。");
+        }
+
+        if (!await EnsureOcrServiceStartedAsync(exePath, ct))
+        {
+            throw new InvalidOperationException("umi-ocr 不可用：Umi-OCR.exe 启动失败或超时。");
+        }
+
+        string? taskId = null;
+
+        try
+        {
+            // 第1步：上传文件
+            progress?.Report(("上传中...", 0, 0));
+            taskId = await UploadDocumentAsync(inputPath, ct);
+
+            // 第2步：轮询任务状态
+            var (curr, total) = await PollTaskStatusAsync(taskId, progress, ct);
+
+            // 第3步：获取下载链接
+            progress?.Report(("下载结果...", curr, total));
+            var downloadUrl = await GetDocDownloadUrlAsync(taskId, format, ct);
+
+            // 第4步：下载结果文件
+            await DownloadDocResultAsync(downloadUrl, outputPath, ct);
+        }
+        finally
+        {
+            // Umi-OCR 没有提供清理单个任务的API
+            // 临时文件由Umi-OCR自动管理或在退出时清理
+        }
+    }
+
+    private async Task<string> UploadDocumentAsync(string filePath, CancellationToken ct)
+    {
+        using var content = new MultipartFormDataContent();
+
+        var fileContent = new StreamContent(File.OpenRead(filePath));
+        var fileName = Path.GetFileName(filePath);
+
+        // 根据扩展名设置Content-Type
+        var ext = Path.GetExtension(filePath).ToLowerInvariant();
+        var contentType = ext switch
+        {
+            ".pdf" => "application/pdf",
+            ".png" => "image/png",
+            ".jpg" => "image/jpeg",
+            ".jpeg" => "image/jpeg",
+            ".bmp" => "image/bmp",
+            ".tiff" => "image/tiff",
+            ".tif" => "image/tiff",
+            ".webp" => "image/webp",
+            _ => "application/octet-stream"
+        };
+        fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(contentType);
+
+        // Umi-OCR (Bottle框架) 通过 raw_filename 读取文件名来判断扩展名。
+        // .NET 的 MultipartFormDataContent.Add(content, name, filename) 对非ASCII文件名
+        // 会生成 filename*=UTF-8''... (RFC 5987)，Bottle 无法解析，导致扩展名为空触发 code 103。
+        // 解决：直接写原始 header 字符串，强制使用 filename="xxx.pdf" 格式。
+        var uploadFileName = fileName.All(c => c < 128) ? fileName : "upload" + ext;
+        fileContent.Headers.TryAddWithoutValidation(
+            "Content-Disposition",
+            $"form-data; name=\"file\"; filename=\"{uploadFileName}\"");
+        content.Add(fileContent);
+
+        // 添加配置 - 识别所有页面
+        var options = new
+        {
+            ocr_range = (int?)null,  // null表示识别全部页面
+            ocr_language = "",
+            ocr_keywords = ""
+        };
+        content.Add(new StringContent(JsonSerializer.Serialize(options)), "json");
+
+        var response = await _http.PostAsync(DocUploadPath, content, ct);
+
+        // 读取原始响应以便调试
+        var responseText = await response.Content.ReadAsStringAsync(ct);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new InvalidOperationException($"上传请求失败: HTTP {(int)response.StatusCode} - {responseText}");
+        }
+
+        var result = JsonSerializer.Deserialize<DocApiResponse>(responseText);
+
+        if (result?.Code != 100)
+        {
+            throw new InvalidOperationException($"上传失败: Code={result?.Code}, Data={result?.Data ?? "未知错误"}, 原始响应={responseText}");
+        }
+
+        return result.Data!;
+    }
+
+    private async Task<(int Curr, int Total)> PollTaskStatusAsync(
+        string taskId,
+        IProgress<(string Status, int CurrPage, int TotalPage)>? progress,
+        CancellationToken ct)
+    {
+        const int pollIntervalMs = 1000;
+
+        while (!ct.IsCancellationRequested)
+        {
+            var request = new { id = taskId };
+            var response = await _http.PostAsJsonAsync(DocResultPath, request, ct);
+
+            var responseText = await response.Content.ReadAsStringAsync(ct);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new InvalidOperationException($"查询状态失败: HTTP {(int)response.StatusCode} - {responseText}");
+            }
+
+            if (string.IsNullOrWhiteSpace(responseText))
+            {
+                throw new InvalidOperationException("查询任务状态返回空响应");
+            }
+
+            DocTaskStatusResponse? result;
+            try
+            {
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                result = JsonSerializer.Deserialize<DocTaskStatusResponse>(responseText, options);
+            }
+            catch (JsonException ex)
+            {
+                throw new InvalidOperationException($"解析任务状态响应失败: {ex.Message}, 原始响应={responseText}");
+            }
+
+            if (result == null)
+            {
+                throw new InvalidOperationException($"查询任务状态返回空结果: {responseText}");
+            }
+
+            // 更新进度
+            if (result.TotalPage > 0)
+            {
+                progress?.Report(("识别中...", result.CurrPage, result.TotalPage));
+            }
+
+            // code != 100 表示查询本身失败
+            if (result.Code != 100)
+            {
+                throw new InvalidOperationException($"查询任务状态失败: Code={result.Code}, Data={result.Data}, 原始响应={responseText}");
+            }
+
+            // 任务已结束
+            if (result.IsDone)
+            {
+                if (result.State == "success")
+                {
+                    return (result.CurrPage, result.TotalPage);
+                }
+                throw new InvalidOperationException($"任务失败: State={result.State}, Message={result.Message}, 原始响应={responseText}");
+            }
+
+            await Task.Delay(pollIntervalMs, ct);
+        }
+
+        ct.ThrowIfCancellationRequested();
+        return (0, 0);
+    }
+
+    private async Task<string> GetDocDownloadUrlAsync(string taskId, string format, CancellationToken ct)
+    {
+        var request = new
+        {
+            id = taskId,
+            file_types = new[] { format },
+            ignore_blank = true
+        };
+
+        var response = await _http.PostAsJsonAsync(DocDownloadPath, request, ct);
+
+        var responseText = await response.Content.ReadAsStringAsync(ct);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new InvalidOperationException($"获取下载链接请求失败: HTTP {(int)response.StatusCode} - {responseText}");
+        }
+
+        var result = JsonSerializer.Deserialize<DocDownloadResponse>(responseText);
+
+        if (result?.Code != 100 || string.IsNullOrEmpty(result.Data))
+        {
+            throw new InvalidOperationException($"获取下载链接失败: Code={result?.Code}, Data={result?.Data ?? "null"}, 原始响应={responseText}");
+        }
+
+        return $"{result.Data}";
+    }
+
+    private async Task DownloadDocResultAsync(string downloadUrl, string outputPath, CancellationToken ct)
+    {
+        // 使用新的HttpClient，避免基础地址的影响
+        using var httpClient = new HttpClient();
+        httpClient.Timeout = TimeSpan.FromMinutes(5);
+
+        var response = await httpClient.GetAsync(downloadUrl, ct);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var responseText = await response.Content.ReadAsStringAsync(ct);
+            throw new InvalidOperationException($"下载结果失败: HTTP {(int)response.StatusCode} - URL={downloadUrl}, 响应={responseText}");
+        }
+
+        var outputDir = Path.GetDirectoryName(outputPath);
+        if (!string.IsNullOrEmpty(outputDir) && !Directory.Exists(outputDir))
+        {
+            Directory.CreateDirectory(outputDir);
+        }
+
+        await using var fs = File.Create(outputPath);
+        await response.Content.CopyToAsync(fs, ct);
+    }
+
+    private sealed record DocApiResponse(
+        [property: System.Text.Json.Serialization.JsonPropertyName("code")] int Code,
+        [property: System.Text.Json.Serialization.JsonPropertyName("data")] string? Data);
+    private sealed record DocTaskStatusResponse(
+        [property: System.Text.Json.Serialization.JsonPropertyName("code")] int Code,
+        [property: System.Text.Json.Serialization.JsonPropertyName("data")] System.Text.Json.JsonElement Data,
+        [property: System.Text.Json.Serialization.JsonPropertyName("is_done")] bool IsDone,
+        [property: System.Text.Json.Serialization.JsonPropertyName("state")] string? State,
+        [property: System.Text.Json.Serialization.JsonPropertyName("message")] string? Message,
+        [property: System.Text.Json.Serialization.JsonPropertyName("processed_count")] int CurrPage,
+        [property: System.Text.Json.Serialization.JsonPropertyName("pages_count")] int TotalPage);
+
+    private sealed record DocDownloadResponse(
+        [property: System.Text.Json.Serialization.JsonPropertyName("code")] int Code,
+        [property: System.Text.Json.Serialization.JsonPropertyName("data")] string? Data,
+        [property: System.Text.Json.Serialization.JsonPropertyName("name")] string? Name);
+
+    #endregion
 
     private sealed record UmiOcrResponse(int code, object? data);
 }

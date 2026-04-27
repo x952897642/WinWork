@@ -97,6 +97,15 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "pdf.to-searchable",
+            DisplayName: "PDF转可搜索PDF",
+            Description: "将扫描件或图片PDF转换为可搜索的双层PDF，保留原图并添加可复制的文字层。",
+            CategoryId: "pdf",
+            IconGlyph: "\uE8D1",
+            Order: 4
+        );
+
+        yield return new ToolDefinition(
             Id: "llm.chat-test",
             DisplayName: "大模型对话测试",
             Description: "测试本地 LLM 模型对话功能，支持流式输出和模型管理。",

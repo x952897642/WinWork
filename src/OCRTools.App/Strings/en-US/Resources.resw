@@ -2498,4 +2498,70 @@
   <data name="Code_Settings_ModelsLocation_Changed_RestartContent" xml:space="preserve">
     <value>Model storage location has been changed. The application needs to be restarted for the changes to take effect.</value>
   </data>
+  <data name="PdfToSearchableTitle.Text" xml:space="preserve">
+    <value>PDF to Searchable PDF</value>
+  </data>
+  <data name="PdfToSearchableSubtitle.Text" xml:space="preserve">
+    <value>Convert scanned/image PDFs to searchable PDF with text layer</value>
+  </data>
+  <data name="PdfToSearchableAddFiles.Content" xml:space="preserve">
+    <value>Add Files</value>
+  </data>
+  <data name="PdfToSearchableClearAll.Content" xml:space="preserve">
+    <value>Clear All</value>
+  </data>
+  <data name="PdfToSearchableStart.Content" xml:space="preserve">
+    <value>Start Conversion</value>
+  </data>
+  <data name="PdfToSearchableFileListHeader.Text" xml:space="preserve">
+    <value>File List</value>
+  </data>
+  <data name="PdfToSearchablePlaceholder.Text" xml:space="preserve">
+    <value>Drop PDF files here or click "Add Files"</value>
+  </data>
+  <data name="PdfToSearchableDragHint.Text" xml:space="preserve">
+    <value>Batch processing supported with automatic text recognition</value>
+  </data>
+  <data name="PdfToSearchableOutputFormatHeader.Text" xml:space="preserve">
+    <value>Output Format</value>
+  </data>
+  <data name="PdfToSearchableFormatLayered.Content" xml:space="preserve">
+    <value>Layered Searchable PDF (Recommended)</value>
+  </data>
+  <data name="PdfToSearchableFormatOneLayer.Content" xml:space="preserve">
+    <value>Single-layer Text PDF</value>
+  </data>
+  <data name="PdfToSearchableOutputLocationHeader.Text" xml:space="preserve">
+    <value>Output Location</value>
+  </data>
+  <data name="PdfToSearchableOutputSameFolder.Content" xml:space="preserve">
+    <value>Same folder as source</value>
+  </data>
+  <data name="PdfToSearchableOutputSelectFolder.Content" xml:space="preserve">
+    <value>Select another folder...</value>
+  </data>
+  <data name="PdfToSearchableTipHeader.Text" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="PdfToSearchableTipContent.Text" xml:space="preserve">
+    <value>The converted PDF contains a searchable text layer. Processing time depends on the number of pages and system performance.</value>
+  </data>
+  <data name="Code_PdfToSearchable_FileListHeader" xml:space="preserve">
+    <value>File List</value>
+  </data>
+  <data name="Code_PdfToSearchable_NoPending" xml:space="preserve">
+    <value>No pending files</value>
+  </data>
+  <data name="Code_PdfToSearchable_ConvertingN" xml:space="preserve">
+    <value>Converting {0} file(s)...</value>
+  </data>
+  <data name="Code_PdfToSearchable_CompletedFmt" xml:space="preserve">
+    <value>Completed! Success: {0}, Failed: {1}</value>
+  </data>
+  <data name="Tool_pdf_to_searchable_Name" xml:space="preserve">
+    <value>PDF to Searchable PDF</value>
+  </data>
+  <data name="Tool_pdf_to_searchable_Description" xml:space="preserve">
+    <value>Convert scanned/image PDFs to searchable PDF with text layer, preserving original images.</value>
+  </data>
 </root>
