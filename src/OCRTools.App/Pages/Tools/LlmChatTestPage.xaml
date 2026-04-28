@@ -18,7 +18,7 @@
         <!-- 标题 -->
         <TextBlock
             Grid.Row="0"
-            Text="大模型对话测试"
+            Text="本地语言模型"
             Style="{ThemeResource TitleTextBlockStyle}" />
 
         <!-- 模型状态和控制区 -->

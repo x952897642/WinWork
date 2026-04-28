@@ -391,7 +391,7 @@
                             Margin="0,0,12,0" />
                         <StackPanel Grid.Column="1" Spacing="2">
                             <TextBlock
-                                Text="AI 模型管理"
+                                Text="本地模型管理"
                                 Style="{ThemeResource BodyTextBlockStyle}"
                                 FontWeight="SemiBold" />
                             <TextBlock

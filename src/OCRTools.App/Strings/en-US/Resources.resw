@@ -127,10 +127,10 @@
     <value>Batch</value>
   </data>
   <data name="NavHistory.Content" xml:space="preserve">
-    <value>History</value>
+    <value>Processing Records</value>
   </data>
   <data name="NavAi.Content" xml:space="preserve">
-    <value>AI models</value>
+    <value>Models &amp; Engines</value>
   </data>
   <data name="TopBarTitle.Text" xml:space="preserve">
     <value>WinWork</value>
@@ -387,7 +387,7 @@
     <value>Single image OCR</value>
   </data>
   <data name="ImageOcrSubtitle.Text" xml:space="preserve">
-    <value>OCR lab: extract text; try preprocessing and engines; drag, paste, and export</value>
+    <value>Single image: extract text; try preprocessing and engines; drag, paste, and export</value>
   </data>
   <data name="ImageOcrPreviewHeader.Text" xml:space="preserve">
     <value>Preview</value>
@@ -492,7 +492,7 @@
     <value>Results appear here; you can edit</value>
   </data>
   <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve">
-    <value>Preprocessing (lab)</value>
+    <value>Preprocessing (Advanced)</value>
   </data>
   <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve">
     <value>Single-image mode runs only the steps you check—no quality analysis or adaptive rules. Settings are saved locally; batch OCR still uses smart preprocessing.</value>
@@ -951,10 +951,10 @@
     <value>Saved: {0}</value>
   </data>
   <data name="AiDemoTitle.Text" xml:space="preserve">
-    <value>AI models</value>
+    <value>Models &amp; Engines</value>
   </data>
   <data name="AiDemoSubtitle.Text" xml:space="preserve">
-    <value>Shares the built-in PP-Structure CDLA layout ONNX (RapidLayout) with single-image OCR. Plug in invoice field extraction on top of the JSON output.</value>
+    <value>Manage local ONNX models, OCR engine settings, and inference acceleration. Supports layout analysis, table recovery, background removal, and other local AI capabilities.</value>
   </data>
   <data name="AiDemoReadyInfo.Title" xml:space="preserve">
     <value>Model ready</value>
@@ -963,7 +963,7 @@
     <value>You can plug in invoice structuring and other tasks here.</value>
   </data>
   <data name="AiDemoWarmupButton.Content" xml:space="preserve">
-    <value>Test ONNX session</value>
+    <value>Verify ONNX runtime</value>
   </data>
   <data name="InvoiceBatchTitle.Text" xml:space="preserve">
     <value>Invoice Batch OCR</value>
@@ -1365,7 +1365,7 @@
     <value>{0} files unavailable, skipped</value>
   </data>
   <data name="ModelManagerTitle.Text" xml:space="preserve">
-    <value>Models</value>
+    <value>Models &amp; Engines</value>
   </data>
   <data name="LlmRecommenderTitle.Text" xml:space="preserve">
     <value>Assistant recommendation</value>

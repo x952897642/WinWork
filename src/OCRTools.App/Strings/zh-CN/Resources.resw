@@ -127,10 +127,10 @@
     <value>批量</value>
   </data>
   <data name="NavHistory.Content" xml:space="preserve">
-    <value>历史</value>
+    <value>处理记录</value>
   </data>
   <data name="NavAi.Content" xml:space="preserve">
-    <value>AI 模型</value>
+    <value>模型与引擎</value>
   </data>
   <data name="TopBarTitle.Text" xml:space="preserve">
     <value>WinWork</value>
@@ -387,7 +387,7 @@
     <value>单图 OCR</value>
   </data>
   <data name="ImageOcrSubtitle.Text" xml:space="preserve">
-    <value>OCR 试验场：从图片提取文字；可叠加预处理与引擎对比，支持拖拽、粘贴与导出</value>
+    <value>单图识别：从图片提取文字；可叠加预处理与引擎对比，支持拖拽、粘贴与导出</value>
   </data>
   <data name="ImageOcrPreviewHeader.Text" xml:space="preserve">
     <value>图片预览</value>
@@ -492,7 +492,7 @@
     <value>识别结果将在此处显示，可直接编辑</value>
   </data>
   <data name="Code_ImageOcr_PreprocessTitle" xml:space="preserve">
-    <value>预处理（试验场）</value>
+    <value>预处理（高级）</value>
   </data>
   <data name="Code_ImageOcr_PreprocessIntro" xml:space="preserve">
     <value>单图页为显式步骤：仅执行已勾选项，不做智能分析与自适应增强。选项写入本机设置；批量 OCR 仍使用智能预处理。</value>
@@ -951,10 +951,10 @@
     <value>已保存：{0}</value>
   </data>
   <data name="AiDemoTitle.Text" xml:space="preserve">
-    <value>AI 模型</value>
+    <value>模型与引擎</value>
   </data>
   <data name="AiDemoSubtitle.Text" xml:space="preserve">
-    <value>与单图 OCR 共用 PP-Structure CDLA 版面 ONNX（RapidLayout 分发，内置）。正式发票字段抽取可在下方 JSON 结果上继续对接。</value>
+    <value>管理本地 ONNX 模型、OCR 引擎设置与推理加速选项。支持版面分析、表格还原、智能抠图等本地 AI 能力。</value>
   </data>
   <data name="AiDemoReadyInfo.Title" xml:space="preserve">
     <value>模型已就绪</value>
@@ -963,7 +963,7 @@
     <value>可以接入发票结构化等后续能力。</value>
   </data>
   <data name="AiDemoWarmupButton.Content" xml:space="preserve">
-    <value>测试 ONNX 会话</value>
+    <value>验证 ONNX 环境</value>
   </data>
   <data name="InvoiceBatchTitle.Text" xml:space="preserve">
     <value>发票批量识别</value>
@@ -1365,7 +1365,7 @@
     <value>{0} 个文件已无法找到，已跳过</value>
   </data>
   <data name="ModelManagerTitle.Text" xml:space="preserve">
-    <value>模型管理</value>
+    <value>模型与引擎</value>
   </data>
   <data name="LlmRecommenderTitle.Text" xml:space="preserve">
     <value>智能助手推荐</value>
