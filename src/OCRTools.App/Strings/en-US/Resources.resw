@@ -747,7 +747,7 @@
     <value>Don’t save</value>
   </data>
   <data name="HistoryPageTitle.Text" xml:space="preserve">
-    <value>History</value>
+    <value>Work Archives</value>
   </data>
   <data name="HistorySearch.PlaceholderText" xml:space="preserve">
     <value>Search title or text…</value>
@@ -802,6 +802,24 @@
   </data>
   <data name="HistoryEmpty.Text" xml:space="preserve">
     <value>No history yet</value>
+  </data>
+  <data name="HistoryEmptyTitle.Text" xml:space="preserve">
+    <value>No work archives yet</value>
+  </data>
+  <data name="HistoryEmptySubtitle.Text" xml:space="preserve">
+    <value>Start using OCRTools to process documents. Your scans and tasks will be saved here automatically</value>
+  </data>
+  <data name="HistoryNoSelectionTitle.Text" xml:space="preserve">
+    <value>Select a task</value>
+  </data>
+  <data name="HistoryNoSelectionSubtitle.Text" xml:space="preserve">
+    <value>Choose an item from the history list to view details, continue processing, or export results</value>
+  </data>
+  <data name="HistoryNewTaskButtonLabel.Text" xml:space="preserve">
+    <value>New Task</value>
+  </data>
+  <data name="HistoryContinueButtonLabel.Text" xml:space="preserve">
+    <value>Continue</value>
   </data>
   <data name="History_LoadFailed" xml:space="preserve">
     <value>Load failed: {0}</value>

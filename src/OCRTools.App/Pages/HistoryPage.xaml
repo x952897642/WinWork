@@ -6,73 +6,72 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:OCRTools_App.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
     mc:Ignorable="d">
 
-    <Grid Padding="24" RowSpacing="12" ColumnSpacing="16">
+    <Grid Padding="20" RowSpacing="16" ColumnSpacing="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.1*" MinWidth="280" />
-            <ColumnDefinition Width="1.4*" MinWidth="320" />
+            <ColumnDefinition Width="1.0*" MinWidth="320" />
+            <ColumnDefinition Width="1.3*" MinWidth="360" />
         </Grid.ColumnDefinitions>
 
-        <TextBlock
-            x:Uid="HistoryPageTitle"
-            Grid.Row="0"
-            Grid.ColumnSpan="2"
-            Style="{ThemeResource TitleTextBlockStyle}" />
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                x:Uid="HistoryPageTitle"
+                Style="{ThemeResource TitleTextBlockStyle}"
+                VerticalAlignment="Center" />
+            <!--<Button
+                x:Name="NewTaskButton"
+                Grid.Column="1"
+                Style="{ThemeResource AccentButtonStyle}"
+                Click="NewTaskButton_Click">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="14" Glyph="&#xE710;" />
+                    <TextBlock x:Uid="HistoryNewTaskButtonLabel" />
+                </StackPanel>
+            </Button>-->
+        </Grid>
 
         <Grid
             Grid.Row="1"
             Grid.ColumnSpan="2"
-            Padding="0,4,0,0"
-            ColumnSpacing="10"
-            RowSpacing="4">
+            Padding="0"
+            ColumnSpacing="12"
+            RowSpacing="8">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="200" MaxWidth="440" />
+                <ColumnDefinition Width="*" MinWidth="200" MaxWidth="400" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
-                x:Uid="HistoryToolbarSearchLabel"
-                Style="{ThemeResource CaptionTextBlockStyle}"
-                VerticalAlignment="Bottom" />
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="1"
-                x:Uid="HistoryFilterToolLabel"
-                Style="{ThemeResource CaptionTextBlockStyle}"
-                VerticalAlignment="Bottom" />
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="2"
-                x:Uid="HistoryFilterProviderLabel"
-                Style="{ThemeResource CaptionTextBlockStyle}"
-                VerticalAlignment="Bottom" />
             <TextBox
                 x:Name="SearchTextBox"
                 x:Uid="HistorySearch"
-                Grid.Row="1"
                 Grid.Column="0"
-                MinHeight="36"
-                VerticalAlignment="Bottom" />
+                MinHeight="40"
+                VerticalAlignment="Center">
+                <TextBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                </TextBox.Resources>
+            </TextBox>
             <ComboBox
                 x:Name="ToolFilterCombo"
-                Grid.Row="1"
                 Grid.Column="1"
-                MinWidth="168"
-                MinHeight="36"
-                VerticalAlignment="Bottom">
+                MinWidth="160"
+                MinHeight="40"
+                VerticalAlignment="Center">
                 <ComboBoxItem x:Uid="HistoryFilterToolAll" Tag="" IsSelected="True" />
                 <ComboBoxItem x:Uid="HistoryFilterToolImage" Tag="basic.ocr.image" />
                 <ComboBoxItem x:Uid="HistoryFilterToolBatch" Tag="basic.ocr.batch" />
@@ -83,11 +82,10 @@
             </ComboBox>
             <ComboBox
                 x:Name="ProviderFilterCombo"
-                Grid.Row="1"
                 Grid.Column="2"
-                MinWidth="200"
-                MinHeight="36"
-                VerticalAlignment="Bottom">
+                MinWidth="180"
+                MinHeight="40"
+                VerticalAlignment="Center">
                 <ComboBoxItem x:Uid="HistoryFilterProviderAll" Tag="" IsSelected="True" />
                 <ComboBoxItem x:Uid="HistoryFilterProviderUmi" Tag="umi-ocr" />
                 <ComboBoxItem x:Uid="HistoryFilterProviderMicrosoft" Tag="microsoft" />
@@ -95,11 +93,12 @@
             <Button
                 x:Name="RefreshButton"
                 x:Uid="HistoryRefresh"
-                Grid.Row="1"
                 Grid.Column="3"
-                MinHeight="36"
-                VerticalAlignment="Bottom"
-                Click="RefreshButton_Click" />
+                MinHeight="40"
+                VerticalAlignment="Center"
+                Click="RefreshButton_Click">
+                <FontIcon FontSize="16" Glyph="&#xE72C;" />
+            </Button>
         </Grid>
 
         <Border
@@ -109,21 +108,92 @@
             CornerRadius="12"
             Padding="8">
             <Grid>
-                <TextBlock
-                    x:Name="EmptyHintText"
-                    x:Uid="HistoryEmpty"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Opacity="0.55"
-                    TextWrapping="Wrap"
-                    Visibility="Collapsed" />
+                <!-- 空状态 -->
+                <Grid x:Name="EmptyHintPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Spacing="12" HorizontalAlignment="Center">
+                        <FontIcon FontSize="48" Glyph="&#xE81C;" Opacity="0.4" />
+                        <TextBlock
+                            x:Uid="HistoryEmptyTitle"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            Opacity="0.7"
+                            HorizontalAlignment="Center" />
+                        <TextBlock
+                            x:Uid="HistoryEmptySubtitle"
+                            Style="{ThemeResource BodyTextBlockStyle}"
+                            Opacity="0.5"
+                            HorizontalAlignment="Center"
+                            TextWrapping="Wrap"
+                            MaxWidth="280"
+                            TextAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+                <!-- 历史列表 -->
                 <ListView x:Name="OperationListView" SelectionChanged="OperationListView_SelectionChanged">
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="local:HistoryOperationViewModel">
-                            <StackPanel Padding="8,6" Spacing="4">
-                                <TextBlock FontWeight="SemiBold" Text="{x:Bind Title}" TextTrimming="CharacterEllipsis" />
-                                <TextBlock FontSize="11" Opacity="0.55" Text="{x:Bind Subtitle}" TextWrapping="Wrap" />
-                            </StackPanel>
+                            <Grid Padding="12,10" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <!-- 工具类型图标 -->
+                                <Grid Grid.Column="0" Width="40" Height="40">
+                                    <Border
+                                        Background="{x:Bind IconBackground, Mode=OneWay}"
+                                        CornerRadius="8"
+                                        Opacity="0.15" />
+                                    <FontIcon
+                                        FontSize="20"
+                                        Glyph="{x:Bind IconGlyph, Mode=OneWay}"
+                                        Foreground="{x:Bind IconForeground, Mode=OneWay}" />
+                                </Grid>
+                                <!-- 标题和副标题 -->
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind Title}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <!-- 时间 -->
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            FontSize="12"
+                                            Opacity="0.6"
+                                            Text="{x:Bind DateText}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            FontSize="12"
+                                            Opacity="0.4"
+                                            Text=" · "
+                                            Margin="4,0" />
+                                        <!-- 状态徽章 -->
+                                        <Border
+                                            Grid.Column="2"
+                                            Padding="6,2"
+                                            CornerRadius="4"
+                                            Background="{x:Bind StatusBadgeBackground, Mode=OneWay}"
+                                            Opacity="0.85">
+                                            <TextBlock
+                                                FontSize="11"
+                                                Foreground="{x:Bind StatusBadgeForeground, Mode=OneWay}"
+                                                Text="{x:Bind StatusText}" />
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                                <!-- 文件数 -->
+                                <TextBlock
+                                    Grid.Column="2"
+                                    FontSize="12"
+                                    Opacity="0.5"
+                                    Text="{x:Bind FileCountText}"
+                                    VerticalAlignment="Center" />
+                            </Grid>
                         </DataTemplate>
                     </ListView.ItemTemplate>
                 </ListView>
@@ -135,73 +205,173 @@
             Grid.Column="1"
             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
             CornerRadius="12"
-            Padding="16">
-            <ScrollViewer>
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="HistoryDetailHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="DetailTitleText" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="DetailMetaText" FontSize="12" Opacity="0.6" TextWrapping="Wrap" />
-                    <Expander
-                        x:Name="FilesExpander"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Stretch"
-                        IsExpanded="False">
-                        <Expander.Header>
-                            <TextBlock x:Name="FilesExpanderHeader" Style="{ThemeResource SubtitleTextBlockStyle}" />
-                        </Expander.Header>
-                        <ListView
-                            x:Name="FileListView"
-                            MaxHeight="360"
-                            SelectionMode="Single">
-                            <ListView.ItemTemplate>
-                                <DataTemplate x:DataType="local:HistoryFileViewModel">
-                                    <StackPanel Padding="4" Orientation="Horizontal" Spacing="8">
-                                        <FontIcon FontSize="14" Glyph="&#xE8B9;" Opacity="0.6" />
-                                        <StackPanel>
-                                            <TextBlock Text="{x:Bind DisplayName}" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock FontSize="11" Opacity="0.5" Text="{x:Bind StatusText}" />
-                                        </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
-                    </Expander>
-                    <TextBlock x:Uid="HistoryPreviewHeader" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
-                    <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
-                        <TextBox
-                            x:Name="DetailPreviewText"
-                            AcceptsReturn="True"
-                            IsReadOnly="True"
-                            MinHeight="100"
-                            TextWrapping="Wrap" />
-                    </ScrollViewer>
-                    <CommandBar DefaultLabelPosition="Right">
-                        <AppBarButton
-                            x:Name="OpenInToolButton"
-                            Click="OpenInToolButton_Click"
-                            Icon="OpenFile"
-                            IsEnabled="False" />
-                        <AppBarButton
-                            x:Name="ExportWordButton"
-                            x:Uid="HistoryExportWord"
-                            Click="ExportWordButton_Click"
-                            Icon="Save"
-                            IsEnabled="False" />
-                        <AppBarButton
-                            x:Name="CopyTextButton"
-                            x:Uid="HistoryCopyText"
-                            Click="CopyTextButton_Click"
-                            Icon="Copy"
-                            IsEnabled="False" />
-                        <AppBarButton
-                            x:Name="DeleteRecordButton"
-                            x:Uid="HistoryDelete"
-                            Click="DeleteRecordButton_Click"
-                            Icon="Delete"
-                            IsEnabled="False" />
-                    </CommandBar>
-                </StackPanel>
-            </ScrollViewer>
+            Padding="20">
+            <Grid>
+                <!-- 未选中状态 -->
+                <Grid x:Name="NoSelectionPanel" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Spacing="16" HorizontalAlignment="Center">
+                        <FontIcon FontSize="64" Glyph="&#xE81C;" Opacity="0.25" />
+                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                            <TextBlock
+                                x:Uid="HistoryNoSelectionTitle"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                Opacity="0.7"
+                                HorizontalAlignment="Center" />
+                            <TextBlock
+                                x:Uid="HistoryNoSelectionSubtitle"
+                                Style="{ThemeResource BodyTextBlockStyle}"
+                                Opacity="0.5"
+                                HorizontalAlignment="Center"
+                                TextWrapping="Wrap"
+                                MaxWidth="300"
+                                TextAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 详情内容 -->
+                <ScrollViewer x:Name="DetailContentPanel" Visibility="Collapsed">
+                    <StackPanel Spacing="16">
+                        <!-- 任务头部 -->
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Width="48" Height="48">
+                                <Border
+                                    x:Name="DetailIconBackground"
+                                    CornerRadius="10"
+                                    Opacity="0.15" />
+                                <FontIcon
+                                    x:Name="DetailIcon"
+                                    FontSize="24" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                <TextBlock x:Name="DetailTitleText" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="DetailMetaText" FontSize="12" Opacity="0.6" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- 继续处理按钮（突出显示） -->
+                        <Button
+                            x:Name="ContinueButton"
+                            Style="{ThemeResource AccentButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Height="44"
+                            Click="OpenInToolButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                <FontIcon FontSize="16" Glyph="&#xE7C3;" />
+                                <TextBlock x:Uid="HistoryContinueButtonLabel" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- 文件列表 -->
+                        <Expander
+                            x:Name="FilesExpander"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            IsExpanded="False"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
+                            <Expander.Header>
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="FilesExpanderHeader" Style="{ThemeResource BodyTextBlockStyle}" />
+                                </Grid>
+                            </Expander.Header>
+                            <ListView
+                                x:Name="FileListView"
+                                MaxHeight="360"
+                                SelectionMode="Single">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="local:HistoryFileViewModel">
+                                        <Grid Padding="8,6" ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <FontIcon
+                                                Grid.Column="0"
+                                                FontSize="16"
+                                                Glyph="&#xE8B9;"
+                                                Opacity="0.6" />
+                                            <StackPanel Grid.Column="1" Spacing="2">
+                                                <TextBlock
+                                                    Text="{x:Bind DisplayName}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.5"
+                                                    Text="{x:Bind StatusText}" />
+                                            </StackPanel>
+                                            <Border
+                                                Grid.Column="2"
+                                                Padding="6,2"
+                                                CornerRadius="3"
+                                                Background="{x:Bind StatusIndicatorBackground, Mode=OneWay}"
+                                                Opacity="0.85">
+                                                <FontIcon
+                                                    FontSize="10"
+                                                    Glyph="{x:Bind StatusIconGlyph, Mode=OneWay}"
+                                                    Foreground="{x:Bind StatusIndicatorForeground, Mode=OneWay}" />
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Expander>
+
+                        <!-- 内容预览 -->
+                        <Grid RowSpacing="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock
+                                Grid.Row="0"
+                                x:Uid="HistoryPreviewHeader"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Opacity="0.7" />
+                            <Grid Grid.Row="1" MinHeight="120" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="8">
+                                <ScrollViewer MaxHeight="200" Padding="12">
+                                    <TextBlock
+                                        x:Name="DetailPreviewText"
+                                        IsTextSelectionEnabled="True"
+                                        TextWrapping="Wrap"
+                                        Opacity="0.9" />
+                                </ScrollViewer>
+                            </Grid>
+                        </Grid>
+
+                        <!-- 操作栏 -->
+                        <CommandBar DefaultLabelPosition="Right" Background="Transparent">
+                            <!--<AppBarButton
+                                x:Name="ExportWordButton"
+                                x:Uid="HistoryExportWord"
+                                Click="ExportWordButton_Click"
+                                Icon="Save"
+                                IsEnabled="False" />
+                            <AppBarButton
+                                x:Name="CopyTextButton"
+                                x:Uid="HistoryCopyText"
+                                Click="CopyTextButton_Click"
+                                Icon="Copy"
+                                IsEnabled="False" />
+                            <AppBarSeparator />-->
+                            <AppBarButton
+                                x:Name="DeleteRecordButton"
+                                x:Uid="HistoryDelete"
+                                Click="DeleteRecordButton_Click"
+                                Icon="Delete"
+                                IsEnabled="False" />
+                        </CommandBar>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
         </Border>
     </Grid>
 </Page>

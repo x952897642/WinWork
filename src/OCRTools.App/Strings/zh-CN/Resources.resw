@@ -747,7 +747,7 @@
     <value>不保存</value>
   </data>
   <data name="HistoryPageTitle.Text" xml:space="preserve">
-    <value>历史</value>
+    <value>工作档案</value>
   </data>
   <data name="HistorySearch.PlaceholderText" xml:space="preserve">
     <value>搜索标题或正文…</value>
@@ -802,6 +802,24 @@
   </data>
   <data name="HistoryEmpty.Text" xml:space="preserve">
     <value>暂无历史记录</value>
+  </data>
+  <data name="HistoryEmptyTitle.Text" xml:space="preserve">
+    <value>工作档案为空</value>
+  </data>
+  <data name="HistoryEmptySubtitle.Text" xml:space="preserve">
+    <value>开始使用 OCRTools 处理文档，您的扫描件和任务将自动保存在这里</value>
+  </data>
+  <data name="HistoryNoSelectionTitle.Text" xml:space="preserve">
+    <value>选择一个任务</value>
+  </data>
+  <data name="HistoryNoSelectionSubtitle.Text" xml:space="preserve">
+    <value>从历史列表中选择一项以查看详情、继续处理或导出结果</value>
+  </data>
+  <data name="HistoryNewTaskButtonLabel.Text" xml:space="preserve">
+    <value>新建任务</value>
+  </data>
+  <data name="HistoryContinueButtonLabel.Text" xml:space="preserve">
+    <value>继续处理</value>
   </data>
   <data name="History_LoadFailed" xml:space="preserve">
     <value>加载失败：{0}</value>

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App.Models;
@@ -22,7 +23,14 @@ public sealed class HistoryOperationViewModel
 {
     public required string Id { get; init; }
     public required string Title { get; init; }
-    public required string Subtitle { get; init; }
+    public required string DateText { get; init; }
+    public required string StatusText { get; init; }
+    public required string FileCountText { get; init; }
+    public required string IconGlyph { get; init; }
+    public required Brush IconBackground { get; init; }
+    public required Brush IconForeground { get; init; }
+    public required Brush StatusBadgeBackground { get; init; }
+    public required Brush StatusBadgeForeground { get; init; }
 }
 
 public sealed class HistoryFileViewModel
@@ -31,6 +39,9 @@ public sealed class HistoryFileViewModel
     public required string DisplayName { get; init; }
     public required string StatusText { get; init; }
     public required string RawStatus { get; init; }
+    public required Brush StatusIndicatorBackground { get; init; }
+    public required Brush StatusIndicatorForeground { get; init; }
+    public required string StatusIconGlyph { get; init; }
 }
 
 public sealed partial class HistoryPage : Page
@@ -50,7 +61,6 @@ public sealed partial class HistoryPage : Page
         ToolFilterCombo.SelectionChanged += ToolFilterCombo_SelectionChanged;
         ProviderFilterCombo.SelectionChanged += ProviderFilterCombo_SelectionChanged;
         SearchTextBox.TextChanged += (_, _) => _ = RefreshListAsync();
-        OpenInToolButton.Label = AppResources.Get("History_OpenToolSingle");
         FilesExpanderHeader.Text = AppResources.Format("History_FilesExpanderFmt", 0);
         _ = RefreshListAsync();
     }
@@ -77,33 +87,91 @@ public sealed partial class HistoryPage : Page
             };
 
             var rows = await repo.ListOperationsAsync(q).ConfigureAwait(true);
-            var vms = rows.Select(r => new HistoryOperationViewModel
-            {
-                Id = r.Id,
-                Title = r.Title,
-                Subtitle = FormatSubtitle(r),
-            }).ToList();
+            var vms = rows.Select(r => CreateViewModel(r)).ToList();
 
             OperationListView.ItemsSource = vms;
-            EmptyHintText.Visibility = vms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            EmptyHintPanel.Visibility = vms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            // 如果列表为空或当前选中项已被过滤掉，显示未选中状态
+            if (vms.Count == 0)
+            {
+                ShowNoSelection();
+            }
         }
         catch (Exception ex)
         {
-            EmptyHintText.Visibility = Visibility.Visible;
-            EmptyHintText.Text = AppResources.Format("History_LoadFailed", ex.Message);
+            EmptyHintPanel.Visibility = Visibility.Visible;
         }
     }
 
-    private static string FormatSubtitle(OcrOperationListRow r)
+    private static HistoryOperationViewModel CreateViewModel(OcrOperationListRow r)
     {
+        var (iconGlyph, iconBg, iconFg) = GetToolIcon(r.ToolId);
+        var (statusText, statusBg, statusFg) = GetStatusColors(r);
         var dt = DateTimeOffset.FromUnixTimeMilliseconds(r.CreatedAtUnixMs).ToLocalTime();
-        var dateStr = dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.CurrentCulture);
-        return AppResources.Format(
-            "History_ListRowSubtitleFmt",
-            dateStr,
-            HistoryUiStrings.LocalizeProviderSubtitle(r),
-            r.SuccessCount,
-            r.FileCount);
+        var dateStr = dt.ToString("MM-dd HH:mm", CultureInfo.CurrentCulture);
+
+        return new HistoryOperationViewModel
+        {
+            Id = r.Id,
+            Title = r.Title,
+            DateText = dateStr,
+            StatusText = statusText,
+            FileCountText = r.FileCount > 1 ? $"{r.FileCount} 项" : "",
+            IconGlyph = iconGlyph,
+            IconBackground = iconBg,
+            IconForeground = iconFg,
+            StatusBadgeBackground = statusBg,
+            StatusBadgeForeground = statusFg,
+        };
+    }
+
+    private static (string glyph, Brush bg, Brush fg) GetToolIcon(string toolId)
+    {
+        var brushGreen = new SolidColorBrush(Microsoft.UI.Colors.ForestGreen);
+        var brushBlue = new SolidColorBrush(Microsoft.UI.Colors.DodgerBlue);
+        var brushPurple = new SolidColorBrush(Microsoft.UI.Colors.MediumPurple);
+        var brushOrange = new SolidColorBrush(Microsoft.UI.Colors.Orange);
+        var brushTeal = new SolidColorBrush(Microsoft.UI.Colors.Teal);
+        var brushGray = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+        var brushDark = new SolidColorBrush(Microsoft.UI.Colors.DarkSlateGray);
+
+        return toolId switch
+        {
+            ToolIds.ImageOcr => ("\uE7C3", brushBlue, brushBlue),      // Photo
+            ToolIds.BatchOcr => ("\uE8A9", brushBlue, brushBlue),      // Folder
+            ToolIds.InvoiceBatchOcr => ("\uE7BF", brushGreen, brushGreen), // Receipt
+            ToolIds.PdfMerge => ("\uE8A5", brushOrange, brushOrange),  // Combine
+            ToolIds.PdfSplit => ("\uE8AB", brushOrange, brushOrange),  // Split
+            ToolIds.PdfToImage => ("\uE7C3", brushOrange, brushOrange), // Photo
+            ToolIds.PdfCompress => ("\uE7B8", brushOrange, brushOrange), // Zip
+            ToolIds.ImageToPdf => ("\uEA90", brushTeal, brushTeal),   // PDF
+            ToolIds.BgRemoval => ("\uE7C5", brushPurple, brushPurple), // Crop
+            ToolIds.PdfToSearchable => ("\uE773", brushTeal, brushTeal), // Document
+            _ => ("\uE8A9", brushGray, brushDark),
+        };
+    }
+
+    private static (string text, Brush bg, Brush fg) GetStatusColors(OcrOperationListRow r)
+    {
+        var successBrush = new SolidColorBrush(Microsoft.UI.Colors.ForestGreen);
+        var partialBrush = new SolidColorBrush(Microsoft.UI.Colors.Orange);
+        var failBrush = new SolidColorBrush(Microsoft.UI.Colors.Crimson);
+        var whiteBrush = new SolidColorBrush(Microsoft.UI.Colors.White);
+
+        if (r.FailedCount == 0 && r.SuccessCount == r.FileCount && r.FileCount > 0)
+        {
+            return ("全部完成", successBrush, whiteBrush);
+        }
+        if (r.SuccessCount == 0)
+        {
+            return ("处理失败", failBrush, whiteBrush);
+        }
+        if (r.SuccessCount < r.FileCount)
+        {
+            return ($"完成 {r.SuccessCount}/{r.FileCount}", partialBrush, whiteBrush);
+        }
+        return ("处理中", partialBrush, whiteBrush);
     }
 
     private async void RefreshButton_Click(object sender, RoutedEventArgs e) => await RefreshListAsync();
@@ -121,15 +189,29 @@ public sealed partial class HistoryPage : Page
         FileListView.ItemsSource = null;
         FilesExpander.IsExpanded = false;
         FilesExpander.Visibility = Visibility.Collapsed;
-        OpenInToolButton.IsEnabled = false;
+
+        // 更新面板显示状态
+        if (OperationListView.SelectedItem is not HistoryOperationViewModel vm)
+        {
+            ShowNoSelection();
+            return;
+        }
+
+        // 显示详情内容，隐藏未选中面板
+        NoSelectionPanel.Visibility = Visibility.Collapsed;
+        DetailContentPanel.Visibility = Visibility.Visible;
+
+        // 更新详情头部图标
+        var (iconGlyph, iconBg, _) = GetToolIcon(_currentDetail?.Operation.ToolId ?? "");
+        DetailIcon.Glyph = iconGlyph;
+        DetailIcon.Foreground = iconBg;
+        DetailIconBackground.Background = iconBg;
+
+        // 更新继续按钮可用状态
+        ContinueButton.IsEnabled = false;
         ExportWordButton.IsEnabled = false;
         CopyTextButton.IsEnabled = false;
         DeleteRecordButton.IsEnabled = false;
-
-        if (OperationListView.SelectedItem is not HistoryOperationViewModel vm)
-        {
-            return;
-        }
 
         var repo = AppDataSession.HistoryRepository;
         if (repo is null)
@@ -146,16 +228,32 @@ public sealed partial class HistoryPage : Page
             }
 
             _currentDetail = detail;
+
+            // 更新图标
+            var (toolGlyph, toolBg, _) = GetToolIcon(detail.Operation.ToolId);
+            DetailIcon.Glyph = toolGlyph;
+            DetailIcon.Foreground = toolBg;
+            DetailIconBackground.Background = toolBg;
+
             DetailTitleText.Text = detail.Operation.Title;
             DetailMetaText.Text = FormatSubtitle(detail.Operation);
-            DetailPreviewText.Text = detail.Operation.SummaryPlain;
+            DetailPreviewText.Text = string.IsNullOrWhiteSpace(detail.Operation.SummaryPlain)
+                ? "暂无识别内容"
+                : detail.Operation.SummaryPlain;
 
-            var fvm = detail.Files.Select(f => new HistoryFileViewModel
+            var fvm = detail.Files.Select(f =>
             {
-                Id = f.Id,
-                DisplayName = f.DisplayName,
-                RawStatus = f.Status,
-                StatusText = MapFileStatus(f.Status),
+                var (bg, fg, icon) = GetFileStatusVisuals(f.Status);
+                return new HistoryFileViewModel
+                {
+                    Id = f.Id,
+                    DisplayName = f.DisplayName,
+                    RawStatus = f.Status,
+                    StatusText = MapFileStatus(f.Status),
+                    StatusIndicatorBackground = bg,
+                    StatusIndicatorForeground = fg,
+                    StatusIconGlyph = icon,
+                };
             }).ToList();
 
             FileListView.ItemsSource = fvm;
@@ -164,8 +262,7 @@ public sealed partial class HistoryPage : Page
             FilesExpander.IsExpanded = false;
 
             // 统一显示"重新打开"
-            OpenInToolButton.IsEnabled = fvm.Count > 0;
-            OpenInToolButton.Label = AppResources.Get("History_ReopenLabel");
+            ContinueButton.IsEnabled = fvm.Count > 0;
 
             ExportWordButton.IsEnabled = detail.Files.Any(f => f.Status == OcrFileStatus.Succeeded && !string.IsNullOrEmpty(f.ResultJson));
             CopyTextButton.IsEnabled = !string.IsNullOrWhiteSpace(detail.Operation.SummaryPlain);
@@ -177,6 +274,28 @@ public sealed partial class HistoryPage : Page
         }
     }
 
+    private void ShowNoSelection()
+    {
+        NoSelectionPanel.Visibility = Visibility.Visible;
+        DetailContentPanel.Visibility = Visibility.Collapsed;
+    }
+
+    private static (Brush bg, Brush fg, string icon) GetFileStatusVisuals(string status)
+    {
+        var successBg = new SolidColorBrush(Microsoft.UI.Colors.ForestGreen);
+        var failBg = new SolidColorBrush(Microsoft.UI.Colors.Crimson);
+        var pendingBg = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+        var whiteFg = new SolidColorBrush(Microsoft.UI.Colors.White);
+
+        return status switch
+        {
+            OcrFileStatus.Succeeded => (successBg, whiteFg, "\uE73E"),  // CheckMark
+            OcrFileStatus.Failed => (failBg, whiteFg, "\uE711"),          // Error
+            OcrFileStatus.Cancelled => (pendingBg, whiteFg, "\uE711"),    // Error
+            _ => (pendingBg, whiteFg, "\uE768"),                         // Clock
+        };
+    }
+
     private static string MapFileStatus(string s) =>
         s switch
         {
@@ -185,6 +304,14 @@ public sealed partial class HistoryPage : Page
             OcrFileStatus.Cancelled => AppResources.Get("BatchStatus_Cancelled"),
             _ => s,
         };
+
+    private static string FormatSubtitle(OcrOperationListRow op)
+    {
+        var dt = DateTimeOffset.FromUnixTimeMilliseconds(op.CreatedAtUnixMs).ToLocalTime();
+        var dateStr = dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.CurrentCulture);
+        var provider = HistoryUiStrings.LocalizeProviderSubtitle(op);
+        return $"{dateStr} · {provider}";
+    }
 
     private async void OpenInToolButton_Click(object sender, RoutedEventArgs e)
     {
@@ -514,5 +641,14 @@ public sealed partial class HistoryPage : Page
         await RefreshListAsync();
         OperationListView.SelectedItem = null;
         _currentDetail = null;
+    }
+
+    private void NewTaskButton_Click(object sender, RoutedEventArgs e)
+    {
+        // 导航到主页以创建新任务
+        if (Frame?.Parent is NavigationView navView)
+        {
+            navView.SelectedItem = navView.MenuItems.FirstOrDefault(x => x is NavigationViewItem { Tag: "home" });
+        }
     }
 }
