@@ -209,8 +209,6 @@ public sealed partial class HistoryPage : Page
 
         // 更新继续按钮可用状态
         ContinueButton.IsEnabled = false;
-        ExportWordButton.IsEnabled = false;
-        CopyTextButton.IsEnabled = false;
         DeleteRecordButton.IsEnabled = false;
 
         var repo = AppDataSession.HistoryRepository;
@@ -261,12 +259,15 @@ public sealed partial class HistoryPage : Page
             FilesExpanderHeader.Text = AppResources.Format("History_FilesExpanderFmt", fvm.Count);
             FilesExpander.IsExpanded = false;
 
-            // 统一显示"重新打开"
-            ContinueButton.IsEnabled = fvm.Count > 0;
-
-            ExportWordButton.IsEnabled = detail.Files.Any(f => f.Status == OcrFileStatus.Succeeded && !string.IsNullOrEmpty(f.ResultJson));
-            CopyTextButton.IsEnabled = !string.IsNullOrWhiteSpace(detail.Operation.SummaryPlain);
             DeleteRecordButton.IsEnabled = true;
+
+            // 启用继续按钮（支持批量抠图、PDF分割、PDF压缩、票据识别等可恢复操作）
+            var canContinue = !string.IsNullOrEmpty(_currentDetail?.Operation.ToolId) &&
+                (_currentDetail.Operation.ToolId == ToolIds.BgRemoval ||
+                 _currentDetail.Operation.ToolId == ToolIds.PdfSplit ||
+                 _currentDetail.Operation.ToolId == ToolIds.PdfCompress ||
+                 _currentDetail.Operation.ToolId == ToolIds.InvoiceBatchOcr);
+            ContinueButton.IsEnabled = canContinue;
         }
         catch
         {

@@ -984,10 +984,10 @@
     <value>验证 ONNX 环境</value>
   </data>
   <data name="InvoiceBatchTitle.Text" xml:space="preserve">
-    <value>发票批量识别</value>
+    <value>票据批量处理</value>
   </data>
   <data name="InvoiceBatchSubtitle.Text" xml:space="preserve">
-    <value>导入图片或 PDF，按模板字段批量识别并导出 Excel。OCR 引擎将使用设置页的默认项。</value>
+    <value>本地 OCR 提取 + 模板辅助 + 人工复核 + 导出 Excel。请先创建模板定义字段区域，再批量处理。</value>
   </data>
   <data name="InvoiceBatchAddFiles.Content" xml:space="preserve">
     <value>导入文件</value>
@@ -1033,6 +1033,36 @@
   </data>
   <data name="InvoiceBatchFieldPlaceholder.PlaceholderText" xml:space="preserve">
     <value>可编辑识别结果</value>
+  </data>
+  <data name="InvoiceBatchStep1Import.Text" xml:space="preserve">
+    <value>导入文件</value>
+  </data>
+  <data name="InvoiceBatchStep2Template.Text" xml:space="preserve">
+    <value>选择模板</value>
+  </data>
+  <data name="InvoiceBatchStep3Extract.Text" xml:space="preserve">
+    <value>开始提取</value>
+  </data>
+  <data name="InvoiceBatchStep4Review.Text" xml:space="preserve">
+    <value>人工复核</value>
+  </data>
+  <data name="InvoiceBatchStep5Export.Text" xml:space="preserve">
+    <value>导出结果</value>
+  </data>
+  <data name="InvoiceBatchReviewHint.Text" xml:space="preserve">
+    <value>请重点检查橙色标记的字段，这些字段识别置信度较低，可能需要人工修正</value>
+  </data>
+  <data name="InvoiceBatchLowConfidenceHint.Text" xml:space="preserve">
+    <value>需复核（置信度 &lt; 70%）</value>
+  </data>
+  <data name="InvoiceBatchHighConfidenceHint.Text" xml:space="preserve">
+    <value>可信（置信度 ≥ 90%）</value>
+  </data>
+  <data name="InvoiceBatchEmptyTitle.Text" xml:space="preserve">
+    <value>准备开始批量提取</value>
+  </data>
+  <data name="InvoiceBatchEmptySubtitle.Text" xml:space="preserve">
+    <value>1. 导入票据图片或 PDF&#xD;&#xA;2. 选择或创建模板&#xD;&#xA;3. 运行本地 OCR 提取&#xD;&#xA;4. 复核并修正字段&#xD;&#xA;5. 导出 Excel 结果</value>
   </data>
   <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
     <value>移除</value>

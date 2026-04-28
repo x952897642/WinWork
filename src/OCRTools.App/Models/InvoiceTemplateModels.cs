@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using OCRTools.OcrProviders;
 using OCRTools_App.Services;
@@ -60,7 +62,14 @@ public sealed class InvoiceFieldValue : INotifyPropertyChanged
     public bool IsEdited
     {
         get => _isEdited;
-        set => SetField(ref _isEdited, value);
+        set
+        {
+            if (!SetField(ref _isEdited, value))
+                return;
+            OnPropertyChanged(nameof(ConfidenceBorderBrush));
+            OnPropertyChanged(nameof(NeedsReview));
+            OnPropertyChanged(nameof(ReviewStatusText));
+        }
     }
 
     public double? Confidence
@@ -74,10 +83,86 @@ public sealed class InvoiceFieldValue : INotifyPropertyChanged
             }
 
             OnPropertyChanged(nameof(ConfidenceText));
+            OnPropertyChanged(nameof(ConfidenceColor));
+            OnPropertyChanged(nameof(ConfidenceBorderBrush));
+            OnPropertyChanged(nameof(ConfidenceIcon));
         }
     }
 
-    public string ConfidenceText => Confidence is { } c ? c.ToString("F2") : "—";
+    public string ConfidenceText => Confidence is { } c ? $"{(int)(c * 100)}%" : "—";
+
+    /// <summary>置信度颜色（用于风险提示）</summary>
+    public Brush ConfidenceColor
+    {
+        get
+        {
+            if (Confidence is not { } c)
+                return new SolidColorBrush(Microsoft.UI.Colors.Gray);
+            // 低于 0.7 显示警告色，0.7-0.9 显示中性色，高于 0.9 显示成功色
+            if (c < 0.7)
+                return new SolidColorBrush(Microsoft.UI.Colors.Orange);
+            if (c < 0.9)
+                return new SolidColorBrush(Microsoft.UI.Colors.Goldenrod);
+            return new SolidColorBrush(Microsoft.UI.Colors.ForestGreen);
+        }
+    }
+
+    /// <summary>置信度边框颜色（用于输入框边框提示）</summary>
+    public Brush ConfidenceBorderBrush
+    {
+        get
+        {
+            if (IsEdited || Confidence is not { } c)
+                return new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+            // 低置信度时显示警告边框
+            if (c < 0.7)
+                return new SolidColorBrush(Microsoft.UI.Colors.Orange);
+            return new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+        }
+    }
+
+    /// <summary>置信度图标</summary>
+    public string ConfidenceIcon
+    {
+        get
+        {
+            if (Confidence is not { } c)
+                return "\uE711"; // Error/未知
+            if (c < 0.7)
+                return "\uE7C3"; // Warning/需要复核
+            if (c < 0.9)
+                return "\uE73E"; // Check/可接受
+            return "\uE73E"; // Check/高置信度
+        }
+    }
+
+    /// <summary>是否需要人工复核（置信度低于 0.7）</summary>
+    public bool NeedsReview
+    {
+        get
+        {
+            if (IsEdited)
+                return false; // 用户已编辑，视为已复核
+            if (Confidence is not { } c)
+                return true; // 无置信度数据，默认需要复核
+            return c < 0.7;
+        }
+    }
+
+    /// <summary>复核状态文本</summary>
+    public string ReviewStatusText
+    {
+        get
+        {
+            if (IsEdited)
+                return "已确认";
+            if (Confidence is not { } c)
+                return "待复核";
+            if (c < 0.7)
+                return "待复核";
+            return "";
+        }
+    }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -136,6 +221,22 @@ public sealed class InvoiceBatchItem : INotifyPropertyChanged
     }
 
     public ObservableCollection<InvoiceFieldValue> Fields { get; } = new();
+
+    /// <summary>低置信度字段数量（待复核）</summary>
+    public int LowConfidenceFieldCount => Fields.Where(f => f.NeedsReview && f.FieldKey != "_fulltext").Count();
+
+    /// <summary>待复核标记文本</summary>
+    public string NeedsReviewBadgeText
+    {
+        get
+        {
+            var count = LowConfidenceFieldCount;
+            return count > 0 ? $"{count} 待复核" : string.Empty;
+        }
+    }
+
+    /// <summary>待复核标记是否可见</summary>
+    public bool NeedsReviewBadgeVisible => LowConfidenceFieldCount > 0;
 
     public BitmapImage? Thumbnail
     {
@@ -293,6 +394,14 @@ public sealed class InvoiceBatchItem : INotifyPropertyChanged
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    /// <summary>刷新待复核统计（在字段识别完成后调用）</summary>
+    public void RefreshReviewStats()
+    {
+        OnPropertyChanged(nameof(LowConfidenceFieldCount));
+        OnPropertyChanged(nameof(NeedsReviewBadgeText));
+        OnPropertyChanged(nameof(NeedsReviewBadgeVisible));
     }
 }
 

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using OCRTools.Ai;
 using OCRTools.Data.Ocr;
@@ -672,6 +673,8 @@ public sealed partial class InvoiceBatchOcrPage : Page
                                 Confidence = d.Confidence,
                             });
                         }
+                        // 刷新待复核统计
+                        item.RefreshReviewStats();
                     }
                 }
                 catch
@@ -749,6 +752,9 @@ public sealed partial class InvoiceBatchOcrPage : Page
             full.IsEdited = false;
             full.Confidence = null;
         }
+
+        // 刷新待复核统计
+        item.RefreshReviewStats();
     }
 
     private async void ExportXlsxButton_Click(object sender, RoutedEventArgs e)
@@ -862,6 +868,63 @@ public sealed partial class InvoiceBatchOcrPage : Page
 
     private void PreviewImage_SizeChanged(object sender, SizeChangedEventArgs e) => RedrawRois();
 
+    // 图片拖拽平移相关
+    private bool _isDragging;
+    private global::Windows.Foundation.Point _lastPointerPosition;
+    private double _dragStartHorizontalOffset;
+    private double _dragStartVerticalOffset;
+
+    private void PreviewScroll_PointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Mouse)
+        {
+            var properties = e.GetCurrentPoint(PreviewScroll).Properties;
+            if (!properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+        }
+
+        _isDragging = true;
+        _lastPointerPosition = e.GetCurrentPoint(PreviewScroll).Position;
+        _dragStartHorizontalOffset = PreviewScroll.HorizontalOffset;
+        _dragStartVerticalOffset = PreviewScroll.VerticalOffset;
+        PreviewScroll.CapturePointer(e.Pointer);
+        e.Handled = true;
+    }
+
+    private void PreviewScroll_PointerMoved(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        if (!_isDragging)
+        {
+            return;
+        }
+
+        var currentPosition = e.GetCurrentPoint(PreviewScroll).Position;
+        var deltaX = _lastPointerPosition.X - currentPosition.X;
+        var deltaY = _lastPointerPosition.Y - currentPosition.Y;
+
+        PreviewScroll.ChangeView(
+            _dragStartHorizontalOffset + deltaX,
+            _dragStartVerticalOffset + deltaY,
+            null,
+            true);
+
+        e.Handled = true;
+    }
+
+    private void PreviewScroll_PointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+    {
+        if (!_isDragging)
+        {
+            return;
+        }
+
+        _isDragging = false;
+        PreviewScroll.ReleasePointerCapture(e.Pointer);
+        e.Handled = true;
+    }
+
     private void FitPreviewToHost()
     {
         if (_currentImageSize is not { } size)
@@ -919,7 +982,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
         var w = roiPixels.Width;
         var h = roiPixels.Height;
 
-        // 与模板页一致：未选中弱化显示，选中更醒目
+        // 与模板页保持一致：选中橙色，未选中绿色
         var border = new Border
         {
             Width = w,
@@ -932,7 +995,7 @@ public sealed partial class InvoiceBatchOcrPage : Page
             Background = isSelected
                 ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorCautionBrush"]
                 : (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["SystemFillColorSuccessBrush"],
-            Opacity = isSelected ? 0.18 : 0.10,
+            Opacity = 0.18,
         };
         Canvas.SetLeft(border, x);
         Canvas.SetTop(border, y);

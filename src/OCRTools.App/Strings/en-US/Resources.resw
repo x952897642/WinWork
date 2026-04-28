@@ -984,10 +984,10 @@
     <value>Verify ONNX runtime</value>
   </data>
   <data name="InvoiceBatchTitle.Text" xml:space="preserve">
-    <value>Invoice Batch OCR</value>
+    <value>Invoice Batch Processing</value>
   </data>
   <data name="InvoiceBatchSubtitle.Text" xml:space="preserve">
-    <value>Import images or PDFs, recognize by template fields, and export to Excel. Uses the default OCR engine from Settings.</value>
+    <value>Local OCR extraction + template-assisted + manual review + Excel export. Create a template first to define field regions, then process in batch.</value>
   </data>
   <data name="InvoiceBatchAddFiles.Content" xml:space="preserve">
     <value>Import files</value>
@@ -1033,6 +1033,36 @@
   </data>
   <data name="InvoiceBatchFieldPlaceholder.PlaceholderText" xml:space="preserve">
     <value>Edit OCR result</value>
+  </data>
+  <data name="InvoiceBatchStep1Import.Text" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="InvoiceBatchStep2Template.Text" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="InvoiceBatchStep3Extract.Text" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="InvoiceBatchStep4Review.Text" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="InvoiceBatchStep5Export.Text" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="InvoiceBatchReviewHint.Text" xml:space="preserve">
+    <value>Please focus on orange-marked fields. These have low recognition confidence and may need manual correction.</value>
+  </data>
+  <data name="InvoiceBatchLowConfidenceHint.Text" xml:space="preserve">
+    <value>Review needed (confidence &lt; 70%)</value>
+  </data>
+  <data name="InvoiceBatchHighConfidenceHint.Text" xml:space="preserve">
+    <value>Reliable (confidence ≥ 90%)</value>
+  </data>
+  <data name="InvoiceBatchEmptyTitle.Text" xml:space="preserve">
+    <value>Ready to start batch processing</value>
+  </data>
+  <data name="InvoiceBatchEmptySubtitle.Text" xml:space="preserve">
+    <value>1. Import invoice images or PDFs&#xD;&#xA;2. Select or create a template&#xD;&#xA;3. Run local OCR extraction&#xD;&#xA;4. Review and correct fields&#xD;&#xA;5. Export Excel results</value>
   </data>
   <data name="InvoiceBatchRemoveField.Content" xml:space="preserve">
     <value>Remove</value>

@@ -42,28 +42,108 @@
             VerticalScrollBarVisibility="Auto">
             <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
 
+            <!-- 步骤流程指示器 -->
+            <Border Style="{StaticResource AppCardStyle}" Padding="16,12">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!-- 步骤 1: 导入 -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                            <Border Width="24" Height="24" CornerRadius="12" Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Uid="InvoiceBatchStep1Import" VerticalAlignment="Center" Opacity="0.8" FontSize="12"/>
+                    </StackPanel>
+                    <FontIcon Grid.Column="1" Glyph="&#xE76C;" FontSize="12" Opacity="0.4" VerticalAlignment="Center"/>
+                    <!-- 步骤 2: 模板 -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                        <Border Width="24" Height="24" CornerRadius="12" Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Uid="InvoiceBatchStep2Template" VerticalAlignment="Center" Opacity="0.8" FontSize="12"/>
+                    </StackPanel>
+                    <FontIcon Grid.Column="3" Glyph="&#xE76C;" FontSize="12" Opacity="0.4" VerticalAlignment="Center"/>
+                    <!-- 步骤 3: 提取 -->
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
+                        <Border Width="24" Height="24" CornerRadius="12" Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Uid="InvoiceBatchStep3Extract" VerticalAlignment="Center" Opacity="0.8" FontSize="12"/>
+                    </StackPanel>
+                    <FontIcon Grid.Column="5" Glyph="&#xE76C;" FontSize="12" Opacity="0.4" VerticalAlignment="Center"/>
+                    <!-- 步骤 4: 复核 -->
+                    <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="6">
+                        <Border Width="24" Height="24" CornerRadius="12" Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="4" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Uid="InvoiceBatchStep4Review" VerticalAlignment="Center" Opacity="0.8" FontSize="12"/>
+                    </StackPanel>
+                    <FontIcon Grid.Column="7" Glyph="&#xE76C;" FontSize="12" Opacity="0.4" VerticalAlignment="Center"/>
+                    <!-- 步骤 5: 导出 -->
+                    <StackPanel Grid.Column="8" Orientation="Horizontal" Spacing="6">
+                        <Border Width="24" Height="24" CornerRadius="12" Background="{ThemeResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="5" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Uid="InvoiceBatchStep5Export" VerticalAlignment="Center" Opacity="0.8" FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 操作工具栏 - 按步骤分组 -->
             <Border Style="{StaticResource AppCardStyle}">
-                <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                <Grid RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- 第一行: 文件操作 -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Uid="InvoiceBatchStep1Import" VerticalAlignment="Center" Opacity="0.6" FontSize="12" FontWeight="SemiBold" Width="60"/>
                         <Button x:Name="AddFilesButton" x:Uid="InvoiceBatchAddFiles" MinHeight="34" Click="AddFilesButton_Click" />
                         <Button x:Name="RemoveSelectedButton" x:Uid="InvoiceBatchRemoveSelected" MinHeight="34" Click="RemoveSelectedButton_Click" />
                         <Button x:Name="ClearAllButton" x:Uid="InvoiceBatchClearAll" MinHeight="34" Click="ClearAllButton_Click" />
-                        <AppBarSeparator Margin="4,0" />
-                        <Button
-                            x:Name="StartButton"
-                            x:Uid="InvoiceBatchStart"
-                            MinHeight="34"
-                            Click="StartButton_Click"
-                            Style="{ThemeResource AccentButtonStyle}" />
-                        <Button x:Name="CancelButton" x:Uid="InvoiceBatchCancel" MinHeight="34" Click="CancelButton_Click" IsEnabled="False" />
-                        <AppBarSeparator Margin="4,0" />
-                        <Button x:Name="ExportXlsxButton" x:Uid="InvoiceBatchExportXlsx" MinHeight="34" Click="ExportXlsxButton_Click" IsEnabled="False" />
-                        <AppBarSeparator Margin="4,0" />
-                        <TextBlock x:Uid="InvoiceBatchTemplateLabel" VerticalAlignment="Center" Opacity="0.7" />
-                        <ComboBox x:Name="TemplateComboBox" Width="190" MinHeight="32" SelectionChanged="TemplateComboBox_SelectionChanged" />
-                        <Button x:Name="TemplateButton" x:Uid="InvoiceBatchTemplateButton" MinHeight="34" Click="TemplateButton_Click" />
                     </StackPanel>
-                </ScrollViewer>
+                    <!-- 第二行: 模板、提取、导出 -->
+                    <Grid Grid.Row="1" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- 模板选择 -->
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                            <TextBlock x:Uid="InvoiceBatchStep2Template" VerticalAlignment="Center" Opacity="0.6" FontSize="12" FontWeight="SemiBold" Width="60"/>
+                            <ComboBox x:Name="TemplateComboBox" Width="180" MinHeight="32" SelectionChanged="TemplateComboBox_SelectionChanged" />
+                            <Button x:Name="TemplateButton" x:Uid="InvoiceBatchTemplateButton" MinHeight="34" Click="TemplateButton_Click" />
+                        </StackPanel>
+                        <!-- 提取操作 -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <TextBlock x:Uid="InvoiceBatchStep3Extract" VerticalAlignment="Center" Opacity="0.6" FontSize="12" FontWeight="SemiBold" Width="60"/>
+                            <Button
+                                x:Name="StartButton"
+                                x:Uid="InvoiceBatchStart"
+                                MinHeight="34"
+                                Click="StartButton_Click"
+                                Style="{ThemeResource AccentButtonStyle}" />
+                            <Button x:Name="CancelButton" x:Uid="InvoiceBatchCancel" MinHeight="34" Click="CancelButton_Click" IsEnabled="False" />
+                        </StackPanel>
+                        <!-- 导出操作 -->
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                            <TextBlock x:Uid="InvoiceBatchStep5Export" VerticalAlignment="Center" Opacity="0.6" FontSize="12" FontWeight="SemiBold" Width="60"/>
+                            <Button x:Name="ExportXlsxButton" x:Uid="InvoiceBatchExportXlsx" MinHeight="34" Click="ExportXlsxButton_Click" IsEnabled="False" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
             </Border>
 
             <Grid ColumnSpacing="16" MinHeight="520">
@@ -113,7 +193,14 @@
                                         <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                                             <TextBlock FontWeight="SemiBold" Text="{x:Bind DisplayName, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
                                             <TextBlock FontSize="11" Opacity="0.55" Text="{x:Bind StatusText, Mode=OneWay}" />
-                                            <TextBlock FontSize="11" Opacity="0.65" Text="{x:Bind SubTitle, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock FontSize="11" Opacity="0.65" Text="{x:Bind SubTitle, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                                <!-- 待复核标记 -->
+                                                <Border Background="{ThemeResource SystemFillColorCautionBrush}" CornerRadius="4" Padding="4,1"
+                                                        Visibility="{x:Bind NeedsReviewBadgeVisible, Mode=OneWay}">
+                                                    <TextBlock Text="{x:Bind NeedsReviewBadgeText, Mode=OneWay}" FontSize="10" Foreground="White"/>
+                                                </Border>
+                                            </StackPanel>
                                         </StackPanel>
                                         <TextBlock
                                             Grid.Column="2"
@@ -130,10 +217,11 @@
 
                 <!-- 右：预览 + 字段 -->
                 <Border Grid.Column="1" Style="{StaticResource AppCardStyle}">
-                    <Grid RowSpacing="12">
+                    <Grid RowSpacing="8">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="2*" />
+                            <RowDefinition Height="320" />
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
@@ -146,7 +234,7 @@
                         <Border
                             x:Name="PreviewHost"
                             Grid.Row="1"
-                            MinHeight="220"
+                            Height="320"
                             Background="{ThemeResource ControlFillColorSecondaryBrush}"
                             CornerRadius="10">
                             <ScrollViewer
@@ -156,53 +244,93 @@
                                 ZoomMode="Enabled"
                                 MinZoomFactor="0.25"
                                 MaxZoomFactor="6.0"
+                                ManipulationMode="TranslateRailsX,TranslateRailsY"
+                                IsHorizontalScrollChainingEnabled="False"
+                                IsVerticalScrollChainingEnabled="False"
+                                PointerPressed="PreviewScroll_PointerPressed"
+                                PointerMoved="PreviewScroll_PointerMoved"
+                                PointerReleased="PreviewScroll_PointerReleased"
+                                PointerCanceled="PreviewScroll_PointerReleased"
+                                PointerCaptureLost="PreviewScroll_PointerReleased"
                                 ViewChanged="PreviewScroll_ViewChanged">
-                                <Grid x:Name="PreviewGrid" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid x:Name="PreviewGrid" HorizontalAlignment="Left" VerticalAlignment="Top">
                                     <!-- 预览坐标系=像素坐标；缩放由 ScrollViewer.ZoomFactor 控制（与模板页一致） -->
+                                    <!-- 使用 Left/Top 对齐以支持拖拽平移 -->
                                     <Image x:Name="PreviewImage" Stretch="None" SizeChanged="PreviewImage_SizeChanged" />
                                     <Canvas x:Name="RoiCanvas" IsHitTestVisible="False" />
                                 </Grid>
                             </ScrollViewer>
                         </Border>
 
+                        <!-- 复核提示 -->
+                        <Border Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="8" Padding="12,8" Margin="0,0,0,8">
+                            <StackPanel Spacing="4">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE7C3;" FontSize="14" Opacity="0.6"/>
+                                    <TextBlock x:Uid="InvoiceBatchReviewHint" FontSize="12" Opacity="0.7"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="16">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <Border Width="8" Height="8" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBrush}"/>
+                                        <TextBlock x:Uid="InvoiceBatchLowConfidenceHint" FontSize="11" Opacity="0.5"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <Border Width="8" Height="8" CornerRadius="4" Background="{ThemeResource SystemFillColorSuccessBrush}"/>
+                                        <TextBlock x:Uid="InvoiceBatchHighConfidenceHint" FontSize="11" Opacity="0.5"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
                         <ListView
                             x:Name="FieldList"
-                            Grid.Row="2"
+                            Grid.Row="3"
                             SelectionMode="Single"
                             SelectionChanged="FieldList_SelectionChanged">
                             <ListView.Header>
                                 <Grid Padding="0,0,0,6" ColumnSpacing="10">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="140" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="72" />
+                                        <ColumnDefinition Width="80" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Uid="InvoiceBatchFieldHeader" Grid.Column="0" Opacity="0.6" />
-                                    <TextBlock x:Uid="InvoiceBatchValueHeader" Grid.Column="1" Opacity="0.6" />
-                                    <TextBlock x:Uid="InvoiceBatchConfidenceHeader" Grid.Column="2" Opacity="0.6" />
+                                    <TextBlock x:Uid="InvoiceBatchFieldHeader" Grid.Column="0" Opacity="0.6" FontSize="12"/>
+                                    <TextBlock x:Uid="InvoiceBatchValueHeader" Grid.Column="1" Opacity="0.6" FontSize="12"/>
+                                    <TextBlock x:Uid="InvoiceBatchConfidenceHeader" Grid.Column="2" Opacity="0.6" FontSize="12"/>
                                 </Grid>
                             </ListView.Header>
                             <ListView.ItemTemplate>
                                 <DataTemplate x:DataType="models:InvoiceFieldValue">
-                                    <Grid Padding="0,6" ColumnSpacing="10">
+                                    <Grid Padding="0,4" ColumnSpacing="10" Background="{x:Bind NeedsReview, Mode=OneWay, Converter={StaticResource BoolToReviewHighlightConverter}}">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="160" />
+                                            <ColumnDefinition Width="140" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="72" />
+                                            <ColumnDefinition Width="90" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{x:Bind DisplayName, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                        <!-- 字段名 -->
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <FontIcon Glyph="{x:Bind ConfidenceIcon, Mode=OneWay}" FontSize="12" Foreground="{x:Bind ConfidenceColor, Mode=OneWay}" VerticalAlignment="Center"/>
+                                            <TextBlock VerticalAlignment="Center" Text="{x:Bind DisplayName, Mode=OneWay}" TextTrimming="CharacterEllipsis" FontSize="12" FontWeight="{x:Bind NeedsReview, Mode=OneWay, Converter={StaticResource BoolToFontWeightConverter}}"/>
+                                            <!-- 待复核标签 -->
+                                            <Border Background="{ThemeResource SystemFillColorCautionBrush}" CornerRadius="3" Padding="3,0" VerticalAlignment="Center"
+                                                    Visibility="{x:Bind NeedsReview, Mode=OneWay}">
+                                                <TextBlock Text="待复核" FontSize="9" Foreground="White" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <!-- 值输入框 -->
                                         <TextBox
-                                        Grid.Column="1"
-                                            FontWeight="SemiBold"
+                                            Grid.Column="1"
                                             MinHeight="32"
                                             Text="{x:Bind Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                             x:Uid="InvoiceBatchFieldPlaceholder"
-                                            TextWrapping="NoWrap" />
-                                        <TextBlock
-                                            Grid.Column="2"
-                                            VerticalAlignment="Center"
-                                            Opacity="0.65"
-                                            Text="{x:Bind ConfidenceText, Mode=OneWay}" />
+                                            TextWrapping="NoWrap"
+                                            BorderBrush="{x:Bind ConfidenceBorderBrush, Mode=OneWay}"
+                                            Background="{x:Bind NeedsReview, Mode=OneWay, Converter={StaticResource BoolToHighlightBrushConverter}}"/>
+                                        <!-- 置信度 + 复核状态 -->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock VerticalAlignment="Center" FontSize="11" Opacity="0.65" Text="{x:Bind ConfidenceText, Mode=OneWay}"/>
+                                            <TextBlock VerticalAlignment="Center" FontSize="10" Opacity="0.8" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="{x:Bind ReviewStatusText, Mode=OneWay}" FontWeight="SemiBold"/>
+                                        </StackPanel>
                                     </Grid>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
@@ -210,7 +338,7 @@
 
                         <TextBlock
                             x:Name="StatusTextBlock"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             FontSize="12"
                             Opacity="0.65"
                             Text="" />
