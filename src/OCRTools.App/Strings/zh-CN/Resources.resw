@@ -1529,6 +1529,9 @@
   <data name="HistoryFilterToolBgRemove.Content" xml:space="preserve">
     <value>批量抠图</value>
   </data>
+  <data name="HistoryFilterToolPrivacyRedaction.Content" xml:space="preserve">
+    <value>批量脱敏</value>
+  </data>
   <data name="History_CannotReopenTitle" xml:space="preserve">
     <value>无法重新打开</value>
   </data>
@@ -2527,6 +2530,42 @@
   </data>
   <data name="PdfToSearchableOutputFormatHeader.Text" xml:space="preserve">
     <value>输出格式</value>
+  </data>
+  <data name="PrivacyRedactionTitle.Text" xml:space="preserve">
+    <value>批量脱敏</value>
+  </data>
+  <data name="PrivacyRedactionSubtitle.Text" xml:space="preserve">
+    <value>批量处理图片和PDF文件，自动识别并脱敏敏感信息（电话、身份证、地址等）</value>
+  </data>
+  <data name="PrivacyRedactionOptionsHeader.Text" xml:space="preserve">
+    <value>脱敏类型</value>
+  </data>
+  <data name="PrivacyRedactionOutputHeader.Text" xml:space="preserve">
+    <value>输出设置</value>
+  </data>
+  <data name="PrivacyRedactionOutputSameFolder.Content" xml:space="preserve">
+    <value>与源文件相同文件夹</value>
+  </data>
+  <data name="PrivacyRedactionOutputCustomFolder.Content" xml:space="preserve">
+    <value>自定义输出文件夹</value>
+  </data>
+  <data name="PrivacyRedactionAddFiles.Content" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="PrivacyRedactionClearAll.Content" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="PrivacyRedactionStart.Content" xml:space="preserve">
+    <value>开始脱敏</value>
+  </data>
+  <data name="PrivacyRedactionCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PrivacyRedactionFileListHeader.Text" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
+  <data name="PrivacyRedactionPlaceholder.Text" xml:space="preserve">
+    <value>拖入图片或PDF文件，或点击"添加文件"</value>
   </data>
   <data name="PdfToSearchableFormatLayered.Content" xml:space="preserve">
     <value>双层可搜索PDF（推荐）</value>

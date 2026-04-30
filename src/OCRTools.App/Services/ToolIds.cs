@@ -12,4 +12,5 @@ public static class ToolIds
     public const string ImageToPdf = "pdf.from-image";
     public const string PdfToSearchable = "pdf.to-searchable";
     public const string BgRemoval = "ai.bg-removal";
+    public const string PrivacyRedaction = "privacy.redaction";
 }

@@ -1529,6 +1529,9 @@
   <data name="HistoryFilterToolBgRemove.Content" xml:space="preserve">
     <value>Background removal</value>
   </data>
+  <data name="HistoryFilterToolPrivacyRedaction.Content" xml:space="preserve">
+    <value>Privacy redaction</value>
+  </data>
   <data name="History_CannotReopenTitle" xml:space="preserve">
     <value>Cannot reopen</value>
   </data>
@@ -2527,6 +2530,42 @@
   </data>
   <data name="PdfToSearchableOutputFormatHeader.Text" xml:space="preserve">
     <value>Output Format</value>
+  </data>
+  <data name="PrivacyRedactionTitle.Text" xml:space="preserve">
+    <value>Batch Privacy Redaction</value>
+  </data>
+  <data name="PrivacyRedactionSubtitle.Text" xml:space="preserve">
+    <value>Batch process images and PDF files to automatically identify and redact sensitive information (phone, ID, address, etc.)</value>
+  </data>
+  <data name="PrivacyRedactionOptionsHeader.Text" xml:space="preserve">
+    <value>Redaction Types</value>
+  </data>
+  <data name="PrivacyRedactionOutputHeader.Text" xml:space="preserve">
+    <value>Output Settings</value>
+  </data>
+  <data name="PrivacyRedactionOutputSameFolder.Content" xml:space="preserve">
+    <value>Same folder as source</value>
+  </data>
+  <data name="PrivacyRedactionOutputCustomFolder.Content" xml:space="preserve">
+    <value>Custom output folder</value>
+  </data>
+  <data name="PrivacyRedactionAddFiles.Content" xml:space="preserve">
+    <value>Add Files</value>
+  </data>
+  <data name="PrivacyRedactionClearAll.Content" xml:space="preserve">
+    <value>Clear All</value>
+  </data>
+  <data name="PrivacyRedactionStart.Content" xml:space="preserve">
+    <value>Start Redaction</value>
+  </data>
+  <data name="PrivacyRedactionCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="PrivacyRedactionFileListHeader.Text" xml:space="preserve">
+    <value>File List</value>
+  </data>
+  <data name="PrivacyRedactionPlaceholder.Text" xml:space="preserve">
+    <value>Drop images or PDF files here, or click "Add Files"</value>
   </data>
   <data name="PdfToSearchableFormatLayered.Content" xml:space="preserve">
     <value>Layered Searchable PDF (Recommended)</value>

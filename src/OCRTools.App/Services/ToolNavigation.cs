@@ -46,6 +46,9 @@ public static class ToolNavigation
             case "pdf.to-searchable":
                 frame.Navigate(typeof(PdfToSearchablePage));
                 return true;
+            case "privacy.redaction":
+                frame.Navigate(typeof(PrivacyRedactionPage));
+                return true;
             case "llm.chat-test":
                 frame.Navigate(typeof(LlmChatTestPage));
                 return true;
