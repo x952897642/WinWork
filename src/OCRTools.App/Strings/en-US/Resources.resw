@@ -2339,6 +2339,9 @@
   <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
     <value>PDF compress</value>
   </data>
+  <data name="HistoryFilterToolPdfToSearchable.Content" xml:space="preserve">
+    <value>PDF to searchable</value>
+  </data>
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>Cannot reload PDF compress task.</value>
   </data>

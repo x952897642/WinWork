@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using OCRTools.Ai;
+using OCRTools.Data.Ocr;
 using OCRTools.OcrProviders;
 using OCRTools_App;
 using OCRTools_App.Models;
@@ -72,6 +73,10 @@ public sealed partial class PdfToSearchablePage : Page
     {
         base.OnNavigatedTo(e);
         Loaded += PdfToSearchablePage_Loaded;
+        if (e.Parameter is HistoryBatchRestoreArgs hb)
+        {
+            _ = RestoreFromHistoryAsync(hb.OperationId);
+        }
     }
 
     private void UpdateStats()
@@ -317,6 +322,9 @@ public sealed partial class PdfToSearchablePage : Page
             var failed = pending.Count(i => i.Status == PdfToSearchableStatus.Failed);
             
             StatusInfoTextBlock.Text = $"完成！成功: {completed}, 失败: {failed}";
+
+            // 记录历史
+            await PdfToSearchableHistoryRecorder.TryRecordAsync(pending, format, _runCts.Token);
         }
         catch (Exception ex)
         {
@@ -347,6 +355,81 @@ public sealed partial class PdfToSearchablePage : Page
         }
 
         return path;
+    }
+
+    #endregion
+
+    #region 历史恢复
+
+    private async Task RestoreFromHistoryAsync(string operationId)
+    {
+        var repo = AppDataSession.HistoryRepository;
+        if (repo is null) return;
+
+        OcrOperationDetail? detail;
+        try
+        {
+            detail = await repo.GetOperationWithFilesAsync(operationId);
+        }
+        catch
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
+            return;
+        }
+
+        if (detail is null)
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_HistoryLoadFailed");
+            return;
+        }
+
+        int skipped = 0;
+        foreach (var f in detail.Files.OrderBy(x => x.SortOrder))
+        {
+            var abs = PickExistingAbsolutePath(f);
+            if (abs is null)
+            {
+                skipped++;
+                continue;
+            }
+
+            var props = new FileInfo(abs);
+            var item = new PdfToSearchableItem
+            {
+                FilePath = abs,
+                FileSize = props.Length,
+                PageCount = -1
+            };
+            _items.Add(item);
+        }
+
+        if (_items.Count == 0)
+        {
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PdfMerge_AllFilesNotFound");
+        }
+        else if (skipped > 0)
+        {
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PdfMerge_SomeFilesNotFound", skipped);
+        }
+
+        UpdateStats();
+    }
+
+    private static string? PickExistingAbsolutePath(OcrOperationFileRow f)
+    {
+        // 优先使用存储的副本
+        if (!string.IsNullOrEmpty(f.SourceStoredRelativePath))
+        {
+            var stored = AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath);
+            if (File.Exists(stored))
+                return stored;
+        }
+
+        // 回退到原始路径
+        if (!string.IsNullOrEmpty(f.SourceOriginalPath) && File.Exists(f.SourceOriginalPath))
+            return f.SourceOriginalPath;
+
+        return null;
     }
 
     #endregion

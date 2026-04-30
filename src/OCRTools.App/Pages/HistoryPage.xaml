@@ -39,7 +39,6 @@
                 <ColumnDefinition Width="*" MinWidth="200" MaxWidth="440" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock
                 Grid.Row="0"
@@ -51,12 +50,6 @@
                 Grid.Row="0"
                 Grid.Column="1"
                 x:Uid="HistoryFilterToolLabel"
-                Style="{ThemeResource CaptionTextBlockStyle}"
-                VerticalAlignment="Bottom" />
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="2"
-                x:Uid="HistoryFilterProviderLabel"
                 Style="{ThemeResource CaptionTextBlockStyle}"
                 VerticalAlignment="Bottom" />
             <TextBox
@@ -78,25 +71,18 @@
                 <ComboBoxItem x:Uid="HistoryFilterToolBatch" Tag="basic.ocr.batch" />
                 <ComboBoxItem x:Uid="HistoryFilterToolInvoice" Tag="basic.invoice.batch" />
                 <ComboBoxItem x:Uid="HistoryFilterToolPdfMerge" Tag="pdf.merge" />
+                <ComboBoxItem x:Uid="HistoryFilterToolPdfSplit" Tag="pdf.split" />
                 <ComboBoxItem x:Uid="HistoryFilterToolPdfToImage" Tag="pdf.to-image" />
+                <ComboBoxItem x:Uid="HistoryFilterToolPdfCompress" Tag="pdf.compress" />
+                <ComboBoxItem x:Uid="HistoryFilterToolImageToPdf" Tag="pdf.from-image" />
+                <ComboBoxItem x:Uid="HistoryFilterToolPdfToSearchable" Tag="pdf.to-searchable" />
                 <ComboBoxItem x:Uid="HistoryFilterToolBgRemove" Tag="ai.bg-removal" />
-            </ComboBox>
-            <ComboBox
-                x:Name="ProviderFilterCombo"
-                Grid.Row="1"
-                Grid.Column="2"
-                MinWidth="200"
-                MinHeight="36"
-                VerticalAlignment="Bottom">
-                <ComboBoxItem x:Uid="HistoryFilterProviderAll" Tag="" IsSelected="True" />
-                <ComboBoxItem x:Uid="HistoryFilterProviderUmi" Tag="umi-ocr" />
-                <ComboBoxItem x:Uid="HistoryFilterProviderMicrosoft" Tag="microsoft" />
             </ComboBox>
             <Button
                 x:Name="RefreshButton"
                 x:Uid="HistoryRefresh"
                 Grid.Row="1"
-                Grid.Column="3"
+                Grid.Column="2"
                 MinHeight="36"
                 VerticalAlignment="Bottom"
                 Click="RefreshButton_Click" />

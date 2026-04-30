@@ -40,7 +40,7 @@ public sealed partial class HistoryPage : Page
     public HistoryPage()
     {
         InitializeComponent();
-        // 勿在 XAML 里订阅 Tool/Provider 的 SelectionChanged：初始化 IsSelected 时会先于后续控件赋值触发，导致 ProviderFilterCombo 仍为 null。
+        // 勿在 XAML 里订阅 Tool 的 SelectionChanged：初始化 IsSelected 时会先于后续控件赋值触发。
         Loaded += HistoryPage_Loaded;
     }
 
@@ -48,7 +48,6 @@ public sealed partial class HistoryPage : Page
     {
         Loaded -= HistoryPage_Loaded;
         ToolFilterCombo.SelectionChanged += ToolFilterCombo_SelectionChanged;
-        ProviderFilterCombo.SelectionChanged += ProviderFilterCombo_SelectionChanged;
         SearchTextBox.TextChanged += (_, _) => _ = RefreshListAsync();
         OpenInToolButton.Label = AppResources.Get("History_OpenToolSingle");
         FilesExpanderHeader.Text = AppResources.Format("History_FilesExpanderFmt", 0);
@@ -66,12 +65,10 @@ public sealed partial class HistoryPage : Page
         try
         {
             var toolTag = (ToolFilterCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? string.Empty;
-            var provTag = (ProviderFilterCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? string.Empty;
             var q = new OcrHistoryQuery
             {
                 Keyword = string.IsNullOrWhiteSpace(SearchTextBox.Text) ? null : SearchTextBox.Text.Trim(),
                 ToolId = string.IsNullOrEmpty(toolTag) ? null : toolTag,
-                ProviderId = string.IsNullOrEmpty(provTag) ? null : provTag,
                 Offset = 0,
                 Limit = 200,
             };
@@ -109,8 +106,6 @@ public sealed partial class HistoryPage : Page
     private async void RefreshButton_Click(object sender, RoutedEventArgs e) => await RefreshListAsync();
 
     private async void ToolFilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => await RefreshListAsync();
-
-    private async void ProviderFilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => await RefreshListAsync();
 
     private async void OperationListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -380,6 +375,35 @@ public sealed partial class HistoryPage : Page
             }
 
             Frame.Navigate(typeof(ImageToPdfPage), new HistoryBatchRestoreArgs
+            {
+                OperationId = _currentDetail.Operation.Id,
+            });
+            return;
+        }
+
+        if (string.Equals(_currentDetail.Operation.ToolId, ToolIds.PdfToSearchable, StringComparison.Ordinal))
+        {
+            bool canRestore = _currentDetail.Files.Any(f =>
+                (!string.IsNullOrEmpty(f.SourceStoredRelativePath) &&
+                 File.Exists(AppDataSession.AbsolutePathFromRelative(f.SourceStoredRelativePath)))
+                ||
+                (!string.IsNullOrEmpty(f.SourceOriginalPath) &&
+                 File.Exists(f.SourceOriginalPath)));
+
+            if (!canRestore)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = AppResources.Get("History_CannotReopenTitle"),
+                    Content = "源文件不存在，无法重新打开此操作",
+                    CloseButtonText = AppResources.Get("History_DialogOk"),
+                    XamlRoot = XamlRoot!,
+                };
+                await dialog.ShowAsyncTask();
+                return;
+            }
+
+            Frame.Navigate(typeof(PdfToSearchablePage), new HistoryBatchRestoreArgs
             {
                 OperationId = _currentDetail.Operation.Id,
             });

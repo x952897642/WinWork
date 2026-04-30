@@ -2339,6 +2339,9 @@
   <data name="HistoryFilterToolPdfCompress.Content" xml:space="preserve">
     <value>PDF 压缩</value>
   </data>
+  <data name="HistoryFilterToolPdfToSearchable.Content" xml:space="preserve">
+    <value>PDF 可搜索化</value>
+  </data>
   <data name="History_CannotReopenPdfCompressBody.Text" xml:space="preserve">
     <value>无法重新加载 PDF 压缩任务。</value>
   </data>
