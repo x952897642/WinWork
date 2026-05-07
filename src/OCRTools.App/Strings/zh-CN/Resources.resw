@@ -2564,6 +2564,9 @@
   <data name="PrivacyRedactionFileListHeader.Text" xml:space="preserve">
     <value>文件列表</value>
   </data>
+  <data name="Code_PrivacyRedaction_FileListHeader" xml:space="preserve">
+    <value>文件列表</value>
+  </data>
   <data name="PrivacyRedactionPlaceholder.Text" xml:space="preserve">
     <value>拖入图片或PDF文件，或点击"添加文件"</value>
   </data>
@@ -2605,5 +2608,80 @@
   </data>
   <data name="Tool_pdf_to_searchable_Description" xml:space="preserve">
     <value>将扫描件或图片PDF转换为可搜索的双层PDF，保留原图并添加可复制的文字层。</value>
+  </data>
+  <data name="Code_PrivacyRedaction_NoPending" xml:space="preserve">
+    <value>没有待处理的文件</value>
+  </data>
+  <data name="Code_PrivacyRedaction_SelectAtLeastOneType" xml:space="preserve">
+    <value>请至少选择一种脱敏类型</value>
+  </data>
+  <data name="Code_PrivacyRedaction_ProcessingN" xml:space="preserve">
+    <value>正在脱敏 {0} 个文件...</value>
+  </data>
+  <data name="Code_PrivacyRedaction_CompletedFmt" xml:space="preserve">
+    <value>完成！成功: {0}, 失败: {1}, 共脱敏: {2} 处</value>
+  </data>
+  <data name="Code_PrivacyRedaction_Failed" xml:space="preserve">
+    <value>脱敏失败: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_FilesCountFmt" xml:space="preserve">
+    <value>{0} 个文件 · {1}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_DropCaption" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusPending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusProcessing" xml:space="preserve">
+    <value>脱敏中...</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusCompleted" xml:space="preserve">
+    <value>完成 ({0} 处)</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusFailed" xml:space="preserve">
+    <value>失败: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusCancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_PrivacyRedaction_RedactionCountFmt" xml:space="preserve">
+    <value>脱敏 {0} 处</value>
+  </data>
+  <data name="RedactionType_PhoneNumber" xml:space="preserve">
+    <value>电话号码</value>
+  </data>
+  <data name="RedactionType_IdCard" xml:space="preserve">
+    <value>身份证号码</value>
+  </data>
+  <data name="RedactionType_DriverLicense" xml:space="preserve">
+    <value>驾驶证号码</value>
+  </data>
+  <data name="RedactionType_Passport" xml:space="preserve">
+    <value>护照号码</value>
+  </data>
+  <data name="RedactionType_Address" xml:space="preserve">
+    <value>家庭住址</value>
+  </data>
+  <data name="RedactionType_Name" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="RedactionType_CompanyName" xml:space="preserve">
+    <value>公司名称</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCompletedWithCount" xml:space="preserve">
+    <value>脱敏 {0} 处</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCompleted" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryFailed" xml:space="preserve">
+    <value>失败: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryUnknown" xml:space="preserve">
+    <value>未知</value>
   </data>
 </root>

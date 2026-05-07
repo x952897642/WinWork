@@ -106,6 +106,15 @@ public static class ToolCatalog
         );
 
         yield return new ToolDefinition(
+            Id: "privacy.redaction",
+            DisplayName: "PDF 脱敏",
+            Description: "自动识别并遮盖 PDF 和图片中的敏感信息，如手机号、身份证号、地址、姓名等。",
+            CategoryId: "pdf",
+            IconGlyph: "\uE72E",
+            Order: 5
+        );
+
+        yield return new ToolDefinition(
             Id: "llm.chat-test",
             DisplayName: "大模型对话测试",
             Description: "测试本地 LLM 模型对话功能，支持流式输出和模型管理。",

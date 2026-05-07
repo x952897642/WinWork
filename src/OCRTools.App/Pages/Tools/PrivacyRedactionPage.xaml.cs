@@ -89,8 +89,8 @@ public sealed partial class PrivacyRedactionPage : Page
         var totalSize = _items.Sum(i => i.FileSize);
 
         StatsTextBlock.Text = count == 0
-            ? AppResources.Get("PrivacyRedactionFileListHeader")
-            : $"{count} 个文件 · {FormatFileSize(totalSize)}";
+            ? AppResources.Get("Code_PrivacyRedaction_FileListHeader")
+            : AppResources.Format("Code_PrivacyRedaction_FilesCountFmt", count, FormatFileSize(totalSize));
 
         // 更新占位符显示
         PlaceholderText.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -182,7 +182,7 @@ public sealed partial class PrivacyRedactionPage : Page
         if (e.DataView.Contains(StandardDataFormats.StorageItems))
         {
             e.AcceptedOperation = DataPackageOperation.Copy;
-            e.DragUIOverride.Caption = "添加文件";
+            e.DragUIOverride.Caption = AppResources.Get("Code_PrivacyRedaction_DropCaption");
         }
     }
 
@@ -257,7 +257,7 @@ public sealed partial class PrivacyRedactionPage : Page
         var pending = _items.Where(i => i.Status == PrivacyRedactionStatus.Pending).ToList();
         if (pending.Count == 0)
         {
-            StatusInfoTextBlock.Text = "没有待处理的文件";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PrivacyRedaction_NoPending");
             return;
         }
 
@@ -265,7 +265,7 @@ public sealed partial class PrivacyRedactionPage : Page
         var selectedTypes = GetSelectedRedactionTypes();
         if (selectedTypes.Count == 0)
         {
-            StatusInfoTextBlock.Text = "请至少选择一种脱敏类型";
+            StatusInfoTextBlock.Text = AppResources.Get("Code_PrivacyRedaction_SelectAtLeastOneType");
             return;
         }
 
@@ -276,7 +276,7 @@ public sealed partial class PrivacyRedactionPage : Page
 
         try
         {
-            StatusInfoTextBlock.Text = $"正在脱敏 {pending.Count} 个文件...";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PrivacyRedaction_ProcessingN", pending.Count);
 
             foreach (var item in pending)
             {
@@ -323,6 +323,8 @@ public sealed partial class PrivacyRedactionPage : Page
                 }
                 catch (Exception ex)
                 {
+                    var detailedError = $"{ex.Message}\n{ex.StackTrace}";
+                    System.Diagnostics.Debug.WriteLine($"[PrivacyRedaction] Failed: {detailedError}");
                     item.ErrorMessage = ex.Message;
                     item.Status = PrivacyRedactionStatus.Failed;
                 }
@@ -332,7 +334,7 @@ public sealed partial class PrivacyRedactionPage : Page
             var failed = pending.Count(i => i.Status == PrivacyRedactionStatus.Failed);
             var totalRedactions = pending.Sum(i => i.RedactionCount);
             
-            StatusInfoTextBlock.Text = $"完成！成功: {completed}, 失败: {failed}, 共脱敏: {totalRedactions}处";
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PrivacyRedaction_CompletedFmt", completed, failed, totalRedactions);
 
             // 记录历史
             var options = RedactionOptionsItemsControl.ItemsSource as IEnumerable<RedactionOption>;
@@ -340,7 +342,9 @@ public sealed partial class PrivacyRedactionPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfoTextBlock.Text = $"脱敏失败: {ex.Message}";
+            var detailedError = $"{ex.Message}\n{ex.StackTrace}";
+            System.Diagnostics.Debug.WriteLine($"[PrivacyRedaction] Global Failed: {detailedError}");
+            StatusInfoTextBlock.Text = AppResources.Format("Code_PrivacyRedaction_Failed", ex.Message);
         }
         finally
         {

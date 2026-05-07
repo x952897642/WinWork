@@ -50,22 +50,24 @@ public static class PrivacyRedactionHistoryRecorder
 
             string typesLabel = selectedTypeNames.Count > 0
                 ? string.Join(", ", selectedTypeNames)
-                : "脱敏处理";
+                : "Privacy Redaction";
 
-            string title = $"脱敏 {items.Count} 个文件（{typesLabel}）";
+            string title = $"[{ToolIds.PrivacyRedaction}] {items.Count} files · {typesLabel}";
             if (totalRedactions > 0)
             {
-                title += $" - 共处理 {totalRedactions} 处";
+                title += $" · {totalRedactions} redacted";
             }
 
             var summaryPlain = string.Join("\n", items.Select(i =>
             {
                 var status = i.Status switch
                 {
-                    PrivacyRedactionStatus.Completed => i.RedactionCount > 0 ? $"脱敏 {i.RedactionCount} 处" : "完成",
-                    PrivacyRedactionStatus.Failed => $"失败: {i.ErrorMessage}",
-                    PrivacyRedactionStatus.Cancelled => "已取消",
-                    _ => "未知"
+                    PrivacyRedactionStatus.Completed => i.RedactionCount > 0
+                        ? AppResources.Format("Code_PrivacyRedaction_HistoryCompletedWithCount", i.RedactionCount)
+                        : AppResources.Get("Code_PrivacyRedaction_HistoryCompleted"),
+                    PrivacyRedactionStatus.Failed => AppResources.Format("Code_PrivacyRedaction_HistoryFailed", i.ErrorMessage ?? ""),
+                    PrivacyRedactionStatus.Cancelled => AppResources.Get("Code_PrivacyRedaction_HistoryCancelled"),
+                    _ => AppResources.Get("Code_PrivacyRedaction_HistoryUnknown")
                 };
                 return $"{i.FileName}: {status}";
             }));
@@ -88,7 +90,7 @@ public static class PrivacyRedactionHistoryRecorder
                 CreatedAtUnixMs = now,
                 ToolId = ToolIds.PrivacyRedaction,
                 ProviderId = ToolIds.PrivacyRedaction,
-                ProviderDisplayName = "隐私脱敏",
+                ProviderDisplayName = "Privacy Redaction",
                 EngineDetailJson = string.Join(", ", selectedTypeNames),
                 Title = title,
                 SummaryPlain = summaryPlain,

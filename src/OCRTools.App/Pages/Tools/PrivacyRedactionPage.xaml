@@ -15,10 +15,15 @@
         VerticalAlignment="Stretch"
         HorizontalScrollBarVisibility="Disabled"
         VerticalScrollBarVisibility="Auto">
-        <StackPanel Padding="{StaticResource PagePadding}" Spacing="16">
+        <Grid Padding="{StaticResource PagePadding}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
             <!-- 标题区 -->
-            <StackPanel Spacing="4">
+            <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,16">
                 <TextBlock x:Uid="PrivacyRedactionTitle" Style="{ThemeResource TitleTextBlockStyle}" />
                 <TextBlock
                     x:Uid="PrivacyRedactionSubtitle"
@@ -29,181 +34,190 @@
             <!-- OCR引擎下载门控 -->
             <controls:ModelRequirementHost
                 x:Name="OcrEngineGate"
-                Margin="20,0,20,8"
+                Grid.Row="1"
+                Margin="0,0,0,16"
                 Visibility="Visible" />
 
-            <!-- 脱敏选项卡片 -->
-            <Border Style="{StaticResource AppCardStyle}">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="PrivacyRedactionOptionsHeader" FontSize="14" FontWeight="SemiBold" />
-                    
-                    <!-- 脱敏类型选择 -->
-                    <ItemsControl x:Name="RedactionOptionsItemsControl">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="models:RedactionOption">
-                                <CheckBox 
-                                    Content="{x:Bind DisplayName}" 
-                                    IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
-                                    Margin="0,4" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </Border>
+            <!-- 主内容区：两列布局 -->
+            <Grid Grid.Row="2" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="280" />
+                </Grid.ColumnDefinitions>
 
-            <!-- 输出设置卡片 -->
-            <Border Style="{StaticResource AppCardStyle}">
-                <StackPanel Spacing="12">
-                    <TextBlock x:Uid="PrivacyRedactionOutputHeader" FontSize="14" FontWeight="SemiBold" />
-                    
-                    <RadioButtons x:Name="OutputLocationRadioButtons" SelectionChanged="OutputLocationRadioButtons_SelectionChanged">
-                        <RadioButton x:Uid="PrivacyRedactionOutputSameFolder" Content="与源文件相同文件夹" IsChecked="True" />
-                        <RadioButton x:Uid="PrivacyRedactionOutputCustomFolder" Content="自定义输出文件夹" />
-                    </RadioButtons>
-                    
-                    <TextBlock 
-                        x:Name="OutputFolderTextBlock" 
-                        FontSize="12" 
-                        Opacity="0.7"
-                        Visibility="Collapsed" />
-                </StackPanel>
-            </Border>
+                <!-- 左侧：文件列表 -->
+                <Border Grid.Column="0" Style="{StaticResource AppCardStyle}" MinHeight="360">
+                    <Grid RowSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
 
-            <!-- 工具栏卡片 -->
-            <Border Style="{StaticResource AppCardStyle}">
-                <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button
-                            x:Name="AddFilesButton"
-                            x:Uid="PrivacyRedactionAddFiles"
-                            MinHeight="34"
-                            Click="AddFilesButton_Click" />
-                        <Button
-                            x:Name="ClearAllButton"
-                            x:Uid="PrivacyRedactionClearAll"
-                            MinHeight="34"
-                            Click="ClearAllButton_Click"
-                            IsEnabled="False" />
-                        <Button
-                            x:Name="RedactButton"
-                            x:Uid="PrivacyRedactionStart"
-                            MinHeight="34"
-                            Click="RedactButton_Click"
-                            IsEnabled="False"
-                            Style="{ThemeResource AccentButtonStyle}" />
-                        <Button
-                            x:Name="CancelButton"
-                            x:Uid="PrivacyRedactionCancel"
-                            MinHeight="34"
-                            Click="CancelButton_Click"
-                            Visibility="Collapsed" />
-                    </StackPanel>
-                </ScrollViewer>
-            </Border>
+                        <!-- 工具栏 -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="AddFilesButton"
+                                x:Uid="PrivacyRedactionAddFiles"
+                                MinHeight="34"
+                                Click="AddFilesButton_Click" />
+                            <Button
+                                x:Name="ClearAllButton"
+                                x:Uid="PrivacyRedactionClearAll"
+                                MinHeight="34"
+                                Click="ClearAllButton_Click"
+                                IsEnabled="False" />
+                            <Button
+                                x:Name="RedactButton"
+                                x:Uid="PrivacyRedactionStart"
+                                MinHeight="34"
+                                Click="RedactButton_Click"
+                                IsEnabled="False"
+                                Style="{ThemeResource AccentButtonStyle}" />
+                            <Button
+                                x:Name="CancelButton"
+                                x:Uid="PrivacyRedactionCancel"
+                                MinHeight="34"
+                                Click="CancelButton_Click"
+                                Visibility="Collapsed" />
+                        </StackPanel>
 
-            <!-- 文件列表卡片 -->
-            <Border Style="{StaticResource AppCardStyle}" MinHeight="360">
-                <Grid RowSpacing="8">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-
-                    <!-- 统计信息 -->
-                    <TextBlock
-                        x:Name="StatsTextBlock"
-                        Grid.Row="0"
-                        FontWeight="SemiBold"
-                        Style="{ThemeResource SubtitleTextBlockStyle}"
-                        x:Uid="PrivacyRedactionFileListHeader" />
-
-                    <!-- 进度条（脱敏时显示） -->
-                    <ProgressBar
-                        x:Name="RedactProgressBar"
-                        Grid.Row="1"
-                        Maximum="1"
-                        Value="0"
-                        Visibility="Collapsed" />
-
-                    <!-- 文件列表 -->
-                    <Grid Grid.Row="2">
-                        <!-- 占位文字（列表为空时显示） -->
+                        <!-- 统计信息 -->
                         <TextBlock
-                            x:Name="PlaceholderText"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Opacity="0.45"
-                            x:Uid="PrivacyRedactionPlaceholder" />
+                            x:Name="StatsTextBlock"
+                            Grid.Row="1"
+                            FontWeight="SemiBold"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            x:Uid="PrivacyRedactionFileListHeader" />
 
-                        <ListView
-                            x:Name="ItemList"
-                            MinHeight="300"
-                            AllowDrop="True"
-                            Drop="ItemList_Drop"
-                            DragOver="ItemList_DragOver"
-                            SelectionMode="None">
-                            <ListView.ItemTemplate>
-                                <DataTemplate x:DataType="models:PrivacyRedactionItem">
-                                    <Grid Padding="4,6" ColumnSpacing="10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
+                        <!-- 进度条（脱敏时显示） -->
+                        <ProgressBar
+                            x:Name="RedactProgressBar"
+                            Grid.Row="2"
+                            Maximum="1"
+                            Value="0"
+                            Visibility="Collapsed" />
 
-                                        <!-- 文件图标 -->
-                                        <FontIcon
-                                            Grid.Column="0"
-                                            Width="48"
-                                            FontSize="28"
-                                            Glyph="{x:Bind FileIcon, Mode=OneWay}"
-                                            Opacity="0.6"
-                                            VerticalAlignment="Center" />
+                        <!-- 文件列表 -->
+                        <Grid Grid.Row="3">
+                            <!-- 占位文字（列表为空时显示） -->
+                            <TextBlock
+                                x:Name="PlaceholderText"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Opacity="0.45"
+                                x:Uid="PrivacyRedactionPlaceholder" />
 
-                                        <!-- 文件信息 -->
-                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                                            <TextBlock
-                                                FontWeight="SemiBold"
-                                                Text="{x:Bind FileName, Mode=OneWay}"
-                                                TextTrimming="CharacterEllipsis" />
-                                            <TextBlock
-                                                FontSize="11"
-                                                Opacity="0.65"
-                                                Text="{x:Bind StatusText, Mode=OneWay}" />
-                                            <TextBlock
-                                                FontSize="11"
-                                                Opacity="0.45"
-                                                Text="{x:Bind FilePath, Mode=OneTime}"
-                                                TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
+                            <ListView
+                                x:Name="ItemList"
+                                MinHeight="280"
+                                AllowDrop="True"
+                                Drop="ItemList_Drop"
+                                DragOver="ItemList_DragOver"
+                                SelectionMode="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PrivacyRedactionItem">
+                                        <Grid Padding="4,6" ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
 
-                                        <!-- 删除按钮 -->
-                                        <Button
-                                            Grid.Column="2"
-                                            Width="32"
-                                            Height="32"
-                                            Padding="0"
-                                            VerticalAlignment="Center"
-                                            Click="RemoveItemButton_Click"
-                                            Tag="{x:Bind FilePath, Mode=OneTime}">
-                                            <FontIcon FontSize="12" Glyph="&#xE711;" />
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
+                                            <!-- 文件图标 -->
+                                            <FontIcon
+                                                Grid.Column="0"
+                                                Width="48"
+                                                FontSize="28"
+                                                Glyph="{x:Bind FileIcon, Mode=OneWay}"
+                                                Opacity="0.6"
+                                                VerticalAlignment="Center" />
+
+                                            <!-- 文件信息 -->
+                                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock
+                                                    FontWeight="SemiBold"
+                                                    Text="{x:Bind FileName, Mode=OneWay}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.65"
+                                                    Text="{x:Bind StatusText, Mode=OneWay}" />
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.45"
+                                                    Text="{x:Bind FilePath, Mode=OneTime}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+
+                                            <!-- 删除按钮 -->
+                                            <Button
+                                                Grid.Column="2"
+                                                Width="32"
+                                                Height="32"
+                                                Padding="0"
+                                                VerticalAlignment="Center"
+                                                Click="RemoveItemButton_Click"
+                                                Tag="{x:Bind FilePath, Mode=OneTime}">
+                                                <FontIcon FontSize="12" Glyph="&#xE711;" />
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
                     </Grid>
-                </Grid>
-            </Border>
+                </Border>
 
-            <!-- 状态栏 -->
-            <TextBlock
-                x:Name="StatusInfoTextBlock"
-                FontSize="12"
-                Opacity="0.65"
-                Text="" />
+                <!-- 右侧：设置面板 -->
+                <StackPanel Grid.Column="1" Spacing="12">
+                    <!-- 脱敏选项 - 可折叠 -->
+                    <Expander x:Name="RedactionOptionsExpander" IsExpanded="True" HorizontalAlignment="Stretch">
+                        <Expander.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="16" Glyph="&#xE72E;" />
+                                <TextBlock x:Uid="PrivacyRedactionOptionsHeader" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Expander.Header>
+                        <ItemsControl x:Name="RedactionOptionsItemsControl" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:RedactionOption">
+                                    <CheckBox 
+                                        Content="{x:Bind DisplayName}" 
+                                        IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                        Margin="0,4" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
 
-        </StackPanel>
+                    <!-- 输出设置 -->
+                    <Border Style="{StaticResource AppCardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock x:Uid="PrivacyRedactionOutputHeader" FontSize="14" FontWeight="SemiBold" />
+                            
+                            <RadioButtons x:Name="OutputLocationRadioButtons" SelectionChanged="OutputLocationRadioButtons_SelectionChanged">
+                                <RadioButton x:Uid="PrivacyRedactionOutputSameFolder" Content="与源文件相同文件夹" IsChecked="True" />
+                                <RadioButton x:Uid="PrivacyRedactionOutputCustomFolder" Content="自定义输出文件夹" />
+                            </RadioButtons>
+                            
+                            <TextBlock 
+                                x:Name="OutputFolderTextBlock" 
+                                FontSize="12" 
+                                Opacity="0.7"
+                                Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 状态栏 -->
+                    <TextBlock
+                        x:Name="StatusInfoTextBlock"
+                        FontSize="12"
+                        Opacity="0.65"
+                        Text="" />
+                </StackPanel>
+            </Grid>
+        </Grid>
     </ScrollViewer>
 </Page>

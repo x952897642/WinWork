@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
+using OCRTools_App.Services;
 
 namespace OCRTools_App.Models;
 
@@ -108,7 +109,7 @@ public class PrivacyRedactionItem : INotifyPropertyChanged
 
     public string FileInfoText => FormatFileSize(FileSize);
 
-    public string RedactionCountText => RedactionCount > 0 ? $"脱敏 {RedactionCount} 处" : "";
+    public string RedactionCountText => RedactionCount > 0 ? AppResources.Format("Code_PrivacyRedaction_RedactionCountFmt", RedactionCount) : "";
 
     public string StatusIcon => Status switch
     {
@@ -122,12 +123,12 @@ public class PrivacyRedactionItem : INotifyPropertyChanged
 
     public string StatusText => Status switch
     {
-        PrivacyRedactionStatus.Pending => "待处理",
-        PrivacyRedactionStatus.Processing => "脱敏中...",
-        PrivacyRedactionStatus.Completed => $"完成 ({RedactionCount} 处)",
-        PrivacyRedactionStatus.Failed => $"失败: {ErrorMessage}",
-        PrivacyRedactionStatus.Cancelled => "已取消",
-        _ => "未知"
+        PrivacyRedactionStatus.Pending => AppResources.Get("Code_PrivacyRedaction_StatusPending"),
+        PrivacyRedactionStatus.Processing => AppResources.Get("Code_PrivacyRedaction_StatusProcessing"),
+        PrivacyRedactionStatus.Completed => AppResources.Format("Code_PrivacyRedaction_StatusCompleted", RedactionCount),
+        PrivacyRedactionStatus.Failed => AppResources.Format("Code_PrivacyRedaction_StatusFailed", ErrorMessage ?? ""),
+        PrivacyRedactionStatus.Cancelled => AppResources.Get("Code_PrivacyRedaction_StatusCancelled"),
+        _ => AppResources.Get("Code_PrivacyRedaction_HistoryUnknown")
     };
 
     public bool IsPending => Status == PrivacyRedactionStatus.Pending;

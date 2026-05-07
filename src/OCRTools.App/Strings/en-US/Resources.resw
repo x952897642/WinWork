@@ -2564,11 +2564,14 @@
   <data name="PrivacyRedactionFileListHeader.Text" xml:space="preserve">
     <value>File List</value>
   </data>
+  <data name="Code_PrivacyRedaction_FileListHeader" xml:space="preserve">
+    <value>File List</value>
+  </data>
   <data name="PrivacyRedactionPlaceholder.Text" xml:space="preserve">
     <value>Drop images or PDF files here, or click "Add Files"</value>
   </data>
-  <data name="PdfToSearchableFormatLayered.Content" xml:space="preserve">
-    <value>Layered Searchable PDF (Recommended)</value>
+  <data name="PdfToSearchableFormatLayered.Content_en" xml:space="preserve">
+  ...
   </data>
   <data name="PdfToSearchableFormatOneLayer.Content" xml:space="preserve">
     <value>Single-layer Text PDF</value>
@@ -2605,5 +2608,80 @@
   </data>
   <data name="Tool_pdf_to_searchable_Description" xml:space="preserve">
     <value>Convert scanned/image PDFs to searchable PDF with text layer, preserving original images.</value>
+  </data>
+  <data name="Code_PrivacyRedaction_NoPending" xml:space="preserve">
+    <value>No pending files</value>
+  </data>
+  <data name="Code_PrivacyRedaction_SelectAtLeastOneType" xml:space="preserve">
+    <value>Please select at least one redaction type</value>
+  </data>
+  <data name="Code_PrivacyRedaction_ProcessingN" xml:space="preserve">
+    <value>Redacting {0} file(s)...</value>
+  </data>
+  <data name="Code_PrivacyRedaction_CompletedFmt" xml:space="preserve">
+    <value>Done! Success: {0}, Failed: {1}, Total redacted: {2}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_Failed" xml:space="preserve">
+    <value>Redaction failed: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_FilesCountFmt" xml:space="preserve">
+    <value>{0} files · {1}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_DropCaption" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusPending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusProcessing" xml:space="preserve">
+    <value>Redacting...</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusCompleted" xml:space="preserve">
+    <value>Done ({0})</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusFailed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_StatusCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_PrivacyRedaction_RedactionCountFmt" xml:space="preserve">
+    <value>{0} redacted</value>
+  </data>
+  <data name="RedactionType_PhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="RedactionType_IdCard" xml:space="preserve">
+    <value>ID Card Number</value>
+  </data>
+  <data name="RedactionType_DriverLicense" xml:space="preserve">
+    <value>Driver's License</value>
+  </data>
+  <data name="RedactionType_Passport" xml:space="preserve">
+    <value>Passport Number</value>
+  </data>
+  <data name="RedactionType_Address" xml:space="preserve">
+    <value>Home Address</value>
+  </data>
+  <data name="RedactionType_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="RedactionType_CompanyName" xml:space="preserve">
+    <value>Company Name</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCompletedWithCount" xml:space="preserve">
+    <value>{0} redacted</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCompleted" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryFailed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryCancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Code_PrivacyRedaction_HistoryUnknown" xml:space="preserve">
+    <value>Unknown</value>
   </data>
 </root>
